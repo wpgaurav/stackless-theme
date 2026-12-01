@@ -34,6 +34,12 @@ final class Stackless_Theme_License {
 	const CRON          = 'stackless_theme_license_check';
 	const PAGE          = 'stackless-license';
 
+	/**
+	 * Action fired on the license screen after the theme's key card. Stackless Theme Pro renders its
+	 * own key card here, so one screen holds both keys. Cards use the screen's stl-card markup.
+	 */
+	const CARDS_HOOK    = 'stackless_theme_license_cards';
+
 	public static function boot() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_stackless_theme_license', array( __CLASS__, 'handle' ) );
@@ -674,13 +680,14 @@ CSS;
 		$notice    = get_transient( self::NOTICE . '_' . get_current_user_id() );
 		delete_transient( self::NOTICE . '_' . get_current_user_id() );
 		$post_url = admin_url( 'admin-post.php' );
+		$more     = has_action( self::CARDS_HOOK );
 		?>
 		<div class="wrap stl-license">
 			<div class="stl-header">
 				<span class="stl-header__logo"><?php echo self::icon( 'stackless', 26 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- local SVG. ?></span>
 				<div class="stl-header__text">
 					<h1 class="stl-header__title"><?php esc_html_e( 'Stackless License', 'stackless-theme' ); ?></h1>
-					<p class="stl-header__sub"><?php esc_html_e( 'Your free license key turns on theme updates. It is lifetime and works on any number of websites. The theme works fully without it.', 'stackless-theme' ); ?></p>
+					<p class="stl-header__sub"><?php echo $more ? esc_html__( 'License keys turn on updates for the Stackless theme and Stackless Theme Pro. The free theme key is lifetime and works on any number of websites. Everything works without a key.', 'stackless-theme' ) : esc_html__( 'Your free license key turns on theme updates. It is lifetime and works on any number of websites. The theme works fully without it.', 'stackless-theme' ); ?></p>
 				</div>
 				<?php self::nav(); ?>
 			</div>
@@ -695,7 +702,7 @@ CSS;
 						<div class="stl-card__head">
 							<span class="stl-card__icon"><?php echo self::icon( 'key' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- local SVG. ?></span>
 							<div class="stl-card__titles">
-								<h2 class="stl-card__title" id="stl-license-title"><?php esc_html_e( 'License key', 'stackless-theme' ); ?></h2>
+								<h2 class="stl-card__title" id="stl-license-title"><?php echo $more ? esc_html__( 'Stackless theme', 'stackless-theme' ) : esc_html__( 'License key', 'stackless-theme' ); ?></h2>
 								<p class="stl-card__desc"><?php echo $licensed ? esc_html__( 'Theme updates install on this website.', 'stackless-theme' ) : esc_html__( 'Add your key to install theme updates on this website.', 'stackless-theme' ); ?></p>
 							</div>
 							<span class="stl-badge is-<?php echo esc_attr( $badge[1] ); ?>"><?php echo esc_html( $badge[0] ); ?></span>
@@ -744,6 +751,14 @@ CSS;
 							<?php endif; ?>
 						</form>
 					</section>
+
+					<?php
+					/**
+					 * Fires after the theme's key card on Appearance > Stackless License.
+					 * Stackless Theme Pro adds its key card here.
+					 */
+					do_action( self::CARDS_HOOK );
+					?>
 
 					<section class="stl-card" aria-labelledby="stl-updates-title">
 						<div class="stl-card__head">
