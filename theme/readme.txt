@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.4
+Stable tag: 1.9.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,11 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 1.9.5 =
+* New: in the download from GauravTiwari.org, new theme versions show under Dashboard > Updates and Appearance > Themes on every site. Installing one needs your free license key; without it the update row says so and links to Appearance > Stackless License.
+* Changed: Appearance > Stackless License has a new look, with a status badge, the installed and latest version, what's new in the latest one, a Check for Updates button, and links to the changelog, your licenses, support and the Stackless community.
+* New: with Stackless Theme Pro active, its license key sits on the same screen, next to the theme key.
 
 = 1.9.4 =
 * Changed: breadcrumbs line up with the post title, centered over a centered title and left-aligned over a left one or beside a sidebar. Every trail, the theme's own or an SEO plugin's, uses one small chevron between items, and the current page stays quiet and short. On phones the trail ends at the section, since the title shows right below it.
