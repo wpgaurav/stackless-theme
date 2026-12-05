@@ -3,12 +3,12 @@
 # --check exits non-zero when a committed minified file is missing or stale.
 set -euo pipefail
 cd "$(dirname "$0")/../theme"
-ESBUILD=(npx -y esbuild@0.25.10)
+ESBUILD=$(npx -y --package=esbuild@0.25.10 sh -c 'command -v esbuild')
 CHECK=${1:-}
 stale=0
 while IFS= read -r src; do
   out="${src%.*}.min.${src##*.}"
-  fresh=$("${ESBUILD[@]}" "$src" --minify --log-level=warning --legal-comments=none)
+  fresh=$("$ESBUILD" "$src" --minify --log-level=warning --legal-comments=none)
   if [[ "$CHECK" == "--check" ]]; then
     [[ -f "$out" && "$(cat "$out")" == "$fresh" ]] || { echo "Stale: $out" >&2; stale=1; }
   else

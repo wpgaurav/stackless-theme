@@ -260,7 +260,15 @@
 		}
 	}
 
+	function hasFluentCart() {
+		return (document.body && document.body.classList.contains('is-fluentcart-page'))
+			|| !!document.querySelector('[data-fluent-cart-cart-drawer], [data-fluent-cart-shop-app], [data-fluent-cart-checkout-cart-items-toggle], [data-fluent-cart-shop-app-responsive-filter-wrapper], .fluent-cart-shop-app-responsive-filter-wrapper');
+	}
+
 	function start() {
+		if (!hasFluentCart()) {
+			return;
+		}
 		enhance();
 		if (window.MutationObserver) {
 			new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });

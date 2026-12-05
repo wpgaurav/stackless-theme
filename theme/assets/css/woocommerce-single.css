@@ -1,0 +1,463 @@
+/* Stackless theme: WooCommerce single product styles. */
+/* ------------------------------------------------------------------ Single product */
+.woocommerce div.product {
+	margin-bottom: 0;
+}
+
+/* Two columns: the summary stays in view on the right while the gallery, tabs, up-sells and
+   related products scroll on the left. The summary spans every row, so sticky never overlaps. */
+@media (min-width: 900px) {
+	.woocommerce div.product {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: 0 clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.woocommerce div.product > * {
+		grid-column: 1;
+		min-width: 0;
+	}
+
+	.woocommerce div.product div.images,
+	.woocommerce div.product div.summary {
+		float: none;
+		width: auto;
+	}
+
+	.woocommerce div.product div.summary {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + 5.5rem);
+		grid-column: 2;
+		grid-row: 1 / span 20;
+		margin-bottom: 2rem;
+	}
+
+	.woocommerce div.product .woocommerce-tabs {
+		margin-top: 1rem;
+	}
+
+	.woocommerce div.product :is(.related, .upsells) ul.products[class*="columns-"] {
+		--st-columns: 2;
+	}
+}
+
+.woocommerce div.product div.images {
+	margin-bottom: 2rem;
+}
+
+.woocommerce div.product div.images img {
+	border-radius: var(--st-radius-lg);
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__wrapper {
+	overflow: hidden;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+	background: var(--st-surface);
+}
+
+/* Main image and zoom button share one grid cell, so the button sits at the image's bottom right
+   whether or not a thumbnail strip follows. */
+.woocommerce div.product div.images.woocommerce-product-gallery {
+	display: grid;
+}
+
+.woocommerce div.product div.images.woocommerce-product-gallery > :not(.flex-control-thumbs) {
+	grid-area: 1 / 1;
+	min-width: 0;
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger {
+	position: relative;
+	top: auto;
+	right: auto;
+	align-self: end;
+	justify-self: end;
+	margin: 0 .875rem .875rem 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+	background: rgba(255, 255, 255, .92);
+	background: color-mix(in srgb, var(--st-surface) 92%, transparent);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	box-shadow: var(--st-shadow);
+	color: var(--st-heading);
+	text-indent: 0;
+	transition: background-color var(--st-ease), color var(--st-ease), transform var(--st-ease);
+}
+
+/* Tabler "arrows-maximize" icon in place of WooCommerce's drawn magnifier. */
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger::before {
+	position: static;
+	width: 1.125rem;
+	height: 1.125rem;
+	border: 0;
+	border-radius: 0;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M16 4l4 0l0 4M14 10l6 -6M8 20l-4 0l0 -4M4 20l6 -6M16 20l4 0l0 -4M14 14l6 6M8 4l-4 0l0 4M4 4l6 6'/%3e%3c/svg%3e") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M16 4l4 0l0 4M14 10l6 -6M8 20l-4 0l0 -4M4 20l6 -6M16 20l4 0l0 -4M14 14l6 6M8 4l-4 0l0 4M4 4l6 6'/%3e%3c/svg%3e") center / contain no-repeat;
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger::after {
+	display: none;
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger:hover {
+	background: var(--st-surface);
+	color: var(--st-link, var(--st-primary));
+	transform: scale(1.05);
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger:focus {
+	outline: 0;
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger:focus-visible {
+	box-shadow: var(--st-ring);
+}
+
+.woocommerce div.product div.images .flex-control-thumbs {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: .6rem;
+	margin-top: .75rem;
+}
+
+.woocommerce div.product div.images .flex-control-thumbs li {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+.woocommerce div.product div.images .flex-control-thumbs li img {
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+	opacity: .65;
+}
+
+.woocommerce div.product div.images .flex-control-thumbs li img.flex-active,
+.woocommerce div.product div.images .flex-control-thumbs li img:hover {
+	border-color: var(--st-primary);
+	opacity: 1;
+}
+
+.woocommerce div.product .product_title {
+	margin: 0 0 .5rem;
+	font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+}
+
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	margin: 0 0 1.25rem;
+	font-size: 1.375rem;
+	font-weight: 500;
+}
+
+.woocommerce div.product .woocommerce-product-rating {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin-bottom: 1rem;
+	font-size: var(--st-text-sm);
+}
+
+.woocommerce div.product .woocommerce-product-rating .star-rating {
+	margin: 0;
+}
+
+.woocommerce div.product .woocommerce-review-link {
+	color: var(--st-muted);
+}
+
+.woocommerce div.product .woocommerce-product-details__short-description {
+	margin-bottom: 1.5rem;
+	color: var(--st-gray-600);
+}
+
+.woocommerce div.product form.cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .75rem;
+	margin: 0 0 1.5rem;
+	padding: 1.25rem 0;
+	border-block: 1px solid var(--st-border);
+}
+
+.woocommerce div.product form.cart::before,
+.woocommerce div.product form.cart::after {
+	display: none;
+}
+
+.woocommerce div.product form.cart div.quantity {
+	float: none;
+	margin: 0;
+}
+
+.woocommerce div.product form.cart .button {
+	float: none;
+	min-height: 2.75rem;
+	padding-inline: 1.5rem;
+}
+
+.woocommerce div.product form.cart.variations_form,
+.woocommerce div.product form.cart.grouped_form {
+	display: block;
+}
+
+.woocommerce div.product form.cart .single_variation_wrap .woocommerce-variation-add-to-cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .75rem;
+}
+
+.woocommerce .quantity .qty {
+	width: 4.5rem;
+	min-height: 2.75rem;
+	padding-inline: .5rem;
+	text-align: center;
+}
+
+.woocommerce div.product form.cart .variations {
+	margin-bottom: 1rem;
+	border: 0;
+}
+
+.woocommerce div.product form.cart .variations th,
+.woocommerce div.product form.cart .variations td {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--st-heading);
+	font-size: .9375rem;
+	letter-spacing: 0;
+	text-transform: none;
+	line-height: 1.5;
+}
+
+.woocommerce div.product form.cart .variations th {
+	padding-bottom: .35rem;
+	font-weight: 500;
+}
+
+.woocommerce div.product form.cart .variations td {
+	padding-bottom: 1rem;
+}
+
+.woocommerce div.product form.cart .variations select {
+	min-width: 0;
+	max-width: 22rem;
+	margin: 0;
+}
+
+.woocommerce div.product form.cart .reset_variations {
+	display: inline-block;
+	margin-top: .5rem;
+	font-size: var(--st-text-sm);
+}
+
+.woocommerce div.product .woocommerce-variation-price {
+	margin-bottom: .75rem;
+}
+
+.woocommerce div.product form.cart .group_table td {
+	padding: .6rem .5rem;
+	vertical-align: middle;
+}
+
+.woocommerce div.product p.stock {
+	font-size: var(--st-text-sm);
+	font-weight: 500;
+}
+
+.woocommerce div.product .stock.in-stock {
+	color: var(--st-success-text);
+}
+
+.woocommerce div.product .stock.out-of-stock {
+	color: var(--st-danger-text);
+}
+
+.woocommerce div.product .product_meta {
+	display: grid;
+	gap: .35rem;
+	color: var(--st-muted);
+	font-size: var(--st-text-sm);
+}
+
+.woocommerce div.product .product_meta > span {
+	display: block;
+}
+
+.woocommerce div.product .product_meta a {
+	color: var(--st-text);
+	text-decoration: none;
+}
+
+.woocommerce div.product .product_meta a:hover {
+	color: var(--st-link, var(--st-primary));
+}
+
+/* Tabs. */
+.woocommerce div.product .woocommerce-tabs {
+	margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.75rem;
+	margin: 0 0 1.75rem;
+	padding: 0;
+	border-bottom: 1px solid var(--st-border);
+	overflow: visible;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::after {
+	display: none;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+	margin: 0 0 -1px;
+	padding: 0;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: none;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+	padding: .75rem 0;
+	color: var(--st-muted);
+	font-weight: 500;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a:hover {
+	color: var(--st-heading);
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+	border-bottom-color: var(--st-primary);
+	background: none;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+	color: var(--st-heading);
+}
+
+.woocommerce div.product .woocommerce-tabs .panel {
+	max-width: var(--st-content);
+	margin: 0 0 2rem;
+}
+
+.woocommerce div.product .woocommerce-tabs .panel > h2:first-child {
+	font-size: 1.25rem;
+}
+
+.woocommerce table.shop_attributes {
+	border: 0;
+	border-top: 1px solid var(--st-border);
+}
+
+.woocommerce table.shop_attributes th,
+.woocommerce table.shop_attributes td {
+	padding: .65rem .75rem;
+	border: 0;
+	border-bottom: 1px solid var(--st-border);
+	background: none;
+	font-style: normal;
+	line-height: 1.5;
+}
+
+.woocommerce table.shop_attributes th {
+	width: 30%;
+	color: var(--st-heading);
+	font-weight: 500;
+}
+
+.woocommerce table.shop_attributes td p {
+	padding: 0;
+}
+
+.woocommerce table.shop_attributes tr:nth-child(even) td,
+.woocommerce table.shop_attributes tr:nth-child(even) th {
+	background: none;
+}
+
+/* Reviews. */
+.woocommerce #reviews #comments ol.commentlist {
+	padding: 0;
+}
+
+.woocommerce #reviews #comments ol.commentlist li {
+	margin: 0 0 1rem;
+}
+
+.woocommerce #reviews #comments ol.commentlist li img.avatar {
+	top: 1rem;
+	left: 1rem;
+	width: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+}
+
+.woocommerce #reviews #comments ol.commentlist li .comment-text {
+	margin: 0;
+	padding: 1rem 1.25rem 1rem 4.25rem;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+	background: var(--st-surface);
+}
+
+.woocommerce #reviews #comments ol.commentlist li .comment-text p.meta {
+	color: var(--st-muted);
+	font-size: var(--st-text-sm);
+}
+
+.woocommerce #reviews #comments ol.commentlist li .comment-text p.meta strong {
+	color: var(--st-heading);
+}
+
+.woocommerce #review_form #respond {
+	padding: 1.25rem;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+	background: var(--st-surface);
+}
+
+.woocommerce #review_form #respond p {
+	margin-bottom: 1rem;
+}
+
+.woocommerce #review_form #respond label {
+	display: block;
+	margin-bottom: .35rem;
+}
+
+.woocommerce #review_form #respond .comment-form-cookies-consent label {
+	display: inline;
+}
+
+.woocommerce #review_form #respond textarea {
+	box-sizing: border-box;
+}
+
+/* Related, up-sells, cross-sells. */
+.woocommerce .related,
+.woocommerce .upsells,
+.woocommerce .cross-sells {
+	margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+

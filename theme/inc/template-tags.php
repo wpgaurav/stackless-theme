@@ -9,14 +9,18 @@ defined('ABSPATH') || exit;
 
 function stackless_theme_site_brand(): void
 {
+    $is_blog_front = is_front_page() && is_home();
     if (has_custom_logo()) {
         the_custom_logo();
         // Logo and name together, for a mark that is not a full wordmark (Site Identity setting).
         if (!get_theme_mod('stackless_logo_title', false)) {
+            if ($is_blog_front) {
+                printf('<h1 class="screen-reader-text">%s</h1>', esc_html(get_bloginfo('name')));
+            }
             return;
         }
     }
-    $tag = is_front_page() && is_home() ? 'h1' : 'p';
+    $tag = $is_blog_front ? 'h1' : 'p';
     printf(
         '<%1$s class="site-title"><a href="%2$s" rel="home">%3$s</a></%1$s>',
         tag_escape($tag),
@@ -242,11 +246,15 @@ function stackless_theme_account_url(): string
     return (string) apply_filters('stackless_theme_account_url', '');
 }
 
-/** "4 min read", from the post's word count at about 220 words a minute. */
+/** "4 min read", from the post's word count at about 220 words a minute (Unicode-safe). */
 function stackless_theme_reading_time(): string
 {
-    $words = str_word_count(wp_strip_all_tags((string) get_post_field('post_content', get_the_ID())));
-    $minutes = max(1, (int) ceil($words / 220));
+    $text = wp_strip_all_tags(strip_shortcodes((string) get_post_field('post_content', get_the_ID())));
+    $words = (int) preg_match_all('/[\p{L}\p{M}\p{N}]+/u', $text);
+    // CJK scripts have no word spaces; count ideographs at ~500 characters per minute (~2.25 chars per word).
+    $cjk = (int) preg_match_all('/[\x{4E00}-\x{9FFF}\x{3040}-\x{30FF}\x{AC00}-\x{D7AF}]/u', $text);
+    $effective = $cjk > 0 ? max($words, (int) round($cjk / 2.25)) : $words;
+    $minutes = max(1, (int) ceil($effective / 220));
     /* translators: %d: minutes */
     return sprintf(_n('%d min read', '%d min read', $minutes, 'stackless-theme'), $minutes);
 }
@@ -319,8 +327,23 @@ function stackless_theme_related_post_ids(int $post_id, int $count, string $post
 add_action('transition_post_status', 'stackless_theme_related_bump', 10, 3);
 function stackless_theme_related_bump(string $new_status, string $old_status, $post): void
 {
+    if ($new_status === $old_status) {
+        return;
+    }
     $types = array_merge(['post'], function_exists('stackless_theme_custom_post_types') ? array_keys(stackless_theme_custom_post_types()) : []);
     if ($post instanceof WP_Post && in_array($post->post_type, $types, true) && ($new_status === 'publish' || $old_status === 'publish')) {
+        update_option('stackless_theme_related_version', (string) time(), true);
+    }
+}
+
+add_action('set_object_terms', 'stackless_theme_related_bump_terms', 10, 6);
+function stackless_theme_related_bump_terms(int $object_id, array $terms, array $tt_ids, string $taxonomy, bool $append, array $old_tt_ids): void
+{
+    if ($tt_ids === $old_tt_ids || get_post_status($object_id) !== 'publish') {
+        return;
+    }
+    $types = array_merge(['post'], function_exists('stackless_theme_custom_post_types') ? array_keys(stackless_theme_custom_post_types()) : []);
+    if (in_array((string) get_post_type($object_id), $types, true)) {
         update_option('stackless_theme_related_version', (string) time(), true);
     }
 }
@@ -414,11 +437,17 @@ function stackless_theme_sale_badge(array $context): void
 add_filter('get_custom_logo', 'stackless_theme_inline_svg_logo', 10, 2);
 function stackless_theme_inline_svg_logo(string $html, $blog_id = 0): string
 {
-    $id = (int) get_theme_mod('custom_logo');
-    if ($html === '' || !$id || get_post_mime_type($id) !== 'image/svg+xml') {
-        return $html;
+    $switched = false;
+    if (is_multisite() && (int) $blog_id > 0 && (int) $blog_id !== get_current_blog_id()) {
+        switch_to_blog((int) $blog_id);
+        $switched = true;
     }
-    $svg = stackless_theme_logo_svg_markup($id);
+    $id = (int) get_theme_mod('custom_logo');
+    $svg = ($html !== '' && $id && get_post_mime_type($id) === 'image/svg+xml') ? stackless_theme_logo_svg_markup($id) : '';
+    $name = get_bloginfo('name');
+    if ($switched) {
+        restore_current_blog();
+    }
     if ($svg === '') {
         return $html;
     }
@@ -427,7 +456,7 @@ function stackless_theme_inline_svg_logo(string $html, $blog_id = 0): string
         return $html;
     }
     if (stripos($inline, 'aria-label=') === false) {
-        $inline = preg_replace('/<a\b/i', '<a aria-label="' . esc_attr(get_bloginfo('name')) . '"', $inline, 1);
+        $inline = preg_replace('/<a\b/i', '<a aria-label="' . esc_attr($name) . '"', $inline, 1);
     }
     return (string) $inline;
 }
@@ -439,15 +468,20 @@ function stackless_theme_logo_svg_markup(int $id): string
     if ($file === '' || !is_readable($file) || filesize($file) > 51200) {
         return '';
     }
-    $svg = (string) file_get_contents($file);
+    $svg = (string) file_get_contents($file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local attachment file.
     if (stripos($svg, 'currentcolor') === false || !preg_match('/<svg\b.*<\/svg>/is', $svg, $m)) {
         return '';
     }
+    $common = array_fill_keys(['id', 'class', 'viewbox', 'xmlns', 'fill', 'fill-rule', 'clip-rule', 'clip-path', 'mask', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'opacity', 'fill-opacity', 'stroke-opacity', 'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'transform', 'offset', 'stop-color', 'stop-opacity', 'gradientunits', 'gradienttransform', 'preserveaspectratio', 'role', 'aria-labelledby', 'aria-hidden', 'focusable', 'font-size', 'font-family', 'font-weight', 'text-anchor'], true);
     $allowed = [];
     foreach (['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'title', 'desc', 'defs', 'lineargradient', 'radialgradient', 'stop', 'use', 'clippath', 'mask', 'symbol', 'text', 'tspan'] as $tag) {
-        $allowed[$tag] = array_fill_keys(['id', 'class', 'viewbox', 'xmlns', 'fill', 'fill-rule', 'clip-rule', 'clip-path', 'mask', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'opacity', 'fill-opacity', 'stroke-opacity', 'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'transform', 'offset', 'stop-color', 'stop-opacity', 'gradientunits', 'gradienttransform', 'href', 'xlink:href', 'preserveaspectratio', 'role', 'aria-labelledby', 'aria-hidden', 'focusable', 'font-size', 'font-family', 'font-weight', 'text-anchor'], true);
+        $allowed[$tag] = $common;
     }
+    $allowed['use']['href'] = true;
+    $allowed['use']['xlink:href'] = true;
     $svg = wp_kses($m[0], $allowed);
+    // Strip external references from <use> so inline SVGs can only reference local #ids.
+    $svg = (string) preg_replace('/\s(?:xlink:)?href="(?!#)[^"]*"/i', '', $svg);
     // The link carries the accessible name, as the <img> alt did: the graphic itself is decorative here.
     $svg = preg_replace('/\s(role|aria-labelledby|aria-hidden|class|width|height)="[^"]*"/i', '', $svg);
     $svg = preg_replace('/<(title|desc)\b[^>]*>.*?<\/\1>/is', '', (string) $svg);

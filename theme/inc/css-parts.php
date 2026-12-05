@@ -23,6 +23,12 @@ const STACKLESS_THEME_LAYOUT_PARTS = ['transparent', 'archive', 'single', 'comme
 /** The edd.css parts in print order (inc/edd.php decides which a view needs). */
 const STACKLESS_THEME_EDD_PARTS = ['grid', 'single', 'cart', 'checkout', 'account'];
 
+/** The woocommerce.css parts in print order (inc/woocommerce.php decides which a view needs). */
+const STACKLESS_THEME_WOO_PARTS = ['single', 'checkout', 'account'];
+
+/** The fluentcart.css parts in print order (inc/fluentcart.php decides which a view needs). */
+const STACKLESS_THEME_FLUENTCART_PARTS = ['store'];
+
 /** The template file WordPress is about to load, recorded last so every filter has had its say. */
 add_filter('template_include', 'stackless_theme_record_template', PHP_INT_MAX);
 function stackless_theme_record_template($template)
@@ -103,7 +109,7 @@ function stackless_theme_layout_parts(): array
         if ($toolbar) {
             $parts[] = 'toolbar';
         }
-        if (in_array('has-transparent-header', get_body_class(), true)) {
+        if (stackless_theme_shows('header') && stackless_theme_layout_flag('transparent_header')) {
             $parts[] = 'transparent';
         }
     }
@@ -144,7 +150,12 @@ add_action('wp_print_styles', 'stackless_theme_style_parts_inline', 1);
 function stackless_theme_style_parts_inline(): void
 {
     $styles = wp_styles();
-    foreach (['layout' => STACKLESS_THEME_LAYOUT_PARTS, 'edd' => STACKLESS_THEME_EDD_PARTS] as $core => $all) {
+    foreach ([
+        'layout' => STACKLESS_THEME_LAYOUT_PARTS,
+        'edd' => STACKLESS_THEME_EDD_PARTS,
+        'woocommerce' => STACKLESS_THEME_WOO_PARTS,
+        'fluentcart' => STACKLESS_THEME_FLUENTCART_PARTS,
+    ] as $core => $all) {
         $core_handle = 'stackless-theme-' . $core;
         $after = $styles->get_data($core_handle, 'after');
         if (!$after) {

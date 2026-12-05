@@ -31,7 +31,10 @@ $stackless_theme_terms = $stackless_theme_shop !== '' ? stackless_theme_store_te
 			<?php if ($stackless_theme_terms) : ?>
 				<nav class="empty-state__links" aria-label="<?php esc_attr_e('Product categories', 'stackless-theme'); ?>">
 					<?php foreach ($stackless_theme_terms as $stackless_theme_term) : ?>
-						<a href="<?php echo esc_url((string) get_term_link($stackless_theme_term)); ?>"><?php echo esc_html($stackless_theme_term->name); ?></a>
+						<?php $stackless_theme_term_url = get_term_link($stackless_theme_term); ?>
+						<?php if (!is_wp_error($stackless_theme_term_url)) : ?>
+							<a href="<?php echo esc_url($stackless_theme_term_url); ?>"><?php echo esc_html($stackless_theme_term->name); ?></a>
+						<?php endif; ?>
 					<?php endforeach; ?>
 				</nav>
 			<?php endif; ?>

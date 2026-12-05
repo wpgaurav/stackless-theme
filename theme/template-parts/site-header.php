@@ -236,6 +236,9 @@ $stackless_theme_header_part = static function (string $slug) use ($stackless_th
 			<?php
 			if (has_custom_logo()) {
 				the_custom_logo();
+				if (get_theme_mod('stackless_logo_title', false)) {
+					printf('<a class="site-bar__title" href="%1$s" rel="home">%2$s</a>', esc_url(home_url('/')), esc_html(get_bloginfo('name')));
+				}
 			} else {
 				printf('<a class="site-bar__title" href="%1$s" rel="home">%2$s</a>', esc_url(home_url('/')), esc_html(get_bloginfo('name')));
 			}

@@ -52,6 +52,16 @@
 		}).join('');
 	}
 
+	/* High-contrast foreground (#ffffff or #171717) for a hex background. Same as stackless_theme_contrast_color(). */
+	function contrastColor(color) {
+		var channels = rgb(color).map(function (c) {
+			var v = c / 255;
+			return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+		});
+		var lum = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+		return (1.05 / (lum + 0.05)) >= ((lum + 0.05) / 0.05) ? '#ffffff' : '#171717';
+	}
+
 	/* The bundled font picked for 'body' or 'heading', or ''. Display faces never set body text. */
 	function bundled(where) {
 		var choice = value('stackless_font_' + where);
@@ -69,7 +79,14 @@
 			return '';
 		}
 		if (choice === 'custom') {
-			return value('stackless_font_' + where + '_custom').replace(/[^A-Za-z0-9 ,"'_-]/g, '').trim().slice(0, 300);
+			var custom = value('stackless_font_' + where + '_custom').replace(/[^A-Za-z0-9 ,"'_-]/g, '').trim().slice(0, 300);
+			if ((custom.split('"').length - 1) % 2 !== 0) {
+				custom = custom.replace(/"/g, '');
+			}
+			if ((custom.split("'").length - 1) % 2 !== 0) {
+				custom = custom.replace(/'/g, '');
+			}
+			return custom;
 		}
 		if (choice.indexOf('font-') === 0 && bundled(where) === '') {
 			return '';
@@ -89,9 +106,12 @@
 		var primary = out['--st-primary'];
 		if (primary) {
 			var channels = rgb(primary);
-			out['--st-primary-hover'] = mix(primary, '#000000', 0.85);
+			var hover = mix(primary, '#000000', 0.85);
+			out['--st-primary-hover'] = hover;
 			out['--st-primary-light'] = mix(primary, '#ffffff', 0.1);
 			out['--st-primary-text'] = mix(primary, '#000000', 0.65);
+			out['--st-on-primary'] = contrastColor(primary);
+			out['--st-on-primary-hover'] = contrastColor(hover);
 			out['--st-ring'] = '0 0 0 3px rgba(' + channels.join(', ') + ', .25)';
 		}
 		if (out['--st-surface']) {

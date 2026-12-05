@@ -328,9 +328,13 @@ function stackless_theme_blocks_slider_header_on_dark($dark)
     if (!$post instanceof WP_Post || strpos((string) $post->post_content, '<!-- wp:stackless/slider') === false) {
         return $dark;
     }
-    foreach (parse_blocks((string) $post->post_content) as $block) {
-        if (!empty($block['blockName'])) {
-            return $block['blockName'] === 'stackless/slider';
+    $block = function_exists('stackless_theme_first_block') ? stackless_theme_first_block($post) : null;
+    if ($block !== null) {
+        return $block['blockName'] === 'stackless/slider';
+    }
+    foreach (parse_blocks((string) $post->post_content) as $parsed) {
+        if (!empty($parsed['blockName'])) {
+            return $parsed['blockName'] === 'stackless/slider';
         }
     }
     return $dark;

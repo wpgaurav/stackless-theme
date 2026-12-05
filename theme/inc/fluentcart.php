@@ -75,10 +75,62 @@ function stackless_theme_fluentcart_body_class(array $classes): array
     return $classes;
 }
 
+/** Whether the current view renders FluentCart storefront, product, checkout, receipt or account markup. */
+function stackless_theme_is_fluentcart_surface(): bool
+{
+    static $is = null;
+    if ($is !== null) {
+        return $is;
+    }
+    $is = is_singular('fluent-products')
+        || is_post_type_archive('fluent-products')
+        || is_tax((array) get_object_taxonomies('fluent-products'));
+    if (!$is) {
+        $post = is_singular() ? get_queried_object() : null;
+        if ($post instanceof WP_Post) {
+            $id = (int) $post->ID;
+            foreach (['shop', 'cart', 'checkout', 'receipt', 'customer_profile'] as $page) {
+                if ($id > 0 && $id === stackless_theme_fluentcart_page_id($page)) {
+                    $is = true;
+                    break;
+                }
+            }
+            if (!$is) {
+                $is = stackless_theme_fluentcart_content_has($post, ['products', 'cart', 'checkout', 'receipt', 'customer_profile', 'store_product'])
+                    || strpos((string) $post->post_content, '<!-- wp:fluent-cart/') !== false
+                    || strpos((string) $post->post_content, '[fluent_cart_') !== false;
+            }
+        }
+    }
+    $is = (bool) apply_filters('stackless_theme_is_fluentcart_surface', $is);
+    return $is;
+}
+
+/** The fluentcart.css parts this view needs. */
+function stackless_theme_fluentcart_parts(): array
+{
+    if (!function_exists('stackless_theme_split_css') || !stackless_theme_split_css()) {
+        $parts = STACKLESS_THEME_FLUENTCART_PARTS;
+    } else {
+        $parts = stackless_theme_is_fluentcart_surface() ? ['store'] : [];
+    }
+    /**
+     * Filters the fluentcart.css parts a view loads: store.
+     *
+     * @param string[] $parts
+     */
+    $parts = (array) apply_filters('stackless_theme_fluentcart_parts', $parts);
+    return array_values(array_intersect(STACKLESS_THEME_FLUENTCART_PARTS, $parts));
+}
+
 add_action('wp_enqueue_scripts', 'stackless_theme_fluentcart_assets', 25);
 function stackless_theme_fluentcart_assets(): void
 {
     stackless_theme_style('stackless-theme-fluentcart', 'assets/css/fluentcart.css', ['stackless-theme-layout']);
+    $parts = stackless_theme_fluentcart_parts();
+    if ($parts && function_exists('stackless_theme_style_parts')) {
+        stackless_theme_style_parts('fluentcart', $parts);
+    }
 
     // Keyboard and screen-reader behavior for FluentCart's cart drawer, mobile filters and checkout summary.
     $js = stackless_theme_asset('assets/js/fluentcart.js');
@@ -92,6 +144,25 @@ function stackless_theme_fluentcart_assets(): void
             'items'   => _n('item', 'items', 2, 'stackless-theme'),
         ],
     ]);
+}
+
+/** Late FluentCart blocks or shortcodes (in widgets or Page Blocks) still pull in the store part. */
+add_filter('render_block', 'stackless_theme_fluentcart_late_block_style', 10, 2);
+function stackless_theme_fluentcart_late_block_style($content, array $block)
+{
+    if (!is_admin() && isset($block['blockName']) && strpos((string) $block['blockName'], 'fluent-cart/') === 0 && function_exists('stackless_theme_style_parts')) {
+        stackless_theme_style_parts('fluentcart', ['store']);
+    }
+    return $content;
+}
+
+add_filter('do_shortcode_tag', 'stackless_theme_fluentcart_late_shortcode_style', 10, 2);
+function stackless_theme_fluentcart_late_shortcode_style($output, string $tag)
+{
+    if (!is_admin() && strpos($tag, 'fluent_cart_') === 0 && function_exists('stackless_theme_style_parts')) {
+        stackless_theme_style_parts('fluentcart', ['store']);
+    }
+    return $output;
 }
 
 /** Items in the buyer's cart. An instant checkout has a cart of its own, which is not counted. */

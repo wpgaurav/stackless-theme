@@ -129,11 +129,24 @@ function stackless_theme_restore_backup(string $id): bool
     if (!is_array($backup)) {
         return false;
     }
-    foreach (array_keys(stackless_theme_settings_mods()) as $key) {
-        remove_theme_mod($key);
+    $manager = stackless_theme_customize_manager();
+    $preserve = [];
+    if (!current_user_can('unfiltered_html')) {
+        foreach (stackless_theme_settings_mods() as $key => $value) {
+            $setting = $manager ? $manager->get_setting($key) : null;
+            if ($setting instanceof WP_Customize_Setting && $setting->capability === 'unfiltered_html') {
+                $preserve[$key] = $value;
+            }
+        }
     }
-    foreach ((array) $backup['mods'] as $key => $value) {
-        if (is_string($key) && strpos($key, 'stackless_') === 0) {
+    [$clean] = stackless_theme_sanitize_mods((array) ($backup['mods'] ?? []));
+    foreach (array_keys(stackless_theme_settings_mods()) as $key) {
+        if (!array_key_exists($key, $preserve)) {
+            remove_theme_mod($key);
+        }
+    }
+    foreach ($clean as $key => $value) {
+        if (!array_key_exists($key, $preserve)) {
             set_theme_mod($key, $value);
         }
     }
@@ -142,11 +155,11 @@ function stackless_theme_restore_backup(string $id): bool
     } else {
         remove_theme_mod('custom_logo');
     }
-    set_theme_mod('nav_menu_locations', array_map('intval', (array) $backup['nav_menu_locations']));
+    set_theme_mod('nav_menu_locations', array_map('intval', (array) ($backup['nav_menu_locations'] ?? [])));
     if (is_array($backup['sidebars_widgets'] ?? null)) {
         wp_set_sidebars_widgets($backup['sidebars_widgets']);
     }
-    foreach ((array) $backup['posts'] as $post_id => $meta) {
+    foreach ((array) ($backup['posts'] ?? []) as $post_id => $meta) {
         foreach ((array) $meta as $key => $value) {
             if ($value === null || $value === '') {
                 delete_post_meta((int) $post_id, (string) $key);
@@ -185,6 +198,9 @@ function stackless_theme_export_settings(): void
         '_site' => home_url(),
         'settings' => stackless_theme_settings_mods(),
     ];
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
     nocache_headers();
     header('Content-Type: application/json; charset=utf-8');
     header('Content-Disposition: attachment; filename="stackless-settings-' . sanitize_file_name($host) . '-' . gmdate('Y-m-d') . '.json"');

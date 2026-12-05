@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.5
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ A minimal classic theme for blogs, sites and stores. A store plugin is optional:
 Stackless is a quiet, fast classic theme. It styles every semantic HTML element and every form control, and works on its own for a blog or a business site with no plugin. When a store plugin is active it also styles WooCommerce's classic templates and its Cart and Checkout blocks, Easy Digital Downloads' downloads, checkout, receipts and account pages, and every Stackless for WooCommerce and Stackless for EDD module (wishlist, sold count, quotes, licenses, subscriptions, saved carts, order bumps and more).
 
 * Classic PHP templates with full Block Editor support: theme.json palette, type scale, spacing, wide and full alignment, editor styles.
-* System font stack by default and no jQuery. Ten open-source fonts are included and load only when you pick them.
+* System font stack by default and no jQuery. Eleven open-source fonts are included and load only when you pick them.
 * Header with logo, two-level primary menu and full-screen search; with a store active, an account link and live cart count.
 * With WooCommerce or Easy Digital Downloads, the search shows live product results, popular categories and best sellers.
 * Single product pages with a sticky summary column; editorial single posts with author box, related posts, optional sidebar layouts and per-post layout choices.
@@ -38,6 +38,7 @@ Design tokens follow Tabler (https://tabler.io), Copyright (c) 2018-2026 codecal
 Icons: Tabler Icons 3.47.0 (https://tabler.io/icons), Copyright (c) 2020-2026 Paweł Kuna, MIT License.
 
 Fonts in assets/fonts, each under the SIL Open Font License 1.1 (OFL.txt beside each font), subset to Latin and converted to WOFF2:
+Gatilab Sans, Copyright 2026 The Gatilab Sans Project Authors (https://github.com/gatilab/gatilab-sans), portions Copyright 2016-2020 The Inter Project Authors.
 Inter, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter).
 Geist and Geist Serif, Copyright 2024-2026 The Geist Project Authors (https://github.com/vercel/geist-font).
 Allo, Copyright 2026 Josh Puckett (https://joshpuckett.me), portions Copyright 2016 The Inter Project Authors.
@@ -49,6 +50,14 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.0.0 =
+* New: Gatilab Sans (variable sans-serif, upright and italic, weights 300-900) is now included under Customize > Stackless Theme > Typography.
+* Security: hardened Stackless blocks and settings tools. Inline color attributes in Callout, Content Upgrade, Key Takeaway, Pull Quote, Quote, Related Content and Spoiler are validated; Section block custom CSS and privileged HTML attributes require unfiltered_html; settings backup restore now re-sanitizes mods and preserves unfiltered HTML fields for non-privileged users; card block remote requests enforce response size limits, HTTP status checks and XXE protection; inline SVG logos only allow internal fragment references on <use> elements and respect multisite paths; live product search now renders price markup through a tag allowlist instead of raw HTML.
+* Performance: split WooCommerce and FluentCart stylesheets into page-specific parts (single product, cart/checkout, account, and FluentCart store screens), reducing store CSS loaded on general catalog pages. Cached WooCommerce and EDD header search discovery queries in transients with automatic invalidation on publish, memoized first-block parsing per post, avoided glob() calls on front-end menu icons, scoped the FluentCart MutationObserver to pages with FluentCart markup, removed hardcoded lazy loading on archive thumbnails so WordPress handles LCP fetchpriority automatically, and skipped unnecessary inline scripts when features are off.
+* Accessibility & Design: added automatic WCAG 2.1 contrast tokens (--st-on-primary and --st-on-primary-hover) so primary buttons, badges, pagination and navigation CTAs stay legible even with light brand colors, with live Customizer preview support. Added Escape dismissal for desktop dropdown menus (WCAG 1.4.13), inert background isolation and complete Tab/Shift+Tab trapping for the search overlay and mobile menu, aria-controls linking on Spoiler toggles, an accessible H1 for logo-only blog home pages, and aria-label cart count updates for EDD.
+* Internationalization, RTL & Print: added a complete translation template (languages/stackless-theme.pot), wired wp_set_script_translations() for all block editor scripts and the Layout panel, fixed a foreign text domain in EDD templates, improved reading time word counting for Unicode and CJK scripts, added RTL logical properties and mirrored chevrons/sidebar rails, and added clean print styles.
+* Fixed: 3-character hex primary colors broke focus ring RGBA output; unbalanced quotes in custom font stacks could break CSS; Callout bullet lists nested <p> inside <ul>; Share Notice migration mapped style to the wrong attribute and lacked rel="noopener noreferrer" and URL-encoded Twitter handles; Related Content double-escaped style attributes; Query Loop cache did not bust on trash/delete; related posts cache invalidated on every save and missed term changes; single posts ignored the Hide Title layout option; related-posts.php could print an empty section; sidebar layout top bar ignored the Show site title next to logo setting; FluentCart products appeared in page template listings; and several get_term_link() calls were not guarded against WP_Error.
 
 = 1.9.5 =
 * New: in the download from GauravTiwari.org, new theme versions show under Dashboard > Updates and Appearance > Themes on every site. Installing one needs your free license key; without it the update row says so and links to Appearance > Stackless License.

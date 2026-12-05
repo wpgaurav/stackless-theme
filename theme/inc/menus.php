@@ -32,8 +32,14 @@ function stackless_theme_menu_icons(): array
 function stackless_theme_menu_item_icon($item): string
 {
     $id = is_object($item) && isset($item->ID) ? (int) $item->ID : 0;
-    $icon = $id ? (string) get_post_meta($id, STACKLESS_THEME_MENU_ICON, true) : '';
-    return $icon !== '' && in_array($icon, stackless_theme_menu_icons(), true) ? $icon : '';
+    $icon = $id ? sanitize_key((string) get_post_meta($id, STACKLESS_THEME_MENU_ICON, true)) : '';
+    if ($icon === '') {
+        return '';
+    }
+    if (has_filter('stackless_theme_menu_icons')) {
+        return in_array($icon, stackless_theme_menu_icons(), true) ? $icon : '';
+    }
+    return is_readable(STACKLESS_THEME_DIR . '/assets/icons/' . $icon . '.svg') ? $icon : '';
 }
 
 add_action('wp_nav_menu_item_custom_fields', 'stackless_theme_menu_icon_field', 10, 2);
@@ -100,7 +106,8 @@ function stackless_theme_menu_icon_title(string $title, $item, $args, int $depth
     $before = $icon !== '' ? stackless_theme_icon($icon, 18) : '';
     if ($before === '' && $rail && $depth === 0) {
         // Shown in place of an icon while the rail is collapsed to icons.
-        $letter = function_exists('mb_substr') ? mb_substr(trim(wp_strip_all_tags($title)), 0, 1) : substr(trim(wp_strip_all_tags($title)), 0, 1);
+        $plain = trim(html_entity_decode(wp_strip_all_tags($title), ENT_QUOTES, 'UTF-8'));
+        $letter = function_exists('mb_substr') ? mb_substr($plain, 0, 1) : substr($plain, 0, 1);
         $before = '<span class="menu-item-initial" aria-hidden="true">' . esc_html($letter) . '</span>';
     }
     return $before . '<span class="menu-item-label">' . $title . '</span>';

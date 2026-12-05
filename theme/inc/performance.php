@@ -39,12 +39,6 @@ function stackless_theme_performance(string $key): bool
     return (bool) stackless_theme_option('stackless_perf_' . $key);
 }
 
-/** Front-end page views only: not wp-admin, AJAX, REST, cron, feeds' XML or WP-CLI. */
-function stackless_theme_performance_front(): bool
-{
-    return !is_admin() && !wp_doing_ajax() && !wp_doing_cron() && !(defined('REST_REQUEST') && REST_REQUEST) && !(defined('WP_CLI') && WP_CLI);
-}
-
 /* ------------------------------------------------------------------ Customizer */
 
 add_action('customize_register', 'stackless_theme_performance_customize', 11);
@@ -111,6 +105,8 @@ function stackless_theme_performance_init(): void
         remove_action('wp_head', 'print_emoji_detection_script', 7);
         remove_action('wp_print_styles', 'print_emoji_styles');
         remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
+        add_filter('emoji_svg_url', '__return_false');
+        add_filter('wp_resource_hints', 'stackless_theme_performance_emoji_hints', 10, 2);
         // Feeds and email keep their emoji as images (wp_staticize_emoji): those readers may not draw them.
     }
 
@@ -226,4 +222,16 @@ function stackless_theme_performance_jquery_migrate(): void
         return;
     }
     $scripts->registered['jquery']->deps = array_values(array_diff($scripts->registered['jquery']->deps, ['jquery-migrate']));
+}
+
+/** Drops the s.w.org emoji DNS prefetch hint when the emoji script is disabled. */
+function stackless_theme_performance_emoji_hints(array $urls, string $relation_type): array
+{
+    if ($relation_type !== 'dns-prefetch') {
+        return $urls;
+    }
+    return array_values(array_filter($urls, static function ($url): bool {
+        $href = is_array($url) ? (string) ($url['href'] ?? '') : (string) $url;
+        return strpos($href, 's.w.org/images/core/emoji') === false;
+    }));
 }

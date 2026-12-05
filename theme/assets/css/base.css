@@ -10,6 +10,8 @@
 	--st-primary-hover: #0560b5;
 	--st-primary-light: #e8f1fb;
 	--st-primary-text: #04437f;
+	--st-on-primary: #ffffff;
+	--st-on-primary-hover: #ffffff;
 	--st-success: #2fb344;
 	--st-success-light: #eaf7ec;
 	--st-success-text: #1a6a28;
@@ -401,8 +403,9 @@ pre code {
 
 blockquote {
 	margin-inline: 0;
-	padding: .25em 0 .25em 1.25em;
-	border-left: 3px solid var(--st-primary);
+	padding-block: .25em;
+	padding-inline: 1.25em 0;
+	border-inline-start: 3px solid var(--st-primary);
 	color: var(--st-gray-700);
 	font-size: 1.0625em;
 }
@@ -785,7 +788,7 @@ input[type="button"],
 	border-radius: var(--st-radius);
 	background: var(--st-primary);
 	box-shadow: var(--st-shadow-input);
-	color: #fff;
+	color: var(--st-on-primary);
 	font-size: .9375rem;
 	font-weight: 500;
 	line-height: 1.25rem;
@@ -805,7 +808,7 @@ input[type="button"]:hover,
 .search-submit:hover {
 	border-color: var(--st-primary-hover);
 	background: var(--st-primary-hover);
-	color: #fff;
+	color: var(--st-on-primary-hover, var(--st-on-primary));
 	text-decoration: none;
 }
 
@@ -866,9 +869,9 @@ input[type="reset"]:hover,
 	box-shadow: var(--st-ring);
 }
 
-/* Filled buttons keep a white label on hover and focus, whatever link rule a section adds. Outline and custom-colored buttons keep their own. */
+/* Filled buttons keep a contrasting label on hover and focus, whatever link rule a section adds. Outline and custom-colored buttons keep their own. */
 :where(.wp-block-button:not(.is-style-outline)) > .wp-block-button__link:not(.has-text-color):is(:hover, :focus-visible) {
-	color: #fff;
+	color: var(--st-on-primary-hover, var(--st-on-primary));
 }
 
 .is-style-outline > .wp-block-button__link.wp-block-button__link:not(.has-background) {
@@ -1299,4 +1302,73 @@ blockquote cite {
 
 .entry-content dl:not([class]) dd {
 	margin: 0;
+}
+
+/* ------------------------------------------------------------------ Print */
+@media print {
+	:root,
+	html.stackless-dark {
+		--st-bg: #ffffff;
+		--st-surface: #ffffff;
+		--st-surface-muted: #f6f6f6;
+		--st-text: #111111;
+		--st-heading: #000000;
+		--st-muted: #555555;
+		--st-border: #cccccc;
+		--st-border-strong: #999999;
+	}
+
+	body {
+		background: #ffffff !important;
+		color: #111111 !important;
+	}
+
+	.site-header,
+	.site-footer,
+	.site-rail,
+	.search-overlay,
+	.blog-sidebar,
+	.single-layout__aside,
+	.comments-area,
+	.post-navigation,
+	.related-posts,
+	.skip-link,
+	.st-breadcrumbs {
+		display: none !important;
+	}
+
+	.has-rail {
+		padding-inline-start: 0 !important;
+	}
+
+	.site-main {
+		padding-block: 0;
+	}
+
+	.container.container {
+		max-width: none;
+		padding-inline: 0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		break-after: avoid;
+	}
+
+	blockquote,
+	pre,
+	figure,
+	img,
+	table {
+		break-inside: avoid;
+	}
 }

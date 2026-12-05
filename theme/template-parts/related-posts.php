@@ -34,6 +34,9 @@ $stackless_theme_related = new WP_Query((array) apply_filters('stackless_theme_r
 	'ignore_sticky_posts' => true,
 	'no_found_rows' => true,
 ], $stackless_theme_type));
+if (!$stackless_theme_related->have_posts()) {
+	return;
+}
 ?>
 <section class="<?php echo stackless_theme_class('related_posts', ['related-posts', 'container'], ['post_type' => $stackless_theme_type]); ?>" aria-labelledby="related-posts-title">
 	<h2 id="related-posts-title" class="related-posts__title"><?php echo esc_html($stackless_theme_title); ?></h2>

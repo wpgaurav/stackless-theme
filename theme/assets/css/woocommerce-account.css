@@ -1,0 +1,157 @@
+/* Stackless theme: WooCommerce My Account styles. */
+/* ------------------------------------------------------------------ My Account */
+.woocommerce-account .woocommerce {
+	display: grid;
+	gap: 2rem;
+}
+
+@media (min-width: 768px) {
+	.woocommerce-account .woocommerce:has(> .woocommerce-MyAccount-navigation) {
+		grid-template-columns: 14rem minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+/* WooCommerce's clearfix pseudo-elements would become grid items and push the navigation into the second column. */
+.woocommerce-account .woocommerce::before,
+.woocommerce-account .woocommerce::after {
+	content: none;
+}
+
+.woocommerce-account .woocommerce > .woocommerce-notices-wrapper {
+	grid-column: 1 / -1;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation,
+.woocommerce-account .woocommerce-MyAccount-content {
+	float: none;
+	width: auto;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation ul {
+	margin: 0;
+	padding: .35rem;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+	background: var(--st-surface);
+	list-style: none;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation li {
+	margin: 0;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation a {
+	display: block;
+	padding: .55rem .75rem;
+	border-radius: var(--st-radius);
+	color: var(--st-gray-600);
+	font-size: .9375rem;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation a:hover {
+	background: var(--st-surface-muted);
+	color: var(--st-heading);
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a {
+	background: var(--st-primary-light);
+	color: var(--st-primary-text);
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation-link--customer-logout {
+	margin-top: .35rem !important;
+	padding-top: .35rem;
+	border-top: 1px solid var(--st-border);
+}
+
+.woocommerce-account .woocommerce-MyAccount-content > :first-child {
+	margin-top: 0;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content > p:first-child {
+	color: var(--st-gray-600);
+}
+
+.woocommerce-account .woocommerce-Addresses .woocommerce-Address {
+	padding: 1.25rem;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+	background: var(--st-surface);
+}
+
+.woocommerce-account .woocommerce-Address-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: .5rem;
+}
+
+.woocommerce-account .woocommerce-Address-title h2,
+.woocommerce-account .woocommerce-Address-title h3 {
+	margin: 0 0 .75rem;
+	font-size: 1.0625rem;
+}
+
+.woocommerce-account .woocommerce-Address-title .edit {
+	font-size: var(--st-text-sm);
+}
+
+.woocommerce-account .woocommerce-orders-table .button,
+.woocommerce-account .woocommerce-MyAccount-content table .button {
+	min-height: 2.5rem;
+	margin: .15rem .25rem .15rem 0;
+	padding: .3rem .75rem;
+	font-size: var(--st-text-sm);
+}
+
+.woocommerce-account .woocommerce-EditAccountForm fieldset {
+	margin-top: 1.5rem;
+}
+
+mark.order-number,
+mark.order-date,
+mark.order-status {
+	padding: 0;
+	background: none;
+	color: var(--st-heading);
+	font-weight: 600;
+}
+
+.woocommerce .woocommerce-pagination--without-numbers,
+.woocommerce .woocommerce-pagination {
+	display: flex;
+	gap: .5rem;
+}
+
+/* Empty states. */
+.woocommerce .cart-empty,
+.woocommerce .wc-empty-cart-message .cart-empty {
+	justify-content: center;
+	padding-block: 1.5rem;
+	border-left-width: 1px;
+	font-size: 1.0625rem;
+}
+
+.woocommerce .return-to-shop {
+	text-align: center;
+}
+
+/* Sign-in and registration forms stay readable on wide pages. */
+.woocommerce-account:not(.logged-in) .woocommerce {
+	max-width: 30rem;
+	margin-inline: auto;
+}
+
+.woocommerce-account:not(.logged-in) .woocommerce:has(.u-columns.col2-set) {
+	max-width: none;
+}
+
+.woocommerce-account:not(.logged-in) .woocommerce > h2 {
+	margin-top: 0;
+	font-size: 1.25rem;
+}
+

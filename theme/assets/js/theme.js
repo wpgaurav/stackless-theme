@@ -7,6 +7,27 @@
 	html.classList.add('js');
 
 	var lastToggle = null;
+	var inerted = [];
+
+	function setOverlayInert(target, active) {
+		if (!('inert' in HTMLElement.prototype) || !target || !target.parentNode) {
+			return;
+		}
+		if (active) {
+			inerted = [];
+			Array.prototype.forEach.call(target.parentNode.children, function (el) {
+				if (el !== target && !el.inert) {
+					el.inert = true;
+					inerted.push(el);
+				}
+			});
+		} else {
+			inerted.forEach(function (el) {
+				el.inert = false;
+			});
+			inerted = [];
+		}
+	}
 
 	function panelFor(button) {
 		return document.getElementById(button.getAttribute('aria-controls'));
@@ -21,6 +42,7 @@
 		if (button.dataset.stToggle === 'search') {
 			target.hidden = !open;
 			html.classList.toggle('search-open', open);
+			setOverlayInert(target, open);
 			if (open) {
 				lastToggle = button;
 				var field = target.querySelector('input[type="search"]');
@@ -78,9 +100,26 @@
 	document.addEventListener('keydown', function (event) {
 		if (event.key === 'Escape') {
 			var openNav = document.querySelector('[data-st-toggle="nav"][aria-expanded="true"]');
+			var hadOpen = Boolean(openNav || html.classList.contains('search-open'));
 			closeAll();
 			if (openNav) {
 				openNav.focus();
+			}
+			if (!hadOpen) {
+				// Dismiss open desktop dropdown submenus on Escape (WCAG 1.4.13).
+				var dropdowns = document.querySelectorAll('.site-nav li.menu-item-has-children:hover, .site-nav li.page_item_has_children:hover, .site-nav li.menu-item-has-children:focus-within, .site-nav li.page_item_has_children:focus-within');
+				if (dropdowns.length) {
+					dropdowns.forEach(function (li) {
+						li.classList.add('is-dismissed');
+						var submenu = li.querySelector('.sub-menu, .children');
+						if (submenu && submenu.contains(document.activeElement)) {
+							var parentLink = li.querySelector(':scope > a');
+							if (parentLink) {
+								parentLink.focus();
+							}
+						}
+					});
+				}
 			}
 			return;
 		}
@@ -92,6 +131,11 @@
 				if (event.shiftKey && document.activeElement === links[0]) {
 					event.preventDefault();
 					navToggle.focus();
+					return;
+				}
+				if (event.shiftKey && document.activeElement === navToggle) {
+					event.preventDefault();
+					links[links.length - 1].focus();
 					return;
 				}
 				if (!event.shiftKey && document.activeElement === links[links.length - 1]) {
@@ -111,7 +155,7 @@
 		if (event.key === 'Tab' && html.classList.contains('search-open')) {
 			var overlay = document.querySelector('[data-st-search]');
 			var focusable = Array.prototype.filter.call(
-				overlay.querySelectorAll('a[href], button, input:not([type="hidden"])'),
+				overlay.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
 				function (el) {
 					return el.offsetParent !== null;
 				}
@@ -131,8 +175,25 @@
 		}
 	});
 
+	// Clear Escape-dismissed state once the pointer or focus leaves the menu item.
+	['mouseout', 'focusout'].forEach(function (type) {
+		document.addEventListener(type, function (event) {
+			var li = event.target && event.target.closest ? event.target.closest('.site-nav li.is-dismissed') : null;
+			if (li && !li.contains(event.relatedTarget)) {
+				li.classList.remove('is-dismissed');
+			}
+		});
+	});
+
 	var wide = window.matchMedia('(min-width: 1080px)');
-	wide.addEventListener('change', function (query) {
+	function onWideChange(handler) {
+		if (wide.addEventListener) {
+			wide.addEventListener('change', handler);
+		} else if (wide.addListener) {
+			wide.addListener(handler);
+		}
+	}
+	onWideChange(function (query) {
 		var toggle = document.querySelector('[data-st-toggle="nav"]');
 		if (query.matches && toggle) {
 			setOpen(toggle, false);
@@ -168,15 +229,12 @@
 		onScroll();
 	}
 
-	// --st-header-height follows the header's real height when it differs from the CSS value
+	// --st-header-height follows the header's real height when it differs from the CSS default
 	// (a wrapping menu, an announcement bar). Nothing is written while they agree.
 	var siteHeader = document.querySelector('.site-header');
 	if (siteHeader && window.ResizeObserver && document.body) {
-		var probe = document.createElement('div');
-		probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--st-header-height)';
-		document.body.appendChild(probe);
-		var cssHeight = probe.offsetHeight;
-		probe.remove();
+		var rootRem = parseFloat(getComputedStyle(html).fontSize) || 16;
+		var cssHeight = (document.body.classList.contains('has-rail') ? 3.5 : 4) * rootRem + 1;
 		new window.ResizeObserver(function () {
 			var height = siteHeader.offsetHeight;
 			if (height && Math.abs(height - cssHeight) > 0.5) {
@@ -281,7 +339,7 @@
 				railDrawer(false);
 			}
 		});
-		wide.addEventListener('change', function () {
+		onWideChange(function () {
 			if (html.classList.contains('rail-open')) {
 				railDrawer(false);
 			}
@@ -358,6 +416,45 @@
 		return String(text || '').replace('%s', value);
 	}
 
+	var allowedPriceTags = { SPAN: 1, BDI: 1, DEL: 1, INS: 1, SMALL: 1, STRONG: 1, EM: 1, B: 1, SUB: 1, SUP: 1 };
+
+	function appendSafePrice(target, rawHtml) {
+		if (!rawHtml) {
+			return;
+		}
+		var doc = new DOMParser().parseFromString(String(rawHtml), 'text/html');
+		// Hide Price Until Login's prompt belongs on the product page only.
+		if (doc.body.querySelector('.stackless-login-to-see-price')) {
+			return;
+		}
+		(function walk(source, dest) {
+			Array.prototype.forEach.call(source.childNodes, function (node) {
+				if (node.nodeType === 3) {
+					dest.appendChild(document.createTextNode(node.nodeValue));
+					return;
+				}
+				if (node.nodeType !== 1) {
+					return;
+				}
+				var tag = node.tagName;
+				if (allowedPriceTags[tag]) {
+					var el = document.createElement(tag.toLowerCase());
+					if (node.className && typeof node.className === 'string') {
+						el.className = node.className;
+					}
+					if (node.hasAttribute('aria-hidden')) {
+						el.setAttribute('aria-hidden', node.getAttribute('aria-hidden'));
+					}
+					walk(node, el);
+					dest.appendChild(el);
+				} else if (tag !== 'SCRIPT' && tag !== 'STYLE') {
+					// Unwrap links and unknown inline elements to plain text/safe children.
+					walk(node, dest);
+				}
+			});
+		})(doc.body, target);
+	}
+
 	function item(product) {
 		var li = document.createElement('li');
 		var link = document.createElement('a');
@@ -382,16 +479,7 @@
 		name.textContent = new DOMParser().parseFromString(product.name, 'text/html').documentElement.textContent;
 		var price = document.createElement('span');
 		price.className = 'search-result__price';
-		// price_html is the store's own price markup (sale prices, Hide Price Until Login text).
-		price.innerHTML = product.price_html || '';
-		// Hide Price Until Login's prompt belongs on the product page only.
-		if (price.querySelector('.stackless-login-to-see-price')) {
-			price.textContent = '';
-		}
-		// The whole row is a link; unwrap links inside the price (e.g. "Log in to see prices").
-		price.querySelectorAll('a').forEach(function (a) {
-			a.replaceWith(document.createTextNode(a.textContent));
-		});
+		appendSafePrice(price, product.price_html);
 
 		text.appendChild(name);
 		// Download results name their category (EDD); Store API products carry none here.
@@ -413,7 +501,7 @@
 		results.hidden = false;
 		discover.hidden = true;
 		title.textContent = format(i18n.results, term);
-		all.href = config.searchUrl + '?s=' + encodeURIComponent(term) + '&post_type=' + encodeURIComponent(config.postType || 'product');
+		all.href = config.searchUrl + (config.searchUrl.indexOf('?') === -1 ? '?' : '&') + 's=' + encodeURIComponent(term) + '&post_type=' + encodeURIComponent(config.postType || 'product');
 		all.hidden = !products.length;
 		if (!products.length) {
 			var empty = document.createElement('li');

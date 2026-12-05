@@ -189,18 +189,64 @@ function stackless_theme_is_woo_surface(): bool
     return $is;
 }
 
-function stackless_theme_woo_enqueue_style(): void
+/** The woocommerce.css parts this view needs: single, checkout, account. */
+function stackless_theme_woo_parts(): array
 {
-    if (wp_style_is('stackless-theme-woocommerce', 'enqueued') || !function_exists('stackless_theme_style')) {
-        return;
-    }
-    $deps = ['stackless-theme-layout'];
-    foreach (['woocommerce-general', 'wc-blocks-style'] as $handle) {
-        if (wp_style_is($handle, 'registered')) {
-            $deps[] = $handle;
+    if (!function_exists('stackless_theme_split_css') || !stackless_theme_split_css()) {
+        $parts = STACKLESS_THEME_WOO_PARTS;
+    } else {
+        $parts = [];
+        if (function_exists('is_product') && is_product()) {
+            $parts[] = 'single';
+        }
+        if ((function_exists('is_cart') && is_cart()) || (function_exists('is_checkout') && is_checkout())) {
+            $parts[] = 'checkout';
+        }
+        if (function_exists('is_account_page') && is_account_page()) {
+            $parts[] = 'account';
+        }
+        $post = is_singular() ? get_queried_object() : null;
+        if ($post instanceof WP_Post && $post->post_content !== '') {
+            if (has_shortcode($post->post_content, 'product_page')) {
+                $parts[] = 'single';
+            }
+            if (has_shortcode($post->post_content, 'woocommerce_cart') || has_shortcode($post->post_content, 'woocommerce_checkout')
+                || has_shortcode($post->post_content, 'woocommerce_order_tracking')
+                || has_block('woocommerce/cart', $post) || has_block('woocommerce/checkout', $post)) {
+                $parts[] = 'checkout';
+            }
+            if (has_shortcode($post->post_content, 'woocommerce_my_account')) {
+                $parts[] = 'account';
+            }
         }
     }
-    stackless_theme_style('stackless-theme-woocommerce', 'assets/css/woocommerce.css', $deps);
+    /**
+     * Filters the woocommerce.css parts a view loads: single, checkout, account.
+     *
+     * @param string[] $parts
+     */
+    $parts = (array) apply_filters('stackless_theme_woo_parts', $parts);
+    return array_values(array_intersect(STACKLESS_THEME_WOO_PARTS, $parts));
+}
+
+function stackless_theme_woo_enqueue_style(?array $parts = null): void
+{
+    if (!function_exists('stackless_theme_style')) {
+        return;
+    }
+    if (!wp_style_is('stackless-theme-woocommerce', 'enqueued')) {
+        $deps = ['stackless-theme-layout'];
+        foreach (['woocommerce-general', 'wc-blocks-style'] as $handle) {
+            if (wp_style_is($handle, 'registered')) {
+                $deps[] = $handle;
+            }
+        }
+        stackless_theme_style('stackless-theme-woocommerce', 'assets/css/woocommerce.css', $deps);
+    }
+    $parts = $parts === null ? stackless_theme_woo_parts() : array_values(array_intersect(STACKLESS_THEME_WOO_PARTS, $parts));
+    if ($parts && function_exists('stackless_theme_style_parts')) {
+        stackless_theme_style_parts('woocommerce', $parts);
+    }
 }
 
 /**
@@ -211,7 +257,9 @@ add_filter('render_block', 'stackless_theme_woo_late_block_style', 10, 2);
 function stackless_theme_woo_late_block_style($content, array $block)
 {
     if (!is_admin() && isset($block['blockName']) && strpos((string) $block['blockName'], 'woocommerce/') === 0) {
-        stackless_theme_woo_enqueue_style();
+        $name = (string) $block['blockName'];
+        $parts = in_array($name, ['woocommerce/cart', 'woocommerce/checkout'], true) ? ['checkout'] : [];
+        stackless_theme_woo_enqueue_style($parts);
     }
     return $content;
 }
@@ -220,7 +268,14 @@ add_filter('do_shortcode_tag', 'stackless_theme_woo_late_shortcode_style', 10, 2
 function stackless_theme_woo_late_shortcode_style($output, string $tag)
 {
     if (!is_admin() && in_array($tag, stackless_theme_woo_shortcodes(), true)) {
-        stackless_theme_woo_enqueue_style();
+        $map = [
+            'product_page' => ['single'],
+            'woocommerce_cart' => ['checkout'],
+            'woocommerce_checkout' => ['checkout'],
+            'woocommerce_order_tracking' => ['checkout'],
+            'woocommerce_my_account' => ['account'],
+        ];
+        stackless_theme_woo_enqueue_style($map[$tag] ?? []);
     }
     return $output;
 }
@@ -251,5 +306,66 @@ function stackless_theme_woo_store_options(): void
     }
     if (!stackless_theme_option('stackless_store_categories')) {
         remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40);
+    }
+}
+
+/**
+ * Popular categories and best sellers for the header search overlay.
+ * Term IDs and best-selling product IDs are cached for an hour so the popularity sort does not
+ * run on every page load; products are hydrated per request so dynamic prices stay accurate.
+ *
+ * @return array{terms: WP_Term[], popular: WC_Product[]}
+ */
+function stackless_theme_woo_search_discover(): array
+{
+    $cached = get_transient('stackless_woo_search_discover_ids');
+    if (!is_array($cached) || !isset($cached['term_ids'], $cached['product_ids'])) {
+        $terms = get_terms([
+            'taxonomy' => 'product_cat',
+            'hide_empty' => true,
+            'parent' => 0,
+            'orderby' => 'count',
+            'order' => 'DESC',
+            'number' => 6,
+            'exclude' => [(int) get_option('default_product_cat')],
+            'fields' => 'ids',
+        ]);
+        $product_ids = wc_get_products([
+            'status' => 'publish',
+            'visibility' => 'catalog',
+            'limit' => 4,
+            'orderby' => 'popularity',
+            'order' => 'DESC',
+            'return' => 'ids',
+        ]);
+        $cached = [
+            'term_ids' => is_array($terms) ? array_map('intval', $terms) : [],
+            'product_ids' => is_array($product_ids) ? array_map('intval', $product_ids) : [],
+        ];
+        set_transient('stackless_woo_search_discover_ids', $cached, HOUR_IN_SECONDS);
+    }
+    $terms = $cached['term_ids'] ? get_terms([
+        'taxonomy' => 'product_cat',
+        'include' => $cached['term_ids'],
+        'orderby' => 'include',
+        'hide_empty' => false,
+    ]) : [];
+    $popular = $cached['product_ids'] ? wc_get_products([
+        'include' => $cached['product_ids'],
+        'orderby' => 'include',
+        'status' => 'publish',
+        'limit' => count($cached['product_ids']),
+    ]) : [];
+    return [
+        'terms' => is_array($terms) ? $terms : [],
+        'popular' => is_array($popular) ? $popular : [],
+    ];
+}
+
+add_action('transition_post_status', 'stackless_theme_woo_search_discover_flush', 10, 3);
+function stackless_theme_woo_search_discover_flush(string $new_status, string $old_status, $post): void
+{
+    if ($new_status !== $old_status && $post instanceof WP_Post && $post->post_type === 'product' && ($new_status === 'publish' || $old_status === 'publish')) {
+        delete_transient('stackless_woo_search_discover_ids');
     }
 }

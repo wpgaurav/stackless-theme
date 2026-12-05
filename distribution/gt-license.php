@@ -123,12 +123,13 @@ final class Stackless_Theme_License {
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( 422 === $code && is_array( $data ) && ! empty( $data['error_type'] ) ) {
 			$messages = array(
+				'site_not_found'     => __( 'This website is not activated on that license. It may have moved to a new address.', 'stackless-theme' ),
 				'license_not_found'  => __( 'This license key was not found. Copy it again from your GauravTiwari.org account.', 'stackless-theme' ),
 				'key_mismatch'       => __( 'This key belongs to another product. Enter your Stackless theme license key.', 'stackless-theme' ),
 				'license_not_active' => __( 'This license is inactive. Contact support from your GauravTiwari.org account.', 'stackless-theme' ),
 				'license_expired'    => __( 'This license has expired. Get a new free key from the Stackless theme page.', 'stackless-theme' ),
 			);
-			return new WP_Error( 'stackless_license_invalid', $messages[ $data['error_type'] ] ?? __( 'This key could not be verified for the Stackless theme.', 'stackless-theme' ) );
+			return new WP_Error( 'stackless_license_invalid', $messages[ $data['error_type'] ] ?? __( 'This key could not be verified for the Stackless theme.', 'stackless-theme' ), array( 'error_type' => (string) $data['error_type'] ) );
 		}
 		if ( $code < 200 || $code >= 300 || ! is_array( $data ) ) {
 			return new WP_Error( 'stackless_license_response', __( 'The license server could not verify this request. Please try again.', 'stackless-theme' ) );
@@ -199,7 +200,14 @@ final class Stackless_Theme_License {
 		}
 		$data = self::request( 'deactivate_license', array( 'license_key' => $state['key'], 'activation_hash' => $state['activation_hash'] ) );
 		if ( is_wp_error( $data ) ) {
-			return $data;
+			$error_data = $data->get_error_data();
+			$type       = is_array( $error_data ) ? (string) ( $error_data['error_type'] ?? '' ) : '';
+			if ( ! in_array( $type, array( 'license_not_found', 'site_not_found' ), true ) ) {
+				return $data;
+			}
+			delete_option( self::OPTION );
+			self::clear_update();
+			return true;
 		}
 		if ( empty( $data['success'] ) ) {
 			return new WP_Error( 'stackless_license_deactivate', __( 'The server could not deactivate this website. Your saved key has been kept so you can retry.', 'stackless-theme' ) );
@@ -227,13 +235,14 @@ final class Stackless_Theme_License {
 
 	/**
 	 * The latest release from the license server. With an active license it carries a signed
-	 * package; without one it carries only the public facts: version and changelog.
+	 * package; without one it carries only the public facts: version and changelog. A failed
+	 * lookup is cached briefly so an unreachable server does not stall every update check.
 	 */
 	private static function release( $licensed ) {
 		$cache = $licensed ? self::UPDATE_CACHE : self::RELEASE_CACHE;
 		$data  = get_transient( $cache );
 		if ( false !== $data ) {
-			return $data;
+			return is_array( $data ) && ! empty( $data['failed'] ) ? new WP_Error( 'stackless_license_connection', '' ) : $data;
 		}
 		if ( $licensed ) {
 			$state  = self::state();
@@ -242,7 +251,9 @@ final class Stackless_Theme_License {
 		} else {
 			$data = self::request( 'get_license_version', array(), false );
 		}
-		if ( ! is_wp_error( $data ) ) {
+		if ( is_wp_error( $data ) ) {
+			set_transient( $cache, array( 'failed' => true ), HOUR_IN_SECONDS );
+		} else {
 			set_transient( $cache, $data, 4 * HOUR_IN_SECONDS );
 		}
 		return $data;

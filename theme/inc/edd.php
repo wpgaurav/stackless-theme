@@ -304,8 +304,8 @@ function stackless_theme_edd_account_url(string $url): string
 }
 
 /**
- * Shows the header count once EDD's AJAX sets a number (the server marks an empty cart is-empty).
- * Queued by the header cart link, so pages without it skip the script; it prints in the footer.
+ * Shows the header count and updates the link's accessible label once EDD's AJAX changes the
+ * quantity (the server marks an empty cart is-empty). Queued by the header cart link.
  */
 function stackless_theme_edd_cart_count_script(): void
 {
@@ -314,7 +314,18 @@ function stackless_theme_edd_cart_count_script(): void
     }
     wp_register_script('stackless-theme-edd-cart', false, [], STACKLESS_THEME_VERSION, ['in_footer' => true]);
     wp_enqueue_script('stackless-theme-edd-cart');
-    wp_add_inline_script('stackless-theme-edd-cart', "(function(){var c=document.querySelector('.header-cart__count.edd-cart-quantity');if(!c||!window.MutationObserver){return;}new MutationObserver(function(){c.classList.toggle('is-empty',!(parseInt(c.textContent,10)>0));}).observe(c,{childList:true,characterData:true,subtree:true});})();");
+    $forms = [];
+    $map = [];
+    for ($n = 0; $n < 200; $n++) {
+        /* translators: %d: number of items in the cart */
+        $form = _n('Cart, %d item', 'Cart, %d items', $n, 'stackless-theme');
+        if (!in_array($form, $forms, true)) {
+            $forms[] = $form;
+        }
+        $map[] = array_search($form, $forms, true);
+    }
+    $labels = wp_json_encode(['forms' => $forms, 'map' => implode('', $map)], JSON_HEX_TAG | JSON_HEX_AMP);
+    wp_add_inline_script('stackless-theme-edd-cart', "(function(l){var c=document.querySelector('.header-cart__count.edd-cart-quantity');if(!c||!window.MutationObserver){return;}function sync(){var n=parseInt(c.textContent,10)||0,f=l.forms[+l.map.charAt(n<200?n:100+n%100)];c.classList.toggle('is-empty',n<1);if(f&&c.parentNode){c.parentNode.setAttribute('aria-label',f.replace(/%(1\\$)?d/,n));}}new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true});})(" . $labels . ");");
 }
 
 /** The fallback menu skips EDD's checkout, receipt, history and account pages. */
@@ -381,7 +392,7 @@ function stackless_theme_edd_price_html(int $download_id): string
     // EDD prints $0.00 for a free download unless a plugin (Stackless's Free Price Text) labels it.
     if (function_exists('edd_is_free_download') && edd_is_free_download($download_id) && (float) edd_get_download_price($download_id) <= 0 && strpos($html, 'stackless-free-price') === false
         && wp_strip_all_tags($html) === wp_strip_all_tags((string) edd_currency_filter(edd_format_amount(0)))) {
-        $html = '<span class="edd_price" id="edd_price_' . absint($download_id) . '">' . esc_html__('Free', 'easy-digital-downloads') . '</span>';
+        $html = '<span class="edd_price" id="edd_price_' . absint($download_id) . '">' . esc_html__('Free', 'stackless-theme') . '</span>';
     }
     return $html;
 }
@@ -537,7 +548,7 @@ function stackless_theme_edd_search_item(int $id): array
     ];
 }
 
-/** Popular categories and best sellers for the empty search overlay. */
+/** Popular categories and best sellers for the empty search overlay. Popular IDs are cached for an hour. */
 function stackless_theme_edd_search_discover(): array
 {
     $terms = function_exists('stackless_theme_store_terms') ? stackless_theme_store_terms('edd') : get_terms(['taxonomy' => 'download_category', 'hide_empty' => true, 'parent' => 0]);
@@ -547,20 +558,39 @@ function stackless_theme_edd_search_discover(): array
         });
         $terms = array_slice($terms, 0, 6);
     }
-    $popular = get_posts([
-        'post_type' => 'download',
-        'post_status' => 'publish',
-        'posts_per_page' => 4,
-        'meta_key' => '_edd_download_sales', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-        'orderby' => 'meta_value_num',
-        'order' => 'DESC',
-        'fields' => 'ids',
-        'no_found_rows' => true,
-    ]);
+    $popular = get_transient('stackless_edd_search_discover_ids');
+    if (!is_array($popular)) {
+        $popular = get_posts([
+            'post_type' => 'download',
+            'post_status' => 'publish',
+            'posts_per_page' => 4,
+            'meta_key' => '_edd_download_sales', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+            'orderby' => 'meta_value_num',
+            'order' => 'DESC',
+            'fields' => 'ids',
+            'no_found_rows' => true,
+        ]);
+        $popular = array_map('intval', $popular);
+        set_transient('stackless_edd_search_discover_ids', $popular, HOUR_IN_SECONDS);
+    }
+    $items = [];
+    foreach ($popular as $download_id) {
+        if (get_post_status((int) $download_id) === 'publish') {
+            $items[] = stackless_theme_edd_search_item((int) $download_id);
+        }
+    }
     return [
         'terms' => is_wp_error($terms) ? [] : (array) $terms,
-        'popular' => array_map('stackless_theme_edd_search_item', array_map('intval', $popular)),
+        'popular' => $items,
     ];
+}
+
+add_action('transition_post_status', 'stackless_theme_edd_search_discover_flush', 10, 3);
+function stackless_theme_edd_search_discover_flush(string $new_status, string $old_status, $post): void
+{
+    if ($new_status !== $old_status && $post instanceof WP_Post && $post->post_type === 'download' && ($new_status === 'publish' || $old_status === 'publish')) {
+        delete_transient('stackless_edd_search_discover_ids');
+    }
 }
 
 /** The header search reads downloads when EDD is the store (WooCommerce keeps the Store API). */

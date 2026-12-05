@@ -565,6 +565,11 @@ function stackless_theme_blocks_editor_assets(): void
     }
     wp_add_inline_script('stackless-blocks-editor', 'window.StacklessQueryLoop = ' . wp_json_encode(['postTypes' => $post_types, 'taxonomies' => $taxonomies]) . ';', 'before');
 
+    $translate = function_exists('wp_set_script_translations');
+    $languages = STACKLESS_THEME_DIR . '/languages';
+    if ($translate) {
+        wp_set_script_translations('stackless-blocks-editor', 'stackless-theme', $languages);
+    }
     foreach (stackless_theme_blocks() as $slug => $block) {
         if (($block['editor'] ?? true) === false) {
             continue;
@@ -573,11 +578,12 @@ function stackless_theme_blocks_editor_assets(): void
         if ($js === '') {
             continue;
         }
+        $handle = 'stackless-block-editor-' . $slug;
         $deps = array_merge(['stackless-blocks-editor'], (array) ($block['deps'] ?? []));
-        wp_enqueue_script('stackless-block-editor-' . $slug, STACKLESS_THEME_URI . '/' . $js, $deps, stackless_theme_asset_version($js), ['in_footer' => true]);
-    }
-    if (function_exists('wp_set_script_translations')) {
-        wp_set_script_translations('stackless-blocks-editor', 'stackless-theme');
+        wp_enqueue_script($handle, STACKLESS_THEME_URI . '/' . $js, $deps, stackless_theme_asset_version($js), ['in_footer' => true]);
+        if ($translate) {
+            wp_set_script_translations($handle, 'stackless-theme', $languages);
+        }
     }
 }
 

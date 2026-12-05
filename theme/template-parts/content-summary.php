@@ -59,7 +59,7 @@ $stackless_theme_card_image = stackless_theme_option('stackless_archive_image') 
 <article id="post-<?php the_ID(); ?>" <?php post_class(stackless_theme_class_list('post_card', $stackless_theme_card_image ? ['post-card'] : ['post-card', 'is-text-only'], $stackless_theme_ctx)); ?>>
 	<?php if ($stackless_theme_card_image && stackless_theme_part_start('card_media', $stackless_theme_ctx)) : ?>
 		<a class="post-card__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-			<?php the_post_thumbnail((string) apply_filters('stackless_theme_card_media_size', 'medium_large', $stackless_theme_ctx), ['loading' => 'lazy']); ?>
+			<?php the_post_thumbnail((string) apply_filters('stackless_theme_card_media_size', 'medium_large', $stackless_theme_ctx)); ?>
 		</a>
 	<?php stackless_theme_part_end(); endif; ?>
 	<div class="post-card__body">

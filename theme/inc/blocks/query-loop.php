@@ -179,8 +179,11 @@ function stackless_theme_blocks_query_cache_version(): string
     return (string) $version;
 }
 
-/** Saving any post makes every cached loop stale. */
+/** Saving, trashing, restoring or deleting any post makes every cached loop stale. */
 add_action('save_post', 'stackless_theme_blocks_query_cache_bust');
+add_action('trashed_post', 'stackless_theme_blocks_query_cache_bust');
+add_action('untrashed_post', 'stackless_theme_blocks_query_cache_bust');
+add_action('deleted_post', 'stackless_theme_blocks_query_cache_bust');
 function stackless_theme_blocks_query_cache_bust($post_id): void
 {
     if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {

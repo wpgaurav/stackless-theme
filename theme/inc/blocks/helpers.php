@@ -131,6 +131,34 @@ function stackless_theme_blocks_classes($value): array
     return $classes;
 }
 
+/**
+ * A CSS color value safe for an inline style declaration: hex, rgb/rgba/hsl/hsla, var(--token),
+ * or a plain CSS color keyword. Returns '' for anything that could inject another property.
+ */
+function stackless_theme_blocks_sanitize_color($value): string
+{
+    if (!is_scalar($value)) {
+        return '';
+    }
+    $color = trim((string) $value);
+    if ($color === '' || strlen($color) > 100) {
+        return '';
+    }
+    if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $color)) {
+        return $color;
+    }
+    if (preg_match('/^(?:rgba?|hsla?)\(\s*[0-9.%\s,\/deg+-]+\s*\)$/i', $color)) {
+        return $color;
+    }
+    if (preg_match('/^var\(\s*--[a-z0-9-]+(?:\s*,\s*(?:#[0-9a-f]{3,8}|[a-z]+))?\s*\)$/i', $color)) {
+        return $color;
+    }
+    if (preg_match('/^[a-z]{3,24}$/i', $color)) {
+        return strtolower($color);
+    }
+    return '';
+}
+
 /** Removes microdata attributes and <meta itemprop> tags, for a block with its schema off. */
 function stackless_theme_blocks_strip_microdata(string $html): string
 {

@@ -30,7 +30,7 @@ body.stackless-theme #edd-purchase-button {
 	border-radius: var(--st-edd-radius);
 	background: var(--st-primary);
 	box-shadow: var(--st-shadow-input);
-	color: #fff;
+	color: var(--st-on-primary);
 	font-size: .9375rem;
 	font-weight: 500;
 	line-height: 1.25rem;
@@ -46,7 +46,7 @@ body.stackless-theme :is(.edd-submit, .edd-submit.button, input[type="submit"].e
 body.stackless-theme #edd-purchase-button:is(:hover, :focus, :active) {
 	border-color: var(--st-primary-hover);
 	background: var(--st-primary-hover);
-	color: #fff;
+	color: var(--st-on-primary-hover, var(--st-on-primary));
 	text-decoration: none;
 	transform: none;
 }

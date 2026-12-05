@@ -40,8 +40,11 @@ get_header();
 				<a href="<?php echo esc_url((string) get_permalink($stackless_theme_shop)); ?>"><?php echo esc_html(get_the_title($stackless_theme_shop)); ?></a>
 			<?php endif; ?>
 			<?php if ($stackless_theme_category) : ?>
-				<span class="breadcrumb-sep" aria-hidden="true">/</span>
-				<a href="<?php echo esc_url((string) get_term_link($stackless_theme_category)); ?>"><?php echo esc_html($stackless_theme_category->name); ?></a>
+				<?php $stackless_theme_cat_url = get_term_link($stackless_theme_category); ?>
+				<?php if (!is_wp_error($stackless_theme_cat_url)) : ?>
+					<span class="breadcrumb-sep" aria-hidden="true">/</span>
+					<a href="<?php echo esc_url($stackless_theme_cat_url); ?>"><?php echo esc_html($stackless_theme_category->name); ?></a>
+				<?php endif; ?>
 			<?php endif; ?>
 			<span class="breadcrumb-sep" aria-hidden="true">/</span>
 			<span aria-current="page"><?php the_title(); ?></span>

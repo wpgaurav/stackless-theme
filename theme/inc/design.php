@@ -40,6 +40,7 @@ function stackless_theme_bundled_fonts(): array
     $serif = 'Charter, "Bitstream Charter", Cambria, Georgia, serif';
     $display = 'Impact, "Arial Narrow Bold", "Helvetica Neue", sans-serif';
     return (array) apply_filters('stackless_theme_bundled_fonts', [
+        'gatilab-sans' => ['name' => 'Gatilab Sans', 'fallback' => $sans, 'use' => 'both', 'faces' => [['GatilabSans.woff2', '300 900', 'normal'], ['GatilabSans-Italic.woff2', '300 900', 'italic']]],
         'inter' => ['name' => 'Inter', 'fallback' => $sans, 'use' => 'both', 'faces' => [['Inter.woff2', '100 900', 'normal'], ['Inter-Italic.woff2', '100 900', 'italic']]],
         'geist' => ['name' => 'Geist', 'fallback' => $sans, 'use' => 'both', 'faces' => [['Geist-Regular.woff2', '400', 'normal'], ['Geist-Italic.woff2', '400', 'italic'], ['Geist-Medium.woff2', '500', 'normal'], ['Geist-SemiBold.woff2', '600', 'normal'], ['Geist-Bold.woff2', '700', 'normal']]],
         'intern' => ['name' => 'Intern', 'fallback' => $sans, 'use' => 'both', 'faces' => [['Intern-Regular.woff2', '400', 'normal'], ['Intern-Medium.woff2', '500', 'normal'], ['Intern-SemiBold.woff2', '600', 'normal'], ['Intern-Bold.woff2', '700', 'normal']]],
@@ -285,11 +286,17 @@ function stackless_theme_sanitize_font_choice($value): string
     return array_key_exists((string) $value, stackless_theme_font_stacks()) ? (string) $value : '';
 }
 
-/** A CSS font-family list: names, quotes, commas, spaces and hyphens only. */
+/** A CSS font-family list: names, balanced quotes, commas, spaces and hyphens only. */
 function stackless_theme_sanitize_font_stack($value): string
 {
-    $value = trim(preg_replace('/[^A-Za-z0-9 ,"\'_-]/', '', (string) $value));
-    return substr($value, 0, 300);
+    $value = trim((string) preg_replace('/[^A-Za-z0-9 ,"\'_-]/', '', (string) $value));
+    if (substr_count($value, '"') % 2 !== 0) {
+        $value = str_replace('"', '', $value);
+    }
+    if (substr_count($value, "'") % 2 !== 0) {
+        $value = str_replace("'", '', $value);
+    }
+    return substr(trim($value), 0, 300);
 }
 
 function stackless_theme_sanitize_logo_width($value): int
@@ -326,18 +333,38 @@ function stackless_theme_design_color(string $key): string
     return (string) sanitize_hex_color((string) get_theme_mod('stackless_color_' . $key, ''));
 }
 
+/** Parses a 3- or 6-digit hex color into [r, g, b], or [0, 0, 0] if invalid. */
+function stackless_theme_hex_to_rgb(string $hex): array
+{
+    $hex = ltrim($hex, '#');
+    if (strlen($hex) === 3) {
+        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    }
+    if (strlen($hex) !== 6 || !ctype_xdigit($hex)) {
+        return [0, 0, 0];
+    }
+    return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+}
+
+/** Accessible foreground color (#ffffff or #171717) on a given hex background (WCAG 2.1 luminance). */
+function stackless_theme_contrast_color(string $hex): string
+{
+    [$r, $g, $b] = stackless_theme_hex_to_rgb($hex);
+    $linear = static function (int $channel): float {
+        $c = $channel / 255;
+        return $c <= 0.03928 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4;
+    };
+    $lum = 0.2126 * $linear($r) + 0.7152 * $linear($g) + 0.0722 * $linear($b);
+    $on_white = (1.0 + 0.05) / ($lum + 0.05);
+    $on_dark = ($lum + 0.05) / (0.0086 + 0.05);
+    return $on_white >= $on_dark ? '#ffffff' : '#171717';
+}
+
 /** Mixes two hex colors; $weight is the share of $a (0-1). */
 function stackless_theme_mix_hex(string $a, string $b, float $weight): string
 {
-    $rgb = static function (string $hex): array {
-        $hex = ltrim($hex, '#');
-        if (strlen($hex) === 3) {
-            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
-        }
-        return [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
-    };
-    [$r1, $g1, $b1] = $rgb($a);
-    [$r2, $g2, $b2] = $rgb($b);
+    [$r1, $g1, $b1] = stackless_theme_hex_to_rgb($a);
+    [$r2, $g2, $b2] = stackless_theme_hex_to_rgb($b);
     $mix = static function (int $x, int $y) use ($weight): int {
         return (int) round($x * $weight + $y * (1 - $weight));
     };
@@ -369,10 +396,13 @@ function stackless_theme_design_vars(): array
     }
     if (isset($vars['--st-primary'])) {
         $primary = $vars['--st-primary'];
-        $vars['--st-primary-hover'] = stackless_theme_mix_hex($primary, '#000000', .85);
+        $hover = stackless_theme_mix_hex($primary, '#000000', .85);
+        $vars['--st-primary-hover'] = $hover;
         $vars['--st-primary-light'] = stackless_theme_mix_hex($primary, '#ffffff', .1);
         $vars['--st-primary-text'] = stackless_theme_mix_hex($primary, '#000000', .65);
-        [$r, $g, $b] = sscanf($primary, '#%02x%02x%02x');
+        $vars['--st-on-primary'] = stackless_theme_contrast_color($primary);
+        $vars['--st-on-primary-hover'] = stackless_theme_contrast_color($hover);
+        [$r, $g, $b] = stackless_theme_hex_to_rgb($primary);
         $vars['--st-ring'] = sprintf('0 0 0 3px rgba(%d, %d, %d, .25)', $r, $g, $b);
     }
     if (isset($vars['--st-surface'])) {
@@ -414,7 +444,7 @@ function stackless_theme_design_vars(): array
  */
 function stackless_theme_design_live_properties(): array
 {
-    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-ring', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-post-title'];
+    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-post-title'];
     foreach (stackless_theme_type_settings() as [$property]) {
         $properties[] = $property;
     }

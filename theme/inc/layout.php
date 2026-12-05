@@ -161,7 +161,7 @@ add_filter('theme_templates', 'stackless_theme_register_templates', 10, 4);
 function stackless_theme_register_templates(array $templates, $theme, $post, string $post_type): array
 {
     // Products and downloads keep their store templates (and buy box), so they get only the layout options.
-    if (in_array($post_type, ['product', 'download'], true) || !in_array($post_type, stackless_theme_layout_post_types(), true)) {
+    if (in_array($post_type, ['product', 'download', 'fluent-products'], true) || !in_array($post_type, stackless_theme_layout_post_types(), true)) {
         return $templates;
     }
     $templates[STACKLESS_THEME_TEMPLATE_FULL] = __('Full width (no title)', 'stackless-theme');
@@ -169,16 +169,34 @@ function stackless_theme_register_templates(array $templates, $theme, $post, str
     return $templates;
 }
 
+/** The first non-empty block in a post's content, cached per post ID so blocks are parsed at most once. */
+function stackless_theme_first_block(WP_Post $post): ?array
+{
+    static $cache = [];
+    $key = (int) $post->ID . ':' . md5((string) $post->post_content);
+    if (!array_key_exists($key, $cache)) {
+        $cache[$key] = null;
+        foreach (parse_blocks((string) $post->post_content) as $block) {
+            if (!empty($block['blockName'])) {
+                $cache[$key] = $block;
+                break;
+            }
+        }
+    }
+    return $cache[$key];
+}
+
 /** A layout flag for the current singular view: 'hide_title', 'hide_header', 'hide_footer', 'transparent_header' or 'top_header'. */
 function stackless_theme_layout_flag(string $flag): bool
 {
     static $flags = [];
-    if (isset($flags[$flag])) {
-        return $flags[$flag];
+    $id = is_singular() ? (int) get_queried_object_id() : 0;
+    $cache_key = $id . ':' . $flag;
+    if (isset($flags[$cache_key])) {
+        return $flags[$cache_key];
     }
     $on = false;
     if (is_singular()) {
-        $id = (int) get_queried_object_id();
         $template = (string) get_page_template_slug($id);
         $on = (bool) get_post_meta($id, '_stackless_' . $flag, true)
             || ($template === STACKLESS_THEME_TEMPLATE_CANVAS && in_array($flag, ['hide_header', 'hide_footer'], true))
@@ -193,8 +211,8 @@ function stackless_theme_layout_flag(string $flag): bool
             $on = stackless_theme_header_transparent_auto();
         }
     }
-    $flags[$flag] = (bool) apply_filters('stackless_theme_layout_flag', $on, $flag);
-    return $flags[$flag];
+    $flags[$cache_key] = (bool) apply_filters('stackless_theme_layout_flag', $on, $flag);
+    return $flags[$cache_key];
 }
 
 /** Whether to print the site 'header', site 'footer' or entry 'title'. */
@@ -233,12 +251,9 @@ function stackless_theme_header_on_dark(): bool
     $dark = false;
     $post = is_singular() ? get_queried_object() : null;
     if ($post instanceof WP_Post && !stackless_theme_shows('title') && !stackless_theme_has_region('hero')) {
-        foreach (parse_blocks((string) $post->post_content) as $block) {
-            if (empty($block['blockName'])) {
-                continue;
-            }
+        $block = stackless_theme_first_block($post);
+        if ($block !== null) {
             $dark = $block['blockName'] === 'core/cover' && ($block['attrs']['isDark'] ?? true);
-            break;
         }
     }
     return (bool) apply_filters('stackless_theme_header_on_dark', $dark);
@@ -253,16 +268,18 @@ function stackless_theme_header_on_dark(): bool
  */
 function stackless_theme_header_transparent_auto(): bool
 {
-    static $auto = null;
-    if ($auto !== null) {
-        return $auto;
+    static $auto = [];
+    $key = (int) get_queried_object_id() . ':' . (is_front_page() ? '1' : '0');
+    if (isset($auto[$key])) {
+        return $auto[$key];
     }
     $mode = (string) stackless_theme_option('stackless_header_transparent');
-    $auto = false;
+    $result = false;
     if (in_array($mode, ['front', 'hero', 'all'], true) && stackless_theme_shows('header') && ($mode !== 'front' || is_front_page()) && !stackless_theme_header_has_rail()) {
-        $auto = stackless_theme_opens_with_hero($mode === 'all' ? 'all' : 'hero');
+        $result = stackless_theme_opens_with_hero($mode === 'all' ? 'all' : 'hero');
     }
-    return $auto;
+    $auto[$key] = $result;
+    return $result;
 }
 
 /**
@@ -288,17 +305,14 @@ function stackless_theme_opens_with_hero(string $mode = 'hero'): bool
             && !post_password_required($post)
             && !(function_exists('stackless_theme_single_has_sidebar') && stackless_theme_single_has_sidebar())
         ) {
-            foreach (parse_blocks((string) $post->post_content) as $block) {
-                if (empty($block['blockName'])) {
-                    continue;
-                }
+            $block = stackless_theme_first_block($post);
+            if ($block !== null) {
                 // A default value is not saved in the block comment, so fall back to the block's
                 // registered default (the Slider is full width by default).
                 $type = WP_Block_Type_Registry::get_instance()->get_registered($block['blockName']);
                 $align = $block['attrs']['align'] ?? ($type && isset($type->attributes['align']['default']) ? (string) $type->attributes['align']['default'] : '');
                 $full = $align === 'full';
                 $opens = $full && ($mode === 'all' || $block['blockName'] === 'core/cover');
-                break;
             }
         }
     }
@@ -317,6 +331,9 @@ function stackless_theme_layout_editor_assets(): void
     }
     $js = stackless_theme_asset('assets/js/editor-layout.js');
     wp_enqueue_script('stackless-theme-editor-layout', STACKLESS_THEME_URI . '/' . $js, ['wp-plugins', 'wp-editor', 'wp-data', 'wp-core-data', 'wp-components', 'wp-element', 'wp-i18n'], stackless_theme_asset_version($js), ['in_footer' => true]);
+    if (function_exists('wp_set_script_translations')) {
+        wp_set_script_translations('stackless-theme-editor-layout', 'stackless-theme', STACKLESS_THEME_DIR . '/languages');
+    }
     wp_localize_script('stackless-theme-editor-layout', 'stacklessThemeLayout', [
         'title' => __('Layout', 'stackless-theme'),
         'options' => stackless_theme_layout_options(),
@@ -385,7 +402,7 @@ function stackless_theme_layout_meta_box_save(int $post_id, WP_Post $post): void
         if (!in_array($post->post_type, $choice['types'], true) || !isset($_POST[$key])) {
             continue;
         }
-        $value = sanitize_key(wp_unslash($_POST[$key]));
+        $value = sanitize_text_field(wp_unslash($_POST[$key]));
         if ($value !== '' && array_key_exists($value, $choice['choices'])) {
             update_post_meta($post_id, $key, $value);
         } else {

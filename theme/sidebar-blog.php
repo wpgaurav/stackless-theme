@@ -38,7 +38,10 @@ $stackless_theme_widget_args = [
 				<h2 class="widget-title"><?php esc_html_e('Product categories', 'stackless-theme'); ?></h2>
 				<ul>
 					<?php foreach ($stackless_theme_store_terms as $stackless_theme_term) : ?>
-						<li><a href="<?php echo esc_url((string) get_term_link($stackless_theme_term)); ?>"><?php echo esc_html($stackless_theme_term->name); ?></a> (<?php echo esc_html(number_format_i18n((int) $stackless_theme_term->count)); ?>)</li>
+						<?php $stackless_theme_term_url = get_term_link($stackless_theme_term); ?>
+						<?php if (!is_wp_error($stackless_theme_term_url)) : ?>
+							<li><a href="<?php echo esc_url($stackless_theme_term_url); ?>"><?php echo esc_html($stackless_theme_term->name); ?></a> (<?php echo esc_html(number_format_i18n((int) $stackless_theme_term->count)); ?>)</li>
+						<?php endif; ?>
 					<?php endforeach; ?>
 				</ul>
 			</section>

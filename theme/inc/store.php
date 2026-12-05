@@ -217,8 +217,14 @@ function stackless_theme_store_toolbar(string $store, int $current_term = 0): vo
 							<a class="chip<?php echo $in_archive && !$current_term ? ' is-current' : ''; ?>" href="<?php echo esc_url($archive); ?>"<?php echo $in_archive && !$current_term ? ' aria-current="page"' : ''; ?>><?php esc_html_e('All', 'stackless-theme'); ?></a>
 						<?php endif; ?>
 						<?php foreach ($terms as $term) : ?>
-							<?php $is = $current_term === (int) $term->term_id; ?>
-							<a class="chip<?php echo $is ? ' is-current' : ''; ?>" href="<?php echo esc_url(get_term_link($term)); ?>"<?php echo $is ? ' aria-current="page"' : ''; ?>><?php echo esc_html($term->name); ?></a>
+							<?php
+							$term_url = get_term_link($term);
+							if (is_wp_error($term_url)) {
+								continue;
+							}
+							$is = $current_term === (int) $term->term_id;
+							?>
+							<a class="chip<?php echo $is ? ' is-current' : ''; ?>" href="<?php echo esc_url($term_url); ?>"<?php echo $is ? ' aria-current="page"' : ''; ?>><?php echo esc_html($term->name); ?></a>
 						<?php endforeach; ?>
 					</nav>
 				<?php endif; ?>

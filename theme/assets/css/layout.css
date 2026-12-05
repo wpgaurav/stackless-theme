@@ -198,23 +198,24 @@ svg.custom-logo {
 
 .site-nav li.button > a,
 .site-nav li.button > a:hover {
-	margin-left: .35rem;
+	margin-inline-start: .35rem;
 	padding-inline: .9rem;
 	border: 1px solid var(--st-primary);
 	background: var(--st-primary);
-	color: #fff;
+	color: var(--st-on-primary);
 }
 
 .site-nav li.button > a:hover {
 	border-color: var(--st-primary-hover);
 	background: var(--st-primary-hover);
+	color: var(--st-on-primary-hover, var(--st-on-primary));
 }
 
 .site-header__actions {
 	display: flex;
 	align-items: center;
 	gap: .25rem;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 
 /*
@@ -262,11 +263,11 @@ svg.custom-logo {
 }
 
 .site-header--split .site-header__actions {
-	margin-left: 0;
+	margin-inline-start: 0;
 }
 
 .site-header__actions > .site-nav--right {
-	margin-right: auto;
+	margin-inline-end: auto;
 }
 
 @media (min-width: 1080px) {
@@ -306,14 +307,14 @@ svg.custom-logo {
 .header-cart__count {
 	position: absolute;
 	top: .2rem;
-	right: .1rem;
+	inset-inline-end: .1rem;
 	min-width: 1.125rem;
 	height: 1.125rem;
 	padding: 0 .3rem;
 	border: 2px solid var(--st-surface);
 	border-radius: var(--st-radius-pill);
 	background: var(--st-primary);
-	color: #fff;
+	color: var(--st-on-primary);
 	font-size: .6875rem;
 	font-weight: 600;
 	line-height: .875rem;
@@ -370,7 +371,7 @@ svg.custom-logo {
 		display: inline-block;
 		width: .35rem;
 		height: .35rem;
-		margin-left: .45rem;
+		margin-inline-start: .45rem;
 		border-right: 1.5px solid currentColor;
 		border-bottom: 1.5px solid currentColor;
 		transform: rotate(45deg) translateY(-3px);
@@ -381,7 +382,7 @@ svg.custom-logo {
 	.site-nav .children {
 		position: absolute;
 		top: calc(100% + .35rem);
-		left: 0;
+		inset-inline-start: 0;
 		z-index: 10;
 		min-width: 13rem;
 		padding: .35rem;
@@ -395,6 +396,12 @@ svg.custom-logo {
 		transition: opacity var(--st-ease), transform var(--st-ease), visibility var(--st-ease);
 	}
 
+	.site-nav--right .sub-menu,
+	.site-nav--right .children {
+		inset-inline-start: auto;
+		inset-inline-end: 0;
+	}
+
 	.site-nav li:hover > .sub-menu,
 	.site-nav li:focus-within > .sub-menu,
 	.site-nav li:hover > .children,
@@ -402,6 +409,14 @@ svg.custom-logo {
 		opacity: 1;
 		visibility: visible;
 		transform: none;
+	}
+
+	/* Escape dismisses a hovered or focused dropdown without moving the pointer (WCAG 1.4.13). */
+	.site-nav li.is-dismissed > .sub-menu,
+	.site-nav li.is-dismissed > .children {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
 	}
 
 	.site-nav .sub-menu::before,
@@ -475,7 +490,7 @@ svg.custom-logo {
 
 	.site-nav .sub-menu,
 	.site-nav .children {
-		padding-left: 1rem;
+		padding-inline-start: 1rem;
 	}
 
 	html:not(.js) .site-nav {
@@ -949,7 +964,7 @@ a.page-numbers:hover {
 .page-numbers.current {
 	border-color: var(--st-primary);
 	background: var(--st-primary);
-	color: #fff;
+	color: var(--st-on-primary);
 }
 
 .page-numbers.dots {
@@ -1326,6 +1341,10 @@ a.page-numbers:hover {
 
 .st-breadcrumb .breadcrumb-sep {
 	margin: 0 .1rem 0 0;
+}
+
+[dir="rtl"] .st-breadcrumbs :is(.breadcrumb-sep, .rank-math-breadcrumb .separator, .aioseo-breadcrumb-separator) {
+	transform: translateY(-.1em) rotate(-135deg);
 }
 
 /* The current page repeats the title just below it, so it stays quiet and short. */

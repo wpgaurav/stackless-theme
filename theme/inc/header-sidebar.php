@@ -26,9 +26,8 @@ function stackless_theme_rail_assets(): void
 }
 
 /**
- * Adds the js class at once (so the drawer CSS applies before theme.js runs), then the
- * rail-collapsed body class when the visitor collapsed the rail, or when collapsed is the default
- * and they never chose. Without JavaScript the rail stays expanded.
+ * Adds the rail-collapsed body class before paint when the visitor collapsed the rail, or when
+ * collapsed is the default and they never chose. Without JavaScript the rail stays expanded.
  */
 add_action('wp_body_open', 'stackless_theme_rail_state_script', 1);
 function stackless_theme_rail_state_script(): void
@@ -37,10 +36,10 @@ function stackless_theme_rail_state_script(): void
         return;
     }
     $collapse = stackless_theme_sanitize_rail_collapse(stackless_theme_option('stackless_header_rail_collapse'));
-    $default = $collapse !== 'off' && stackless_theme_sanitize_rail_default(stackless_theme_option('stackless_header_rail_default')) === 'collapsed' ? 'collapsed' : 'expanded';
-    $script = "document.documentElement.classList.add('js');";
-    if ($collapse !== 'off') {
-        $script .= "(function(){var s=null;try{s=localStorage.getItem('stacklessRail')}catch(e){}if((s||" . wp_json_encode($default) . ")==='collapsed'){document.body.classList.add('rail-collapsed')}})();";
+    if ($collapse === 'off') {
+        return;
     }
+    $default = stackless_theme_sanitize_rail_default(stackless_theme_option('stackless_header_rail_default')) === 'collapsed' ? 'collapsed' : 'expanded';
+    $script = "(function(){var s=null;try{s=localStorage.getItem('stacklessRail')}catch(e){}if((s||" . wp_json_encode($default) . ")==='collapsed'){document.body.classList.add('rail-collapsed')}})();";
     wp_print_inline_script_tag($script, ['id' => 'stackless-theme-rail-state']);
 }

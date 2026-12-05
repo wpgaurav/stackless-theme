@@ -376,7 +376,7 @@ function stackless_theme_cpt_related(): void
         'post_type' => $type,
         'count' => $count,
         /* translators: %s: post type name, e.g. "Case studies" */
-        'title' => sprintf(__('More %s', 'stackless-theme'), $object ? strtolower($object->labels->name) : ''),
+        'title' => sprintf(__('More %s', 'stackless-theme'), $object ? (string) $object->labels->name : ''),
     ]);
 }
 

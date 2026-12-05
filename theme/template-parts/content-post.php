@@ -26,7 +26,7 @@ $stackless_theme_ctx = [
 ];
 $stackless_theme_categories = $stackless_theme_category_at !== 'hidden' ? get_the_category() : [];
 $stackless_theme_category = $stackless_theme_categories ? $stackless_theme_categories[0] : null;
-$stackless_theme_author = stackless_theme_option('stackless_single_author') ? (int) get_the_author_meta('ID') : 0;
+$stackless_theme_author = stackless_theme_option('stackless_single_author') && (string) get_the_author() !== '' ? (int) get_the_author_meta('ID') : 0;
 $stackless_theme_date = stackless_theme_single_date();
 $stackless_theme_reading = stackless_theme_option('stackless_single_reading_time') ? stackless_theme_reading_time() : '';
 $stackless_theme_image = stackless_theme_option('stackless_single_image');
@@ -88,7 +88,9 @@ if ($stackless_theme_image !== 'hidden' && $stackless_theme_header !== 'image-fu
 	}
 	?>
 
-	<?php if (stackless_theme_part_start('post_header', $stackless_theme_ctx)) : ?>
+	<?php
+	$stackless_theme_show_title = !is_singular() || (int) get_the_ID() !== (int) get_queried_object_id() || stackless_theme_shows('title');
+	if ($stackless_theme_show_title && stackless_theme_part_start('post_header', $stackless_theme_ctx)) : ?>
 	<header class="<?php echo stackless_theme_class('post_header', ['entry-header', 'post-header', $stackless_theme_left ? 'post-header--left' : ''], $stackless_theme_ctx); ?>">
 		<?php do_action('stackless_theme_post_header_start', $stackless_theme_ctx); ?>
 		<?php if ($stackless_theme_category && $stackless_theme_category_at === 'above' && stackless_theme_part_start('post_category', $stackless_theme_ctx)) : ?>

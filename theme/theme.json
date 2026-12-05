@@ -202,7 +202,7 @@
 				},
 				"color": {
 					"background": "var(--wp--preset--color--primary)",
-					"text": "var(--wp--preset--color--white)"
+					"text": "var(--st-on-primary, #ffffff)"
 				},
 				"spacing": {
 					"padding": {
@@ -220,7 +220,7 @@
 				":hover": {
 					"color": {
 						"background": "var(--st-primary-hover, #0560b5)",
-						"text": "var(--wp--preset--color--white)"
+						"text": "var(--st-on-primary-hover, var(--st-on-primary, #ffffff))"
 					},
 					"border": {
 						"color": "var(--st-primary-hover, #0560b5)"

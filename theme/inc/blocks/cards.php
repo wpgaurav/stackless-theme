@@ -853,10 +853,12 @@ function stackless_theme_blocks_card_refresh($type, $key): void
 /** GETs a JSON document; null on any failure. */
 function stackless_theme_blocks_card_json(string $url): ?array
 {
-    $response = wp_safe_remote_get($url, [
+    $args = (array) apply_filters('stackless_theme_blocks_card_request_args', [
         'timeout' => 5,
+        'limit_response_size' => 524288,
         'headers' => ['Accept' => 'application/json', 'User-Agent' => 'Stackless-Theme-Blocks'],
-    ]);
+    ], $url);
+    $response = wp_safe_remote_get($url, $args);
     if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
         return null;
     }
@@ -1081,14 +1083,25 @@ function stackless_theme_blocks_card_podcast_episode(): void
     }
 
     // wp_safe_remote_get() refuses private and local addresses, and certificate checks stay on.
-    // Five seconds is plenty for a feed and keeps a slow host from hanging the editor.
-    $response = wp_safe_remote_get($feed_url, ['timeout' => 5]);
+    // Five seconds and a 1 MB response cap keep a slow or oversized feed from hanging the editor.
+    $response = wp_safe_remote_get($feed_url, [
+        'timeout' => 5,
+        'redirection' => 3,
+        'limit_response_size' => 1048576,
+    ]);
     if (is_wp_error($response)) {
         wp_send_json_error($response->get_error_message());
     }
+    if ((int) wp_remote_retrieve_response_code($response) !== 200) {
+        wp_send_json_error(__('The feed could not be read.', 'stackless-theme'));
+    }
 
     $previous = libxml_use_internal_errors(true);
+    $previous_loader = PHP_VERSION_ID < 80000 && function_exists('libxml_disable_entity_loader') ? libxml_disable_entity_loader(true) : null;
     $xml = simplexml_load_string(wp_remote_retrieve_body($response), 'SimpleXMLElement', LIBXML_NONET);
+    if ($previous_loader !== null && PHP_VERSION_ID < 80000 && function_exists('libxml_disable_entity_loader')) {
+        libxml_disable_entity_loader($previous_loader);
+    }
     libxml_clear_errors();
     libxml_use_internal_errors($previous);
     if ($xml === false || !isset($xml->channel)) {

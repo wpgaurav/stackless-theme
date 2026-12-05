@@ -12,12 +12,16 @@
 defined('ABSPATH') || exit;
 
 $stackless_theme_products = class_exists('WooCommerce');
-$stackless_theme_terms = $stackless_theme_products
-	? get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true, 'parent' => 0, 'orderby' => 'count', 'order' => 'DESC', 'number' => 6, 'exclude' => [(int) get_option('default_product_cat')]])
-	: [];
-$stackless_theme_popular = $stackless_theme_products
-	? wc_get_products(['status' => 'publish', 'visibility' => 'catalog', 'limit' => 4, 'orderby' => 'popularity', 'order' => 'DESC'])
-	: [];
+$stackless_theme_terms = [];
+$stackless_theme_popular = [];
+if ($stackless_theme_products && function_exists('stackless_theme_woo_search_discover')) {
+	$stackless_theme_woo_discover = stackless_theme_woo_search_discover();
+	$stackless_theme_terms = $stackless_theme_woo_discover['terms'];
+	$stackless_theme_popular = $stackless_theme_woo_discover['popular'];
+} elseif ($stackless_theme_products) {
+	$stackless_theme_terms = get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true, 'parent' => 0, 'orderby' => 'count', 'order' => 'DESC', 'number' => 6, 'exclude' => [(int) get_option('default_product_cat')]]);
+	$stackless_theme_popular = wc_get_products(['status' => 'publish', 'visibility' => 'catalog', 'limit' => 4, 'orderby' => 'popularity', 'order' => 'DESC']);
+}
 // Easy Digital Downloads (without WooCommerce): download categories and best-selling downloads.
 $stackless_theme_downloads = !$stackless_theme_products && function_exists('stackless_theme_edd_search_discover');
 if ($stackless_theme_downloads) {
@@ -68,7 +72,10 @@ $stackless_theme_popular = (array) apply_filters('stackless_theme_search_popular
 					<h2 class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('popular_categories', __('Popular categories', 'stackless-theme'))); ?></h2>
 					<div class="search-overlay__chips">
 						<?php foreach ($stackless_theme_terms as $stackless_theme_term) : ?>
-							<a class="chip" href="<?php echo esc_url(get_term_link($stackless_theme_term)); ?>"><?php echo esc_html($stackless_theme_term->name); ?></a>
+							<?php $stackless_theme_term_url = get_term_link($stackless_theme_term); ?>
+							<?php if (!is_wp_error($stackless_theme_term_url)) : ?>
+								<a class="chip" href="<?php echo esc_url($stackless_theme_term_url); ?>"><?php echo esc_html($stackless_theme_term->name); ?></a>
+							<?php endif; ?>
 						<?php endforeach; ?>
 					</div>
 				</section>

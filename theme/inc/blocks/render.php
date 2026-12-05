@@ -33,16 +33,16 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
     $className = stackless_theme_blocks_field( $attributes, 'className' );
     $preset = stackless_theme_blocks_field( $attributes, 'preset' );
     $layoutStyle = stackless_theme_blocks_field( $attributes, 'layoutStyle' );
-    $borderColor = stackless_theme_blocks_field( $attributes, 'borderColor' );
-    $bgColor = stackless_theme_blocks_field( $attributes, 'bgColor' );
+    $borderColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'borderColor' ) );
+    $bgColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'bgColor' ) );
     $bgColorClass = stackless_theme_blocks_field( $attributes, 'bgColorClass' );
     $bgImage = stackless_theme_blocks_field( $attributes, 'bgImage' );
-    $iconColor = stackless_theme_blocks_field( $attributes, 'iconColor' );
-    $textColor = stackless_theme_blocks_field( $attributes, 'textColor' );
+    $iconColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'iconColor' ) );
+    $textColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'textColor' ) );
     $textColorClass = stackless_theme_blocks_field( $attributes, 'textColorClass' );
-    $buttonColor = stackless_theme_blocks_field( $attributes, 'buttonColor' );
+    $buttonColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'buttonColor' ) );
     $buttonColorClass = stackless_theme_blocks_field( $attributes, 'buttonColorClass' );
-    $buttonTextColor = stackless_theme_blocks_field( $attributes, 'buttonTextColor' );
+    $buttonTextColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'buttonTextColor' ) );
     $buttonTextColorClass = stackless_theme_blocks_field( $attributes, 'buttonTextColorClass' );
     $has_popup = ! empty( $popup ) && empty( $url );
     $popup_data = $has_popup ? stackless_theme_blocks_popup_trigger( (string) $popup, 'callout' ) : '';
@@ -124,7 +124,15 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
     <?php endif; ?>
     <?php if ( $list ) : ?>
         <ul class="callout-list mb-single">
-            <?php echo wp_kses_post( wpautop( $list ) ); ?>
+            <?php
+            if ( stripos( $list, '<li' ) !== false ) {
+                echo wp_kses_post( $list );
+            } else {
+                foreach ( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $list ) ) ) as $item ) {
+                    echo '<li>' . stackless_theme_blocks_text( $item ) . '</li>';
+                }
+            }
+            ?>
         </ul>
     <?php endif; ?>
     <?php if ( ! empty( $buttonText ) && ( ! empty( $url ) || empty( $popup ) || $has_popup ) ) :
@@ -149,14 +157,14 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
     $url = stackless_theme_blocks_field( $attributes, 'url' );
     $icon = stackless_theme_blocks_field( $attributes, 'icon' );
     $buttonText = stackless_theme_blocks_field( $attributes, 'buttonText' );
-    $bgColor = stackless_theme_blocks_field( $attributes, 'bgColor' );
+    $bgColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'bgColor' ) );
     $bgColorClass = stackless_theme_blocks_field( $attributes, 'bgColorClass' );
     $bgImage = stackless_theme_blocks_field( $attributes, 'bgImage' );
-    $textColor = stackless_theme_blocks_field( $attributes, 'textColor' );
+    $textColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'textColor' ) );
     $textColorClass = stackless_theme_blocks_field( $attributes, 'textColorClass' );
-    $buttonColor = stackless_theme_blocks_field( $attributes, 'buttonColor' );
+    $buttonColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'buttonColor' ) );
     $buttonColorClass = stackless_theme_blocks_field( $attributes, 'buttonColorClass' );
-    $buttonTextColor = stackless_theme_blocks_field( $attributes, 'buttonTextColor' );
+    $buttonTextColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'buttonTextColor' ) );
     $buttonTextColorClass = stackless_theme_blocks_field( $attributes, 'buttonTextColorClass' );
     $popup = stackless_theme_blocks_field( $attributes, 'popup' );
     $has_popup = ! empty( $popup ) && empty( $url ) ? true : false;
@@ -414,10 +422,10 @@ function stackless_theme_blocks_render_key_takeaway(array $attributes, string $c
     $text = isset( $attributes['content'] ) ? $attributes['content'] : '';
     $style = isset( $attributes['blockStyle'] ) ? $attributes['blockStyle'] : ( isset( $attributes['style'] ) && is_string( $attributes['style'] ) ? $attributes['style'] : 'highlight' );
     $icon = isset( $attributes['icon'] ) ? $attributes['icon'] : 'bolt';
-    $bgColor = isset( $attributes['bgColor'] ) ? $attributes['bgColor'] : '';
-    $borderColor = isset( $attributes['borderColor'] ) ? $attributes['borderColor'] : '';
-    $textColor = isset( $attributes['textColor'] ) ? $attributes['textColor'] : '';
-    $iconColor = isset( $attributes['iconColor'] ) ? $attributes['iconColor'] : '';
+    $bgColor = stackless_theme_blocks_sanitize_color( $attributes['bgColor'] ?? '' );
+    $borderColor = stackless_theme_blocks_sanitize_color( $attributes['borderColor'] ?? '' );
+    $textColor = stackless_theme_blocks_sanitize_color( $attributes['textColor'] ?? '' );
+    $iconColor = stackless_theme_blocks_sanitize_color( $attributes['iconColor'] ?? '' );
     $marginBottom = isset( $attributes['marginBottom'] ) ? $attributes['marginBottom'] : 'mb-double';
 
     if ( empty( $text ) ) {
@@ -481,12 +489,12 @@ function stackless_theme_blocks_render_pull_quote(array $attributes, string $con
     $quote = isset( $attributes['quote'] ) ? $attributes['quote'] : '';
     $citation = isset( $attributes['citation'] ) ? $attributes['citation'] : '';
     $style = isset( $attributes['quoteStyle'] ) ? $attributes['quoteStyle'] : ( isset( $attributes['style'] ) && is_string( $attributes['style'] ) ? $attributes['style'] : 'border' );
-    $alignment = isset( $attributes['alignment'] ) ? $attributes['alignment'] : 'left';
+    $alignment = in_array( $attributes['alignment'] ?? 'left', array( 'left', 'center', 'right' ), true ) ? $attributes['alignment'] : 'left';
     $blockWidth = isset( $attributes['blockWidth'] ) ? $attributes['blockWidth'] : '';
-    $quoteColor = isset( $attributes['quoteColor'] ) ? $attributes['quoteColor'] : '';
-    $citationColor = isset( $attributes['citationColor'] ) ? $attributes['citationColor'] : '';
-    $borderColor = isset( $attributes['borderColor'] ) ? $attributes['borderColor'] : '';
-    $bgColor = isset( $attributes['bgColor'] ) ? $attributes['bgColor'] : '';
+    $quoteColor = stackless_theme_blocks_sanitize_color( $attributes['quoteColor'] ?? '' );
+    $citationColor = stackless_theme_blocks_sanitize_color( $attributes['citationColor'] ?? '' );
+    $borderColor = stackless_theme_blocks_sanitize_color( $attributes['borderColor'] ?? '' );
+    $bgColor = stackless_theme_blocks_sanitize_color( $attributes['bgColor'] ?? '' );
     $fontSize = isset( $attributes['fontSize'] ) ? intval( $attributes['fontSize'] ) : 135;
     $marginBottom = isset( $attributes['marginBottom'] ) ? $attributes['marginBottom'] : 'mb-double';
     $shadow = isset( $attributes['shadow'] ) && $attributes['shadow'];
@@ -562,10 +570,10 @@ function stackless_theme_blocks_render_quote(array $attributes, string $content 
     $style       = isset( $attributes['quoteStyle'] ) ? $attributes['quoteStyle'] : ( isset( $attributes['style'] ) && is_string( $attributes['style'] ) ? $attributes['style'] : 'classic-centered' );
     $fontFamily  = isset( $attributes['fontFamily'] ) ? $attributes['fontFamily'] : 'sans';
     $fontSize    = isset( $attributes['fontSize'] ) ? intval( $attributes['fontSize'] ) : 125;
-    $quoteColor  = isset( $attributes['quoteColor'] ) ? $attributes['quoteColor'] : '';
-    $citationColor = isset( $attributes['citationColor'] ) ? $attributes['citationColor'] : '';
-    $bgColor     = isset( $attributes['bgColor'] ) ? $attributes['bgColor'] : '';
-    $borderColor = isset( $attributes['borderColor'] ) ? $attributes['borderColor'] : '';
+    $quoteColor  = stackless_theme_blocks_sanitize_color( $attributes['quoteColor'] ?? '' );
+    $citationColor = stackless_theme_blocks_sanitize_color( $attributes['citationColor'] ?? '' );
+    $bgColor     = stackless_theme_blocks_sanitize_color( $attributes['bgColor'] ?? '' );
+    $borderColor = stackless_theme_blocks_sanitize_color( $attributes['borderColor'] ?? '' );
     $marginBottom = isset( $attributes['marginBottom'] ) ? $attributes['marginBottom'] : 'mb-double';
     $shadow      = isset( $attributes['shadow'] ) && $attributes['shadow'];
 
@@ -716,13 +724,13 @@ function stackless_theme_blocks_render_related_content(array $attributes, string
         : ( isset( $attributes['style'] ) && is_string( $attributes['style'] ) ? $attributes['style'] : 'card' );
 
     // Color customizations (legacy single-post)
-    $labelBgColor   = isset( $attributes['labelBgColor'] ) ? $attributes['labelBgColor'] : '';
-    $labelTextColor = isset( $attributes['labelTextColor'] ) ? $attributes['labelTextColor'] : '';
-    $bgColor        = isset( $attributes['bgColor'] ) ? $attributes['bgColor'] : '';
-    $borderColor    = isset( $attributes['borderColor'] ) ? $attributes['borderColor'] : '';
-    $titleColor     = isset( $attributes['titleColor'] ) ? $attributes['titleColor'] : '';
-    $descColor      = isset( $attributes['descColor'] ) ? $attributes['descColor'] : '';
-    $ctaColor       = isset( $attributes['ctaColor'] ) ? $attributes['ctaColor'] : '';
+    $labelBgColor   = stackless_theme_blocks_sanitize_color( $attributes['labelBgColor'] ?? '' );
+    $labelTextColor = stackless_theme_blocks_sanitize_color( $attributes['labelTextColor'] ?? '' );
+    $bgColor        = stackless_theme_blocks_sanitize_color( $attributes['bgColor'] ?? '' );
+    $borderColor    = stackless_theme_blocks_sanitize_color( $attributes['borderColor'] ?? '' );
+    $titleColor     = stackless_theme_blocks_sanitize_color( $attributes['titleColor'] ?? '' );
+    $descColor      = stackless_theme_blocks_sanitize_color( $attributes['descColor'] ?? '' );
+    $ctaColor       = stackless_theme_blocks_sanitize_color( $attributes['ctaColor'] ?? '' );
 
     // Resolve posts array. New mode wins when `posts` has items; legacy
     // single-post attributes are still honored otherwise.
@@ -772,12 +780,12 @@ function stackless_theme_blocks_render_related_content(array $attributes, string
     if ( $layout === 'grid' ) $root_classes[] = 'stb-related-content--cols-' . $columns;
 
     $wrapper_styles = array();
-    if ( $bgColor )     $wrapper_styles[] = 'background-color:' . esc_attr( $bgColor );
-    if ( $borderColor ) $wrapper_styles[] = 'border-color:' . esc_attr( $borderColor );
+    if ( $bgColor )     $wrapper_styles[] = 'background-color:' . $bgColor;
+    if ( $borderColor ) $wrapper_styles[] = 'border-color:' . $borderColor;
 
     $label_styles = array();
-    if ( $labelBgColor )   $label_styles[] = 'background-color:' . esc_attr( $labelBgColor );
-    if ( $labelTextColor ) $label_styles[] = 'color:' . esc_attr( $labelTextColor );
+    if ( $labelBgColor )   $label_styles[] = 'background-color:' . $labelBgColor;
+    if ( $labelTextColor ) $label_styles[] = 'color:' . $labelTextColor;
 
     $target_attr = $newTab ? ' target="_blank" rel="noopener"' : '';
 
@@ -889,8 +897,8 @@ function stackless_theme_blocks_render_share_notice(array $attributes, string $c
     $share_url = '';
     $button_text = __( 'Share', 'stackless-theme' );
     if ( $social == 'twitter' || $social == 'x' ) {
-        $username = get_the_author_meta( 'twitter' );
-        $share_url = "https://x.com/intent/tweet?text={$textencode}" . ( ! empty( $username ) ? "&via={$username}" : '' ) . "&url={$urlencode}";
+        $username = ltrim( trim( (string) get_the_author_meta( 'twitter' ) ), '@' );
+        $share_url = "https://x.com/intent/tweet?text={$textencode}" . ( $username !== '' ? '&via=' . rawurlencode( $username ) : '' ) . "&url={$urlencode}";
     }
     elseif ( $social == 'facebook' )
         $share_url = "https://www.facebook.com/sharer.php?u={$urlencode}&t={$textencode}";
@@ -928,7 +936,7 @@ function stackless_theme_blocks_render_share_notice(array $attributes, string $c
     <p class="share-notice-text small-text"><?php echo stackless_theme_blocks_text( $text ); ?></p>
     <i class="share-notice-icon stb-icon-<?php echo esc_attr( $social ); ?>"></i>
     <p class="share-notice-button">
-        <a href="<?php echo esc_url( $share_url ); ?>" class="<?php echo esc_attr( $button_classes ); ?>" target="_blank" data-share="true"><?php echo esc_html( $button_text ); ?></a>
+        <a href="<?php echo esc_url( $share_url ); ?>" class="<?php echo esc_attr( $button_classes ); ?>" target="_blank" rel="noopener noreferrer" data-share="true"><?php echo esc_html( $button_text ); ?></a>
     </p>
 </div>
     <?php
@@ -1006,8 +1014,9 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
 
     $output = '';
 
-    if ( $css ) {
-        $output .= '<style>' . wp_strip_all_tags( $css ) . '</style>';
+    if ( $css && stackless_theme_blocks_author_can_unfiltered_html() ) {
+        $safe_css = preg_replace( '#</\s*style\b[^>]*>#i', '', wp_strip_all_tags( $css ) );
+        $output .= '<style>' . $safe_css . '</style>';
     }
 
     $output .= '<' . $tag . $attrs . '>';
@@ -1017,6 +1026,13 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
     return $output;
 }
 
+/** Whether the current post's author (or current user when outside a post) may save unfiltered HTML/CSS. */
+function stackless_theme_blocks_author_can_unfiltered_html(): bool
+{
+    $post = get_post();
+    return $post ? user_can( (int) $post->post_author, 'unfiltered_html' ) : current_user_can( 'unfiltered_html' );
+}
+
 function stackless_theme_blocks_section_tag(string $custom_tag): string
 {
     $tag = sanitize_key( $custom_tag );
@@ -1024,10 +1040,7 @@ function stackless_theme_blocks_section_tag(string $custom_tag): string
     if ( '' === $tag )
         return 'div';
 
-    $post       = get_post();
-    $author_ok  = $post ? user_can( (int) $post->post_author, 'unfiltered_html' ) : current_user_can( 'unfiltered_html' );
-
-    if ( $author_ok )
+    if ( stackless_theme_blocks_author_can_unfiltered_html() )
         return $tag;
 
     $safe = array(
@@ -1052,8 +1065,12 @@ function stackless_theme_blocks_section_tag(string $custom_tag): string
 
 function stackless_theme_blocks_safe_attributes(string $attr_string): string
 {
+    $unfiltered    = stackless_theme_blocks_author_can_unfiltered_html();
     $safe_prefixes = array( 'data-', 'aria-' );
-    $safe_names    = array( 'tabindex', 'style', 'title', 'lang', 'dir', 'translate', 'contenteditable', 'draggable', 'spellcheck', 'inputmode', 'enterkeyhint', 'autofocus', 'loading', 'fetchpriority', 'decoding', 'rel', 'target', 'download', 'hreflang', 'type', 'value', 'name', 'for', 'form', 'method', 'action', 'width', 'height', 'viewbox', 'preserveaspectratio', 'xmlns', 'fill', 'stroke', 'opacity' );
+    $safe_names    = array( 'tabindex', 'style', 'title', 'lang', 'dir', 'translate', 'draggable', 'spellcheck', 'inputmode', 'enterkeyhint', 'loading', 'fetchpriority', 'decoding', 'rel', 'target', 'download', 'hreflang', 'type', 'value', 'name', 'for', 'width', 'height', 'viewbox', 'preserveaspectratio', 'fill', 'stroke', 'opacity' );
+    if ( $unfiltered ) {
+        $safe_names = array_merge( $safe_names, array( 'contenteditable', 'autofocus', 'form', 'method', 'action', 'xmlns' ) );
+    }
     $output        = array();
 
     if ( preg_match_all( '/([\w-]+)="([^"]*)"/', $attr_string, $matches, PREG_SET_ORDER ) ) {
@@ -1073,6 +1090,12 @@ function stackless_theme_blocks_safe_attributes(string $attr_string): string
             }
 
             if ( $is_safe ) {
+                if ( $name === 'style' && ! $unfiltered ) {
+                    $value = function_exists( 'safecss_filter_attr' ) ? safecss_filter_attr( $value ) : '';
+                    if ( $value === '' ) {
+                        continue;
+                    }
+                }
                 $output[] = esc_attr( $name ) . '="' . esc_attr( $value ) . '"';
             }
         }
@@ -1083,15 +1106,14 @@ function stackless_theme_blocks_safe_attributes(string $attr_string): string
 
 function stackless_theme_blocks_render_spoiler(array $attributes, string $content = ''): string
 {
-    static $spoiler_id = 0;
-    $spoiler_id++;
-    $id = 'spoiler-' . $spoiler_id;
+    $id = wp_unique_id( 'spoiler-' );
+    $content_id = $id . '-content';
 
     $label = isset( $attributes['label'] ) ? $attributes['label'] : __( 'Click to reveal', 'stackless-theme' );
     $revealedLabel = isset( $attributes['revealedLabel'] ) ? $attributes['revealedLabel'] : __( 'Hide', 'stackless-theme' );
     $style = isset( $attributes['blockStyle'] ) ? $attributes['blockStyle'] : ( isset( $attributes['style'] ) && is_string( $attributes['style'] ) ? $attributes['style'] : 'default' );
-    $bgColor = isset( $attributes['bgColor'] ) ? $attributes['bgColor'] : '';
-    $textColor = isset( $attributes['textColor'] ) ? $attributes['textColor'] : '';
+    $bgColor = stackless_theme_blocks_sanitize_color( $attributes['bgColor'] ?? '' );
+    $textColor = stackless_theme_blocks_sanitize_color( $attributes['textColor'] ?? '' );
     $marginBottom = isset( $attributes['marginBottom'] ) ? $attributes['marginBottom'] : 'mb-double';
 
     $classes = array( 'stb-spoiler', 'stb-spoiler-' . esc_attr( $style ), esc_attr( $marginBottom ) );
@@ -1103,11 +1125,11 @@ function stackless_theme_blocks_render_spoiler(array $attributes, string $conten
     ob_start();
     ?>
     <div id="<?php echo esc_attr( $id ); ?>" class="<?php echo implode( ' ', $classes ); ?>"<?php echo $wrapper_styles ? ' style="' . implode( ';', $wrapper_styles ) . '"' : ''; ?>>
-        <button class="stb-spoiler-toggle" type="button" aria-expanded="false" data-label="<?php echo esc_attr( $label ); ?>" data-revealed-label="<?php echo esc_attr( $revealedLabel ); ?>">
+        <button class="stb-spoiler-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $content_id ); ?>" data-label="<?php echo esc_attr( $label ); ?>" data-revealed-label="<?php echo esc_attr( $revealedLabel ); ?>">
             <span class="stb-spoiler-icon stb-icon-eye"></span>
             <span class="stb-spoiler-label"><?php echo esc_html( $label ); ?></span>
         </button>
-        <div class="stb-spoiler-content" hidden>
+        <div id="<?php echo esc_attr( $content_id ); ?>" class="stb-spoiler-content" hidden>
             <?php echo $content; ?>
         </div>
     </div>
@@ -1139,7 +1161,7 @@ function stackless_theme_blocks_legacy_style($parsed_block)
     $renamed = [
         'stackless/key-takeaway' => 'blockStyle',
         'stackless/spoiler' => 'blockStyle',
-        'stackless/share-notice' => 'blockStyle',
+        'stackless/share-notice' => 'boxStyle',
         'stackless/pull-quote' => 'quoteStyle',
         'stackless/quote' => 'quoteStyle',
         'stackless/related-content' => 'cardStyle',
