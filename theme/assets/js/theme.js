@@ -499,7 +499,7 @@
 	function render(term, products) {
 		list.textContent = '';
 		results.hidden = false;
-		discover.hidden = true;
+		discover.hidden = Boolean(products.length);
 		title.textContent = format(i18n.results, term);
 		all.href = config.searchUrl + (config.searchUrl.indexOf('?') === -1 ? '?' : '&') + 's=' + encodeURIComponent(term) + '&post_type=' + encodeURIComponent(config.postType || 'product');
 		all.hidden = !products.length;

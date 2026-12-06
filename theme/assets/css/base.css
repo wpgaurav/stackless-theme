@@ -1185,12 +1185,12 @@ input[type="reset"]:hover,
    WooCommerce block controls position their inputs themselves. */
 input[type="checkbox"]:not([class*="wc-block-components"]),
 input[type="radio"]:not([class*="wc-block-components"]) {
-	margin-right: .5em;
+	margin-inline-end: .55em;
 }
 
-label > input[type="checkbox"]:last-child,
-label > input[type="radio"]:last-child {
-	margin-right: 0;
+label > input[type="checkbox"]:not([class*="wc-block-components"]),
+label > input[type="radio"]:not([class*="wc-block-components"]) {
+	margin-inline-end: 0;
 }
 
 /* ------------------------------------------------------------------ Rhythm and control sizing */
@@ -1248,6 +1248,7 @@ label:not([class]):has(+ :is(input:not([type="checkbox"]):not([type="radio"]):no
 label:has(> input[type="checkbox"], > input[type="radio"]) {
 	display: inline-flex;
 	align-items: center;
+	gap: .55em;
 	font-weight: 400;
 	cursor: pointer;
 }

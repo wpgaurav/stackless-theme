@@ -31,6 +31,30 @@ if ($stackless_theme_downloads) {
 $stackless_theme_store = $stackless_theme_products || $stackless_theme_downloads;
 $stackless_theme_terms = apply_filters('stackless_theme_search_terms', $stackless_theme_terms);
 $stackless_theme_popular = (array) apply_filters('stackless_theme_search_popular', $stackless_theme_popular);
+$stackless_theme_has_popular_products = !empty($stackless_theme_popular) || ($stackless_theme_downloads && !empty($stackless_theme_discover['popular']));
+$stackless_theme_latest_posts = [];
+if (!$stackless_theme_has_popular_products) {
+	if (is_wp_error($stackless_theme_terms) || empty($stackless_theme_terms)) {
+		$stackless_theme_post_cats = get_terms([
+			'taxonomy' => 'category',
+			'hide_empty' => true,
+			'orderby' => 'count',
+			'order' => 'DESC',
+			'number' => 6,
+		]);
+		if (!is_wp_error($stackless_theme_post_cats) && $stackless_theme_post_cats) {
+			$stackless_theme_terms = $stackless_theme_post_cats;
+		}
+	}
+	$stackless_theme_latest_posts = (array) apply_filters('stackless_theme_search_latest_posts', get_posts([
+		'post_type' => 'post',
+		'post_status' => 'publish',
+		'numberposts' => 4,
+		'ignore_sticky_posts' => true,
+		'has_password' => false,
+		'no_found_rows' => true,
+	]));
+}
 ?>
 <?php if (stackless_theme_part_start('search_overlay')) : ?>
 <div id="site-search" class="<?php echo stackless_theme_class('search_overlay', ['search-overlay']); ?>" role="dialog" aria-modal="true" aria-labelledby="search-overlay-title" hidden data-st-search>
@@ -125,6 +149,33 @@ $stackless_theme_popular = (array) apply_filters('stackless_theme_search_popular
 					</ul>
 				</section>
 <?php stackless_theme_part_end(); endif; ?>
+			<?php endif; ?>
+			<?php if (!$stackless_theme_has_popular_products && $stackless_theme_latest_posts) : ?>
+				<?php if (stackless_theme_part_start('search_latest_posts')) : ?>
+				<section class="search-overlay__section">
+					<h2 class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('latest_posts', __('Latest posts', 'stackless-theme'))); ?></h2>
+					<ul class="search-results__list search-results__list--grid">
+						<?php foreach ($stackless_theme_latest_posts as $stackless_theme_item) : ?>
+							<?php
+							if (!$stackless_theme_item instanceof WP_Post) {
+								continue;
+							}
+							$stackless_theme_item_cats = get_the_category($stackless_theme_item->ID);
+							$stackless_theme_item_cat = (!empty($stackless_theme_item_cats) && !is_wp_error($stackless_theme_item_cats)) ? $stackless_theme_item_cats[0]->name : '';
+							?>
+							<li>
+								<a class="search-result" href="<?php echo esc_url(get_permalink($stackless_theme_item)); ?>">
+									<span class="search-result__image"><?php echo has_post_thumbnail($stackless_theme_item) ? get_the_post_thumbnail($stackless_theme_item, 'thumbnail', ['loading' => 'lazy', 'alt' => '']) : ''; ?></span>
+									<span class="search-result__text">
+										<span class="search-result__name"><?php echo esc_html(get_the_title($stackless_theme_item)); ?></span>
+										<span class="search-result__meta"><?php echo esc_html($stackless_theme_item_cat !== '' ? $stackless_theme_item_cat : get_the_date('', $stackless_theme_item)); ?></span>
+									</span>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</section>
+				<?php stackless_theme_part_end(); endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>

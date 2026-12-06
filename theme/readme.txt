@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.0.1 =
+* New: added a clean Tabler crescent moon icon (`assets/icons/moon.svg`) for dark mode toggles.
+* Improved: the full-screen search overlay now falls back to Latest posts and post categories when no products exist or when a live search returns zero product matches.
+* Fixed: checkboxes and radio inputs placed inside `<label>` tags now maintain crisp spacing between the control and its label text.
 
 = 2.0.0 =
 * New: Gatilab Sans (variable sans-serif, upright and italic, weights 300-900) is now included under Customize > Stackless Theme > Typography.
