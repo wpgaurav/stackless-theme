@@ -132,15 +132,21 @@
 	transform: translateY(-50%) rotate(90deg);
 }
 
-.faq-item .accordion-content {
+/* Closed answers carry hidden="until-found", which hides the content but keeps it searchable;
+   that only works while the box is rendered, so no display:none here. `revert` gives each state
+   its own default: nothing for a browser that reads the attribute as plain hidden, a rendered
+   but skipped box for one that supports it, and a normal block once the attribute is gone. */
+.faq-item .accordion-content,
+.faq-item.accordion-group.active .accordion-content {
 	color: color-mix(in srgb, var(--color-text) 84%, var(--color-content-bg));
-	display: none;
+	display: revert;
 	line-height: 1.65;
 	padding: var(--faq-pad-y) var(--faq-pad-x) calc(var(--faq-pad-y) * 1.15);
 }
 
-.faq-item.accordion-group.active .accordion-content {
-	display: block;
+/* A closed, searchable panel is still a box: keep it from adding height. */
+.faq-item .accordion-content[hidden] {
+	padding-block: 0;
 }
 
 /* Rhythm inside an answer: the theme's paragraph margin between blocks, none
@@ -153,7 +159,28 @@
 	margin-block-end: 0;
 }
 
-/* Entry motion, where @starting-style is supported. MD.accordion() flips the
+/* An answer can be blocks, and a row of buttons is the one of them that is a plain <div>, so the
+   element list above never reaches it. */
+.faq-item .accordion-content .wp-block-buttons {
+	margin-block: 0 var(--space-half);
+}
+
+.faq-item .accordion-content .wp-block-buttons:last-child {
+	margin-block-end: 0;
+}
+
+/* Nothing in an answer is wider than the card. A table already scrolls inside its own figure;
+   a long button label wraps. */
+.faq-item .accordion-content :where(img, video, iframe, .wp-block-button, .wp-block-button__link) {
+	max-inline-size: 100%;
+}
+
+.faq-item .accordion-content .wp-block-button__link {
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+/* Entry motion, where @starting-style is supported. assets/js/blocks/faq.js flips the
    panel from hidden, so there is no from-state to transition without it. */
 @media (prefers-reduced-motion: no-preference) {
 	.faq-item.accordion-group.active .accordion-content > * {
@@ -215,5 +242,19 @@
 }
 
 .faq-a .faq-a-text > :last-child {
+	margin-block-end: 0;
+}
+
+/* The answer's blocks: half a line between them, none under the last, and room to click into
+   with nothing in it yet. */
+.faq-a {
+	min-block-size: 1.5em;
+}
+
+.faq-item-editor .faq-a > * {
+	margin-block: 0 var(--space-half);
+}
+
+.faq-item-editor .faq-a > :last-child {
 	margin-block-end: 0;
 }

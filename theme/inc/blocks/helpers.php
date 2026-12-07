@@ -118,6 +118,71 @@ function stackless_theme_blocks_text($text): string
     return wp_kses((string) $text, $allowed);
 }
 
+/**
+ * Whether rendered inner blocks show anything. A block whose body moved from an attribute to
+ * inner blocks (FAQ Item, Step) prints the inner blocks when this is true and the old attribute
+ * otherwise. An untouched editor template (one empty paragraph) shows nothing, so it is not a
+ * body; an image, video or rule with no text is.
+ */
+function stackless_theme_blocks_has_visible_content(string $html): bool
+{
+    $html = trim($html);
+    if ($html === '') {
+        return false;
+    }
+    if (trim(str_replace(['&nbsp;', "\xC2\xA0"], ' ', wp_strip_all_tags($html))) !== '') {
+        return true;
+    }
+    return (bool) preg_match('/<(?:img|picture|svg|video|audio|iframe|embed|object|canvas|hr)\b/i', $html);
+}
+
+/**
+ * Whether a link is one of the site's affiliate redirects: a same-site path under /go/, or a
+ * prefix added through stackless_theme_blocks_affiliate_prefixes. The final answer passes through
+ * stackless_theme_blocks_is_affiliate_url.
+ */
+function stackless_theme_blocks_is_affiliate_url($url): bool
+{
+    $url = trim((string) $url);
+    $host = (string) wp_parse_url($url, PHP_URL_HOST);
+    $path = (string) wp_parse_url($url, PHP_URL_PATH);
+    $home = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+    $base = rtrim((string) wp_parse_url(home_url(), PHP_URL_PATH), '/');
+    $match = false;
+
+    if ($path !== '' && ($host === '' || strcasecmp($host, $home) === 0)) {
+        if ($base !== '' && strpos($path, $base . '/') === 0) {
+            $path = substr($path, strlen($base));
+        }
+        foreach ((array) apply_filters('stackless_theme_blocks_affiliate_prefixes', ['/go/']) as $prefix) {
+            if (is_string($prefix) && $prefix !== '' && strpos($path, $prefix) === 0) {
+                $match = true;
+                break;
+            }
+        }
+    }
+
+    return (bool) apply_filters('stackless_theme_blocks_is_affiliate_url', $match, $url);
+}
+
+/**
+ * The rel attribute for a call-to-action link, with its leading space, or ''. An affiliate
+ * redirect gets "sponsored nofollow"; a link that opens a new tab gets "noopener". $extra holds
+ * relations the author chose; only sponsored, ugc, nofollow, me and author are kept from it.
+ */
+function stackless_theme_blocks_cta_rel($url, bool $new_tab = false, string $extra = ''): string
+{
+    $relations = array_intersect(
+        preg_split('/\s+/', trim($extra . (stackless_theme_blocks_is_affiliate_url($url) ? ' sponsored nofollow' : ''))),
+        ['sponsored', 'ugc', 'nofollow', 'me', 'author']
+    );
+    if ($new_tab) {
+        $relations[] = 'noopener';
+    }
+    $rel = implode(' ', array_unique($relations));
+    return $rel !== '' ? ' rel="' . esc_attr($rel) . '"' : '';
+}
+
 /** Class names from an attribute, each sanitized, as a list. */
 function stackless_theme_blocks_classes($value): array
 {

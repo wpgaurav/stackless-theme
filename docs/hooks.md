@@ -385,6 +385,12 @@ Block filters:
 | `stackless_theme_blocks_slider_heights` | The Slider's height presets (`small`, `medium`, `large` => CSS length). |
 | `stackless_theme_blocks_carousel_gaps` | The Carousel's gap presets (`none`, `small`, `medium`, `large` => CSS length). |
 | `stackless_theme_blocks_carousel_lists` | The class names of the lists a Carousel scrolls when it holds a single block. |
+| `stackless_theme_blocks_faq_schema` | The page's FAQPage data before it prints (`$data`). Return an empty value to print none. |
+| `stackless_theme_blocks_schema_owner` | Who prints a schema type on this page, `'theme'` or `'plugin'` (`$owner, $type`). |
+| `stackless_theme_blocks_step_title_tag` | The Step title's tag (`'h4', $attributes`): `h2` to `h6`, `p` or `div`. |
+| `stackless_theme_blocks_affiliate_prefixes` | Same-site path prefixes that mark an affiliate redirect (`['/go/']`). |
+| `stackless_theme_blocks_is_affiliate_url` | Whether a link is an affiliate redirect (`$is, $url`). |
+| `stackless_theme_blocks_section_trusted` | Whether a Section value may print unfiltered (`$trusted, $kind, $value, $post`); `$kind` is `css`, `tag` or `attributes`. |
 
 #### Slider and Carousel
 
@@ -432,6 +438,41 @@ A slide with a photo uses white text (it redefines `--st-heading`, `--st-text`, 
 **A single Query Loop or product block.** When the Carousel holds exactly one block, it looks inside it for a known list and makes that list the row: core Query Loop (`wp-block-post-template`), WooCommerce Product Collection (`wc-block-product-template`), the older WooCommerce product grids (`wc-block-grid__products`, `ul.products`), Easy Digital Downloads (`edd-blocks__downloads`, `edd_downloads_list`), FluentCart's Products block (`fct-products-container`), the Stackless Query Loop (`loop-cards`, `loop-teasers`, `loop-blocks`), Columns and Gallery. The list gets `stb-scroller-track` and `data-stb-track`, its items keep their own markup, and the block's title, pagination and filters stay outside the row. Set `listClass` (Advanced panel) for any other list, or add a class with `stackless_theme_blocks_carousel_lists`. A block whose script redraws its list (a filtered or paged FluentCart shop) drops the row class when it redraws, so use the Carousel around a fixed selection.
 
 Markup the script reads: the root `[data-stb-scroller]` with `data-loop`, `data-autoplay` (seconds, `0` for off) and `data-label-*` interface text; the row `[data-stb-track]`; `.stb-scroller-prev`, `.stb-scroller-next`, `.stb-scroller-dots`, `.stb-scroller-progress-bar`, `.stb-scroller-pause` and the live `.stb-scroller-status`. The root gets `is-ready` once the script runs and `is-playing` while autoplay runs.
+
+#### FAQ and Steps
+
+A FAQ Item's answer and a Step's body are inner blocks: paragraphs, lists, images, buttons, tables and quotes. Content saved before that keeps its text in the `answer` (FAQ Item) or `text` (Step) attribute, with no inner blocks, and still renders from it: the callback prints the inner blocks when they show anything (text, or an image, video, iframe, SVG or rule), and the attribute otherwise. An untouched template paragraph shows nothing, so it does not hide the attribute. In the editor a deprecation turns the attribute into paragraphs (lists and tables through the paste pipeline) the first time the item is opened, and drops the attribute on save.
+
+- **Answers.** A closed answer carries `hidden="until-found"`, so find-in-page and links to a text fragment reach it. `assets/js/blocks/faq.js` opens the item on `beforematch`, closing the others unless the FAQ has `data-accordion-multi`. The question is a `<button>` inside `role="heading" aria-level="3"`, so it stays out of the table of contents.
+- **Step numbers.** A Step without a typed number prints an empty `.stb-step-number`, and `steps.css` numbers it by its position with a CSS counter. A typed number wins.
+- **Step titles** are `<h4 class="stb-step-title">`, so they stay out of a table of contents that lists h2 and h3. Change the tag with `stackless_theme_blocks_step_title_tag`.
+
+#### FAQ schema
+
+FAQ blocks print no microdata. Each question with a non-empty answer is collected while the page renders and printed once, as one `FAQPage` JSON-LD script in `wp_footer` (priority 20), for every FAQ block on the page together. A question asked twice is listed once.
+
+- Only the page's own content counts: questions are collected on a singular view, from the queried post, and never in the admin or the REST API.
+- A FAQ with **Include FAQ schema** off (`schemaEnabled: false`) adds nothing.
+- An answer made of blocks is reduced to text with paragraphs, line breaks, lists, emphasis and links. Images, buttons, scripts and styles are dropped whole; table cells are kept apart, a row a line.
+- **Rank Math and Yoast.** With an SEO plugin active (Rank Math, Yoast, All in One SEO, SEOPress, The SEO Framework) the plugin owns `FAQPage` and the theme prints none, unless Rank Math's Schema module is off, or Rank Math's or Yoast's graph for the page was seen and held no `FAQPage`. The theme reads that graph through `rank_math/json_ld` and `wpseo_schema_graph` (priority 100, unchanged). So a Rank Math FAQ block, or a FAQ schema set in Rank Math, keeps the page to one FAQPage. `stackless_theme_blocks_schema_owner` has the last word.
+
+#### Call-to-action links
+
+The buttons of Callout and Content Upgrade and the links of Side Promotion panels get `rel` from `stackless_theme_blocks_cta_rel($url, $new_tab, $extra)`:
+
+- a link to one of the site's affiliate redirects gets `sponsored nofollow`: a same-site path that starts with `/go/`, or with a prefix added through `stackless_theme_blocks_affiliate_prefixes`, or any link `stackless_theme_blocks_is_affiliate_url` says yes to;
+- a link that opens a new tab gets `noopener`;
+- other links get no `rel`.
+
+#### Section code and trust
+
+A Section's CSS (`sectionCSS`), a custom tag outside the safe list (`customTag`), and attribute names and inline styles outside the safe set (`htmlAttributes`) are raw code that only users with `unfiltered_html` may publish. A value prints unfiltered when any of these holds (see `inc/blocks/section-trust.php`):
+
+1. The post's author has `unfiltered_html`.
+2. The value was in the post when a user with `unfiltered_html` saved it. On every save (`wp_after_insert_post`) the theme stores a hash of each Section value in the protected post meta `_stackless_section_trust`: all of them when the user saving has the capability, otherwise only those already trusted and still in the post. A user without the capability can edit the rest of the post and keep a trusted value; a value they add or change is not trusted.
+3. The post has no `_stackless_section_trust` meta yet (saved before the record existed), and its last editor (`_edit_last`) has `unfiltered_html`.
+
+Outside a post the current user's capability decides, and `stackless_theme_blocks_section_trusted` has the last word. An untrusted value is not printed raw: its CSS is left out, its custom tag falls back to the safe list (or `div`), and its attributes keep the safe set with `style` run through `safecss_filter_attr()`. An importer or migration that writes post content without `wp_insert_post()` calls `stackless_theme_blocks_trust_sections($post_id)` as a user with the capability to record trust.
 
 ### Page wrapper
 

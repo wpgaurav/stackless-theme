@@ -17,6 +17,7 @@ defined('ABSPATH') || exit;
 require __DIR__ . '/icons.php';
 require __DIR__ . '/helpers.php';
 require __DIR__ . '/render.php';
+require __DIR__ . '/section-trust.php';
 require __DIR__ . '/cards.php';
 require __DIR__ . '/toc.php';
 require __DIR__ . '/query-loop.php';

@@ -141,7 +141,7 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
         $button_style = $has_buttonColor || $has_buttonTextColor ? ' style="' . $button_bg . $button_color . '"' : '';
     ?>
         <p class="callout-action">
-            <a href="<?php echo esc_url( $href ); ?>" class="callout-button button button-arrow <?php echo esc_attr( $button_classes ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?>><?php echo esc_html( $buttonText ); ?></a>
+            <a href="<?php echo esc_url( $href ); ?>" class="callout-button button button-arrow <?php echo esc_attr( $button_classes ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo stackless_theme_blocks_cta_rel( $href ); ?>><?php echo esc_html( $buttonText ); ?></a>
         </p>
     <?php endif; ?>
 </aside>
@@ -244,7 +244,7 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
     // one there is nothing to trigger, so no button prints.
     if ( ! empty( $url ) || $has_popup ) : ?>
         <div class="content-upgrade-action">
-            <a href="<?php echo esc_url( $href ); ?>" class="button button-arrow <?php echo esc_attr( $button_classes ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo $has_popup ? ' role="button"' : ''; ?><?php echo $describedby ? ' aria-describedby="' . esc_attr( $desc_id ) . '"' : ''; ?>><?php echo esc_html( $button_text ); ?></a>
+            <a href="<?php echo esc_url( $href ); ?>" class="button button-arrow <?php echo esc_attr( $button_classes ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo $has_popup ? ' role="button"' : ''; ?><?php echo $describedby ? ' aria-describedby="' . esc_attr( $desc_id ) . '"' : ''; ?><?php echo stackless_theme_blocks_cta_rel( $href ); ?>><?php echo esc_html( $button_text ); ?></a>
         </div>
     <?php endif; ?>
 </aside>
@@ -265,6 +265,7 @@ function stackless_theme_blocks_faq_context($pre_render, $parsed_block)
             'id' => 'faq-' . stackless_theme_blocks_faq_count(),
             'item' => 0,
             'first_open' => !isset($attrs['firstOpen']) || $attrs['firstOpen'],
+            'schema' => !isset($attrs['schemaEnabled']) || $attrs['schemaEnabled'],
         ]);
     }
     return $pre_render;
@@ -300,9 +301,9 @@ function stackless_theme_blocks_render_faq(array $attributes, string $content = 
     $multi_attr = !empty($attributes['multiOpen']) ? ' data-accordion-multi' : '';
     $margin = !empty($attributes['marginBottom']) ? $attributes['marginBottom'] : 'mb-double';
 
-    $html = '<div id="' . esc_attr($id) . '" class="faq-accordion accordion ' . esc_attr($margin) . '"' . $multi_attr . ' itemscope itemtype="https://schema.org/FAQPage">' . $content . '</div>';
-
-    return isset($attributes['schemaEnabled']) && !$attributes['schemaEnabled'] ? stackless_theme_blocks_strip_microdata($html) : $html;
+    // No microdata: the questions go into the page's one FAQPage, printed as JSON-LD in the
+    // footer (see stackless_theme_blocks_faq_schema_output()).
+    return '<div id="' . esc_attr($id) . '" class="faq-accordion accordion ' . esc_attr($margin) . '"' . $multi_attr . '>' . $content . '</div>';
 }
 
 function stackless_theme_blocks_render_faq_item(array $attributes, string $content = ''): string
@@ -315,54 +316,263 @@ function stackless_theme_blocks_render_faq_item(array $attributes, string $conte
         stackless_theme_blocks_faq_state($state);
     }
 
-    $question = isset($attributes['question']) ? $attributes['question'] : '';
-    $answer = isset($attributes['answer']) ? $attributes['answer'] : '';
+    $question = isset($attributes['question']) ? (string) $attributes['question'] : '';
+    $answer = isset($attributes['answer']) ? (string) $attributes['answer'] : '';
     $parent_id = !empty($state['id']) ? $state['id'] : 'faq-1';
     $id = $parent_id . '_' . $item_num;
     $answer_id = $id . '_answer';
     $button_id = $id . '_question';
     $first_open = !empty($state['first_open']) && $item_num === 1;
 
+    // The answer is inner blocks. An item saved before that carries it in the `answer` attribute
+    // and has no inner content, so it renders as it always did. An untouched editor template
+    // (one empty paragraph) shows nothing and is not an answer either.
+    $blocks = trim($content);
+    $has_blocks = stackless_theme_blocks_has_visible_content($blocks);
+
+    if (!isset($state['schema']) || $state['schema']) {
+        stackless_theme_blocks_faq_schema_collect($question, $has_blocks ? $blocks : $answer, $has_blocks);
+    }
+
     /*
      * The APG accordion pattern: a real <button> inside an element with heading semantics.
      * role="heading" rather than an <h3>, so questions do not land in the table of contents or
-     * pick up heading typography. The answer starts hidden unless open; assets/js/blocks/faq.js
-     * keeps it, aria-expanded and the active class in step.
+     * pick up heading typography. A closed answer carries hidden="until-found": find-in-page and
+     * links to a text fragment can reach it, and the browser opens it (assets/js/blocks/faq.js
+     * listens for beforematch). Browsers without it read the attribute as plain hidden.
      */
     ob_start();
     ?>
-    <div id="<?php echo esc_attr($id); ?>" class="faq-item accordion-group<?php echo $first_open ? ' active' : ''; ?>" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-        <div class="accordion-heading" role="heading" aria-level="3"><button type="button" id="<?php echo esc_attr($button_id); ?>" class="accordion-title" itemprop="name" aria-expanded="<?php echo $first_open ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr($answer_id); ?>" data-accordion="<?php echo esc_attr((string) $item_num); ?>"><?php echo stackless_theme_blocks_text($question); ?></button></div>
-        <div id="<?php echo esc_attr($answer_id); ?>" class="accordion-content" role="region" aria-labelledby="<?php echo esc_attr($button_id); ?>"<?php echo $first_open ? '' : ' hidden'; ?> itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-            <div itemprop="text"><?php echo wp_kses_post(wpautop($answer)); ?></div>
+    <div id="<?php echo esc_attr($id); ?>" class="faq-item accordion-group<?php echo $first_open ? ' active' : ''; ?>">
+        <div class="accordion-heading" role="heading" aria-level="3"><button type="button" id="<?php echo esc_attr($button_id); ?>" class="accordion-title" aria-expanded="<?php echo $first_open ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr($answer_id); ?>" data-accordion="<?php echo esc_attr((string) $item_num); ?>"><?php echo stackless_theme_blocks_text($question); ?></button></div>
+        <div id="<?php echo esc_attr($answer_id); ?>" class="accordion-content" role="region" aria-labelledby="<?php echo esc_attr($button_id); ?>"<?php echo $first_open ? '' : ' hidden="until-found"'; ?>>
+            <div><?php echo $has_blocks ? $blocks : wp_kses_post(wpautop($answer)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?></div>
         </div>
     </div>
     <?php
     return (string) ob_get_clean();
 }
 
+/**
+ * The questions collected for this page's FAQPage, keyed by question. Pass an entry to add it,
+ * false to empty the list.
+ *
+ * @param array<string, mixed>|false|null $add
+ * @return array<string, array<string, mixed>>
+ */
+function stackless_theme_blocks_faq_schema_items($add = null): array
+{
+    static $items = [];
+    if (is_array($add) && isset($add['name'])) {
+        // Keyed by the question: content is often rendered more than once in a request (an SEO
+        // plugin building a description, for one).
+        $items[md5((string) $add['name'])] = $add;
+    } elseif ($add === false) {
+        $items = [];
+    }
+    return $items;
+}
+
+/**
+ * Remembers one question for the page's FAQPage schema.
+ *
+ * Each FAQ block was its own FAQPage in microdata, so two blocks on a page, or one beside an SEO
+ * plugin's FAQ, described two FAQ pages. The questions are collected and printed once, as
+ * JSON-LD, in the footer. Only the page's own content counts: a FAQ inside another post rendered
+ * on this page (an archive, a related-posts card) is not this page's FAQ.
+ *
+ * An answer made of blocks arrives rendered. Its images and buttons are not part of the answer's
+ * text and are dropped whole, caption and label included, before the tag allowlist is applied.
+ */
+function stackless_theme_blocks_faq_schema_collect(string $question, string $answer, bool $rendered = false): void
+{
+    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST) || wp_is_json_request()) {
+        return;
+    }
+    if (!is_singular() || (int) get_the_ID() !== (int) get_queried_object_id()) {
+        return;
+    }
+
+    $allowed = [
+        'p' => [], 'br' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [],
+        'ul' => [], 'ol' => [], 'li' => [], 'a' => ['href' => true],
+    ];
+    $name = trim(wp_strip_all_tags($question));
+
+    if ($rendered) {
+        // A button's link is in the allowlist and a caption is plain text, so both would
+        // survive the filter as stray words.
+        $html = (string) preg_replace(
+            [
+                '~<figure\b[^>]*\bwp-block-image\b[^>]*>.*?</figure>~is',
+                '~<(a|button)\b[^>]*\bwp-block-button__link\b[^>]*>.*?</\1>~is',
+                '~<(script|style)\b[^>]*>.*?</\1>~is',
+            ],
+            '',
+            $answer
+        );
+        // No table tag is allowed either: keep the cells apart, a row a line.
+        $html = (string) preg_replace(['~</t[dh]>~i', '~</tr>~i'], ['$0 ', '$0<br>'], $html);
+        $text = wp_kses($html, $allowed);
+        // What the dropped wrappers leave behind: empty paragraphs, blank lines, and the break
+        // after a table's last row.
+        $text = (string) preg_replace(['~<p>\s*</p>~', '~[ \t]+(<br\s*/?>)~', '~\s*\n\s*~'], ['', '$1', "\n"], $text);
+        $text = trim((string) preg_replace('~(?:\s*<br\s*/?>)+\s*$~', '', $text));
+        if (trim(str_replace(['&nbsp;', "\xC2\xA0"], ' ', wp_strip_all_tags($text))) === '') {
+            $text = '';
+        }
+    } else {
+        $text = trim(wp_kses(wpautop($answer), $allowed));
+    }
+
+    if ($name === '' || $text === '') {
+        return;
+    }
+
+    stackless_theme_blocks_faq_schema_items([
+        '@type' => 'Question',
+        'name' => $name,
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $text],
+    ]);
+
+    if (!has_action('wp_footer', 'stackless_theme_blocks_faq_schema_output')) {
+        add_action('wp_footer', 'stackless_theme_blocks_faq_schema_output', 20);
+    }
+}
+
+/**
+ * Prints one FAQPage for every FAQ block on the page. Skipped when an SEO plugin owns FAQPage
+ * on this page (see stackless_theme_blocks_schema_owner()). Filter the data with
+ * stackless_theme_blocks_faq_schema; return an empty value to print nothing.
+ */
+function stackless_theme_blocks_faq_schema_output(): void
+{
+    $items = stackless_theme_blocks_faq_schema_items();
+    stackless_theme_blocks_faq_schema_items(false);
+    if (!$items || stackless_theme_blocks_schema_owner('FAQPage') !== 'theme') {
+        return;
+    }
+    $data = apply_filters('stackless_theme_blocks_faq_schema', [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_values($items),
+    ]);
+    if (!$data) {
+        return;
+    }
+    echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with HTML characters hex-escaped.
+}
+
+/** Whether an SEO plugin that prints its own schema graph is active. */
+function stackless_theme_blocks_has_seo_plugin(): bool
+{
+    foreach (['RankMath', 'WPSEO_Options', 'AIOSEO\\Plugin\\AIOSEO', 'SEOPress\\Core\\Kernel', 'The_SEO_Framework\\Load'] as $class) {
+        if (class_exists($class)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Records the types in Rank Math's or Yoast's graph for this request, so the theme can tell
+ * whether the plugin already describes an entity. Returns the graph unchanged.
+ */
+add_filter('rank_math/json_ld', 'stackless_theme_blocks_schema_graph_seen', 100);
+add_filter('wpseo_schema_graph', 'stackless_theme_blocks_schema_graph_seen', 100);
+function stackless_theme_blocks_schema_graph_seen($graph)
+{
+    if (is_array($graph)) {
+        stackless_theme_blocks_schema_graph_types($graph);
+    }
+    return $graph;
+}
+
+/**
+ * The schema types an SEO plugin's graph held on this request, or null when no graph was seen.
+ * Pass a graph to record its types.
+ *
+ * @return array<string, bool>|null
+ */
+function stackless_theme_blocks_schema_graph_types(?array $graph = null): ?array
+{
+    static $types = null;
+    if ($graph !== null) {
+        $types = is_array($types) ? $types : [];
+        foreach ($graph as $node) {
+            if (is_array($node)) {
+                foreach ((array) ($node['@type'] ?? []) as $type) {
+                    if (is_string($type)) {
+                        $types[$type] = true;
+                    }
+                }
+            }
+        }
+    }
+    return $types;
+}
+
+/**
+ * Who prints a schema entity on this page: 'theme' or 'plugin'.
+ *
+ * With an SEO plugin active the plugin owns it, unless Rank Math's schema module is off, or the
+ * plugin printed a graph without that type, in which case the theme prints it. Filter with
+ * stackless_theme_blocks_schema_owner.
+ */
+function stackless_theme_blocks_schema_owner(string $type): string
+{
+    $owner = stackless_theme_blocks_has_seo_plugin() ? 'plugin' : 'theme';
+    if (is_callable(['RankMath\\Helper', 'is_module_active']) && !\RankMath\Helper::is_module_active('rich-snippet', false)) {
+        $owner = 'theme';
+    }
+    if (is_callable(['RankMath\\Helper', 'is_invalid_registration']) && \RankMath\Helper::is_invalid_registration()) {
+        $owner = 'theme';
+    }
+    $seen = stackless_theme_blocks_schema_graph_types();
+    if ($owner === 'plugin' && $seen !== null && empty($seen[$type])) {
+        $owner = 'theme';
+    }
+    return (string) apply_filters('stackless_theme_blocks_schema_owner', $owner, $type);
+}
+
 function stackless_theme_blocks_render_steps(array $attributes, string $content = ''): string
 {
-
     return '<div class="stb-steps mb-double">' . $content . '</div>';
 }
 
 function stackless_theme_blocks_render_step(array $attributes, string $content = ''): string
 {
-    $number = isset( $attributes['number'] ) ? $attributes['number'] : '';
-    $title = isset( $attributes['title'] ) ? $attributes['title'] : '';
-    $text = isset( $attributes['text'] ) ? $attributes['text'] : '';
+    $number = isset($attributes['number']) ? trim(wp_strip_all_tags((string) $attributes['number'])) : '';
+    $title = isset($attributes['title']) ? (string) $attributes['title'] : '';
+    $text = isset($attributes['text']) ? (string) $attributes['text'] : '';
 
+    // The body is inner blocks. A step saved before that carries it in the `text` attribute and
+    // has no inner content, so it renders as it always did. An untouched editor template (one
+    // empty paragraph) shows nothing and is not a body either.
+    $blocks = trim($content);
+    $has_blocks = stackless_theme_blocks_has_visible_content($blocks);
+
+    // h4: a step title sits under the section's own heading and stays out of the table of
+    // contents, which lists h2 and h3 by default.
+    $tag = strtolower((string) apply_filters('stackless_theme_blocks_step_title_tag', 'h4', $attributes));
+    if (!in_array($tag, ['h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'], true)) {
+        $tag = 'h4';
+    }
+
+    // The number is left empty when the author typed none: steps.css then numbers the step by
+    // its position.
     ob_start();
     ?>
     <div class="stb-step">
-        <div class="stb-step-number"><?php echo esc_html( $number ); ?></div>
+        <div class="stb-step-number"><?php echo esc_html($number); ?></div>
         <div class="stb-step-content">
-            <?php if ( $title ) : ?>
-                <h3 class="stb-step-title"><?php echo stackless_theme_blocks_text( $title ); ?></h3>
+            <?php if ($title !== '') : ?>
+                <<?php echo $tag; ?> class="stb-step-title"><?php echo stackless_theme_blocks_text($title); ?></<?php echo $tag; ?>>
             <?php endif; ?>
-            <?php if ( $text ) : ?>
-                <p class="stb-step-text"><?php echo stackless_theme_blocks_text( $text ); ?></p>
+            <?php if ($has_blocks) : ?>
+                <div class="stb-step-text"><?php echo $blocks; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?></div>
+            <?php elseif ($text !== '') : ?>
+                <p class="stb-step-text"><?php echo stackless_theme_blocks_text($text); ?></p>
             <?php endif; ?>
         </div>
     </div>
@@ -399,7 +609,8 @@ function stackless_theme_blocks_render_side_promotion_item(array $attributes, st
         return '';
     }
 
-    $target = $newTab ? ' target="_blank" rel="noopener"' : '';
+    // An affiliate redirect gets sponsored nofollow; a new tab gets noopener.
+    $target = ( $newTab ? ' target="_blank"' : '' ) . stackless_theme_blocks_cta_rel( $url, $newTab );
 
     ob_start();
     ?>
@@ -1014,7 +1225,8 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
 
     $output = '';
 
-    if ( $css && stackless_theme_blocks_author_can_unfiltered_html() ) {
+    // Raw CSS prints only when trusted (see section-trust.php); otherwise it is left out.
+    if ( $css && stackless_theme_blocks_section_trusted( 'css', $css ) ) {
         $safe_css = preg_replace( '#</\s*style\b[^>]*>#i', '', wp_strip_all_tags( $css ) );
         $output .= '<style>' . $safe_css . '</style>';
     }
@@ -1026,7 +1238,11 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
     return $output;
 }
 
-/** Whether the current post's author (or current user when outside a post) may save unfiltered HTML/CSS. */
+/**
+ * Whether the current post's author (or current user when outside a post) may save unfiltered
+ * HTML/CSS. Kept for code that calls it; the Section block decides with
+ * stackless_theme_blocks_section_trusted() (see section-trust.php).
+ */
 function stackless_theme_blocks_author_can_unfiltered_html(): bool
 {
     $post = get_post();
@@ -1040,7 +1256,7 @@ function stackless_theme_blocks_section_tag(string $custom_tag): string
     if ( '' === $tag )
         return 'div';
 
-    if ( stackless_theme_blocks_author_can_unfiltered_html() )
+    if ( stackless_theme_blocks_section_trusted( 'tag', $tag ) )
         return $tag;
 
     $safe = array(
@@ -1065,7 +1281,7 @@ function stackless_theme_blocks_section_tag(string $custom_tag): string
 
 function stackless_theme_blocks_safe_attributes(string $attr_string): string
 {
-    $unfiltered    = stackless_theme_blocks_author_can_unfiltered_html();
+    $unfiltered    = stackless_theme_blocks_section_trusted( 'attributes', $attr_string );
     $safe_prefixes = array( 'data-', 'aria-' );
     $safe_names    = array( 'tabindex', 'style', 'title', 'lang', 'dir', 'translate', 'draggable', 'spellcheck', 'inputmode', 'enterkeyhint', 'loading', 'fetchpriority', 'decoding', 'rel', 'target', 'download', 'hreflang', 'type', 'value', 'name', 'for', 'width', 'height', 'viewbox', 'preserveaspectratio', 'fill', 'stroke', 'opacity' );
     if ( $unfiltered ) {

@@ -8,6 +8,8 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-single);
+	/* Steps are numbered by position; a typed number still wins (below). */
+	counter-reset: stb-step;
 }
 
 .stb-step {
@@ -18,6 +20,13 @@
 	grid-template-columns: var(--step-badge) 1fr;
 	column-gap: var(--space-half);
 	position: relative;
+	counter-increment: stb-step;
+}
+
+/* A step without a typed number shows its position. Only the two template steps ever had a
+   number, so every step added after them, and every step made from a list, needs this. */
+.stb-step-number:empty::before {
+	content: counter(stb-step);
 }
 
 .stb-step-number {
@@ -70,6 +79,29 @@
 	margin-block: var(--space-third) 0;
 	color: var(--color-text-sec);
 	font-size: 0.9375em;
+}
+
+/* A body made of blocks is the same class on a <div>, so the color, size and gap above it come
+   from the rule the single <p> uses. Between its blocks: half a line, none under the last. Two
+   classes for the reason given above; .wp-block-buttons is in the list because a row of buttons
+   is a plain <div>. */
+.stb-step .stb-step-text :where(p, ul, ol, dl, blockquote, pre, table, figure, .wp-block-buttons) {
+	margin-block: 0 var(--space-half);
+}
+
+.stb-step .stb-step-text :where(p, ul, ol, dl, blockquote, pre, table, figure, .wp-block-buttons):last-child {
+	margin-block-end: 0;
+}
+
+/* Nothing in a body is wider than its column. A table already scrolls inside its own figure; a
+   long button label wraps. */
+.stb-step .stb-step-text :where(img, video, iframe, .wp-block-button, .wp-block-button__link) {
+	max-inline-size: 100%;
+}
+
+.stb-step .stb-step-text .wp-block-button__link {
+	overflow-wrap: anywhere;
+	white-space: normal;
 }
 
 .stb-step-title:empty,

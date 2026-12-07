@@ -83,6 +83,40 @@
 	margin-block-start: var(--space-third, calc(var(--space-single) / 3));
 }
 
+/* The body's blocks, as the front end's .stb-step-text draws them: secondary color, a size
+   down, half a line between blocks and none under the last. */
+.wp-block-stackless-step .stb-step-body-editor {
+	color: var(--color-text-sec);
+	font-size: 0.9375em;
+	/* Tall enough to click into with nothing in it yet. */
+	min-block-size: 1.5em;
+}
+
+.wp-block-stackless-step .stb-step-content-editor .stb-step-body-editor > * {
+	margin-block: 0 var(--space-half);
+}
+
+.wp-block-stackless-step .stb-step-content-editor .stb-step-body-editor > :last-child {
+	margin-block-end: 0;
+}
+
+.wp-block-stackless-step .stb-step-body-editor :where(img, video, iframe, .wp-block-button, .wp-block-button__link) {
+	max-inline-size: 100%;
+}
+
+/* A step without a typed number shows its position, as on the front end. */
+.stb-steps-editor .block-editor-block-list__layout {
+	counter-reset: stb-step-editor;
+}
+
+.wp-block-stackless-step.stb-step-editor {
+	counter-increment: stb-step-editor;
+}
+
+.wp-block-stackless-step .stb-step-number-editor [data-rich-text-placeholder]::after {
+	content: counter(stb-step-editor);
+}
+
 /*------------------------------*\
 	$SIDE_PROMOTION
 \*------------------------------*/
