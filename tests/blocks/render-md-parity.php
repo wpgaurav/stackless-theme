@@ -47,9 +47,21 @@ $stb_faq_schema = static function (string $html): array {
     }
     return [count($found), $found[0] ?? null];
 };
+// The post's page as a visitor gets it. A page that is not the post (a cold server's first
+// answer, a cron redirect) is fetched once more, and reported when it still is not.
 $stb_fetch = static function (int $post_id): string {
-    $response = wp_remote_get(add_query_arg('stb', wp_rand(), get_permalink($post_id)), ['timeout' => 30, 'sslverify' => false]);
-    return is_wp_error($response) ? '' : (string) wp_remote_retrieve_body($response);
+    $title = get_the_title($post_id);
+    for ($try = 0; $try < 2; $try++) {
+        $response = wp_remote_get(add_query_arg('stb', wp_rand(), get_permalink($post_id)), ['timeout' => 30, 'sslverify' => false]);
+        $body = is_wp_error($response) ? '' : (string) wp_remote_retrieve_body($response);
+        if ($body !== '' && strpos($body, esc_html($title)) !== false && strpos($body, 'class="faq-') !== false) {
+            return $body;
+        }
+    }
+    $code = is_wp_error($response) ? $response->get_error_message() : wp_remote_retrieve_response_code($response);
+    preg_match('#<title>(.*?)</title>#s', $body, $m);
+    echo 'NOTE  fetching "' . $title . '" gave ' . $code . ' "' . trim($m[1] ?? '') . '" (' . strlen($body) . " bytes)\n";
+    return $body;
 };
 $stb_render_as = static function (int $post_id, string $content): string {
     $GLOBALS['post'] = get_post($post_id);
