@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,14 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.1.0 =
+* Improved: FAQ answers and Steps now hold any content you need, such as paragraphs, lists, images, buttons, tables and quotes. FAQs and Steps you made before keep their text, and it moves into regular blocks the first time you edit them.
+* Improved: a page with several FAQ blocks now gets one FAQ schema with all its questions. When Rank Math or Yoast already adds FAQ schema to the page, the theme adds none, so search engines never see the questions twice.
+* Improved: closed FAQ answers can be found with your browser's find-in-page and opened by links that point to their text.
+* New: buttons and links in Callout, Content Upgrade and Side Promotion blocks that point to your /go/ affiliate links are marked sponsored and nofollow on their own.
+* Improved: Steps without a number you typed are numbered in order automatically, and step titles are now h4 headings, so they stay out of your table of contents.
+* Fixed: custom CSS, tags and attributes an administrator adds to a Section block keep working when an author without that permission later edits the post. Code the author adds is still filtered.
 
 = 2.0.1 =
 * New: added a clean Tabler crescent moon icon (`assets/icons/moon.svg`) for dark mode toggles.
