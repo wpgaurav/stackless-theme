@@ -1,13 +1,17 @@
 /*
- * Editor test for the Slider and Carousel blocks.
+ * Editor test for the Slider, Carousel, FAQ and Steps blocks.
  *
  * In a real block editor it:
  *   1. parses every fixture in tests/blocks/fixtures/ and checks each block is valid and that
  *      serializing the parsed blocks gives the fixture back (stable save output), then saves them
  *      all in a page and opens it in the editor;
- *   2. inserts each block from the inserter, applies typical settings, saves, reloads, and checks
+ *   2. parses the fixtures in tests/blocks/fixtures/legacy/ (FAQ Items and Steps saved with their
+ *      answer or text in an attribute) and checks they are valid, that the editor moves the text
+ *      into inner blocks without losing a word, and that the upgraded page saves, reloads and
+ *      renders the same text;
+ *   3. inserts each block from the inserter, applies typical settings, saves, reloads, and checks
  *      every block is still valid with no "unexpected or invalid content" warning;
- *   3. fails on console errors.
+ *   4. fails on console errors.
  *
  * Usage:
  *   WP_URL=http://localhost:8976 WP_USER=admin WP_PASS=... \
@@ -112,7 +116,69 @@ for (const file of fixtures) {
 	await page.evaluate((i) => wp.apiFetch({ path: `/wp/v2/pages/${i}?force=true`, method: 'DELETE' }), id);
 }
 
-/* ------------------------------------------------------------------ 2. Insert, save, reload */
+/* ------------------------------------------------------------------ 2. Attribute form upgrades */
+// Text only, with the curly quotes wptexturize() prints on the front end made straight.
+const strip = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#8217;|&#8216;|[\u2018\u2019]/g, "'").replace(/&#8220;|&#8221;|[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
+const legacyDir = join(here, 'fixtures', 'legacy');
+for (const file of readdirSync(legacyDir).filter((f) => f.endsWith('.html'))) {
+	const html = readFileSync(join(legacyDir, file), 'utf8');
+	await openEditor(`${URL}/wp-admin/post-new.php?post_type=page`);
+	const result = await page.evaluate((source) => {
+		const blocks = wp.blocks.parse(source);
+		const bad = [];
+		const items = [];
+		const walk = (list) => list.forEach((b) => {
+			if (!b.isValid) bad.push(b.name);
+			if (b.name === 'stackless/faq-item' || b.name === 'stackless/step') {
+				items.push({ name: b.name, left: b.attributes.answer || b.attributes.text || '', inner: b.innerBlocks.length, body: wp.blocks.serialize(b.innerBlocks) });
+			}
+			walk(b.innerBlocks || []);
+		});
+		walk(blocks);
+		return { bad, items, out: wp.blocks.serialize(blocks) };
+	}, html);
+	check(result.bad.length === 0, `legacy/${file}: every block valid ${result.bad.length ? JSON.stringify(result.bad) : ''}`);
+	check(result.items.length > 0 && result.items.every((i) => i.left === ''), `legacy/${file}: the answer or text attribute is moved out (${result.items.length} items)`);
+	check(result.items.every((i) => i.inner > 0), `legacy/${file}: every item has inner blocks`);
+	check(!/"(answer|text)":/.test(result.out), `legacy/${file}: no answer or text attribute left in the serialized content`);
+
+	// Every attribute's text survives, unless the item's blocks already showed text (they win).
+	const sources = [...html.matchAll(/"(?:answer|text)":("(?:[^"\\]|\\.)*")/g)].map((m) => strip(JSON.parse(m[1])));
+	const out = strip(result.out);
+	const expectedLost = file === 'mixed.html' ? ['Old attribute text that must not show.'] : [];
+	const missing = sources.filter((t) => !expectedLost.includes(t) && !out.includes(t));
+	check(sources.length > 0 && missing.length === 0, `legacy/${file}: every attribute text is in the blocks ${missing.length ? JSON.stringify(missing) : ''}`);
+	check(expectedLost.every((t) => !out.includes(t)), `legacy/${file}: blocks with text win over the old attribute`);
+
+	// Stored in a page, opened, saved, reloaded: valid, stable, and the front end prints the text.
+	const id = await page.evaluate((c) => wp.apiFetch({ path: '/wp/v2/pages', method: 'POST', data: { title: 'Legacy test', content: c, status: 'publish' } }).then((r) => r.id), html);
+	await openEditor(`${URL}/wp-admin/post.php?post=${id}&action=edit`);
+	await page.waitForTimeout(1500);
+	check((await invalidBlocks()).length === 0 && (await invalidWarnings()).length === 0, `legacy/${file}: opens in the editor with no invalid block`);
+	// Opening alone keeps the stored markup; the upgrade is written when the content is edited.
+	// Edit the first item's question or title, as an author would.
+	await page.evaluate(() => {
+		const find = (list) => { for (const b of list) { if (b.name === 'stackless/faq-item' || b.name === 'stackless/step') return b; const f = find(b.innerBlocks); if (f) return f; } return null; };
+		const first = find(wp.data.select('core/block-editor').getBlocks());
+		const key = first.name === 'stackless/step' ? 'title' : 'question';
+		wp.data.dispatch('core/block-editor').updateBlockAttributes(first.clientId, { [key]: (first.attributes[key] || '') + ' (edited)' });
+	});
+	await page.evaluate(() => wp.data.dispatch('core/editor').savePost());
+	await page.waitForFunction(() => !wp.data.select('core/editor').isSavingPost() && !wp.data.select('core/editor').isEditedPostDirty(), null, { timeout: 30000 });
+	const saved = await page.evaluate(() => wp.data.select('core/editor').getEditedPostContent());
+	check(!/"(answer|text)":/.test(saved) && /wp:paragraph/.test(saved), `legacy/${file}: saved as inner blocks`);
+	await openEditor(`${URL}/wp-admin/post.php?post=${id}&action=edit`);
+	await page.waitForTimeout(1500);
+	const reloaded = await page.evaluate(() => wp.data.select('core/editor').getEditedPostContent());
+	check((await invalidBlocks()).length === 0 && reloaded === saved, `legacy/${file}: valid and unchanged after reload`);
+	const front = await page.evaluate(async (i) => (await fetch(`/?page_id=${i}`)).text(), id);
+	const frontText = strip(front);
+	const frontMissing = sources.filter((t) => !expectedLost.includes(t) && !frontText.includes(strip(t)));
+	check(frontMissing.length === 0, `legacy/${file}: the front end prints every answer and step text after the upgrade ${frontMissing.length ? JSON.stringify(frontMissing) : ''}`);
+	await page.evaluate((i) => wp.apiFetch({ path: `/wp/v2/pages/${i}?force=true`, method: 'DELETE' }), id);
+}
+
+/* ------------------------------------------------------------------ 3. Insert, save, reload */
 async function insertFromInserter(search, title) {
 	await page.click('button.editor-document-tools__inserter-toggle, button[aria-label="Block Inserter"], button[aria-label="Toggle block inserter"]');
 	const field = page.locator('.block-editor-inserter__search input, input[type="search"][placeholder*="Search"]').first();
@@ -202,6 +268,44 @@ for (const item of cases) {
 		check(added[1] === added[0] + 1, `stackless/slider: Add slide adds a slide (${added.join(' -> ')})`);
 	}
 
+	await page.evaluate((id) => wp.apiFetch({ path: `/wp/v2/pages/${id}?force=true`, method: 'DELETE' }), postId);
+}
+
+// FAQ and Steps: insert, write into the inner blocks, save, reload, render.
+const innerCases = [
+	{ name: 'stackless/faq', search: 'FAQ', title: 'FAQ', child: 'stackless/faq-item', label: { question: 'Does the answer keep its list?' }, words: 'Yes, answers are blocks now.' },
+	{ name: 'stackless/steps', search: 'Steps', title: 'Steps', child: 'stackless/step', label: { title: 'Install the theme' }, words: 'Upload the ZIP and activate it.' },
+];
+for (const item of innerCases) {
+	await openEditor(`${URL}/wp-admin/post-new.php?post_type=page`);
+	await page.evaluate(() => wp.data.dispatch('core/editor').editPost({ title: 'Inner blocks test', status: 'publish' }));
+	await insertFromInserter(item.search, item.title);
+	const filled = await page.evaluate(({ name, child, label, words }) => {
+		const store = wp.data.select('core/block-editor');
+		const root = store.getBlocks().find((b) => b.name === name);
+		if (!root) return { ok: false };
+		const first = root.innerBlocks.find((b) => b.name === child);
+		wp.data.dispatch('core/block-editor').updateBlockAttributes(first.clientId, label);
+		const para = store.getBlock(first.clientId).innerBlocks.find((b) => b.name === 'core/paragraph');
+		if (para) wp.data.dispatch('core/block-editor').updateBlockAttributes(para.clientId, { content: words });
+		const list = wp.blocks.createBlock('core/list', {}, [wp.blocks.createBlock('core/list-item', { content: 'One' }), wp.blocks.createBlock('core/list-item', { content: 'Two' })]);
+		wp.data.dispatch('core/block-editor').insertBlocks(list, 1, first.clientId);
+		return { ok: !!para, children: root.innerBlocks.length };
+	}, item);
+	check(filled.ok, `${item.name}: inserted with a paragraph template in its first ${item.child}`);
+	await page.waitForTimeout(500);
+	check((await invalidBlocks()).length === 0, `${item.name}: valid before saving`);
+	await page.evaluate(() => wp.data.dispatch('core/editor').savePost());
+	await page.waitForFunction(() => !wp.data.select('core/editor').isSavingPost() && wp.data.select('core/editor').getCurrentPostId() && !wp.data.select('core/editor').isEditedPostDirty(), null, { timeout: 30000 });
+	const postId = await page.evaluate(() => wp.data.select('core/editor').getCurrentPostId());
+	const saved = await page.evaluate(() => wp.data.select('core/editor').getEditedPostContent());
+	check(saved.includes(item.words) && saved.includes('<li>Two</li>') && !/"(answer|text)":/.test(saved), `${item.name}: the body is saved as inner blocks`);
+	await openEditor(`${URL}/wp-admin/post.php?post=${postId}&action=edit`);
+	await page.waitForTimeout(1500);
+	check((await invalidBlocks()).length === 0 && (await invalidWarnings()).length === 0, `${item.name}: every block valid after reload`);
+	check((await page.evaluate(() => wp.data.select('core/editor').getEditedPostContent())) === saved, `${item.name}: content unchanged by the reload`);
+	const front = await page.evaluate(async (i) => (await fetch(`/?page_id=${i}`)).text(), postId);
+	check(front.includes(item.words) && front.includes('<li>Two</li>'), `${item.name}: the front end prints the inner blocks`);
 	await page.evaluate((id) => wp.apiFetch({ path: `/wp/v2/pages/${id}?force=true`, method: 'DELETE' }), postId);
 }
 
