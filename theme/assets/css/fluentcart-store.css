@@ -114,6 +114,15 @@ body.stackless-theme :is(.fluent-cart-checkout-page, .fct_checkout) {
 	padding-inline: 0;
 }
 
+/*
+ * Store pages set the title at the wide width. A checkout placed in a constrained group (the block
+ * editor's default for a group) is narrower, so the title takes the group's width and lines up with
+ * the form.
+ */
+body.stackless-theme.is-fluentcart-checkout .entry:has(> .entry-content > .is-layout-constrained:first-child .fct_checkout) > .entry-header {
+	max-width: var(--wp--style--global--content-size, var(--st-content));
+}
+
 body.stackless-theme .fct-cart-drawer-list .fct-cart-item :is(.fct-cart-item-image, .fct-cart-item-delete-button),
 body.stackless-theme .fct_coupon_toggle a {
 	border-radius: var(--st-radius);
@@ -158,6 +167,57 @@ body.stackless-theme .fct_auth_wrap {
 	border: 1px solid var(--st-border);
 	border-radius: var(--st-radius);
 	background: var(--st-surface);
+}
+
+/* Sign-in and registration stay a readable card on wide pages, as WooCommerce's account forms do. */
+body.stackless-theme .entry-content > .fct_auth_wrap {
+	max-width: 30rem;
+	margin-block: clamp(2rem, 5vw, 3.5rem);
+	margin-inline: auto;
+}
+
+body.stackless-theme .entry--full .entry-content > .fct_auth_wrap {
+	max-width: min(30rem, calc(100% - var(--st-gutter) * 2));
+}
+
+/*
+ * FluentCart pins the customer portal at 1200px with !important. On a store page it takes the
+ * theme's wide width instead, so it lines up with the rest of the page.
+ */
+body.stackless-theme .entry-content > .fct_customer_profile_wrap {
+	max-width: var(--st-wide) !important;
+	margin-inline: auto;
+}
+
+body.stackless-theme .entry--full .entry-content > .fct_customer_profile_wrap {
+	max-width: min(var(--st-wide), calc(100% - var(--st-gutter) * 2)) !important;
+}
+
+/* Log out reads as a quiet action in the theme's colors (FluentCart's red on pink is 3.2:1). */
+body.stackless-theme .fct-customer-root-container .fct-customer-logout-btn {
+	border-color: transparent;
+	background: var(--st-primary-light);
+	color: var(--st-primary-text);
+}
+
+body.stackless-theme .fct-customer-root-container .fct-customer-logout-btn :is(.button-text, svg) {
+	color: inherit;
+}
+
+body.stackless-theme .fct-customer-root-container .fct-customer-logout-btn:hover {
+	background: var(--st-primary);
+	color: var(--st-on-primary);
+}
+
+/* FluentCart's amber "On Hold" label is 3.9:1 on its own fill; a darker amber reads at 5:1 or more. */
+body.stackless-theme .fct-badge.fct-warning {
+	color: color-mix(in srgb, rgb(172 99 5) 78%, #000);
+}
+
+/* Table headings stay on one line ("Amount" broke as "Amoun / t" in a narrow column). */
+body.stackless-theme .fct-customer-dashboard-app-container .el-table th .cell {
+	white-space: nowrap;
+	word-break: normal;
 }
 
 /* Account navigation: text-colored links, square corners. */

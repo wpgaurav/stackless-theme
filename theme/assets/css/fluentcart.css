@@ -47,6 +47,32 @@
 	--fct-pv-input-radius: var(--st-radius);
 }
 
+/*
+ * Dark colors. FluentCart's color settings print literal light neutrals on :root after this file
+ * (#fffffc cards and fields, #212121 text), which left white panels and dark labels on a dark page.
+ * html.stackless-dark outranks :root, so in dark mode the neutrals give way to the theme's dark
+ * tokens; the store's brand fills (buttons, active borders) stay. Light pages keep the store's own
+ * colors.
+ */
+html.stackless-dark {
+	--fct-primary-text-color: var(--st-heading);
+	--fct-secondary-text-color: var(--st-muted);
+	--fct-primary-active-text-color: var(--st-link);
+	--fct-secondary-bg-color: var(--st-surface-muted);
+	--fct-border-color: var(--st-border);
+	--fct-divider-color: var(--st-border);
+	--fct-card-bg-color: var(--st-surface);
+	--fct-secondary-btn-bg-color: var(--st-surface);
+	--fct-secondary-btn-text-color: var(--st-link);
+	--fct-secondary-btn-border-color: var(--st-border-strong);
+	--fct-secondary-btn-hover-bg-color: var(--st-surface-muted);
+	--fct-input-bg-color: var(--st-surface);
+	--fct-input-text-color: var(--st-text);
+	--fct-input-placeholder-text-color: var(--st-gray-500);
+	--fct-input-disabled-bg-color: var(--st-surface-muted);
+	--fct-input-disabled-bg: var(--st-surface-muted);
+}
+
 /* ------------------------------------------------------------------ Buttons */
 body.stackless-theme :is(.fluent-cart-direct-checkout-button, .fluent-cart-add-to-cart-button, .fct-product-view-button, .fct_place_order_btn, .fct-customer-login-btn, .fct-review-cta-btn, .fct-thank-you-page-view-order-button) {
 	min-height: var(--st-control-h);
