@@ -52,6 +52,12 @@
 	color: #262626;
 }
 
+/* The current menu item keeps the link color, lightened so it reads on the dark section; dropdowns and the solid header keep their own. */
+html:not(.is-scrolled, .nav-open, .search-open) .has-header-on-dark .site-header:not(:focus-within) .site-nav li:not(.sub-menu li, .children li):is(.current-menu-item, .current-menu-ancestor, .current_page_item) > a,
+html:not(.is-scrolled, .nav-open, .search-open) .has-header-on-dark .site-header:not(:focus-within) .site-nav li:not(.sub-menu li, .children li) > a[aria-current="page"] {
+	color: color-mix(in srgb, var(--st-link, var(--st-primary)) 45%, #fff);
+}
+
 .has-header-on-dark .site-nav .sub-menu,
 .has-header-on-dark .site-nav .children,
 .has-header-on-light .site-nav .sub-menu,
