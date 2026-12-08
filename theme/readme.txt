@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.4
+Stable tag: 2.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.5 =
+* Improved: author archives open with an author panel beside the bio: experience, article count and start date, the topics the author writes about (their own list or their most used categories), a search of their posts and profile links. Author archives have no blog sidebar, posts run three across, cards show the category instead of the author's name, excerpts clamp to three lines, and on phones a long bio folds behind Read more.
+* New: Customizer > Stackless Theme > Widgets > Classic widgets switches Appearance > Widgets and the Customizer back to the classic widget forms. Block widgets already in place keep working.
 
 = 2.2.4 =
 * New: author profiles. The author box under a post shows the author's role, credentials and profile links, and author archives open with a profile header: photo, name, role, bio, credentials, topics, profile links and post count. Plugins fill in the details through the stackless_theme_author_profile filter, as Stackless Pro's Author enhancements module does.
