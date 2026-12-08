@@ -280,7 +280,17 @@ function stackless_theme_fluentcart_single_template(string $template): string
 add_filter('fluent_cart/disable_auto_single_product_page', 'stackless_theme_fluentcart_disable_auto_single', 20);
 function stackless_theme_fluentcart_disable_auto_single($disabled)
 {
-    return stackless_theme_fluentcart_single_ready() ? true : $disabled;
+    if (stackless_theme_fluentcart_single_ready()) {
+        return true;
+    }
+    // A Page Blocks Builder template is the whole product page, buy section included, so
+    // FluentCart's automatic header and related products would print a second page above and
+    // below it.
+    if (is_singular('fluent-products') && function_exists('stackless_theme_uses_page_blocks_template')
+        && stackless_theme_uses_page_blocks_template()) {
+        return true;
+    }
+    return $disabled;
 }
 
 /** FluentCart's renderer for a product, or null when the product or the classes are missing. */
