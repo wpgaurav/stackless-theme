@@ -832,3 +832,17 @@ html[data-theme="dark"] body.stackless-theme .fct-badge:is(.fct-info, .fct-prima
 		padding: 0;
 	}
 }
+
+/*
+ * Receipt header: FluentCart paints it with inline colors (a mint panel and a dark green title) that ignore the theme
+ * and stayed light in dark mode. It becomes a surface card with the heading color; the round icon keeps FluentCart's
+ * own color, which is what changes for a pending or failed payment.
+ */
+body.stackless-theme .fct-thank-you-page-header {
+	border: 1px solid var(--st-border);
+	background: var(--st-surface) !important;
+}
+
+body.stackless-theme .fct-thank-you-page-header-title {
+	color: var(--st-heading) !important;
+}
