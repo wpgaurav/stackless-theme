@@ -276,19 +276,6 @@
 		}
 	});
 
-	// A sticky post sidebar only stays pinned while it fits on screen; a taller one scrolls with the page.
-	var stickyAside = document.querySelector('.single-layout__aside.is-sticky');
-	if (stickyAside) {
-		var fitSidebar = function () {
-			stickyAside.classList.remove('is-too-tall');
-			var top = parseFloat(getComputedStyle(stickyAside).top) || 0;
-			stickyAside.classList.toggle('is-too-tall', stickyAside.offsetHeight + top > window.innerHeight);
-		};
-		fitSidebar();
-		window.addEventListener('resize', fitSidebar, { passive: true });
-		window.addEventListener('load', fitSidebar);
-	}
-
 	// A clear header with no text color chosen for it (no has-header-on-dark or -light from PHP) reads
 	// the section under it: white text over a dark hero (a Page Blocks section, a dark image) in both
 	// color schemes, dark text over a light one where the dark color scheme made the text light.

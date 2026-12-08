@@ -499,7 +499,7 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
     $wp_customize->add_setting('stackless_single_sidebar_sticky', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp_customize->add_control('stackless_single_sidebar_sticky', [
         'label' => __('Keep the sidebar in view while scrolling', 'stackless-theme'),
-        'description' => __('A sidebar taller than the screen scrolls normally.', 'stackless-theme'),
+        'description' => __('The last widget stays in view below the header on screens tall enough for it; the widgets above it scroll normally.', 'stackless-theme'),
         'section' => $single,
         'type' => 'checkbox',
         'active_callback' => static function (): bool {
