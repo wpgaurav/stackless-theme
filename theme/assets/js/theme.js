@@ -213,6 +213,101 @@
 		window.addEventListener('load', fitSidebar);
 	}
 
+	// A clear header with no text color chosen for it (no has-header-on-dark or -light from PHP) reads
+	// the section under it: white text over a dark hero (a Page Blocks section, a dark image) in both
+	// color schemes, dark text over a light one where the dark color scheme made the text light.
+	var clearHeader = document.body && document.body.classList.contains('has-transparent-header')
+		&& !document.body.classList.contains('has-header-on-dark')
+		&& !document.body.classList.contains('has-header-on-light')
+		&& document.elementsFromPoint
+		&& document.querySelector('.site-header');
+	if (clearHeader) {
+		var parseRgb = function (value) {
+			var match = /rgba?\(([^)]+)\)/.exec(value || '');
+			if (!match) {
+				return null;
+			}
+			var parts = match[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+			return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+		};
+		var luminance = function (c) {
+			var ch = [c.r, c.g, c.b].map(function (v) {
+				v /= 255;
+				return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+			});
+			return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+		};
+		// 'dark', 'light' or '' for the first painted surface under a point of the header. A photo or
+		// video without a solid color of its own counts as dark, as heroes usually are.
+		var toneAt = function (x, y) {
+			var stack = document.elementsFromPoint(x, y);
+			for (var i = 0; i < stack.length; i++) {
+				if (clearHeader.contains(stack[i])) {
+					continue;
+				}
+				var style = getComputedStyle(stack[i]);
+				var bg = parseRgb(style.backgroundColor);
+				if (bg && bg.a >= 0.5) {
+					return luminance(bg) < 0.179 ? 'dark' : 'light';
+				}
+				if (stack[i].tagName === 'IMG' || stack[i].tagName === 'VIDEO' || /url\(/.test(style.backgroundImage)) {
+					return 'dark';
+				}
+			}
+			return '';
+		};
+		var tonePending = false;
+		var applyTone = function () {
+			tonePending = false;
+			// Only the top of the page shows the first section under the header; once scrolled the
+			// header is solid and the last reading stays.
+			if (window.scrollY > 8) {
+				return;
+			}
+			document.body.classList.remove('has-header-on-dark', 'has-header-on-light');
+			var box = clearHeader.getBoundingClientRect();
+			var y = box.top + box.height / 2;
+			var votes = { dark: 0, light: 0 };
+			[0.25, 0.5, 0.75].forEach(function (f) {
+				var tone = toneAt(window.innerWidth * f, y);
+				if (tone) {
+					votes[tone]++;
+				}
+			});
+			var text = parseRgb(getComputedStyle(clearHeader).color);
+			if (!text || votes.dark === votes.light) {
+				return;
+			}
+			var textIsLight = luminance(text) > 0.179;
+			// A dark hero always gets the white hero text, in either color scheme, so the header reads
+			// the same over it; a light hero only needs dark text where the scheme made the text light.
+			if (votes.dark > votes.light) {
+				document.body.classList.add('has-header-on-dark');
+			} else if (votes.light > votes.dark && textIsLight) {
+				document.body.classList.add('has-header-on-light');
+			}
+		};
+		var queueTone = function () {
+			if (!tonePending) {
+				tonePending = true;
+				window.requestAnimationFrame(applyTone);
+			}
+		};
+		applyTone();
+		window.addEventListener('load', queueTone);
+		window.addEventListener('resize', queueTone, { passive: true });
+		// Color scheme switches (the dark mode toggle, the system setting) and the return to the top.
+		if (window.MutationObserver) {
+			new window.MutationObserver(queueTone).observe(html, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+		}
+		if (window.matchMedia) {
+			var schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+			if (schemeQuery.addEventListener) {
+				schemeQuery.addEventListener('change', queueTone);
+			}
+		}
+	}
+
 	// A header laid over the first section turns solid once the page scrolls.
 	if (document.body && document.body.classList.contains('has-transparent-header')) {
 		var ticking = false;
