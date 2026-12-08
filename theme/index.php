@@ -2,8 +2,9 @@
 /**
  * Blog, archives and search results.
  *
- * Parts (see inc/hooks.php): archive_header, archive_title, archive_description, post_list,
- * pagination, blog_sidebar, empty_state; each card is the post_card part (content-summary.php).
+ * Parts (see inc/hooks.php): archive_header, archive_title, archive_description,
+ * archive_subcategories, post_list, pagination, blog_sidebar, empty_state; each card is the
+ * post_card part (content-summary.php).
  * $context has the archive type: home, search or archive.
  *
  * @package Stackless_Theme
@@ -45,6 +46,12 @@ get_header();
 			<?php
 			if (stackless_theme_option('stackless_archive_description') && stackless_theme_part_start('archive_description', $stackless_theme_ctx)) {
 				the_archive_description('<div class="archive-description">', '</div>');
+				stackless_theme_part_end();
+			}
+			?>
+			<?php
+			if (function_exists('stackless_theme_archive_subcategories') && stackless_theme_archive_subcategories() && stackless_theme_part_start('archive_subcategories', $stackless_theme_ctx)) {
+				stackless_theme_the_archive_subcategories();
 				stackless_theme_part_end();
 			}
 			?>

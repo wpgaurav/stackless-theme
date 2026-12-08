@@ -50,6 +50,7 @@ function stackless_theme_core_option_defaults(): array
         'stackless_archive_read_more' => true,
         'stackless_archive_prefix' => true,
         'stackless_archive_description' => true,
+        'stackless_archive_subcategories' => false,
         'stackless_single_category' => true,
         'stackless_single_standfirst' => true,
         'stackless_single_author' => true,

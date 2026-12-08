@@ -341,6 +341,70 @@ function stackless_theme_post_list_class(): string
     return 'post-list post-list--grid post-list--' . sanitize_html_class($layout);
 }
 
+/**
+ * Subcategory links for a category archive (Blog and archives > Subcategories on category
+ * archives): the category's own children with "All" for the category itself, or, on a category
+ * with none, its siblings with "All" for the parent. Empty categories are left out. Returns
+ * ['all' => WP_Term, 'terms' => WP_Term[]] or null when there is nothing to show.
+ */
+function stackless_theme_archive_subcategories(): ?array
+{
+    if (!is_category() || !stackless_theme_option('stackless_archive_subcategories')) {
+        return null;
+    }
+    $current = get_queried_object();
+    if (!$current instanceof WP_Term) {
+        return null;
+    }
+    $args = [
+        'taxonomy' => 'category',
+        'hide_empty' => true,
+        'orderby' => 'name',
+        'order' => 'ASC',
+    ];
+    $all = $current;
+    $terms = get_terms(['parent' => (int) $current->term_id] + $args);
+    if ((!is_array($terms) || !$terms) && $current->parent) {
+        $parent = get_term((int) $current->parent, 'category');
+        if ($parent instanceof WP_Term) {
+            $all = $parent;
+            $terms = get_terms(['parent' => (int) $parent->term_id] + $args);
+        }
+    }
+    $terms = is_array($terms) ? $terms : [];
+    $result = (array) apply_filters('stackless_theme_archive_subcategories', ['all' => $all, 'terms' => $terms], $current);
+    return empty($result['terms']) || !($result['all'] ?? null) instanceof WP_Term ? null : $result;
+}
+
+/** Prints the subcategory chips for a category archive, or nothing. */
+function stackless_theme_the_archive_subcategories(): void
+{
+    $links = stackless_theme_archive_subcategories();
+    if (!$links) {
+        return;
+    }
+    $current = (int) get_queried_object_id();
+    $items = array_merge([['term' => $links['all'], 'label' => __('All', 'stackless-theme')]], array_map(static function (WP_Term $term): array {
+        return ['term' => $term, 'label' => $term->name];
+    }, $links['terms']));
+    echo '<nav class="archive-subcategories" aria-label="' . esc_attr__('Subcategories', 'stackless-theme') . '">';
+    foreach ($items as $item) {
+        $url = get_term_link($item['term']);
+        if (is_wp_error($url)) {
+            continue;
+        }
+        $is = (int) $item['term']->term_id === $current;
+        printf(
+            '<a class="chip%1$s" href="%2$s"%3$s>%4$s</a>',
+            $is ? ' is-current' : '',
+            esc_url($url),
+            $is ? ' aria-current="page"' : '',
+            esc_html($item['label'])
+        );
+    }
+    echo '</nav>';
+}
+
 /** The date a single post shows: '' when hidden, else the published or last updated date as <time>. */
 function stackless_theme_single_date(): string
 {
@@ -418,6 +482,7 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
     $check('stackless_archive_read_more', $blog, __('"Read more" link', 'stackless-theme'));
     $check('stackless_archive_prefix', $blog, __('Archive type before the title', 'stackless-theme'), __('"Category: Design" instead of "Design".', 'stackless-theme'));
     $check('stackless_archive_description', $blog, __('Category and tag descriptions', 'stackless-theme'), __('Shown under the archive title when the term has one.', 'stackless-theme'));
+    $check('stackless_archive_subcategories', $blog, __('Subcategories on category archives', 'stackless-theme'), __('Links to the subcategories under the title. A subcategory shows the others beside it and a link back to its parent. Empty categories stay hidden.', 'stackless-theme'));
 
     /* Single posts */
     $single = 'stackless_theme_single';

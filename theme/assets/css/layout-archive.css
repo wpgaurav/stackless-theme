@@ -187,3 +187,46 @@
 .post-list--grid .post-card--product .post-card__action {
 	margin-top: auto;
 }
+
+/*
+ * Subcategory chips under a category archive's title (Blog and archives > Subcategories on
+ * category archives). The current category is marked like the store's category chips; phones
+ * scroll the chips sideways in one row.
+ */
+.archive-subcategories {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .4rem;
+	margin-top: 1rem;
+}
+
+.archive-subcategories .chip {
+	min-height: 2.5rem;
+	padding: .3rem .8rem;
+	border-radius: var(--st-radius-sm);
+}
+
+.archive-subcategories .chip.is-current {
+	border-color: var(--st-primary);
+	background: var(--st-primary-light);
+	color: var(--st-primary-text);
+}
+
+@media (max-width: 599.98px) {
+	.archive-subcategories {
+		flex-wrap: nowrap;
+		width: calc(100% + var(--st-gutter));
+		margin-right: calc(var(--st-gutter) * -1);
+		padding-bottom: .25rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.archive-subcategories::-webkit-scrollbar {
+		display: none;
+	}
+
+	.archive-subcategories .chip {
+		flex: none;
+	}
+}

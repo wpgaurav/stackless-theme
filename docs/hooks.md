@@ -284,6 +284,7 @@ The editor's Layout panel offers the post layout (centered, sidebar on the right
 | `archive_header` | Page title block | | |
 | `archive_title` | The title | | |
 | `archive_description` | Term description | | |
+| `archive_subcategories` | Subcategory chips on a category archive (Blog and archives > Subcategories on category archives); filter `stackless_theme_archive_subcategories` changes the links | | |
 | `post_list` | The list or grid of cards | yes | |
 | `post_card` | One card (`$context['product']` for store results) | yes | |
 | `card_media` | Card image | | |
