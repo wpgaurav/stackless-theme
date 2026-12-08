@@ -405,6 +405,11 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         $checkbox('stackless_store_categories', 'stackless_theme_store', __('Category line on product pages', 'stackless-theme'));
         if (isset($store['fluentcart'])) {
             $checkbox('stackless_store_related', 'stackless_theme_store', __('Related products on FluentCart product pages', 'stackless-theme'), __('Also needs "Show Relevant In Single Page" on in FluentCart store settings, under Product Page.', 'stackless-theme'));
+            $related['fluentcart'] = [
+                'section' => 'stackless_theme_store',
+                'label' => __('Related FluentCart products', 'stackless-theme'),
+                'description' => __('How many to show below a product, from the same category first. 0 hides them.', 'stackless-theme'),
+            ];
         }
         if (isset($store['woocommerce'])) {
             $related['products'] = [

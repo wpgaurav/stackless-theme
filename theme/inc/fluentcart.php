@@ -318,7 +318,11 @@ function stackless_theme_fluentcart_related(int $product_id): void
     if (!apply_filters('fluent_cart/single_product_page/show_relevant_products', $show, $product_id)) {
         return;
     }
-    $products = \FluentCart\Api\Resource\ShopResource::getSimilarProducts($product_id, false);
+    $count = function_exists('stackless_theme_related_count') ? stackless_theme_related_count('fluentcart') : 6;
+    if ($count < 1) {
+        return;
+    }
+    $products = \FluentCart\Api\Resource\ShopResource::getSimilarProducts($product_id, false, ['posts_per_page' => $count]);
     if (!$products || (is_countable($products) && !count($products))) {
         return;
     }
