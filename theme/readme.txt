@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,14 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.1 =
+* New: FluentCart stores get a currency switcher in the header, the phone menu and the footer, in the same simple style as the WooCommerce one. It appears when Stackless for FluentCart's multi-currency checkout has two or more currencies, or when a plugin supplies them through the stackless_theme_currency_provider filter.
+* Improved: the dark colors also apply when a page marks dark mode with html[data-theme="dark"], alongside the stackless-dark class.
+* Improved: the FluentCart customer portal uses a My account layout at a readable width on wider screens, and on phones runs full width with sticky section tabs that keep the current tab in view.
+* Improved: in dark mode the customer portal tabs use the link color, status badges are tinted, and FluentAffiliate's affiliate area uses the theme's dark colors.
+* Improved: the FluentCart receipt header shows as a card in the theme's colors and stays readable in dark mode.
+* Fixed: in dark mode, PayPal's white button frame at checkout sits in a padded white card with readable text.
 
 = 2.2.0 =
 * New: category archives can list their subcategories as links under the title, with the current one marked. Turn it on in Customizer > Blog and archives > Subcategories on category archives. Off by default.
