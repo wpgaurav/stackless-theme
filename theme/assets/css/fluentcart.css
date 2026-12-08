@@ -203,3 +203,17 @@ body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-pricing-tab
 	background: var(--fluent-cart-pricing-table-checkout-button-bg, var(--fct-btn-bg-color)) !important;
 }
 
+
+/* PayPal draws its buttons on white inside its own frame; on a dark page that white gets a padded, rounded card. */
+html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal {
+	padding: 14px 14px 6px;
+	border-radius: 10px;
+	background: #fff;
+	color: #5b5b57;
+	--fct-checkout-secondary-text-color: #5b5b57;
+	--fct-secondary-text-color: #5b5b57;
+}
+
+html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal :not(iframe) {
+	color: #5b5b57;
+}
