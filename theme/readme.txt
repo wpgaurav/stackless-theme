@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.4 =
+* New: author profiles. The author box under a post shows the author's role, credentials and profile links, and author archives open with a profile header: photo, name, role, bio, credentials, topics, profile links and post count. Plugins fill in the details through the stackless_theme_author_profile filter, as Stackless Pro's Author enhancements module does.
+* New: Customizer > Store > Related FluentCart products sets how many related products show below a FluentCart product, from the same category first. 0 hides them.
 
 = 2.2.3 =
 * New: the theme sets the browser's address bar color (theme-color) to match the page, and keeps it matched as the visitor switches dark mode, the header changes or a dark hero scrolls by.
