@@ -333,6 +333,19 @@ function stackless_theme_design_color(string $key): string
     return (string) sanitize_hex_color((string) get_theme_mod('stackless_color_' . $key, ''));
 }
 
+/**
+ * Browser chrome color: a <meta name="theme-color"> with the page background, which theme.js then
+ * keeps matched to the color at the top of the screen (header, hero, dark mode). The
+ * stackless_theme_browser_chrome_color filter changes the first color; '' leaves the meta out.
+ */
+add_action('wp_head', static function (): void {
+    $color = (string) apply_filters('stackless_theme_browser_chrome_color', stackless_theme_design_color('bg') ?: '#fafafa');
+    $color = (string) sanitize_hex_color($color);
+    if ($color !== '') {
+        printf('<meta name="theme-color" content="%s">' . "\n", esc_attr($color));
+    }
+}, 1);
+
 /** Parses a 3- or 6-digit hex color into [r, g, b], or [0, 0, 0] if invalid. */
 function stackless_theme_hex_to_rgb(string $hex): array
 {

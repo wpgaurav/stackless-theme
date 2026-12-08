@@ -9,6 +9,82 @@
 	var lastToggle = null;
 	var inerted = [];
 
+	// Browser chrome: <meta name="theme-color"> follows the color painted at the top of the screen
+	// (the header, a hero under a clear header, the page) through color scheme switches, header
+	// state changes and scrolling, so the address bar matches the page in light and dark.
+	var chromeMeta = document.querySelector('meta[name="theme-color"]:not([media])');
+	if (chromeMeta && document.elementsFromPoint && window.requestAnimationFrame) {
+		var chromeParse = function (value) {
+			var match = /^rgba?\(([^)]+)\)/.exec(value || '');
+			var scale = 1;
+			if (!match) {
+				match = /^color\(srgb\s+([^)]+)\)/.exec(value || '');
+				scale = 255;
+			}
+			if (!match) {
+				return null;
+			}
+			var parts = match[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+			return { r: parts[0] * scale, g: parts[1] * scale, b: parts[2] * scale, a: parts.length > 3 ? parts[3] : 1 };
+		};
+		var chromeLast = chromeMeta.getAttribute('content') || '';
+		var chromeQueued = false;
+		var chromeSync = function () {
+			chromeQueued = false;
+			if (!document.body) {
+				return;
+			}
+			var out = chromeParse(getComputedStyle(document.body).backgroundColor);
+			if (!out || out.a < 0.5) {
+				out = chromeParse(getComputedStyle(html).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+			}
+			// Composite every background stacked under the top-center pixel, bottom to top. A near-opaque
+			// glass header reads as solid, so the bar does not flicker over the content scrolling under it.
+			var stack = document.elementsFromPoint(window.innerWidth / 2, 1);
+			for (var i = stack.length - 1; i >= 0; i--) {
+				if (stack[i] === html || stack[i] === document.body) {
+					continue;
+				}
+				var c = chromeParse(getComputedStyle(stack[i]).backgroundColor);
+				if (!c || c.a <= 0.01) {
+					continue;
+				}
+				var a = c.a >= 0.8 ? 1 : c.a;
+				out = { r: c.r * a + out.r * (1 - a), g: c.g * a + out.g * (1 - a), b: c.b * a + out.b * (1 - a) };
+			}
+			var hex = '#' + [out.r, out.g, out.b].map(function (v) {
+				return ('0' + Math.round(Math.max(0, Math.min(255, v))).toString(16)).slice(-2);
+			}).join('');
+			if (hex !== chromeLast) {
+				chromeLast = hex;
+				chromeMeta.setAttribute('content', hex);
+			}
+		};
+		var chromeQueue = function () {
+			if (!chromeQueued) {
+				chromeQueued = true;
+				window.requestAnimationFrame(chromeSync);
+			}
+		};
+		// Color transitions settle after a scheme switch or a header state change; read again then.
+		var chromeQueueTwice = function () {
+			chromeQueue();
+			setTimeout(chromeQueue, 320);
+		};
+		chromeQueue();
+		window.addEventListener('scroll', chromeQueue, { passive: true });
+		window.addEventListener('resize', chromeQueue, { passive: true });
+		window.addEventListener('load', chromeQueue);
+		window.addEventListener('pageshow', chromeQueue);
+		if (window.MutationObserver) {
+			new window.MutationObserver(chromeQueueTwice).observe(html, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+			var chromeHeader = document.querySelector('.site-header');
+			if (chromeHeader) {
+				new window.MutationObserver(chromeQueueTwice).observe(chromeHeader, { attributes: true, attributeFilter: ['class', 'style'] });
+			}
+		}
+	}
+
 	function setOverlayInert(target, active) {
 		if (!('inert' in HTMLElement.prototype) || !target || !target.parentNode) {
 			return;
