@@ -54,7 +54,8 @@
  * tokens; the store's brand fills (buttons, active borders) stay. Light pages keep the store's own
  * colors.
  */
-html.stackless-dark {
+html.stackless-dark,
+html[data-theme="dark"] {
 	--fct-primary-text-color: var(--st-heading);
 	--fct-secondary-text-color: var(--st-muted);
 	--fct-primary-active-text-color: var(--st-link);
@@ -205,7 +206,8 @@ body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-pricing-tab
 
 
 /* PayPal draws its buttons on white inside its own frame; on a dark page that white gets a padded, rounded card. */
-html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal {
+html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal,
+html[data-theme="dark"] .fluent-cart-checkout_embed_payment_container_paypal {
 	padding: 14px 14px 6px;
 	border-radius: 10px;
 	background: #fff;
@@ -214,16 +216,19 @@ html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal {
 	--fct-secondary-text-color: #5b5b57;
 }
 
-html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal :not(iframe) {
+html.stackless-dark .fluent-cart-checkout_embed_payment_container_paypal :not(iframe),
+html[data-theme="dark"] .fluent-cart-checkout_embed_payment_container_paypal :not(iframe) {
 	color: #5b5b57;
 }
 
 /* Customer portal tabs (My Reviews): the current tab in the dark-mode link color; the brand red reads at 3.5:1 on the dark page. */
-html.stackless-dark .fct-customer-dashboard-app-container .el-tabs__item:is(.is-active, :hover) {
+html.stackless-dark .fct-customer-dashboard-app-container .el-tabs__item:is(.is-active, :hover),
+html[data-theme="dark"] .fct-customer-dashboard-app-container .el-tabs__item:is(.is-active, :hover) {
 	color: var(--st-link, var(--st-primary));
 }
 
-html.stackless-dark .fct-customer-dashboard-app-container .el-tabs__active-bar {
+html.stackless-dark .fct-customer-dashboard-app-container .el-tabs__active-bar,
+html[data-theme="dark"] .fct-customer-dashboard-app-container .el-tabs__active-bar {
 	background-color: var(--st-link, var(--st-primary));
 }
 
@@ -232,7 +237,8 @@ html.stackless-dark .fct-customer-dashboard-app-container .el-tabs__active-bar {
  * .fla_portal. In dark mode they take the theme's dark tokens; left light, the theme's light headings sat on white
  * panels at about 1:1.
  */
-html.stackless-dark .fla_portal {
+html.stackless-dark .fla_portal,
+html[data-theme="dark"] .fla_portal {
 	--fa-box-bg: var(--st-surface);
 	--fa-primary-border: var(--st-border);
 	--fa-primary-color: var(--st-heading);
@@ -243,24 +249,29 @@ html.stackless-dark .fla_portal {
 }
 
 /* Its hardcoded pieces: card titles, a section heading, the link field and the primary button. */
-html.stackless-dark .fla_portal h4 {
+html.stackless-dark .fla_portal h4,
+html[data-theme="dark"] .fla_portal h4 {
 	color: var(--st-heading);
 }
 
-html.stackless-dark .fla_portal .fa_card_title {
+html.stackless-dark .fla_portal .fa_card_title,
+html[data-theme="dark"] .fla_portal .fa_card_title {
 	color: var(--st-muted);
 }
 
-html.stackless-dark .fla_portal .el-input__wrapper {
+html.stackless-dark .fla_portal .el-input__wrapper,
+html[data-theme="dark"] .fla_portal .el-input__wrapper {
 	background-color: var(--st-surface-muted);
 	box-shadow: 0 0 0 1px var(--st-border) inset;
 }
 
-html.stackless-dark .fla_portal .el-input__inner {
+html.stackless-dark .fla_portal .el-input__inner,
+html[data-theme="dark"] .fla_portal .el-input__inner {
 	color: var(--st-text);
 }
 
-html.stackless-dark .fla_portal .el-button.fa_primary_button {
+html.stackless-dark .fla_portal .el-button.fa_primary_button,
+html[data-theme="dark"] .fla_portal .el-button.fa_primary_button {
 	border-color: var(--st-primary);
 	background-color: var(--st-primary);
 	color: var(--st-on-primary);
