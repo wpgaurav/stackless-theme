@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.3 =
+* New: the theme sets the browser's address bar color (theme-color) to match the page, and keeps it matched as the visitor switches dark mode, the header changes or a dark hero scrolls by.
+* New: the blog and single post sidebars keep their last widget in view below the header while the visitor scrolls, on screens tall enough for it. It needs no script and moves up when the header hides.
+* Improved: Latest Posts block widgets in the blog sidebar show square thumbnails beside the titles, and Tag Cloud block widgets show their terms as chips.
 
 = 2.2.2 =
 * Improved: on phones, WooCommerce's My account and Easy Digital Downloads' account pages run full width with a sticky row of section tabs under the header that scrolls sideways and keeps the current tab in view, like the FluentCart customer portal.

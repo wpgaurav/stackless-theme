@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless 2.2.2\n"
+"Project-Id-Version: Stackless 2.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackless-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1311,7 +1311,7 @@ msgid "Keep the sidebar in view while scrolling"
 msgstr ""
 
 #: inc/content-options.php:437
-msgid "A sidebar taller than the screen scrolls normally."
+msgid "The last widget stays in view below the header on screens tall enough for it; the widgets above it scroll normally."
 msgstr ""
 
 #: inc/content-options.php:445
