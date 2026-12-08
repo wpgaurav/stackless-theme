@@ -17,6 +17,7 @@ require STACKLESS_THEME_DIR . '/inc/hooks.php';
 require STACKLESS_THEME_DIR . '/inc/setup.php';
 require STACKLESS_THEME_DIR . '/inc/css-parts.php';
 require STACKLESS_THEME_DIR . '/inc/template-tags.php';
+require STACKLESS_THEME_DIR . '/inc/currency.php';
 require STACKLESS_THEME_DIR . '/inc/customizer.php';
 require STACKLESS_THEME_DIR . '/inc/content-options.php';
 require STACKLESS_THEME_DIR . '/inc/design.php';

@@ -266,7 +266,12 @@ function stackless_theme_reading_time(): string
  */
 function stackless_theme_currency_switcher(string $location): void
 {
-    if (!shortcode_exists('stackless_currency_selector') || !apply_filters('stackless_theme_currency_switcher', true, $location)) {
+    if (!apply_filters('stackless_theme_currency_switcher', true, $location)) {
+        return;
+    }
+    if (!shortcode_exists('stackless_currency_selector')) {
+        // No store plugin selector: the theme's own, from a currency provider (inc/currency.php).
+        echo stackless_theme_currency_selector($location); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped while built.
         return;
     }
     $format = $location === 'header' ? 'code' : 'code_symbol';

@@ -11,8 +11,21 @@ body.stackless-theme .st-currency {
 }
 
 body.stackless-theme .st-currency .stackless-currency-selector__form {
+	display: flex;
 	flex-wrap: nowrap;
+	align-items: center;
 	gap: 0;
+	margin: 0;
+}
+
+/* The label and status the store plugin's own stylesheet would otherwise set up, for the theme's selector (inc/currency.php). */
+body.stackless-theme .st-currency .stackless-currency-selector__label {
+	margin: 0;
+}
+
+body.stackless-theme .st-currency.is-busy {
+	opacity: .65;
+	cursor: progress;
 }
 
 body.stackless-theme .st-currency .stackless-currency-selector__select {
