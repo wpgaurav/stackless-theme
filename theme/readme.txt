@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.2 =
+* Improved: on phones, WooCommerce's My account and Easy Digital Downloads' account pages run full width with a sticky row of section tabs under the header that scrolls sideways and keeps the current tab in view, like the FluentCart customer portal.
+* Fixed: Easy Digital Downloads' pending, failed, cancelled and revoked statuses in purchase history use the theme's badge colors, so they're readable in light and dark mode.
 
 = 2.2.1 =
 * New: FluentCart stores get a currency switcher in the header, the phone menu and the footer, in the same simple style as the WooCommerce one. It appears when Stackless for FluentCart's multi-currency checkout has two or more currencies, or when a plugin supplies them through the stackless_theme_currency_provider filter.
