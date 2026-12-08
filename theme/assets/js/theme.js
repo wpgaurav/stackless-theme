@@ -340,6 +340,26 @@
 		}).observe(siteHeader);
 	}
 
+	// Account pages on phones (the tab rows in woocommerce-account.css and edd-account.css): the current section's
+	// tab is scrolled into the row's view on load and when the window narrows into the row. Only the row scrolls,
+	// never the page, and it jumps rather than animates.
+	var accountTab = document.querySelector('.woocommerce-MyAccount-navigation li.is-active, .stackless-account__nav a[aria-current="page"]');
+	if (accountTab && window.matchMedia) {
+		var accountRow = accountTab.closest('ul');
+		var accountPhone = window.matchMedia('(max-width: 767.98px)');
+		var revealAccountTab = function () {
+			if (!accountPhone.matches || !accountRow) {
+				return;
+			}
+			var item = accountTab.closest('li') || accountTab;
+			accountRow.scrollLeft = Math.max(0, item.offsetLeft - (accountRow.clientWidth - item.offsetWidth) / 2);
+		};
+		revealAccountTab();
+		if (accountPhone.addEventListener) {
+			accountPhone.addEventListener('change', revealAccountTab);
+		}
+	}
+
 	// Header and menu > Hide the header while scrolling down: it comes back on any scroll up, near
 	// the top, and whenever focus enters it. CSS also keeps it while the menu or search is open.
 	var autohide = document.body && (document.body.classList.contains('has-header-autohide') ? document.querySelector('.site-header') : document.body.classList.contains('has-bar-autohide') && document.querySelector('.site-bar'));

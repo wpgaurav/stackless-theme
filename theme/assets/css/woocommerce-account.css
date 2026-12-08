@@ -67,6 +67,82 @@
 	border-top: 1px solid var(--st-border);
 }
 
+/* ------------------------------------------------------------------ My Account on phones
+ * Below 768px (where the navigation card would stack above the content) the account runs edge to edge like the
+ * FluentCart portal: a sticky row of section tabs under the site header, scrolling sideways, Log out at the end
+ * after a hairline. theme.js scrolls the current tab into the row's view.
+ */
+@media (max-width: 767.98px) {
+	.woocommerce-account .woocommerce:has(> .woocommerce-MyAccount-navigation) {
+		gap: 0;
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-navigation {
+		position: sticky;
+		top: var(--st-header-height, 4rem);
+		z-index: 20;
+		min-width: 0;
+		margin-inline: calc(var(--st-gutter) * -1);
+		border-bottom: 1px solid var(--st-border);
+		background: var(--st-bg);
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-navigation ul {
+		position: relative;
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: .25rem;
+		padding: .5rem var(--st-gutter);
+		overflow-x: auto;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		scroll-padding-inline: var(--st-gutter);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-navigation ul::-webkit-scrollbar {
+		display: none;
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-navigation li {
+		flex: none;
+		scroll-snap-align: start;
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-navigation a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: .4rem .75rem;
+		white-space: nowrap;
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-navigation-link--customer-logout {
+		margin-top: 0 !important;
+		margin-left: .25rem !important;
+		padding-top: 0;
+		padding-left: .5rem;
+		border-top: 0;
+		border-left: 1px solid var(--st-border);
+	}
+
+	.woocommerce-account .woocommerce-MyAccount-content {
+		min-width: 0;
+		padding-top: 1.25rem;
+	}
+}
+
+/* The fixed admin bar (601px to 782px wide) sits above the sticky header, so the tab row clears both. */
+@media (min-width: 601px) and (max-width: 767.98px) {
+	.admin-bar.woocommerce-account .woocommerce-MyAccount-navigation {
+		top: calc(var(--st-header-height, 4rem) + var(--wp-admin--admin-bar--height, 46px));
+	}
+}
+
 .woocommerce-account .woocommerce-MyAccount-content > :first-child {
 	margin-top: 0;
 }

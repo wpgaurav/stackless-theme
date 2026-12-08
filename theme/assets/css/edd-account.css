@@ -290,6 +290,16 @@ body.stackless-theme :is(.edd-blocks-orders__order-status, .edd-blocks__row-valu
 	color: var(--st-danger-text);
 }
 
+/* EDD paints pending, failed, cancelled and revoked purchase history statuses #f73f2e through #edd_user_history,
+ * which outranks the badges above and reads at 3.2:1 on their tints. The badge colors win back here. */
+body.stackless-theme #edd_user_history .edd_purchase_status:is(.pending, .processing, .on_hold, .partially_refunded) {
+	color: var(--st-warning-text);
+}
+
+body.stackless-theme #edd_user_history .edd_purchase_status:is(.failed, .revoked, .cancelled, .refunded, .abandoned) {
+	color: var(--st-danger-text);
+}
+
 body.stackless-theme table#edd_purchase_receipt td.edd_receipt_payment_status.complete {
 	color: var(--st-success-text);
 	font-weight: 600;
@@ -684,6 +694,79 @@ body.stackless-theme .stackless-store-notices {
 
 body.stackless-theme .stackless-store-notice {
 	margin-bottom: .5rem;
+}
+
+/* ------------------------------------------------------------------ Stackless for EDD: account on phones
+ * Below 768px the account runs edge to edge like the FluentCart portal and the WooCommerce My account: a sticky
+ * row of section tabs under the site header, scrolling sideways, Log out at the end after a hairline. theme.js
+ * scrolls the current tab into the row's view.
+ */
+@media (max-width: 767.98px) {
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) {
+		gap: 0;
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__nav {
+		position: sticky;
+		top: var(--st-header-height, 4rem);
+		z-index: 20;
+		min-width: 0;
+		margin-inline: calc(var(--st-gutter) * -1);
+		border-bottom: 1px solid var(--st-border);
+		background: var(--st-bg);
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__nav ul {
+		position: relative;
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: .25rem;
+		padding: .5rem var(--st-gutter);
+		overflow-x: auto;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		scroll-padding-inline: var(--st-gutter);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__nav ul::-webkit-scrollbar {
+		display: none;
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__nav li {
+		flex: none;
+		scroll-snap-align: start;
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__nav a {
+		display: inline-flex;
+		gap: .4rem;
+		min-height: 2.5rem;
+		padding: .4rem .75rem;
+		white-space: nowrap;
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__nav li:last-child {
+		margin: 0 0 0 .25rem;
+		padding: 0 0 0 .5rem;
+		border-top: 0;
+		border-left: 1px solid var(--st-border);
+	}
+
+	body.stackless-theme .stackless-account:not(.stackless-account--guest) > .stackless-account__content {
+		padding-top: 1.25rem;
+	}
+}
+
+/* The fixed admin bar (601px to 782px wide) sits above the sticky header, so the tab row clears both. */
+@media (min-width: 601px) and (max-width: 767.98px) {
+	body.stackless-theme.admin-bar .stackless-account:not(.stackless-account--guest) > .stackless-account__nav {
+		top: calc(var(--st-header-height, 4rem) + var(--wp-admin--admin-bar--height, 46px));
+	}
 }
 
 /* ------------------------------------------------------------------ Stackless for EDD: account content */
