@@ -18,7 +18,8 @@
 	position: relative;
 }
 
-html.stackless-dark .stb-scroller {
+html.stackless-dark .stb-scroller,
+html[data-theme="dark"] .stb-scroller {
 	--stb-dot-active: var(--st-link, var(--st-primary));
 	--stb-ring: var(--st-link, var(--st-primary));
 }

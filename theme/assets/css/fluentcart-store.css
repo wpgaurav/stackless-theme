@@ -730,22 +730,26 @@ html.nav-open body.has-menu-drawer .fct-cart-drawer-open-btn {
 }
 
 /* Status badges in dark mode: tinted, not pale chips on a dark page. */
-html.stackless-dark body.stackless-theme .fct-badge.fct-warning {
+html.stackless-dark body.stackless-theme .fct-badge.fct-warning,
+html[data-theme="dark"] body.stackless-theme .fct-badge.fct-warning {
 	background: rgb(245 158 11 / .16);
 	color: #f6c873;
 }
 
-html.stackless-dark body.stackless-theme .fct-badge.fct-success {
+html.stackless-dark body.stackless-theme .fct-badge.fct-success,
+html[data-theme="dark"] body.stackless-theme .fct-badge.fct-success {
 	background: rgb(16 185 129 / .16);
 	color: #74d6b4;
 }
 
-html.stackless-dark body.stackless-theme .fct-badge:is(.fct-danger, .fct-error) {
+html.stackless-dark body.stackless-theme .fct-badge:is(.fct-danger, .fct-error),
+html[data-theme="dark"] body.stackless-theme .fct-badge:is(.fct-danger, .fct-error) {
 	background: rgb(239 68 68 / .16);
 	color: #f8a3a3;
 }
 
-html.stackless-dark body.stackless-theme .fct-badge:is(.fct-info, .fct-primary) {
+html.stackless-dark body.stackless-theme .fct-badge:is(.fct-info, .fct-primary),
+html[data-theme="dark"] body.stackless-theme .fct-badge:is(.fct-info, .fct-primary) {
 	background: rgb(59 130 246 / .16);
 	color: #9cc2fb;
 }

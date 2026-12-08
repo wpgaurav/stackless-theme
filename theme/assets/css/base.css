@@ -75,15 +75,16 @@
 }
 
 /*
- * Dark colors, for a page whose <html> carries the stackless-dark class. The theme never adds the
- * class itself; a plugin or a script does. html.stackless-dark outranks :root, so these neutrals
+ * Dark colors, for a page whose <html> carries the stackless-dark class or data-theme="dark". The
+ * theme never sets either itself; a plugin or a script does. html.stackless-dark outranks :root, so these neutrals
  * also win over the Customizer's colors, which print on :root. The primary color is kept, custom
  * or not, as the fill of buttons with white labels; text links use --st-link, a lighter mix of it
  * with white (45/55) that reads at 4.5:1 or more on the dark background and surfaces whatever the
  * primary is. Light pages leave --st-link, --st-link-hover, --st-code-* and --st-inverse-text
  * unset, so their rules fall back to the light values.
  */
-html.stackless-dark {
+html.stackless-dark,
+html[data-theme="dark"] {
 	--st-primary-light: color-mix(in srgb, var(--st-primary) 22%, #1b1b1b);
 	--st-primary-text: color-mix(in srgb, var(--st-primary) 40%, #fff);
 	--st-link: color-mix(in srgb, var(--st-primary) 45%, #fff);
@@ -139,7 +140,8 @@ html.stackless-dark {
 	color-scheme: dark;
 }
 
-html.stackless-dark :focus-visible {
+html.stackless-dark :focus-visible,
+html[data-theme="dark"] :focus-visible {
 	outline-color: var(--st-link);
 }
 
@@ -1320,7 +1322,8 @@ blockquote cite {
 /* ------------------------------------------------------------------ Print */
 @media print {
 	:root,
-	html.stackless-dark {
+	html.stackless-dark,
+	html[data-theme="dark"] {
 		--st-bg: #ffffff;
 		--st-surface: #ffffff;
 		--st-surface-muted: #f6f6f6;
