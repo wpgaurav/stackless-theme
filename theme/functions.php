@@ -12,6 +12,7 @@ define('STACKLESS_THEME_DIR', get_template_directory());
 define('STACKLESS_THEME_URI', get_template_directory_uri());
 
 require STACKLESS_THEME_DIR . '/inc/icons.php';
+require STACKLESS_THEME_DIR . '/inc/legacy-icons.php';
 require STACKLESS_THEME_DIR . '/inc/hooks.php';
 require STACKLESS_THEME_DIR . '/inc/setup.php';
 require STACKLESS_THEME_DIR . '/inc/css-parts.php';

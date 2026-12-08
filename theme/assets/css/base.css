@@ -594,8 +594,8 @@ legend {
 	font-weight: 600;
 }
 
+/* Labels take the text color around them, so a form inside a colored section stays readable. */
 label {
-	color: var(--st-heading);
 	font-size: .9375rem;
 	font-weight: 500;
 }
