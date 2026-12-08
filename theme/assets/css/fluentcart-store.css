@@ -569,3 +569,183 @@ body.stackless-theme .fct-shop-price-range-wrap .fc_price_range_input:focus-visi
 html.nav-open body.has-menu-drawer .fct-cart-drawer-open-btn {
 	visibility: hidden;
 }
+
+/* ------------------------------------------------------------------ Customer portal on phones
+ * Below 807px (where FluentCart folds its sidebar into a menu button) the portal runs edge to edge like an app:
+ * no box, a sticky row of section tabs under the site header in place of the hidden menu, and one inset for the
+ * content. Log out stays at the end of the row.
+ */
+@media (max-width: 806px) {
+	body.stackless-theme .entry--full .entry-content > .fct_customer_profile_wrap,
+	body.stackless-theme .entry-content > .fct_customer_profile_wrap {
+		max-width: none !important;
+		margin-top: 0;
+		padding: 0 !important;
+	}
+
+	body.stackless-theme .entry--full .entry-content > .fct_customer_profile_wrap {
+		margin-inline: 0;
+	}
+
+	body.stackless-theme .entry:not(.entry--full) .entry-content > .fct_customer_profile_wrap {
+		margin-inline: calc(var(--st-gutter) * -1);
+	}
+
+	body.stackless-theme .fct-customer-dashboard-app-container {
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+
+	/* The tab row: sticky under the site header, full width, scrolling sideways. */
+	body.stackless-theme #fct-customer-dashboard-navs-wrap {
+		position: sticky;
+		top: var(--st-header-height, 4rem);
+		z-index: 20;
+		height: auto;
+		margin: 0;
+		padding: 0;
+		border-bottom: 1px solid var(--st-border);
+		background: var(--st-bg);
+	}
+
+	body.stackless-theme #fct-customer-menu-container {
+		display: block !important;
+		width: 100%;
+		height: auto;
+		min-width: 0;
+	}
+
+	body.stackless-theme #fct-customer-menu-toggle,
+	body.stackless-theme .fct-customer-nav-tooltip {
+		display: none !important;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder {
+		position: static !important;
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+		align-items: center;
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+		transform: none !important;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .fct-customer-navs-wrap {
+		flex: 1 1 0;
+		width: auto !important;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .fct-customer-navs {
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: nowrap;
+		gap: .25rem;
+		width: 100% !important;
+		min-width: 0;
+		margin: 0;
+		padding: .5rem var(--st-gutter);
+		overflow-x: auto;
+		scroll-padding-inline: var(--st-gutter);
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .fct-customer-navs::-webkit-scrollbar {
+		display: none;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .fct-customer-nav-item {
+		flex: none;
+		margin: 0;
+		scroll-snap-align: start;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .fct-customer-nav-link {
+		display: inline-flex;
+		align-items: center;
+		gap: .4rem;
+		min-height: 2.5rem;
+		padding: .4rem .75rem;
+		border-radius: var(--st-radius);
+		background: transparent;
+		color: var(--st-gray-600);
+		font-size: .9375rem;
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .fct-customer-nav-link-text {
+		display: inline !important;
+	}
+
+	body.stackless-theme #fct-customer-menu-holder .active_customer_menu .fct-customer-nav-link {
+		background: var(--st-primary-light);
+		color: var(--st-primary-text);
+	}
+
+	body.stackless-theme #fct-customer-logout-button {
+		flex: none;
+		margin: 0;
+		padding: 0 var(--st-gutter) 0 .25rem;
+		border-left: 1px solid var(--st-border);
+	}
+
+	body.stackless-theme #fct-customer-logout-button .fct-customer-logout-btn {
+		width: auto;
+		min-height: 2.5rem;
+		margin: 0;
+		padding: .4rem .6rem;
+	}
+
+	body.stackless-theme #fct-customer-logout-button .button-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	body.stackless-theme .fct-customer-dashboard-main-content {
+		margin: 0;
+		padding: 1.25rem var(--st-gutter) 2rem;
+	}
+}
+
+/* Status badges in dark mode: tinted, not pale chips on a dark page. */
+html.stackless-dark body.stackless-theme .fct-badge.fct-warning {
+	background: rgb(245 158 11 / .16);
+	color: #f6c873;
+}
+
+html.stackless-dark body.stackless-theme .fct-badge.fct-success {
+	background: rgb(16 185 129 / .16);
+	color: #74d6b4;
+}
+
+html.stackless-dark body.stackless-theme .fct-badge:is(.fct-danger, .fct-error) {
+	background: rgb(239 68 68 / .16);
+	color: #f8a3a3;
+}
+
+html.stackless-dark body.stackless-theme .fct-badge:is(.fct-info, .fct-primary) {
+	background: rgb(59 130 246 / .16);
+	color: #9cc2fb;
+}

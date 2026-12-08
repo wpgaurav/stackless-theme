@@ -230,7 +230,21 @@
 	}
 
 	/* ------------------------------------------------ Wiring */
+	// Customer portal on phones (the tab row in fluentcart-store.css): the current section's tab is scrolled into
+	// the row's view when the portal loads and after each section change. Only the row scrolls, never the page.
+	var revealedTab = null;
+	function revealActiveTab() {
+		var item = window.innerWidth < 807 && document.querySelector('#fct-customer-menu-holder .fct-customer-navs .active_customer_menu');
+		if (!item || item === revealedTab) {
+			return;
+		}
+		revealedTab = item;
+		var list = item.parentElement;
+		list.scrollLeft = Math.max(0, item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2);
+	}
+
 	function enhance() {
+		revealActiveTab();
 		fixNestedMain();
 		nameSliderHandles();
 		watch(document.querySelector('[data-fluent-cart-cart-drawer]'), syncDrawer);
