@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,14 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.0 =
+* New: category archives can list their subcategories as links under the title, with the current one marked. Turn it on in Customizer > Blog and archives > Subcategories on category archives. Off by default.
+* New: icons from Marketers Delight content (md-icon classes) show again, drawn with the theme's Tabler icons in the text color. The icon styles load only on pages that use them.
+* Improved: a clear header with no text color chosen for it reads the section under it and switches to light text over a dark hero, or to dark text over a light section in dark mode. The current menu item stays readable over a dark section.
+* Improved: the FluentCart checkout and customer portal follow dark mode, the portal uses the site's wide width, the sign-in card is centered, and the On Hold badge, the Log out button and table headings are easier to read.
+* Fixed: headings and form labels inside a colored section, such as a dark Page Blocks Builder band, a newsletter panel or a dark footer, keep that section's text color instead of the theme's heading color.
+* Fixed: product pages built on a Page Blocks Builder template no longer show FluentCart's automatic product header and related products a second time.
 
 = 2.1.0 =
 * Improved: FAQ answers and Steps now hold any content you need, such as paragraphs, lists, images, buttons, tables and quotes. FAQs and Steps you made before keep their text, and it moves into regular blocks the first time you edit them.
