@@ -168,13 +168,17 @@ if ($stackless_theme_image !== 'hidden' && $stackless_theme_header !== 'image-fu
 			<?php if ($stackless_theme_box && stackless_theme_part_start('post_author_box', $stackless_theme_ctx)) : ?>
 				<?php $stackless_theme_box_author = (int) get_the_author_meta('ID'); ?>
 				<section class="author-box" aria-label="<?php echo esc_attr(stackless_theme_text('about_author', __('About the author', 'stackless-theme'), $stackless_theme_ctx)); ?>">
+					<?php $stackless_theme_box_profile = stackless_theme_author_profile($stackless_theme_box_author); ?>
 					<?php echo get_avatar($stackless_theme_box_author, 64, '', '', ['class' => 'author-box__avatar']); ?>
-					<div>
+					<div class="author-box__body">
 						<p class="author-box__label"><?php echo esc_html(stackless_theme_text('written_by', __('Written by', 'stackless-theme'), $stackless_theme_ctx)); ?></p>
 						<p class="author-box__name"><a href="<?php echo esc_url(get_author_posts_url($stackless_theme_box_author)); ?>"><?php the_author(); ?></a></p>
+						<?php echo stackless_theme_author_role_html($stackless_theme_box_profile, 'author-role author-box__role'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built. ?>
 						<?php if (get_the_author_meta('description')) : ?>
 							<p class="author-box__bio"><?php echo esc_html(get_the_author_meta('description')); ?></p>
 						<?php endif; ?>
+						<?php echo stackless_theme_author_credentials_html($stackless_theme_box_profile, 'author-credentials author-box__credentials'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built. ?>
+						<?php echo stackless_theme_author_links_html($stackless_theme_box_profile, 'author-links author-box__links', 16); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built. ?>
 					</div>
 				</section>
 			<?php stackless_theme_part_end(); endif; ?>

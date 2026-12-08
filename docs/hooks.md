@@ -285,6 +285,7 @@ The editor's Layout panel offers the post layout (centered, sidebar on the right
 | `archive_title` | The title | | |
 | `archive_description` | Term description | | |
 | `archive_subcategories` | Subcategory chips on a category archive (Blog and archives > Subcategories on category archives); filter `stackless_theme_archive_subcategories` changes the links | | |
+| `author_profile` | Author archive header: photo, name, role, bio, credentials, topics, profile links and post count, from `stackless_theme_author_profile()` (context has `author`) | | |
 | `post_list` | The list or grid of cards | yes | |
 | `post_card` | One card (`$context['product']` for store results) | yes | |
 | `card_media` | Card image | | |
@@ -733,3 +734,18 @@ Contrast with the default colors: text on the background 14.2:1, text on surface
 The Customizer colors print on `:root`. `html.stackless-dark` is more specific, so in dark the neutral colors (background, surfaces, text, headings) are always the dark set; a custom primary carries into dark as the button fill and, mixed with white, as the link color. The block palette colors that name a role (`body`, `muted`, `line`, `surface`, `primary-light`) follow the dark set; `primary`, `dark`, `white` and the status colors are explicit picks and stay as chosen. To change a dark color, filter `stackless_theme_design_css` and append an `html.stackless-dark{...}` rule.
 
 New CSS should take text colors from `var(--st-link, var(--st-primary))` rather than `--st-primary`, and labels on gray-900 fills from `var(--st-inverse-text, #fff)`.
+
+
+## Author profile
+
+`stackless_theme_author_profile( $user_id )` returns an author's public profile: `id`, `name`, `url` (the author archive), `bio`, `title`, `organization`, `organization_url`, `credentials` (list), `expertise` (list) and `links` (list of `network`, `label`, `url`). The theme fills in the name, biographical info and website; the rest comes from plugins through a filter. Stackless Pro's Author enhancements module fills it from the user profile.
+
+```php
+add_filter('stackless_theme_author_profile', function (array $profile, int $user_id): array {
+    $profile['title'] = get_user_meta($user_id, 'my_job_title', true);
+    $profile['links'][] = ['network' => 'github', 'label' => 'GitHub', 'url' => 'https://github.com/me'];
+    return $profile;
+}, 10, 2);
+```
+
+The author box (part `post_author_box`) shows the role line, credentials and links under the name; the author archive (part `author_profile`) shows all of it. Helpers that print one piece: `stackless_theme_author_role_html()`, `stackless_theme_author_credentials_html()`, `stackless_theme_author_expertise_html()`, `stackless_theme_author_links_html()`. Link icons follow `network`; filter `stackless_theme_author_link_icons` maps networks to icon names. Text keys: `author_credentials`, `author_expertise`, `author_links`.

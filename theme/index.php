@@ -2,7 +2,7 @@
 /**
  * Blog, archives and search results.
  *
- * Parts (see inc/hooks.php): archive_header, archive_title, archive_description,
+ * Parts (see inc/hooks.php): archive_header, author_profile, archive_title, archive_description,
  * archive_subcategories, post_list, pagination, blog_sidebar, empty_state; each card is the
  * post_card part (content-summary.php).
  * $context has the archive type: home, search or archive.
@@ -32,6 +32,17 @@ get_header();
 				printf(esc_html(stackless_theme_text('search_results_title', __('Results for "%s"', 'stackless-theme'), $stackless_theme_ctx)), esc_html(get_search_query()));
 				?>
 			</h1>
+		</header>
+		<?php stackless_theme_part_end(); endif; ?>
+	<?php elseif (is_author() && ($stackless_theme_profile = stackless_theme_author_profile((int) get_queried_object_id()))) : ?>
+		<?php if (stackless_theme_part_start('archive_header', $stackless_theme_ctx)) : ?>
+		<header class="page-header page-header--author">
+			<?php
+			if (stackless_theme_part_start('author_profile', $stackless_theme_ctx + ['author' => (int) $stackless_theme_profile['id']])) {
+				stackless_theme_the_author_profile($stackless_theme_profile);
+				stackless_theme_part_end();
+			}
+			?>
 		</header>
 		<?php stackless_theme_part_end(); endif; ?>
 	<?php elseif (is_archive()) : ?>

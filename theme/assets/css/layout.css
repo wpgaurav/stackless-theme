@@ -1488,3 +1488,99 @@ a.page-numbers:hover {
 	}
 
 }
+
+/* ------------------------------------------------------------------ Author profile
+ * Role, credentials, topics and profile links from stackless_theme_author_profile(), in the author
+ * box and the author archive header. */
+.author-role {
+	margin: .15rem 0 0;
+	color: var(--st-muted);
+	font-size: var(--st-text-sm);
+	line-height: 1.45;
+}
+
+.author-role a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+.author-credentials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .35rem 1rem;
+	margin: .75rem 0 0;
+	padding: 0;
+	list-style: none;
+	color: var(--st-text);
+	font-size: var(--st-text-sm);
+	line-height: 1.45;
+}
+
+.author-credentials li {
+	display: flex;
+	align-items: flex-start;
+	gap: .4rem;
+	margin: 0;
+}
+
+.author-credentials .st-icon {
+	flex: none;
+	margin-top: .15em;
+	color: var(--st-link, var(--st-primary));
+}
+
+.author-expertise {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .4rem;
+	margin: .75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.author-expertise li {
+	margin: 0;
+}
+
+.author-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .35rem;
+	margin: .75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.author-links li {
+	margin: 0;
+}
+
+.author-links a,
+.author-box .author-links a {
+	display: inline-grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid var(--st-border);
+	border-radius: 50%;
+	color: var(--st-heading);
+	text-decoration: none;
+	transition: border-color .15s ease, color .15s ease;
+}
+
+.author-links a:hover,
+.author-links a:focus-visible,
+.author-box .author-links a:hover {
+	border-color: var(--st-link, var(--st-primary));
+	color: var(--st-link, var(--st-primary));
+}
+
+.author-box__body {
+	min-width: 0;
+}
+
+.author-box__links a {
+	width: 2rem;
+	height: 2rem;
+}

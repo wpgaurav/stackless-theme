@@ -493,3 +493,179 @@ function stackless_theme_logo_svg_markup(int $id): string
     $svg = preg_replace('/^<svg\b/i', '<svg class="custom-logo" aria-hidden="true" focusable="false"', (string) $svg, 1);
     return (string) $svg;
 }
+
+/* ------------------------------------------------------------------ Author profile */
+
+/**
+ * An author's public profile, used by the author box, the author archive header and anything else
+ * that shows an author. The theme fills in what WordPress stores (name, biographical info, website);
+ * a plugin adds the rest through the stackless_theme_author_profile filter, as Stackless Pro's
+ * Author enhancements module does.
+ *
+ * Keys: id, name, url (the author archive), bio, title (job title), organization, organization_url,
+ * credentials (string[]), expertise (string[]), links (list of [network, label, url]; network is a
+ * slug such as x, linkedin, github, youtube, website or email).
+ *
+ * @return array Empty for a user that does not exist.
+ */
+function stackless_theme_author_profile(int $user_id): array
+{
+    static $cache = [];
+    if (isset($cache[$user_id])) {
+        return $cache[$user_id];
+    }
+    $user = $user_id > 0 ? get_userdata($user_id) : false;
+    if (!$user) {
+        return $cache[$user_id] = [];
+    }
+    $links = [];
+    // An author's website that is this site adds nothing to a profile on this site.
+    $host = static function (string $url): string {
+        return (string) preg_replace('/^www\./', '', strtolower((string) wp_parse_url($url, PHP_URL_HOST)));
+    };
+    if ((string) $user->user_url !== '' && $host((string) $user->user_url) !== $host(home_url())) {
+        $links[] = ['network' => 'website', 'label' => __('Website', 'stackless-theme'), 'url' => (string) $user->user_url];
+    }
+    $profile = [
+        'id' => $user_id,
+        'name' => (string) $user->display_name,
+        'url' => get_author_posts_url($user_id),
+        'bio' => (string) $user->description,
+        'title' => '',
+        'organization' => '',
+        'organization_url' => '',
+        'credentials' => [],
+        'expertise' => [],
+        'links' => $links,
+    ];
+    /**
+     * Filters an author's public profile.
+     *
+     * @param array $profile The keys above.
+     * @param int   $user_id
+     */
+    $filtered = apply_filters('stackless_theme_author_profile', $profile, $user_id);
+    $profile = array_merge($profile, is_array($filtered) ? $filtered : []);
+    foreach (['name', 'url', 'bio', 'title', 'organization', 'organization_url'] as $key) {
+        $profile[$key] = trim((string) $profile[$key]);
+    }
+    foreach (['credentials', 'expertise'] as $key) {
+        $profile[$key] = array_values(array_filter(array_map(static function ($item): string {
+            return trim(wp_strip_all_tags((string) $item));
+        }, (array) $profile[$key]), 'strlen'));
+    }
+    $seen = [];
+    $profile['links'] = array_values(array_filter(array_map(static function ($link) use (&$seen) {
+        $link = is_array($link) ? $link : [];
+        $url = trim((string) ($link['url'] ?? ''));
+        $key = rtrim((string) preg_replace('#^https?://(www\.)?#', '', strtolower($url)), '/');
+        if ($url === '' || isset($seen[$key])) {
+            return null;
+        }
+        $seen[$key] = true;
+        $network = sanitize_key((string) ($link['network'] ?? 'link'));
+        return ['network' => $network !== '' ? $network : 'link', 'label' => trim((string) ($link['label'] ?? '')) ?: $url, 'url' => $url];
+    }, (array) $profile['links'])));
+    return $cache[$user_id] = $profile;
+}
+
+/** The job title line ("Founder · Gatilab"), or '' when the profile has neither. */
+function stackless_theme_author_role_html(array $profile, string $class = 'author-role'): string
+{
+    $title = (string) ($profile['title'] ?? '');
+    $org = (string) ($profile['organization'] ?? '');
+    if ($org !== '' && $title !== '' && stripos($title, $org) !== false) {
+        $org = '';
+    }
+    if ($title === '' && $org === '') {
+        return '';
+    }
+    $org_html = $org;
+    if ($org !== '') {
+        $org_html = esc_html($org);
+        if ((string) ($profile['organization_url'] ?? '') !== '') {
+            $org_html = '<a href="' . esc_url($profile['organization_url']) . '">' . $org_html . '</a>';
+        }
+    }
+    $parts = array_filter([$title !== '' ? esc_html($title) : '', $org_html]);
+    return '<p class="' . esc_attr($class) . '">' . implode(' <span aria-hidden="true">&middot;</span> ', $parts) . '</p>';
+}
+
+/** Credentials as a list with an award icon, or ''. */
+function stackless_theme_author_credentials_html(array $profile, string $class = 'author-credentials'): string
+{
+    if (empty($profile['credentials'])) {
+        return '';
+    }
+    $items = '';
+    foreach ((array) $profile['credentials'] as $credential) {
+        $items .= '<li>' . stackless_theme_icon('award', 16) . '<span>' . esc_html($credential) . '</span></li>';
+    }
+    return '<ul class="' . esc_attr($class) . '" aria-label="' . esc_attr(stackless_theme_text('author_credentials', __('Credentials', 'stackless-theme'))) . '">' . $items . '</ul>';
+}
+
+/** Areas of expertise as chips, or ''. */
+function stackless_theme_author_expertise_html(array $profile, string $class = 'author-expertise'): string
+{
+    if (empty($profile['expertise'])) {
+        return '';
+    }
+    $items = '';
+    foreach ((array) $profile['expertise'] as $topic) {
+        $items .= '<li class="chip">' . esc_html($topic) . '</li>';
+    }
+    return '<ul class="' . esc_attr($class) . '" aria-label="' . esc_attr(stackless_theme_text('author_expertise', __('Writes about', 'stackless-theme'))) . '">' . $items . '</ul>';
+}
+
+/** Profile links as icon buttons (website, social profiles, email), or ''. */
+function stackless_theme_author_links_html(array $profile, string $class = 'author-links', int $size = 18): string
+{
+    if (empty($profile['links'])) {
+        return '';
+    }
+    $icons = (array) apply_filters('stackless_theme_author_link_icons', [
+        'website' => 'world', 'email' => 'mail', 'x' => 'brand-x', 'twitter' => 'brand-x', 'linkedin' => 'brand-linkedin',
+        'github' => 'brand-github', 'youtube' => 'brand-youtube', 'instagram' => 'brand-instagram', 'facebook' => 'brand-facebook',
+        'pinterest' => 'brand-pinterest', 'tiktok' => 'brand-tiktok', 'wikipedia' => 'brand-wikipedia', 'wordpress' => 'brand-wordpress',
+        'telegram' => 'brand-telegram', 'whatsapp' => 'brand-whatsapp', 'reddit' => 'brand-reddit', 'rss' => 'rss',
+    ]);
+    $items = '';
+    foreach ((array) $profile['links'] as $link) {
+        $icon = stackless_theme_icon((string) ($icons[$link['network']] ?? 'link'), $size);
+        $is_mail = strpos($link['url'], 'mailto:') === 0;
+        $items .= sprintf(
+            '<li><a href="%1$s"%2$s>%3$s<span class="screen-reader-text">%4$s</span></a></li>',
+            esc_url($link['url'], $is_mail ? ['mailto'] : null),
+            $is_mail ? '' : ' rel="me noopener" target="_blank"',
+            $icon,
+            esc_html($link['label'])
+        );
+    }
+    return '<ul class="' . esc_attr($class) . '" aria-label="' . esc_attr(stackless_theme_text('author_links', __('Profiles', 'stackless-theme'))) . '">' . $items . '</ul>';
+}
+
+/** The profile header at the top of an author archive: photo, name, role, bio, credentials, topics and links. */
+function stackless_theme_the_author_profile(array $profile): void
+{
+    $count = (int) count_user_posts((int) $profile['id'], 'post', true);
+    echo '<div class="author-header">';
+    echo get_avatar((int) $profile['id'], 112, '', '', ['class' => 'author-header__avatar']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core markup.
+    echo '<div class="author-header__body">';
+    echo '<h1 class="page-title">' . esc_html($profile['name']) . '</h1>';
+    echo stackless_theme_author_role_html($profile, 'author-role author-header__role'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+    if ($profile['bio'] !== '' && stackless_theme_option('stackless_archive_description')) {
+        echo '<div class="archive-description">' . wpautop(esc_html($profile['bio'])) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first.
+    }
+    echo stackless_theme_author_credentials_html($profile); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+    echo stackless_theme_author_expertise_html($profile); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+    $links = stackless_theme_author_links_html($profile);
+    if ($links !== '' || $count > 0) {
+        echo '<div class="author-header__foot">' . $links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+        if ($count > 0) {
+            /* translators: %s: number of posts */
+            echo '<p class="author-header__count">' . esc_html(sprintf(_n('%s post', '%s posts', $count, 'stackless-theme'), number_format_i18n($count))) . '</p>';
+        }
+        echo '</div>';
+    }
+    echo '</div></div>';
+}

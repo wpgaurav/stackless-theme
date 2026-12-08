@@ -261,3 +261,70 @@
 		flex: none;
 	}
 }
+
+/* Author archive header: photo beside the name, role, bio, credentials, topics and profile links. */
+.page-header--author {
+	max-width: none;
+}
+
+.author-header {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1.5rem;
+	align-items: start;
+	max-width: 52rem;
+}
+
+.author-header__avatar {
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.author-header .page-title {
+	margin: 0;
+}
+
+.author-header__role {
+	margin-top: .35rem;
+	font-size: 1rem;
+}
+
+.author-header .archive-description {
+	margin-top: 1rem;
+}
+
+.author-header .archive-description p:last-child {
+	margin-bottom: 0;
+}
+
+.author-header__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .75rem 1.25rem;
+	margin-top: 1rem;
+}
+
+.author-header__foot .author-links {
+	margin: 0;
+}
+
+.author-header__count {
+	margin: 0;
+	color: var(--st-muted);
+	font-size: var(--st-text-sm);
+}
+
+@media (max-width: 600px) {
+	.author-header {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.author-header__avatar {
+		width: 88px;
+		height: 88px;
+	}
+}
