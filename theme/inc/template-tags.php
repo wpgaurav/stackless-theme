@@ -171,6 +171,16 @@ function stackless_theme_posted_on(): void
     echo '<span class="posted-on">';
     stackless_theme_the_icon('calendar', 16);
     echo ' <a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . $time . '</a></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+    // On an author archive every card is by the same person: show the post's category instead.
+    if (is_author() && !is_singular()) {
+        $category = get_the_category();
+        if ($category) {
+            echo '<span class="cat-links">';
+            stackless_theme_the_icon('folder', 16);
+            echo ' <a href="' . esc_url(get_category_link($category[0])) . '">' . esc_html($category[0]->name) . '</a></span>';
+        }
+        return;
+    }
     // A post with no author (imported, or its user deleted) gets no empty byline.
     if ((string) get_the_author() === '') {
         return;
@@ -503,7 +513,7 @@ function stackless_theme_logo_svg_markup(int $id): string
  * Author enhancements module does.
  *
  * Keys: id, name, url (the author archive), bio, title (job title), organization, organization_url,
- * credentials (string[]), expertise (string[]), links (list of [network, label, url]; network is a
+ * experience (a short line such as "12 years in finance"), credentials (string[]), expertise (string[]), links (list of [network, label, url]; network is a
  * slug such as x, linkedin, github, youtube, website or email).
  *
  * @return array Empty for a user that does not exist.
@@ -534,6 +544,7 @@ function stackless_theme_author_profile(int $user_id): array
         'title' => '',
         'organization' => '',
         'organization_url' => '',
+        'experience' => '',
         'credentials' => [],
         'expertise' => [],
         'links' => $links,
@@ -546,7 +557,7 @@ function stackless_theme_author_profile(int $user_id): array
      */
     $filtered = apply_filters('stackless_theme_author_profile', $profile, $user_id);
     $profile = array_merge($profile, is_array($filtered) ? $filtered : []);
-    foreach (['name', 'url', 'bio', 'title', 'organization', 'organization_url'] as $key) {
+    foreach (['name', 'url', 'bio', 'title', 'organization', 'organization_url', 'experience'] as $key) {
         $profile[$key] = trim((string) $profile[$key]);
     }
     foreach (['credentials', 'expertise'] as $key) {
@@ -644,28 +655,120 @@ function stackless_theme_author_links_html(array $profile, string $class = 'auth
     return '<ul class="' . esc_attr($class) . '" aria-label="' . esc_attr(stackless_theme_text('author_links', __('Profiles', 'stackless-theme'))) . '">' . $items . '</ul>';
 }
 
-/** The profile header at the top of an author archive: photo, name, role, bio, credentials, topics and links. */
+/**
+ * Topics for an author: the profile's own list when it has one, else the author's most used
+ * categories (linked), up to $limit. Cached for 12 hours per author.
+ *
+ * @return array<int, array{label: string, url: string}>
+ */
+function stackless_theme_author_topics(array $profile, int $limit = 6): array
+{
+    if (!empty($profile['expertise'])) {
+        return array_map(static function (string $topic): array {
+            return ['label' => $topic, 'url' => ''];
+        }, array_slice((array) $profile['expertise'], 0, $limit));
+    }
+    $key = 'stackless_author_topics_' . (int) $profile['id'];
+    $counts = get_transient($key);
+    if (!is_array($counts)) {
+        $ids = get_posts(['author' => (int) $profile['id'], 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 300, 'fields' => 'ids', 'no_found_rows' => true]);
+        $counts = [];
+        foreach ($ids as $id) {
+            foreach ((array) get_the_category((int) $id) as $term) {
+                $counts[(int) $term->term_id] = ($counts[(int) $term->term_id] ?? 0) + 1;
+            }
+        }
+        arsort($counts);
+        set_transient($key, $counts, 12 * HOUR_IN_SECONDS);
+    }
+    $out = [];
+    foreach (array_keys($counts) as $term_id) {
+        $term = get_term((int) $term_id, 'category');
+        if ($term instanceof WP_Term && (int) $term_id !== (int) get_option('default_category')) {
+            $out[] = ['label' => $term->name, 'url' => (string) get_category_link($term)];
+        }
+        if (count($out) >= $limit) {
+            break;
+        }
+    }
+    return $out;
+}
+
+/** The oldest published post's date for an author, or ''. */
+function stackless_theme_author_since(int $user_id): string
+{
+    $first = get_posts(['author' => $user_id, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'orderby' => 'date', 'order' => 'ASC', 'fields' => 'ids', 'no_found_rows' => true]);
+    return $first ? (string) get_the_date('F Y', (int) $first[0]) : '';
+}
+
+/**
+ * The profile header at the top of an author archive: photo, name, role, bio and credentials,
+ * beside an author panel with stats, topics, a search of the author's posts and profile links.
+ */
 function stackless_theme_the_author_profile(array $profile): void
 {
-    $count = (int) count_user_posts((int) $profile['id'], 'post', true);
+    $user_id = (int) $profile['id'];
+    $count = (int) count_user_posts($user_id, 'post', true);
+    $since = $count > 0 ? stackless_theme_author_since($user_id) : '';
+    $first_name = (string) get_the_author_meta('first_name', $user_id);
+    $first_name = $first_name !== '' ? $first_name : (string) $profile['name'];
+
     echo '<div class="author-header">';
-    echo get_avatar((int) $profile['id'], 112, '', '', ['class' => 'author-header__avatar']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core markup.
-    echo '<div class="author-header__body">';
-    echo '<h1 class="page-title">' . esc_html($profile['name']) . '</h1>';
+    echo '<div class="author-header__main">';
+    echo '<div class="author-header__id">';
+    echo get_avatar($user_id, 112, '', '', ['class' => 'author-header__avatar']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core markup.
+    echo '<div><h1 class="page-title">' . esc_html($profile['name']) . '</h1>';
     echo stackless_theme_author_role_html($profile, 'author-role author-header__role'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+    echo '</div></div>';
     if ($profile['bio'] !== '' && stackless_theme_option('stackless_archive_description')) {
-        echo '<div class="archive-description">' . wpautop(esc_html($profile['bio'])) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first.
+        $bio_id = wp_unique_id('author-bio-');
+        echo '<div class="archive-description author-header__bio" id="' . esc_attr($bio_id) . '" data-author-bio>' . wpautop(esc_html($profile['bio'])) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first.
+        echo '<button type="button" class="author-header__more" aria-expanded="false" aria-controls="' . esc_attr($bio_id) . '" hidden>' . esc_html(stackless_theme_text('author_read_more', __('Read more', 'stackless-theme'))) . '</button>';
     }
     echo stackless_theme_author_credentials_html($profile); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
-    echo stackless_theme_author_expertise_html($profile); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
-    $links = stackless_theme_author_links_html($profile);
-    if ($links !== '' || $count > 0) {
-        echo '<div class="author-header__foot">' . $links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
-        if ($count > 0) {
-            /* translators: %s: number of posts */
-            echo '<p class="author-header__count">' . esc_html(sprintf(_n('%s post', '%s posts', $count, 'stackless-theme'), number_format_i18n($count))) . '</p>';
-        }
-        echo '</div>';
+    echo '</div>';
+
+    echo '<aside class="author-panel" aria-label="' . esc_attr(sprintf(/* translators: %s: author name */ __('About %s', 'stackless-theme'), $profile['name'])) . '">';
+    $stats = [];
+    if ((string) ($profile['experience'] ?? '') !== '') {
+        $stats[] = ['value' => (string) $profile['experience'], 'label' => ''];
     }
-    echo '</div></div>';
+    if ($count > 0) {
+        /* translators: %s: number of posts */
+        $stats[] = ['value' => number_format_i18n($count), 'label' => _n('article', 'articles', $count, 'stackless-theme')];
+    }
+    if ($since !== '') {
+        $stats[] = ['value' => $since, 'label' => __('writing since', 'stackless-theme'), 'before' => true];
+    }
+    if ($stats) {
+        echo '<ul class="author-panel__stats">';
+        foreach ($stats as $stat) {
+            $label = $stat['label'] !== '' ? '<span>' . esc_html($stat['label']) . '</span>' : '';
+            echo '<li>' . (!empty($stat['before']) ? $label . '<b>' . esc_html($stat['value']) . '</b>' : '<b>' . esc_html($stat['value']) . '</b>' . $label) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts.
+        }
+        echo '</ul>';
+    }
+    $topics = stackless_theme_author_topics($profile);
+    if ($topics) {
+        echo '<p class="author-panel__title">' . esc_html(stackless_theme_text('author_expertise', __('Writes about', 'stackless-theme'))) . '</p><ul class="author-expertise">';
+        foreach ($topics as $topic) {
+            echo '<li>' . ($topic['url'] !== '' ? '<a class="chip" href="' . esc_url($topic['url']) . '">' . esc_html($topic['label']) . '</a>' : '<span class="chip">' . esc_html($topic['label']) . '</span>') . '</li>';
+        }
+        echo '</ul>';
+    }
+    if ($count > 1) {
+        $search_id = wp_unique_id('author-search-');
+        $user = get_userdata($user_id);
+        echo '<form role="search" method="get" class="search-form author-panel__search" action="' . esc_url(home_url('/')) . '">';
+        /* translators: %s: author's first name */
+        $placeholder = sprintf(__('Search %s\'s posts', 'stackless-theme'), $first_name);
+        echo '<label class="screen-reader-text" for="' . esc_attr($search_id) . '">' . esc_html($placeholder) . '</label>';
+        echo '<span class="search-form__icon">' . stackless_theme_icon('search', 18) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme SVG.
+        echo '<input type="search" id="' . esc_attr($search_id) . '" class="search-field" name="s" placeholder="' . esc_attr(stackless_theme_text('author_search_placeholder', __('Search these posts', 'stackless-theme'))) . '">';
+        echo '<input type="hidden" name="author_name" value="' . esc_attr($user ? $user->user_nicename : '') . '">';
+        echo '<button type="submit" class="search-submit">' . esc_html(stackless_theme_text('search', __('Search', 'stackless-theme'))) . '</button></form>';
+    }
+    echo stackless_theme_author_links_html($profile); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where built.
+    echo '</aside>';
+    echo '</div>';
 }

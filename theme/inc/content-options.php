@@ -335,10 +335,15 @@ add_filter('get_the_archive_title_prefix', static function ($prefix) {
 function stackless_theme_post_list_class(): string
 {
     $layout = stackless_theme_option('stackless_archive_layout');
+    $author = is_author() ? ' post-list--author' : '';
     if ($layout === 'list') {
-        return 'post-list';
+        return 'post-list' . $author;
     }
-    return 'post-list post-list--grid post-list--' . sanitize_html_class($layout);
+    // An author archive has no sidebar, so a two-column grid widens to three: 12 posts fill four rows.
+    if ($author !== '' && $layout === 'grid-2' && !(function_exists('stackless_theme_has_blog_sidebar') && stackless_theme_has_blog_sidebar())) {
+        $layout = (string) apply_filters('stackless_theme_author_archive_layout', 'grid-3');
+    }
+    return 'post-list post-list--grid post-list--' . sanitize_html_class($layout) . $author;
 }
 
 /**

@@ -42,6 +42,7 @@ function stackless_theme_core_option_defaults(): array
         'stackless_header_rail_search' => true,
         'stackless_header_rail_list_title' => '',
         'stackless_blog_sidebar' => true,
+        'stackless_classic_widgets' => false,
         'stackless_archive_layout' => 'list',
         'stackless_archive_image' => true,
         'stackless_archive_meta' => true,
@@ -254,6 +255,7 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         ];
     }
     $sections['stackless_theme_footer'] = [__('Footer', 'stackless-theme'), ''];
+    $sections['stackless_theme_widgets'] = [__('Widgets', 'stackless-theme'), __('How widgets are edited in wp-admin. Nothing here changes what visitors see.', 'stackless-theme')];
     $sections['stackless_theme_code'] = [__('Custom code', 'stackless-theme'), __('Analytics, verification tags and similar snippets. Printed on every front-end page.', 'stackless-theme')];
 
     $priority = 10;
@@ -387,6 +389,7 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
     ]);
 
     /* Blog */
+    $checkbox('stackless_classic_widgets', 'stackless_theme_widgets', __('Classic widgets', 'stackless-theme'), __('Edit widgets under Appearance > Widgets and in the Customizer with the classic widget forms instead of the block editor. Block widgets already in a widget area keep working and show as Block widgets. Save, then reload the Customizer.', 'stackless-theme'));
     $checkbox('stackless_blog_sidebar', 'stackless_theme', __('Sidebar on the blog, archives and search', 'stackless-theme'), __('Shows the Blog widget area, or search, recent posts and categories until widgets are added.', 'stackless-theme'));
     $related = [
         'posts' => [

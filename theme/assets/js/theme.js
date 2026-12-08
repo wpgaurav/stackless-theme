@@ -9,6 +9,28 @@
 	var lastToggle = null;
 	var inerted = [];
 
+	// Author archive: on phones the bio is clamped to five lines; Read more shows when it is cut off.
+	var authorBio = document.querySelector('[data-author-bio]');
+	var authorMore = authorBio && authorBio.parentNode.querySelector('.author-header__more');
+	if (authorBio && authorMore) {
+		var checkBio = function () {
+			if (authorBio.classList.contains('is-open')) {
+				return;
+			}
+			authorMore.hidden = authorBio.scrollHeight <= authorBio.clientHeight + 2;
+		};
+		authorMore.addEventListener('click', function () {
+			var open = authorBio.classList.toggle('is-open');
+			authorMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+			authorMore.hidden = !open && authorBio.scrollHeight <= authorBio.clientHeight + 2;
+			if (open) {
+				authorMore.hidden = true;
+			}
+		});
+		checkBio();
+		window.addEventListener('resize', checkBio, { passive: true });
+	}
+
 	// Browser chrome: <meta name="theme-color"> follows the color painted at the top of the screen
 	// (the header, a hero under a clear header, the page) through color scheme switches, header
 	// state changes and scrolling, so the address bar matches the page in light and dark.

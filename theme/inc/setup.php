@@ -90,7 +90,8 @@ function stackless_theme_widgets(): void
  */
 function stackless_theme_has_blog_sidebar(): bool
 {
-    $show = (is_home() || is_search() || is_category() || is_tag() || is_author() || is_date()
+    // Author archives open with their own author panel instead of the blog sidebar.
+    $show = (is_home() || is_search() || is_category() || is_tag() || is_date()
         || (is_post_type_archive('post') || (is_tax() && is_object_in_taxonomy('post', get_queried_object()->taxonomy ?? '')))
     ) && !(function_exists('is_woocommerce') && is_woocommerce());
     return (bool) apply_filters('stackless_theme_blog_sidebar', $show);
@@ -229,3 +230,17 @@ function stackless_theme_js_class(): void
 {
     wp_print_inline_script_tag("document.documentElement.classList.add('js');");
 }
+
+/**
+ * Customizer > Stackless Theme > Widgets > Classic widgets: the classic widget screen instead of the
+ * block-based one, in Appearance > Widgets and the Customizer. Same effect as the Classic Widgets
+ * plugin. Visitors see no difference; block widgets already saved keep rendering.
+ */
+add_action('after_setup_theme', static function (): void {
+    if (stackless_theme_option('stackless_classic_widgets')) {
+        remove_theme_support('widgets-block-editor');
+        add_filter('use_widgets_block_editor', '__return_false', 100);
+        add_filter('gutenberg_use_widgets_block_editor', '__return_false', 100);
+    }
+}, 20);
+

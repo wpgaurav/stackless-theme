@@ -262,22 +262,29 @@
 	}
 }
 
-/* Author archive header: photo beside the name, role, bio, credentials, topics and profile links. */
+/* Author archive header: identity, bio and credentials beside an author panel with stats, topics,
+ * a search of the author's posts and profile links. The archive has no sidebar, so posts run full width. */
 .page-header--author {
 	max-width: none;
 }
 
 .author-header {
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: 1.5rem;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 22.5rem);
+	gap: 3rem;
 	align-items: start;
-	max-width: 52rem;
+}
+
+.author-header__id {
+	display: flex;
+	gap: 1.25rem;
+	align-items: center;
 }
 
 .author-header__avatar {
-	width: 112px;
-	height: 112px;
+	flex: none;
+	width: 96px;
+	height: 96px;
 	border-radius: 50%;
 	object-fit: cover;
 }
@@ -291,40 +298,121 @@
 	font-size: 1rem;
 }
 
-.author-header .archive-description {
-	margin-top: 1rem;
+.author-header__bio {
+	margin-top: 1.25rem;
 }
 
-.author-header .archive-description p:last-child {
+.author-header__bio p:last-child {
 	margin-bottom: 0;
 }
 
-.author-header__foot {
+.author-header__more {
+	margin-top: .5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--st-link, var(--st-primary));
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.author-panel {
+	padding: 1.25rem;
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+	background: var(--st-surface);
+	box-shadow: var(--st-shadow-sm);
+}
+
+.author-panel__stats {
+	display: grid;
+	gap: .5rem;
+	margin: 0 0 1.25rem;
+	padding: 0 0 1.25rem;
+	border-bottom: 1px solid var(--st-border);
+	list-style: none;
+}
+
+.author-panel__stats li {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: .75rem 1.25rem;
-	margin-top: 1rem;
-}
-
-.author-header__foot .author-links {
-	margin: 0;
-}
-
-.author-header__count {
+	align-items: baseline;
+	gap: .35rem;
 	margin: 0;
 	color: var(--st-muted);
 	font-size: var(--st-text-sm);
 }
 
-@media (max-width: 600px) {
+.author-panel__stats b {
+	color: var(--st-heading);
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.author-panel__title {
+	margin: 0 0 .5rem;
+	color: var(--st-heading);
+	font-size: var(--st-text-sm);
+	font-weight: 600;
+}
+
+.author-panel .author-expertise {
+	margin: 0 0 1.25rem;
+}
+
+.author-panel .author-expertise a.chip {
+	text-decoration: none;
+}
+
+.author-panel__search {
+	margin: 0;
+}
+
+.author-panel .author-links {
+	margin-top: 1rem;
+}
+
+/* Cards on an author archive: excerpts clamp to three lines so rows line up. */
+.post-list--author .entry-summary {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+@media (max-width: 900px) {
 	.author-header {
 		grid-template-columns: 1fr;
-		gap: 1rem;
+		gap: 1.5rem;
+	}
+
+	/* The bio would fill a phone screen: five lines, then Read more. */
+	.author-header__bio:not(.is-open) {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 5;
+	}
+
+	.author-header__bio:not(.is-open) p {
+		display: inline;
+	}
+
+	.author-header__bio:not(.is-open) p + p::before {
+		content: " ";
+	}
+}
+
+@media (max-width: 600px) {
+	.author-panel__stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .35rem 1.25rem;
 	}
 
 	.author-header__avatar {
-		width: 88px;
-		height: 88px;
+		width: 72px;
+		height: 72px;
 	}
 }
