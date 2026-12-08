@@ -749,3 +749,82 @@ html.stackless-dark body.stackless-theme .fct-badge:is(.fct-info, .fct-primary) 
 	background: rgb(59 130 246 / .16);
 	color: #9cc2fb;
 }
+
+/* ------------------------------------------------------------------ Customer portal on wider screens
+ * From 807px the portal follows the theme's WooCommerce My account: no outer box, the navigation as a bordered card
+ * (customer, sections, Log out) beside open content with a 2rem gap, capped at a readable width with the page's
+ * usual space above and below.
+ */
+@media (min-width: 807px) {
+	body.stackless-theme .entry-content > .fct_customer_profile_wrap,
+	body.stackless-theme .entry--full .entry-content > .fct_customer_profile_wrap {
+		max-width: min(var(--st-wide), 72rem, calc(100% - var(--st-gutter) * 2)) !important;
+		margin-block: clamp(2rem, 5vw, 3.5rem) 2rem !important;
+		padding: 0 !important;
+	}
+
+	body.stackless-theme .fct-customer-dashboard-app-container {
+		gap: 2rem;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+	}
+
+	body.stackless-theme #fct-customer-dashboard-navs-wrap {
+		flex: 0 0 15rem;
+		align-self: flex-start;
+		width: 15rem;
+		padding: .35rem;
+		border: 1px solid var(--st-border);
+		border-radius: var(--st-radius-lg, var(--st-radius));
+		background: var(--st-surface);
+	}
+
+	body.stackless-theme #fct-customer-dashboard-navs-wrap .fct-customer-dashboard-customer-info {
+		width: auto;
+		margin: 0 0 .35rem;
+		padding: .5rem .5rem .75rem;
+		border-bottom: 1px solid var(--st-border);
+	}
+
+	body.stackless-theme #fct-customer-dashboard-navs-wrap :is(#fct-customer-menu-holder, .fct-customer-navs-wrap, #fct-customer-logout-button) {
+		width: auto;
+	}
+
+	body.stackless-theme #fct-customer-dashboard-navs-wrap .fct-customer-nav-link {
+		padding: .55rem .75rem;
+		border-radius: var(--st-radius);
+		background: transparent;
+		color: var(--st-gray-600);
+		font-size: .9375rem;
+		font-weight: 500;
+	}
+
+	body.stackless-theme #fct-customer-dashboard-navs-wrap .fct-customer-nav-link:hover {
+		background: var(--st-surface-muted);
+		color: var(--st-heading);
+	}
+
+	body.stackless-theme #fct-customer-dashboard-navs-wrap .active_customer_menu .fct-customer-nav-link {
+		background: var(--st-primary-light);
+		color: var(--st-primary-text);
+	}
+
+	/* FluentCart's red bar beside the current section: the fill already marks it. */
+	body.stackless-theme #fct-customer-dashboard-navs-wrap .active_customer_menu::before {
+		content: none;
+	}
+
+	body.stackless-theme #fct-customer-logout-button {
+		margin-top: .35rem;
+		padding-top: .35rem;
+		border-top: 1px solid var(--st-border);
+	}
+
+	body.stackless-theme .fct-customer-dashboard-main-content {
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 0;
+	}
+}
