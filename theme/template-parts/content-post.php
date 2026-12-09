@@ -54,9 +54,14 @@ if ($stackless_theme_author || $stackless_theme_meta) {
 				<a class="post-byline__author" href="<?php echo esc_url(get_author_posts_url($stackless_theme_author)); ?>"><?php the_author(); ?></a>
 			<?php endif; ?>
 			<?php if ($stackless_theme_meta) : ?>
-				<span class="post-byline__meta">
-					<?php echo implode(' <span aria-hidden="true">·</span> ', $stackless_theme_meta); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above. ?>
-				</span>
+				<span class="post-byline__meta"><span class="post-byline__items">
+					<?php
+					// Each part whole; the dots between them are drawn by CSS, so a wrapped line never starts with one.
+					foreach ($stackless_theme_meta as $stackless_theme_key => $stackless_theme_part) {
+						echo '<span class="post-byline__item post-byline__item--' . esc_attr(sanitize_html_class((string) $stackless_theme_key)) . '">' . $stackless_theme_part . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
+					}
+					?>
+				</span></span>
 			<?php endif; ?>
 		</div>
 	</div>

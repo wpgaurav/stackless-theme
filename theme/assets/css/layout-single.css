@@ -120,10 +120,30 @@
 }
 
 .post-byline__meta {
-	display: flex;
-	gap: .4rem;
+	display: block;
 	color: var(--st-muted);
 	font-size: var(--st-text-sm);
+	/* Hides the dot before the first part of each line (it sits left of the box), not focus rings. */
+	clip-path: inset(-.25rem -.25rem -.25rem 0);
+}
+
+/* Date, reading time and category: each part stays whole and the line wraps between them. */
+.post-byline__items {
+	display: flex;
+	flex-wrap: wrap;
+	margin-left: -1.1em;
+}
+
+.post-byline__item {
+	white-space: nowrap;
+}
+
+.post-byline__item::before {
+	content: "·";
+	content: "·" / "";
+	display: inline-block;
+	width: 1.1em;
+	text-align: center;
 }
 
 .entry--post .entry-media img {
