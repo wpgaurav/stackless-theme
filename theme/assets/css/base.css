@@ -328,6 +328,11 @@ p {
 	text-wrap: pretty;
 }
 
+/* A heading jumped to from a table of contents lands below the sticky header. */
+:where(.entry-content) :is(h1, h2, h3, h4, h5, h6)[id] {
+	scroll-margin-top: calc(var(--st-header-height, 4rem) + 1.5rem);
+}
+
 a {
 	color: var(--st-link, var(--st-primary));
 	text-decoration: underline;

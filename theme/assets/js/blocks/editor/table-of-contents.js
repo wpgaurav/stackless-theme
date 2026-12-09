@@ -321,6 +321,9 @@
 				preview = el( Fragment, null,
 					el( 'div', { className: 'stb-toc-head' },
 						el( 'p', { className: 'stb-toc-title' }, atts.title || defaultTitle() ),
+						el( 'span', { className: 'stb-toc-count' },
+							/* translators: %d: number of headings listed in the table of contents */
+							wp.i18n.sprintf( wp.i18n._n( '%d section', '%d sections', shown.length, 'stackless-theme' ), shown.length ) ),
 						collapsible
 							? el( 'span', {
 								className: 'stb-toc-toggle',

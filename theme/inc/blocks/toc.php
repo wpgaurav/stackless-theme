@@ -143,6 +143,8 @@ function stackless_theme_blocks_toc_inner(array $headings, array $args, string $
     $out = '<div class="stb-toc-head">';
     // A paragraph, not a heading, so the title stays out of the document outline and the list.
     $out .= '<p class="stb-toc-title" id="' . esc_attr($id) . '-title">' . esc_html((string) $args['title']) . '</p>';
+    /* translators: %d: number of headings listed in the table of contents */
+    $out .= '<span class="stb-toc-count">' . esc_html(sprintf(_n('%d section', '%d sections', count($headings), 'stackless-theme'), count($headings))) . '</span>';
     if (!empty($args['collapsible'])) {
         $out .= '<button type="button" class="stb-toc-toggle" aria-expanded="' . (!empty($args['collapsed']) ? 'false' : 'true') . '" aria-controls="' . esc_attr($id) . '">';
         $out .= '<span class="screen-reader-text">' . esc_html__('Toggle table of contents', 'stackless-theme') . '</span>';
