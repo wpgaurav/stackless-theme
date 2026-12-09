@@ -399,9 +399,19 @@ function stackless_theme_blocks_register(): void
 {
     // The token bridge and the utility classes the block markup uses. Every block stylesheet
     // depends on it, so it loads with the first block on a page and never without one.
+    // Its utility and palette parts register on their own; the editor loads both with the bridge,
+    // the front end adds each one only when a rendered block uses it (stackless_theme_blocks_bridge_parts).
     $bridge = stackless_theme_blocks_asset('css', 'bridge');
     if ($bridge !== '') {
-        wp_register_style('stackless-blocks', STACKLESS_THEME_URI . '/' . $bridge, [], stackless_theme_asset_version($bridge));
+        $parts = [];
+        foreach (array_keys(stackless_theme_blocks_bridge_part_map()) as $part) {
+            $part_css = stackless_theme_blocks_asset('css', 'bridge-' . $part);
+            if ($part_css !== '') {
+                wp_register_style('stackless-blocks-' . $part, STACKLESS_THEME_URI . '/' . $part_css, [], stackless_theme_asset_version($part_css));
+                $parts[] = 'stackless-blocks-' . $part;
+            }
+        }
+        wp_register_style('stackless-blocks', STACKLESS_THEME_URI . '/' . $bridge, (is_admin() || !stackless_theme_split_css()) ? $parts : [], stackless_theme_asset_version($bridge));
     }
 
     // In the editor every block's stylesheet loads, since any block can be inserted. On the
@@ -463,6 +473,66 @@ function stackless_theme_blocks_register(): void
 
         register_block_type('stackless/' . $slug, $args);
     }
+}
+
+/**
+ * The bridge's optional parts and the class names that call for each: the utility classes the
+ * block markup carries, and the extra palette slugs of the *ColorClass attributes.
+ *
+ * @return array<string, string> part => regex matched against one class name
+ */
+function stackless_theme_blocks_bridge_part_map(): array
+{
+    return [
+        'utilities' => '/^(?:m[bt]-(?:none|small|half|single|mid|double|triple)|mr-single|pb-single|block-(?:half|half-tb|single|mid|double|triple)'
+            . '|text-(?:center|left|right|sec|warning|small)|small|small-text|bold|caps|lh-tight|(?:large|med|small)-title|grid-[23]|gap-half'
+            . '|flex-(?:column|row|wrap)|shadow|shadow-small|image-overlay|button-(?:arrow|outline|pill)|white)$/',
+        'palette' => '/^has-(?:secondary|action|button-sec|accent|links|button|tertiary|offwhite|background|bordered|text|text-sec|headline'
+            . '|button-text|button-sec-text|electric-indigo|cyber-lime|hot-coral|rose|amber|teal|sky|violet|slate|midnight|charcoal'
+            . '|lavender|mint|peach|blush)(?:-background)?-color$/',
+    ];
+}
+
+/**
+ * Adds the bridge parts a rendered Stackless block needs. A part becomes a dependency of the bridge,
+ * so it prints just before it, where its rules sat when they were one file; once the bridge has
+ * printed, the part is queued on its own.
+ */
+add_filter('render_block', 'stackless_theme_blocks_bridge_parts', 10, 2);
+function stackless_theme_blocks_bridge_parts($content, array $block)
+{
+    static $added = [];
+    if (is_admin() || !is_string($content) || $content === '' || strpos((string) ($block['blockName'] ?? ''), 'stackless/') !== 0) {
+        return $content;
+    }
+    $map = array_diff_key(stackless_theme_blocks_bridge_part_map(), $added);
+    if (!$map || !preg_match_all('/\bclass="([^"]*)"/', $content, $m)) {
+        return $content;
+    }
+    $classes = array_unique(preg_split('/\s+/', implode(' ', $m[1]), -1, PREG_SPLIT_NO_EMPTY));
+    $styles = wp_styles();
+    foreach ($map as $part => $pattern) {
+        $handle = 'stackless-blocks-' . $part;
+        if (!wp_style_is($handle, 'registered')) {
+            continue;
+        }
+        foreach ($classes as $class) {
+            if ($class === 'has-text-color' || !preg_match($pattern, $class)) {
+                continue;
+            }
+            $added[$part] = true;
+            $bridge = $styles->registered['stackless-blocks'] ?? null;
+            if ($bridge && !wp_style_is('stackless-blocks', 'done')) {
+                if (!in_array($handle, $bridge->deps, true)) {
+                    $bridge->deps[] = $handle;
+                }
+            } else {
+                wp_enqueue_style($handle);
+            }
+            break;
+        }
+    }
+    return $content;
 }
 
 /** The stylesheet handle a block needs on the front end, or '' when it needs none. */

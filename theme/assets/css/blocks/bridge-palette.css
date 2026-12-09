@@ -1,0 +1,59 @@
+/*
+ * Stackless blocks: the extra palette slugs the blocks accept in their *ColorClass attributes.
+ * Loaded when a rendered Stackless block uses one (inc/blocks/blocks.php).
+ */
+
+/* ------------------------------------------------------------------ Palette classes */
+/* The extra palette slugs the blocks accept in their *ColorClass attributes. The theme's own
+   slugs (primary, white, ...) are styled by WordPress from theme.json. The "text" slug needs no
+   rule: has-text-color is WordPress's own marker class and the text color is the default. */
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *):is(.has-secondary-background-color, .has-action-background-color, .has-button-sec-background-color) { background-color: var(--st-primary-hover); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *):is(.has-accent-background-color, .has-links-background-color, .has-button-background-color) { background-color: var(--st-primary); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-tertiary-background-color { background-color: var(--st-success); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-offwhite-background-color { background-color: var(--st-surface-muted); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-background-background-color { background-color: var(--st-bg); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-bordered-background-color { background-color: var(--st-border); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-text-background-color { background-color: var(--st-text); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-text-sec-background-color { background-color: var(--st-muted); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-headline-background-color { background-color: var(--st-heading); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *):is(.has-button-text-background-color, .has-button-sec-text-background-color) { background-color: #fff; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-electric-indigo-background-color { background-color: #6366f1; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-cyber-lime-background-color { background-color: #84cc16; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-hot-coral-background-color { background-color: #ff6b6b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-rose-background-color { background-color: #f43f5e; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-amber-background-color { background-color: #f59e0b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-teal-background-color { background-color: #14b8a6; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-sky-background-color { background-color: #0ea5e9; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-violet-background-color { background-color: #8b5cf6; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-slate-background-color { background-color: #64748b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-midnight-background-color { background-color: #1e293b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-charcoal-background-color { background-color: #18181b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-lavender-background-color { background-color: #a78bfa; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-mint-background-color { background-color: #6ee7b7; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-peach-background-color { background-color: #fbbf24; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-blush-background-color { background-color: #fda4af; }
+
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *):is(.has-secondary-color, .has-action-color, .has-button-sec-color) { color: var(--st-link-hover, var(--st-primary-hover)); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *):is(.has-accent-color, .has-links-color, .has-button-color) { color: var(--st-link, var(--st-primary)); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-tertiary-color { color: var(--st-success); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-offwhite-color { color: var(--st-surface-muted); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-background-color { color: var(--st-bg); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-bordered-color { color: var(--st-border); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-text-sec-color { color: var(--st-muted); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-headline-color { color: var(--st-heading); }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *):is(.has-button-text-color, .has-button-sec-text-color) { color: #fff; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-electric-indigo-color { color: #6366f1; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-cyber-lime-color { color: #84cc16; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-hot-coral-color { color: #ff6b6b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-rose-color { color: #f43f5e; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-amber-color { color: #f59e0b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-teal-color { color: #14b8a6; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-sky-color { color: #0ea5e9; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-violet-color { color: #8b5cf6; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-slate-color { color: #64748b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-midnight-color { color: #1e293b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-charcoal-color { color: #18181b; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-lavender-color { color: #a78bfa; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-mint-color { color: #6ee7b7; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-peach-color { color: #fbbf24; }
+:is([class*="wp-block-stackless-"], [class*="wp-block-stackless-"] *).has-blush-color { color: #fda4af; }
