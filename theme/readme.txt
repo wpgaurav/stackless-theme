@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,13 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.7 =
+* New: Customizer > Stackless Theme > Typography sets each heading level's size, weight, line height and letter spacing (pick H1 to H6, a dot marks levels you changed), plus paragraph spacing, body text weight, bold weight, a code font and links in post text underlined always or on hover. Everything previews as you change it.
+* New: Customizer > Stackless Theme > Layout adds side spacing, space above and below the content, sidebar width and gap, corner style (Square, Default, Rounded, Soft) and shadow depth (None, Default, Deeper). Reading and wide widths are sliders now.
+* Improved: Typography and Layout are grouped under icon headings, number settings are sliders with a reset button, short choices are segmented buttons, and every section of the Stackless Theme panel shows an icon. Plugins can add icons for their own sections.
+* Improved: the Table of Contents block shows how many sections it lists, marks the section being read and has a clearer list. A heading jumped to from any table of contents lands below the sticky header.
+* Fixed: on phones the byline's date, reading time and category wrap as whole parts instead of breaking into narrow columns.
 
 = 2.2.6 =
 * Improved: the shared Stackless blocks stylesheet now holds only the design tokens and icons (2 KB instead of 13 KB). The utility classes and the extra palette colors load only on pages whose blocks use them. The block editor still loads everything.

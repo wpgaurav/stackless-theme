@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless 2.2.6\n"
+"Project-Id-Version: Stackless 2.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T02:27:08+00:00\n"
+"POT-Creation-Date: 2026-12-09T04:58:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
@@ -537,6 +537,8 @@ msgid "Display a YouTube video card. Fetch title and channel automatically from 
 msgstr ""
 
 #: inc/blocks/blocks.php:700
+#: inc/design.php:411
+#: inc/design.php:1062
 #: inc/menus.php:55
 #: assets/js/blocks/editor/book-card.js:225
 #: assets/js/blocks/editor/callout.js:223
@@ -845,6 +847,7 @@ msgid "Comparison"
 msgstr ""
 
 #: inc/blocks/core-styles.php:83
+#: inc/design.php:402
 msgid "Rounded"
 msgstr ""
 
@@ -936,7 +939,7 @@ msgid "Small"
 msgstr ""
 
 #: inc/blocks/core-styles.php:136
-#: inc/design.php:175
+#: inc/design.php:240
 #: assets/js/blocks/editor/carousel.js:117
 #: assets/js/blocks/editor/query-loop.js:142
 #: assets/js/blocks/editor/slider.js:166
@@ -1178,7 +1181,16 @@ msgstr ""
 msgid "slide"
 msgstr ""
 
-#: inc/blocks/toc.php:148
+#. translators: %d: number of headings listed in the table of contents
+#: inc/blocks/toc.php:147
+#: assets/js/blocks/editor/table-of-contents.js:326
+#, php-format,js-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/blocks/toc.php:150
 msgid "Toggle table of contents"
 msgstr ""
 
@@ -1206,6 +1218,8 @@ msgid "Home"
 msgstr ""
 
 #: inc/content-options.php:392
+#: inc/design.php:1096
+#: inc/design.php:1234
 #: inc/store.php:217
 msgid "All"
 msgstr ""
@@ -1548,6 +1562,22 @@ msgstr ""
 msgid "The currency could not be changed. Please try again."
 msgstr ""
 
+#: inc/customizer-controls.php:82
+msgid "Use the default"
+msgstr ""
+
+#. translators: %s: setting name
+#: inc/customizer-controls.php:87
+#, php-format
+msgid "Reset %s to the default"
+msgstr ""
+
+#. translators: %d: heading level
+#: inc/customizer-controls.php:171
+#, php-format
+msgid "Heading %d"
+msgstr ""
+
 #: inc/customizer.php:130
 msgid "Logo and menu on the left, buttons on the right"
 msgstr ""
@@ -1606,11 +1636,11 @@ msgid "Typography"
 msgstr ""
 
 #: inc/customizer.php:243
-msgid "Fonts for body text and headings. System fonts load nothing extra."
+msgid "Fonts, sizes and spacing for text and headings. The preview updates as you change them."
 msgstr ""
 
 #: inc/customizer.php:244
-msgid "Content widths and page transitions. Leave a width empty to keep the default."
+msgid "Widths, spacing, sidebars, corners and shadows. The preview updates as you change them; the arrow beside a setting puts it back to the default."
 msgstr ""
 
 #: inc/customizer.php:245
@@ -1718,6 +1748,7 @@ msgid "Opens full-screen search from the header."
 msgstr ""
 
 #: inc/customizer.php:317
+#: inc/design.php:380
 msgid "Sidebar width"
 msgstr ""
 
@@ -1923,6 +1954,7 @@ msgid "Text"
 msgstr ""
 
 #: inc/design.php:18
+#: inc/design.php:1151
 #: assets/js/blocks/editor/table-of-contents.js:214
 msgid "Headings"
 msgstr ""
@@ -1976,46 +2008,87 @@ msgid "Custom stack"
 msgstr ""
 
 #: inc/design.php:161
-msgid "Body text size (px)"
-msgstr ""
-
-#: inc/design.php:161
-msgid "Default 16."
-msgstr ""
-
-#: inc/design.php:162
-msgid "Body line height"
-msgstr ""
-
-#: inc/design.php:162
-msgid "Space between lines of text, as a multiple of the text size. Default 1.6."
+msgid "Empty follows Heading sizes."
 msgstr ""
 
 #: inc/design.php:163
-msgid "Body letter spacing (em)"
+msgid "Text size"
 msgstr ""
 
 #: inc/design.php:163
+#: inc/design.php:171
+msgid "Default 16 px."
+msgstr ""
+
+#: inc/design.php:164
+#: inc/design.php:184
+msgid "Line height"
+msgstr ""
+
+#: inc/design.php:164
+msgid "Space between lines, as a multiple of the text size. Default 1.6."
+msgstr ""
+
+#: inc/design.php:165
+#: inc/design.php:185
+msgid "Letter spacing"
+msgstr ""
+
+#: inc/design.php:165
 msgid "Default 0. Small steps: 0.01 is already visible."
 msgstr ""
 
-#: inc/design.php:164
-msgid "Heading line height"
+#: inc/design.php:166
+msgid "Paragraph spacing"
 msgstr ""
 
-#: inc/design.php:164
-msgid "Default 1.25. Tighter suits large and condensed headings."
+#: inc/design.php:166
+msgid "Space after paragraphs, lists, quotes and tables, as a multiple of the text size. Default 1.25."
 msgstr ""
 
-#: inc/design.php:165
-msgid "Heading letter spacing (em)"
+#: inc/design.php:167
+#: inc/design.php:168
+#: inc/design.php:169
+#: inc/design.php:170
+#: inc/design.php:171
+#: inc/design.php:172
+msgid "Size"
 msgstr ""
 
-#: inc/design.php:165
-msgid "Empty keeps the heading font's own spacing."
+#: inc/design.php:167
+#: inc/design.php:168
+msgid "Shrinks a little on phones."
+msgstr ""
+
+#: inc/design.php:172
+msgid "Default 14 px."
 msgstr ""
 
 #: inc/design.php:173
+msgid "Post title size"
+msgstr ""
+
+#: inc/design.php:173
+msgid "The title at the top of a single post. Shrinks a little on phones."
+msgstr ""
+
+#: inc/design.php:174
+msgid "Heading line height"
+msgstr ""
+
+#: inc/design.php:174
+msgid "Default 1.25. Tighter suits large and condensed headings."
+msgstr ""
+
+#: inc/design.php:175
+msgid "Heading letter spacing"
+msgstr ""
+
+#: inc/design.php:175
+msgid "Empty keeps the heading font's own spacing."
+msgstr ""
+
+#: inc/design.php:238
 #: assets/js/blocks/editor/book-card.js:216
 #: assets/js/blocks/editor/github-card.js:253
 #: assets/js/blocks/editor/npm-card.js:274
@@ -2026,187 +2099,391 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: inc/design.php:174
+#: inc/design.php:239
 msgid "Balanced"
 msgstr ""
 
-#: inc/design.php:176
+#: inc/design.php:241
 msgid "Dramatic"
 msgstr ""
 
+#: inc/design.php:378
+msgid "Side spacing"
+msgstr ""
+
+#: inc/design.php:378
+msgid "Space between the content and the screen edges. Narrow screens use less. Default 32 px."
+msgstr ""
+
+#: inc/design.php:379
+msgid "Space above and below content"
+msgstr ""
+
+#: inc/design.php:379
+msgid "Between the header, the page content and the footer. Phones use about three quarters. Default 56 px."
+msgstr ""
+
+#: inc/design.php:380
+msgid "The blog sidebar and the sidebar beside posts. Default 288 px."
+msgstr ""
+
+#: inc/design.php:381
+msgid "Space beside the sidebar"
+msgstr ""
+
+#: inc/design.php:381
+msgid "Empty keeps 48 px on the blog and 64 px beside posts."
+msgstr ""
+
+#: inc/design.php:401
+#: inc/design.php:1052
+#: assets/js/blocks/editor/query-loop.js:143
+msgid "Square"
+msgstr ""
+
+#: inc/design.php:403
+msgid "Soft"
+msgstr ""
+
+#: inc/design.php:412
+#: inc/design.php:1062
+msgid "Deeper"
+msgstr ""
+
 #. translators: %s: theme name linked to its home page
-#: inc/design.php:642
+#: inc/design.php:947
 #, php-format
 msgid "Built with %s"
 msgstr ""
 
 #. translators: %s: default hex color
-#: inc/design.php:681
+#: inc/design.php:986
 #, php-format
 msgid "Default %s"
 msgstr ""
 
-#: inc/design.php:687
-msgid "Reading width (px)"
+#: inc/design.php:1004
+msgid "Widths"
 msgstr ""
 
-#: inc/design.php:687
-msgid "Text column of posts and pages. Default 720."
+#: inc/design.php:1004
+msgid "How wide text and wide content can run."
 msgstr ""
 
-#: inc/design.php:688
-msgid "Wide width (px)"
+#: inc/design.php:1006
+msgid "Reading width"
 msgstr ""
 
-#: inc/design.php:688
-msgid "Header, footer, grids and wide blocks. Default 1200."
+#: inc/design.php:1006
+msgid "The text column of posts and pages. Default 720 px."
 msgstr ""
 
-#: inc/design.php:706
+#: inc/design.php:1007
+msgid "Wide width"
+msgstr ""
+
+#: inc/design.php:1007
+msgid "Header, footer, grids and wide blocks. Default 1200 px."
+msgstr ""
+
+#: inc/design.php:1026
+msgid "Spacing"
+msgstr ""
+
+#: inc/design.php:1026
+msgid "Room around the page content."
+msgstr ""
+
+#: inc/design.php:1027
+msgid "Sidebars"
+msgstr ""
+
+#: inc/design.php:1027
+msgid "The blog sidebar and the sidebar beside posts."
+msgstr ""
+
+#: inc/design.php:1041
+#: inc/design.php:1052
+#: inc/design.php:1062
+#: inc/design.php:1196
+#: inc/layout.php:79
+#: assets/js/blocks/editor/query-loop.js:92
+#: assets/js/blocks/editor/query-loop.js:139
+#: assets/js/blocks/editor/spoiler.js:98
+msgid "Default"
+msgstr ""
+
+#: inc/design.php:1045
+msgid "Shape"
+msgstr ""
+
+#: inc/design.php:1045
+msgid "Corners and shadows of cards, buttons, fields and images."
+msgstr ""
+
+#: inc/design.php:1048
+msgid "Corners"
+msgstr ""
+
+#: inc/design.php:1049
+msgid "Rounded and Soft also turn tags and badges into pills."
+msgstr ""
+
+#: inc/design.php:1058
+msgid "Shadows"
+msgstr ""
+
+#: inc/design.php:1059
+msgid "Under cards, menus and popovers."
+msgstr ""
+
+#: inc/design.php:1065
+msgid "Motion"
+msgstr ""
+
+#: inc/design.php:1065
+msgid "Movement between pages."
+msgstr ""
+
+#: inc/design.php:1096
+msgid "Font default"
+msgstr ""
+
+#: inc/design.php:1101
+msgid "Fonts"
+msgstr ""
+
+#: inc/design.php:1101
+msgid "System fonts load nothing extra."
+msgstr ""
+
+#: inc/design.php:1107
 msgid "Body font"
 msgstr ""
 
-#: inc/design.php:706
+#: inc/design.php:1107
 msgid "Heading font"
 msgstr ""
 
-#: inc/design.php:712
+#: inc/design.php:1113
 msgid "\"Included\" fonts ship with the theme and load only when picked. The \"headings\" ones are bold display faces."
 msgstr ""
 
-#: inc/design.php:713
+#: inc/design.php:1114
 msgid "\"Included\" fonts ship with the theme and load only when picked."
 msgstr ""
 
 #. translators: %s: Body font or Heading font
-#: inc/design.php:724
+#: inc/design.php:1126
 #, php-format
 msgid "%s: custom stack"
 msgstr ""
 
 #. translators: %s: link to the Functionalities plugin on WordPress.org
-#: inc/design.php:727
+#: inc/design.php:1129
 #, php-format
 msgid "Used when \"Custom stack\" is picked, e.g. Inter, system-ui, sans-serif. Stackless loads no web fonts itself: add them first with the free %s plugin, whose Fonts module adds web fonts to your site."
 msgstr ""
 
-#: inc/design.php:728
+#: inc/design.php:1130
 msgid "Functionalities"
 msgstr ""
 
-#: inc/design.php:740
-msgid "Heading letter case"
+#: inc/design.php:1142
+msgid "Code font"
 msgstr ""
 
-#: inc/design.php:741
-msgid "Capitals suit the condensed display faces."
+#: inc/design.php:1143
+msgid "A font stack for code and preformatted text, e.g. \"JetBrains Mono\", ui-monospace, monospace. Empty uses the system monospace font."
 msgstr ""
 
-#: inc/design.php:745
-msgid "As written"
+#: inc/design.php:1151
+msgid "Settings for all headings first, then any single level."
 msgstr ""
 
-#: inc/design.php:746
-msgid "All capitals"
-msgstr ""
-
-#: inc/design.php:752
+#: inc/design.php:1154
 msgid "Heading sizes"
 msgstr ""
 
-#: inc/design.php:753
+#: inc/design.php:1155
 msgid "How much larger each heading level is than the next. The largest headings shrink a little on phones."
 msgstr ""
 
-#: inc/design.php:756
+#: inc/design.php:1159
 msgid "Theme default"
 msgstr ""
 
-#: inc/design.php:762
+#: inc/design.php:1165
 msgid "Heading weight"
 msgstr ""
 
-#: inc/design.php:763
+#: inc/design.php:1166
+#: inc/design.php:1196
 msgid "Fonts without that weight show the nearest one they have."
 msgstr ""
 
-#: inc/design.php:767
+#: inc/design.php:1171
 msgid "The font's default"
 msgstr ""
 
-#: inc/design.php:768
+#: inc/design.php:1172
 msgid "300 Light"
 msgstr ""
 
-#: inc/design.php:769
+#: inc/design.php:1173
 msgid "400 Regular"
 msgstr ""
 
-#: inc/design.php:770
+#: inc/design.php:1174
 msgid "500 Medium"
 msgstr ""
 
-#: inc/design.php:771
+#: inc/design.php:1175
 msgid "600 Semibold"
 msgstr ""
 
-#: inc/design.php:772
+#: inc/design.php:1176
 msgid "700 Bold"
 msgstr ""
 
-#: inc/design.php:773
+#: inc/design.php:1177
 msgid "800 Extra bold"
 msgstr ""
 
-#: inc/design.php:774
+#: inc/design.php:1178
 msgid "900 Black"
 msgstr ""
 
-#: inc/design.php:791
+#: inc/design.php:1183
+msgid "Heading letter case"
+msgstr ""
+
+#: inc/design.php:1184
+msgid "Capitals suit the condensed display faces."
+msgstr ""
+
+#: inc/design.php:1188
+msgid "As written"
+msgstr ""
+
+#: inc/design.php:1189
+msgid "Capitals"
+msgstr ""
+
+#: inc/design.php:1194
+msgid "Body text"
+msgstr ""
+
+#: inc/design.php:1194
+msgid "Paragraphs, lists and everything that is not a heading."
+msgstr ""
+
+#: inc/design.php:1196
+msgid "Text weight"
+msgstr ""
+
+#: inc/design.php:1196
+msgid "Light"
+msgstr ""
+
+#: inc/design.php:1196
+#: assets/js/blocks/editor/carousel.js:116
+#: assets/js/blocks/editor/query-loop.js:141
+#: assets/js/blocks/editor/slider.js:165
+msgid "Medium"
+msgstr ""
+
+#: inc/design.php:1197
+msgid "Bold weight"
+msgstr ""
+
+#: inc/design.php:1197
+msgid "How heavy bold and strong text is. Default 600."
+msgstr ""
+
+#: inc/design.php:1201
+#: assets/js/blocks/editor/plugin-card.js:446
+#: assets/js/blocks/editor/theme-card.js:391
+msgid "Links"
+msgstr ""
+
+#: inc/design.php:1201
+msgid "Links inside post and page text."
+msgstr ""
+
+#: inc/design.php:1204
+msgid "Link underline"
+msgstr ""
+
+#: inc/design.php:1205
+msgid "On hover keeps text cleaner. Pick it only when your link color stands out from the text color, so links stay easy to spot."
+msgstr ""
+
+#: inc/design.php:1209
+msgid "Always"
+msgstr ""
+
+#: inc/design.php:1210
+msgid "On hover"
+msgstr ""
+
+#: inc/design.php:1223
+msgid "Fine-tune one level"
+msgstr ""
+
+#: inc/design.php:1224
+msgid "Empty fields follow the settings for all headings above. A dot marks levels you have changed."
+msgstr ""
+
+#: inc/design.php:1236
+msgid "Weight"
+msgstr ""
+
+#: inc/design.php:1252
 msgid "Logo width (px)"
 msgstr ""
 
-#: inc/design.php:792
+#: inc/design.php:1253
 msgid "Empty fits the logo to the header height."
 msgstr ""
 
-#: inc/design.php:801
+#: inc/design.php:1262
 msgid "Show the site title next to the logo"
 msgstr ""
 
-#: inc/design.php:802
+#: inc/design.php:1263
 msgid "For a logo that is a mark or icon rather than the full name."
 msgstr ""
 
-#: inc/design.php:810
+#: inc/design.php:1271
 msgid "Fade between pages"
 msgstr ""
 
-#: inc/design.php:811
+#: inc/design.php:1272
 msgid "A short cross-fade when moving between pages, in browsers that support it. Skipped for visitors who prefer reduced motion."
 msgstr ""
 
-#: inc/design.php:818
+#: inc/design.php:1280
 msgid "Footer text"
 msgstr ""
 
-#: inc/design.php:819
+#: inc/design.php:1281
 msgid "Replaces the default \"© year Site name · Built with Stackless\" line. {year} and {site} are filled in; links, bold and italics are allowed."
 msgstr ""
 
-#: inc/design.php:825
+#: inc/design.php:1287
 msgid "Theme credit"
 msgstr ""
 
-#: inc/design.php:826
+#: inc/design.php:1288
 msgid "\"Built with Stackless\" after the copyright. Only shown with the default footer line."
 msgstr ""
 
-#: inc/design.php:833
+#: inc/design.php:1295
 msgid "Code in the page head"
 msgstr ""
 
-#: inc/design.php:833
+#: inc/design.php:1295
 msgid "Code at the end of the page"
 msgstr ""
 
@@ -2278,13 +2555,6 @@ msgstr ""
 #: inc/layout.php:42
 #: inc/layout.php:82
 msgid "Post layout"
-msgstr ""
-
-#: inc/layout.php:79
-#: assets/js/blocks/editor/query-loop.js:92
-#: assets/js/blocks/editor/query-loop.js:139
-#: assets/js/blocks/editor/spoiler.js:98
-msgid "Default"
 msgstr ""
 
 #: inc/layout.php:83
@@ -2716,29 +2986,29 @@ msgstr ""
 msgid "Browse all products"
 msgstr ""
 
-#: template-parts/content-post.php:133
+#: template-parts/content-post.php:138
 #: template-parts/content-single.php:66
 msgid "Page"
 msgstr ""
 
-#: template-parts/content-post.php:159
+#: template-parts/content-post.php:164
 msgid "Filed under"
 msgstr ""
 
-#: template-parts/content-post.php:170
+#: template-parts/content-post.php:175
 msgid "About the author"
 msgstr ""
 
-#: template-parts/content-post.php:174
+#: template-parts/content-post.php:179
 msgid "Written by"
 msgstr ""
 
-#: template-parts/content-post.php:192
+#: template-parts/content-post.php:197
 #: template-parts/content-single.php:79
 msgid "Previous"
 msgstr ""
 
-#: template-parts/content-post.php:193
+#: template-parts/content-post.php:198
 #: template-parts/content-single.php:80
 msgid "Next"
 msgstr ""
@@ -3228,12 +3498,6 @@ msgstr ""
 msgid "Gap"
 msgstr ""
 
-#: assets/js/blocks/editor/carousel.js:116
-#: assets/js/blocks/editor/query-loop.js:141
-#: assets/js/blocks/editor/slider.js:165
-msgid "Medium"
-msgstr ""
-
 #: assets/js/blocks/editor/carousel.js:122
 msgid "Controls"
 msgstr ""
@@ -3651,11 +3915,6 @@ msgstr ""
 msgid "Banner URL"
 msgstr ""
 
-#: assets/js/blocks/editor/plugin-card.js:446
-#: assets/js/blocks/editor/theme-card.js:391
-msgid "Links"
-msgstr ""
-
 #: assets/js/blocks/editor/plugin-card.js:448
 #: assets/js/blocks/editor/theme-card.js:393
 msgid "WordPress.org URL"
@@ -3968,10 +4227,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/query-loop.js:140
 msgid "Thumbnail"
-msgstr ""
-
-#: assets/js/blocks/editor/query-loop.js:143
-msgid "Square"
 msgstr ""
 
 #: assets/js/blocks/editor/query-loop.js:150
