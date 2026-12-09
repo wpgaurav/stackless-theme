@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.6 =
+* Improved: the shared Stackless blocks stylesheet now holds only the design tokens and icons (2 KB instead of 13 KB). The utility classes and the extra palette colors load only on pages whose blocks use them. The block editor still loads everything.
+* Fixed: a summary that brings its own icon or toggle no longer shows the theme's chevron as well.
 
 = 2.2.5 =
 * Improved: author archives open with an author panel beside the bio: experience, article count and start date, the topics the author writes about (their own list or their most used categories), a search of their posts and profile links. Author archives have no blog sidebar, posts run three across, cards show the category instead of the author's name, excerpts clamp to three lines, and on phones a long bio folds behind Read more.
