@@ -253,25 +253,41 @@ h6 {
 	overflow-wrap: break-word;
 }
 
+/* Each level can set its own weight, line height and letter spacing (--st-h1-weight and so on,
+   from Customizer > Typography); without them it follows the settings for all headings. */
 h1 {
 	font-size: var(--st-h1, clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem));
-	letter-spacing: var(--st-heading-tracking, -.02em);
+	font-weight: var(--st-h1-weight, var(--st-heading-weight, 600));
+	line-height: var(--st-h1-leading, var(--st-heading-leading, 1.25));
+	letter-spacing: var(--st-h1-tracking, var(--st-heading-tracking, -.02em));
 }
 
 h2 {
 	font-size: var(--st-h2, clamp(1.375rem, 1.2rem + .8vw, 1.75rem));
+	font-weight: var(--st-h2-weight, var(--st-heading-weight, 600));
+	line-height: var(--st-h2-leading, var(--st-heading-leading, 1.25));
+	letter-spacing: var(--st-h2-tracking, var(--st-heading-tracking, -.01em));
 }
 
 h3 {
 	font-size: var(--st-h3, 1.25rem);
+	font-weight: var(--st-h3-weight, var(--st-heading-weight, 600));
+	line-height: var(--st-h3-leading, var(--st-heading-leading, 1.25));
+	letter-spacing: var(--st-h3-tracking, var(--st-heading-tracking, -.01em));
 }
 
 h4 {
 	font-size: var(--st-h4, 1.1875rem);
+	font-weight: var(--st-h4-weight, var(--st-heading-weight, 600));
+	line-height: var(--st-h4-leading, var(--st-heading-leading, 1.25));
+	letter-spacing: var(--st-h4-tracking, var(--st-heading-tracking, -.01em));
 }
 
 h5 {
 	font-size: var(--st-h5, 1rem);
+	font-weight: var(--st-h5-weight, var(--st-heading-weight, 600));
+	line-height: var(--st-h5-leading, var(--st-heading-leading, 1.25));
+	letter-spacing: var(--st-h5-tracking, var(--st-heading-tracking, -.01em));
 }
 
 :where(h5) {
@@ -280,8 +296,10 @@ h5 {
 
 h6 {
 	font-size: var(--st-h6, var(--st-text-sm));
+	font-weight: var(--st-h6-weight, var(--st-heading-weight, 600));
+	line-height: var(--st-h6-leading, var(--st-heading-leading, 1.25));
 	text-transform: uppercase;
-	letter-spacing: .04em;
+	letter-spacing: var(--st-h6-tracking, .04em);
 }
 
 :where(h6) {

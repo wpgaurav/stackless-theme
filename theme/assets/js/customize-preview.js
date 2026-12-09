@@ -19,6 +19,13 @@
 	Object.keys(data.weights || {}).forEach(function (key) {
 		ids.push('stackless_type_' + key);
 	});
+	Object.keys(data.layout || {}).forEach(function (key) {
+		ids.push('stackless_layout_' + key);
+	});
+	Object.keys(data.widths || {}).forEach(function (key) {
+		ids.push('stackless_width_' + key);
+	});
+	ids.push('stackless_layout_corners', 'stackless_layout_shadows');
 	Object.keys(data.type || {}).forEach(function (key) {
 		ids.push('stackless_type_' + key);
 	});
@@ -33,6 +40,9 @@
 		var rem = function (v) {
 			return cssNumber(v / 16) + 'rem';
 		};
+		if (px <= 16) {
+			return rem(px);
+		}
 		var min = Math.max(16, px * 0.75);
 		var slope = (px - min) / (1280 - 390);
 		return 'clamp(' + rem(min) + ', ' + rem(min - slope * 390) + ' + ' + cssNumber(slope * 100) + 'vw, ' + rem(px) + ')';
@@ -182,6 +192,44 @@
 				out[weights[key].property] = chosen;
 			}
 		});
+		/* Layout, as stackless_theme_layout_vars() and the width settings in stackless_theme_design_vars(). */
+		var layout = data.layout || {};
+		Object.keys(layout).forEach(function (key) {
+			var setting = layout[key];
+			var raw = value('stackless_layout_' + key).trim();
+			if (raw === '' || isNaN(Number(raw))) {
+				return;
+			}
+			var n = Math.min(setting[2], Math.max(setting[1], Number(raw)));
+			if (setting[3] !== null && Math.abs(n - setting[3]) < 0.0001) {
+				return;
+			}
+			if (setting[5] === 'fluid' && setting[4] === 'px') {
+				out[setting[0]] = fluid(n);
+			} else if (setting[5] === 'gutter' && setting[4] === 'px') {
+				out[setting[0]] = 'clamp(' + cssNumber(Math.min(16, n)) + 'px, 4vw, ' + cssNumber(n) + 'px)';
+			} else {
+				out[setting[0]] = cssNumber(n) + setting[4];
+			}
+		});
+		Object.keys(data.widths || {}).forEach(function (key) {
+			var range = data.widths[key];
+			var n = parseInt(value('stackless_width_' + key), 10);
+			if (n > 0) {
+				n = Math.min(range[1], Math.max(range[0], n));
+				if (n !== range[2]) {
+					out['--st-' + key] = n + 'px';
+				}
+			}
+		});
+		[['corners', 'stackless_layout_corners'], ['shadows', 'stackless_layout_shadows']].forEach(function (pair) {
+			var set = (data[pair[0]] || {})[value(pair[1])];
+			if (set) {
+				Object.keys(set).forEach(function (property) {
+					out[property] = set[property];
+				});
+			}
+		});
 		var mono = cleanStack(value('stackless_font_mono_custom'));
 		if (mono !== '') {
 			out['--st-font-mono'] = mono;
@@ -199,9 +247,9 @@
 		return out;
 	}
 
-	function root(properties) {
+	function root(properties, selector) {
 		var keys = Object.keys(properties);
-		return keys.length ? ':root{' + keys.map(function (property) {
+		return keys.length ? (selector || ':root') + '{' + keys.map(function (property) {
 			return property + ':' + properties[property] + ';';
 		}).join('') + '}' : '';
 	}
@@ -242,7 +290,14 @@
 				palette['--wp--preset--color--' + data.palette[property]] = 'var(' + property + ')';
 			});
 			var links = value('stackless_type_link_underline') === 'hover' ? (data.linkUnderline || '') : '';
-			element().textContent = (faces() + root(vars()) + root(palette) + links).replace(/[<>]/g, '');
+			/* Layout properties print as :root:root, as stackless_theme_design_split_layout() does. */
+			var all = vars();
+			var general = {};
+			var layout = {};
+			Object.keys(all).forEach(function (property) {
+				((data.layoutProperties || []).indexOf(property) !== -1 ? layout : general)[property] = all[property];
+			});
+			element().textContent = (faces() + root(general) + root(layout, ':root:root') + root(palette) + links).replace(/[<>]/g, '');
 		});
 	}
 

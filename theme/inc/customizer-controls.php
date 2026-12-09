@@ -58,10 +58,16 @@ class Stackless_Theme_Range_Control extends WP_Customize_Control
     /** @var string Icon name in assets/icons/, shown before the label. */
     public $icon = '';
 
+    /** @var bool Whether 0 means "not set" (settings saved as 0 before they had an empty default). */
+    public $empty_zero = false;
+
     public function render_content(): void
     {
         $id = '_customize-input-' . $this->id;
         $value = (string) $this->value();
+        if ($this->empty_zero && $value === '0') {
+            $value = '';
+        }
         $attrs = $this->input_attrs;
         $start = $value !== '' ? $value : ($this->start !== '' ? $this->start : (string) ($attrs['min'] ?? 0));
         ?>
@@ -84,7 +90,7 @@ class Stackless_Theme_Range_Control extends WP_Customize_Control
                 </button>
             </div>
             <div class="stl-range__row">
-                <input type="range" class="stl-range__slider" tabindex="-1" aria-hidden="true" data-start="<?php echo esc_attr($this->start !== '' ? $this->start : (string) ($attrs['min'] ?? 0)); ?>"
+                <input type="range" class="stl-range__slider" tabindex="-1" aria-hidden="true"<?php echo $this->empty_zero ? ' data-empty-zero="1"' : ''; ?> data-start="<?php echo esc_attr($this->start !== '' ? $this->start : (string) ($attrs['min'] ?? 0)); ?>"
                     min="<?php echo esc_attr((string) ($attrs['min'] ?? 0)); ?>"
                     max="<?php echo esc_attr((string) ($attrs['max'] ?? 100)); ?>"
                     step="<?php echo esc_attr((string) ($attrs['step'] ?? 1)); ?>"
@@ -145,3 +151,32 @@ class Stackless_Theme_Choice_Control extends WP_Customize_Control
         <?php
     }
 }
+
+/**
+ * Picks the heading level whose controls show below it: six buttons, H1 to H6. It holds no setting;
+ * assets/js/customize-controls.js shows the chosen level's controls and marks levels with changes.
+ */
+class Stackless_Theme_Level_Control extends WP_Customize_Control
+{
+    public $type = 'stackless-level';
+
+    public function render_content(): void
+    {
+        $help = $this->description !== '' ? ' aria-describedby="_customize-description-' . esc_attr($this->id) . '"' : '';
+        ?>
+        <span class="customize-control-title"><?php echo esc_html($this->label); ?></span>
+        <div class="stl-levels" role="group" aria-label="<?php echo esc_attr($this->label); ?>"<?php echo $help; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
+            <?php foreach (range(1, 6) as $n) : ?>
+                <button type="button" class="stl-levels__button" data-level="<?php echo (int) $n; ?>" aria-pressed="<?php echo $n === 1 ? 'true' : 'false'; ?>">
+                    <?php stackless_theme_the_icon('h-' . $n, 18, sprintf(/* translators: %d: heading level */ __('Heading %d', 'stackless-theme'), $n)); ?>
+                    <span class="stl-levels__dot" aria-hidden="true"></span>
+                </button>
+            <?php endforeach; ?>
+        </div>
+        <?php if ($this->description !== '') : ?>
+            <span id="_customize-description-<?php echo esc_attr($this->id); ?>" class="description customize-control-description"><?php echo esc_html($this->description); ?></span>
+        <?php endif; ?>
+        <?php
+    }
+}
+

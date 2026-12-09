@@ -72,9 +72,9 @@
 }
 @media (min-width: 960px) {
 	.blog-layout {
-		grid-template-columns: minmax(0, 1fr) 18rem;
+		grid-template-columns: minmax(0, 1fr) var(--st-sidebar-width, 18rem);
 		align-items: start;
-		gap: 3rem;
+		gap: var(--st-sidebar-space, 3rem);
 	}
 }
 

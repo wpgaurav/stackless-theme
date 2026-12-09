@@ -362,8 +362,8 @@
  * is the reading column; wide images and blocks fill it. Phones stack the sidebar below.
  */
 .single-layout {
-	--st-sidebar: 18rem;
-	--st-sidebar-gap: 4rem;
+	--st-sidebar: var(--st-sidebar-width, 18rem);
+	--st-sidebar-gap: var(--st-sidebar-space, 4rem);
 	display: grid;
 	gap: 3rem;
 }
