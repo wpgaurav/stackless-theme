@@ -15,7 +15,10 @@
 	Object.keys(data.colors).forEach(function (key) {
 		ids.push('stackless_color_' + key);
 	});
-	ids.push('stackless_type_heading_scale', 'stackless_type_heading_weight');
+	ids.push('stackless_type_heading_scale', 'stackless_type_heading_weight', 'stackless_font_mono_custom', 'stackless_type_link_underline');
+	Object.keys(data.weights || {}).forEach(function (key) {
+		ids.push('stackless_type_' + key);
+	});
 	Object.keys(data.type || {}).forEach(function (key) {
 		ids.push('stackless_type_' + key);
 	});
@@ -23,6 +26,28 @@
 	/* A number for CSS, as stackless_theme_css_number() writes it. */
 	function cssNumber(n) {
 		return String(parseFloat(n.toFixed(3)));
+	}
+
+	/* A px size as a fluid clamp(), as stackless_theme_fluid_size() writes it: full size at 1280px, three quarters at 390px. */
+	function fluid(px) {
+		var rem = function (v) {
+			return cssNumber(v / 16) + 'rem';
+		};
+		var min = Math.max(16, px * 0.75);
+		var slope = (px - min) / (1280 - 390);
+		return 'clamp(' + rem(min) + ', ' + rem(min - slope * 390) + ' + ' + cssNumber(slope * 100) + 'vw, ' + rem(px) + ')';
+	}
+
+	/* A font stack as stackless_theme_sanitize_font_stack() keeps it. */
+	function cleanStack(raw) {
+		var custom = raw.replace(/[^A-Za-z0-9 ,"'_-]/g, '').trim();
+		if ((custom.split('"').length - 1) % 2 !== 0) {
+			custom = custom.replace(/"/g, '');
+		}
+		if ((custom.split("'").length - 1) % 2 !== 0) {
+			custom = custom.replace(/'/g, '');
+		}
+		return custom.slice(0, 300).trim();
 	}
 
 	function value(id) {
@@ -148,8 +173,19 @@
 			if (setting[3] !== null && Math.abs(n - setting[3]) < 0.0001) {
 				return;
 			}
-			out[setting[0]] = cssNumber(n) + setting[4];
+			out[setting[0]] = setting[5] && setting[4] === 'px' ? fluid(n) : cssNumber(n) + setting[4];
 		});
+		var weights = data.weights || {};
+		Object.keys(weights).forEach(function (key) {
+			var chosen = value('stackless_type_' + key);
+			if (weights[key].allowed.indexOf(chosen) !== -1) {
+				out[weights[key].property] = chosen;
+			}
+		});
+		var mono = cleanStack(value('stackless_font_mono_custom'));
+		if (mono !== '') {
+			out['--st-font-mono'] = mono;
+		}
 		var weight = value('stackless_type_heading_weight');
 		if (/^[3-9]00$/.test(weight)) {
 			out['--st-heading-weight'] = weight;
@@ -205,7 +241,8 @@
 			Object.keys(data.palette).forEach(function (property) {
 				palette['--wp--preset--color--' + data.palette[property]] = 'var(' + property + ')';
 			});
-			element().textContent = (faces() + root(vars()) + root(palette)).replace(/[<>]/g, '');
+			var links = value('stackless_type_link_underline') === 'hover' ? (data.linkUnderline || '') : '';
+			element().textContent = (faces() + root(vars()) + root(palette) + links).replace(/[<>]/g, '');
 		});
 	}
 

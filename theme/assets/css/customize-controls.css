@@ -1,0 +1,258 @@
+/*
+ * Customizer controls for the Stackless panel: section icons, group headings, sliders with a
+ * number field and reset, and segmented choices. WordPress admin colors throughout, so the panel
+ * follows the admin color scheme.
+ */
+
+.wp-customizer {
+	--stl-accent: var(--wp-admin-theme-color, #2271b1);
+	--stl-accent-soft: #f0f6fc;
+	--stl-line: #dcdcde;
+	--stl-field: #8c8f94;
+	--stl-ink: #1d2327;
+	--stl-muted: #646970;
+}
+
+/* Section icons in the Stackless Theme panel print inline (stackless_theme_customizer_section_icons_css). */
+
+/* Group headings. */
+.customize-control-stackless-heading {
+	margin: 20px 0 6px;
+	padding-top: 16px;
+	border-top: 1px solid var(--stl-line);
+}
+
+.customize-control-stackless-heading:first-child,
+#customize-control-stackless_group_fonts {
+	margin-top: 4px;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.stl-group {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.stl-group__icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: var(--stl-accent-soft);
+	color: var(--stl-accent);
+}
+
+.stl-group__icon svg {
+	display: block;
+}
+
+.stl-group__title {
+	display: block;
+	color: var(--stl-ink);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.stl-group__help {
+	display: block;
+	margin-top: 2px;
+	color: var(--stl-muted);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+/* Sliders. */
+.stl-range__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.stl-range__head .customize-control-title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.stl-range__icon {
+	display: inline-flex;
+	color: var(--stl-muted);
+}
+
+.stl-reset {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--stl-muted);
+	cursor: pointer;
+}
+
+.stl-reset:hover,
+.stl-reset:focus-visible {
+	background: #f0f0f1;
+	color: var(--stl-accent);
+}
+
+.stl-reset:focus-visible {
+	outline: 2px solid var(--stl-accent);
+	outline-offset: 1px;
+}
+
+.stl-range.is-default .stl-reset {
+	visibility: hidden;
+}
+
+.stl-range__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 6px;
+}
+
+.stl-range__slider {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	accent-color: var(--stl-accent);
+	cursor: pointer;
+}
+
+.stl-range.is-default .stl-range__slider {
+	opacity: .5;
+}
+
+.stl-range__field {
+	flex: none;
+	display: inline-flex;
+	width: 92px;
+	align-items: center;
+	border: 1px solid var(--stl-field);
+	border-radius: 4px;
+	background: #fff;
+}
+
+.stl-range__field:focus-within {
+	border-color: var(--stl-accent);
+	box-shadow: 0 0 0 1px var(--stl-accent);
+}
+
+.customize-control .stl-range__number {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	min-height: 30px;
+	margin: 0;
+	padding: 0 2px 0 8px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.customize-control .stl-range__number:focus {
+	border: 0;
+	box-shadow: none;
+	outline: 0;
+}
+
+.stl-range__unit {
+	padding-right: 8px;
+	color: var(--stl-muted);
+	font-size: 12px;
+}
+
+.stl-range .customize-control-description {
+	margin-top: 4px;
+}
+
+/* Segmented choices. */
+.stl-choice-field {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.stl-choice-field > .customize-control-title {
+	padding: 0;
+}
+
+.stl-choice {
+	display: grid;
+	grid-template-columns: repeat(var(--stl-choices, 2), minmax(0, 1fr));
+	margin-top: 4px;
+	border: 1px solid var(--stl-field);
+	border-radius: 4px;
+	background: #fff;
+	overflow: hidden;
+}
+
+.stl-choice__item {
+	position: relative;
+	margin: 0;
+}
+
+.stl-choice__item + .stl-choice__item {
+	border-left: 1px solid var(--stl-line);
+}
+
+.customize-control .stl-choice__item input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.stl-choice__face {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 4px 8px;
+	color: var(--stl-ink);
+	font-size: 13px;
+	line-height: 1.2;
+	text-align: center;
+}
+
+.stl-choice__item:hover input:not(:checked) + .stl-choice__face {
+	background: #f6f7f7;
+}
+
+.stl-choice__item input:checked + .stl-choice__face {
+	background: var(--stl-accent);
+	color: #fff;
+}
+
+.stl-choice__item input:focus-visible + .stl-choice__face {
+	outline: 2px solid var(--stl-accent);
+	outline-offset: -4px;
+	box-shadow: inset 0 0 0 4px #fff;
+}
+
+.stl-choice-field .customize-control-description {
+	margin-top: 4px;
+}
+
+@media (forced-colors: active) {
+	.stl-choice__item input:checked + .stl-choice__face {
+		outline: 2px solid CanvasText;
+		outline-offset: -3px;
+	}
+}

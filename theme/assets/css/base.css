@@ -177,6 +177,7 @@ body {
 	color: var(--st-text);
 	font-family: var(--st-font);
 	font-size: var(--st-text-base);
+	font-weight: var(--st-body-weight, 400);
 	line-height: var(--st-leading);
 	letter-spacing: var(--st-tracking, normal);
 	-webkit-font-smoothing: antialiased;
@@ -270,7 +271,7 @@ h4 {
 }
 
 h5 {
-	font-size: 1rem;
+	font-size: var(--st-h5, 1rem);
 }
 
 :where(h5) {
@@ -278,7 +279,7 @@ h5 {
 }
 
 h6 {
-	font-size: var(--st-text-sm);
+	font-size: var(--st-h6, var(--st-text-sm));
 	text-transform: uppercase;
 	letter-spacing: .04em;
 }
@@ -302,7 +303,7 @@ table,
 address,
 details,
 fieldset {
-	margin: 0 0 1.25em;
+	margin: 0 0 var(--st-paragraph-space, 1.25em);
 }
 
 p {
@@ -325,7 +326,7 @@ a:where(:not(.wp-element-button, .wp-block-button__link, .button)):hover {
 
 strong,
 b {
-	font-weight: 600;
+	font-weight: var(--st-bold-weight, 600);
 }
 
 small {

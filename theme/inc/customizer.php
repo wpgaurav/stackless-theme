@@ -240,7 +240,7 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
 
     $sections = [
         'stackless_theme_colors' => [__('Colors', 'stackless-theme'), __('Leave a color empty to keep the theme default.', 'stackless-theme')],
-        'stackless_theme_typography' => [__('Typography', 'stackless-theme'), __('Fonts for body text and headings. System fonts load nothing extra.', 'stackless-theme')],
+        'stackless_theme_typography' => [__('Typography', 'stackless-theme'), __('Fonts, sizes and spacing for text and headings. The preview updates as you change them.', 'stackless-theme')],
         'stackless_theme_layout' => [__('Layout', 'stackless-theme'), __('Content widths and page transitions. Leave a width empty to keep the default.', 'stackless-theme')],
         'stackless_theme_header' => [__('Header and menu', 'stackless-theme'), __('The bar at the top of every page and the menu on phones and tablets.', 'stackless-theme')],
         'stackless_theme' => [__('Blog and archives', 'stackless-theme'), __('The blog page, category, tag, author and date archives, custom post type archives and search results.', 'stackless-theme')],
