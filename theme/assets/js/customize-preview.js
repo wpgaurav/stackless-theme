@@ -192,6 +192,14 @@
 				out[weights[key].property] = chosen;
 			}
 		});
+		/* A custom text weight wins over the Light / Medium buttons, as in stackless_theme_type_vars(). */
+		var custom = value('stackless_type_body_weight_custom').trim();
+		if (custom !== '' && !isNaN(Number(custom))) {
+			var w = Math.min(900, Math.max(100, Math.round(Number(custom))));
+			if (w !== 400) {
+				out['--st-body-weight'] = String(w);
+			}
+		}
 		/* Layout, as stackless_theme_layout_vars() and the width settings in stackless_theme_design_vars(). */
 		var layout = data.layout || {};
 		Object.keys(layout).forEach(function (key) {
@@ -261,7 +269,7 @@
 		}).forEach(function (slug) {
 			var font = data.fonts[slug];
 			font.faces.forEach(function (face) {
-				css += '@font-face{font-family:"' + font.name + '";src:url("' + face[0] + '") format("woff2");font-weight:' + face[1] + ';font-style:' + face[2] + ';font-display:swap}';
+				css += '@font-face{font-family:"' + font.name + '";src:url("' + face[0] + '") format("woff2");font-weight:' + face[1] + ';font-style:' + face[2] + ';font-display:swap' + (face[3] ? ';unicode-range:' + face[3] : '') + '}';
 			});
 		});
 		return css;

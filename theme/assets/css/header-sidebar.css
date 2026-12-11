@@ -345,6 +345,40 @@ html.is-header-hidden:not(.rail-open):not(.search-open) .has-bar-autohide .site-
 	white-space: nowrap;
 }
 
+/* Name with the role under it. */
+.site-account__who {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.25;
+}
+
+.site-account__who .site-account__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.site-account__role {
+	overflow: hidden;
+	color: var(--st-muted);
+	font-size: .8125rem;
+	font-weight: 400;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* Avatar only: the avatar and the chevron. */
+.site-account--avatar .site-account__toggle {
+	width: auto;
+}
+
+.site-account__extras {
+	margin-top: .25rem !important;
+	padding-top: .25rem !important;
+	border-top: 1px solid var(--st-border);
+}
+
 .site-account__toggle .st-icon--chevron-up {
 	flex: none;
 	color: var(--st-muted);

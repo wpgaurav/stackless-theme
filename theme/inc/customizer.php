@@ -41,6 +41,16 @@ function stackless_theme_core_option_defaults(): array
         'stackless_header_rail_default' => 'expanded',
         'stackless_header_rail_search' => true,
         'stackless_header_rail_list_title' => '',
+        'stackless_header_lean_menus' => false,
+        'stackless_header_account_in' => 'full',
+        'stackless_header_account_role' => false,
+        'stackless_header_account_dashboard' => false,
+        'stackless_header_account_profile' => false,
+        'stackless_header_account_extras' => false,
+        'stackless_header_account_logout' => 'home',
+        'stackless_header_account_out' => 'signin',
+        'stackless_header_account_signin_url' => '',
+        'stackless_header_account_signin_label' => '',
         'stackless_blog_sidebar' => true,
         'stackless_classic_widgets' => false,
         'stackless_archive_layout' => 'list',
@@ -149,6 +159,24 @@ function stackless_theme_sanitize_rail_collapse($value): string
 function stackless_theme_sanitize_rail_default($value): string
 {
     return in_array($value, ['expanded', 'collapsed'], true) ? $value : 'expanded';
+}
+
+/** Signed-in account button: 'full' (avatar and name), 'avatar', 'name' or 'off'. */
+function stackless_theme_sanitize_account_in($value): string
+{
+    return in_array($value, ['full', 'avatar', 'name', 'off'], true) ? $value : 'full';
+}
+
+/** Where Log out returns to: 'home', 'current' (the same page) or 'login'. */
+function stackless_theme_sanitize_account_logout($value): string
+{
+    return in_array($value, ['home', 'current', 'login'], true) ? $value : 'home';
+}
+
+/** Signed-out account area: 'signin', 'both' (Sign in and Create account) or 'off'. */
+function stackless_theme_sanitize_account_out($value): string
+{
+    return in_array($value, ['signin', 'both', 'off'], true) ? $value : 'signin';
 }
 
 function stackless_theme_sanitize_header_layout($value): string
@@ -356,6 +384,74 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         'type' => 'text',
         'active_callback' => $rail,
     ]);
+    $account = static function () use ($rail, $wp_customize): bool {
+        return $rail() && $wp_customize->get_setting('stackless_header_account_in')->value() !== 'off';
+    };
+    $wp_customize->add_setting('stackless_header_account_in', ['default' => stackless_theme_option_defaults()['stackless_header_account_in'], 'sanitize_callback' => 'stackless_theme_sanitize_account_in']);
+    $wp_customize->add_control('stackless_header_account_in', [
+        'label' => __('Account button for signed-in users', 'stackless-theme'),
+        'description' => __('At the bottom of the sidebar. It opens the Account menu, or the links below when no menu is set.', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'type' => 'radio',
+        'choices' => [
+            'full' => __('Avatar and name', 'stackless-theme'),
+            'avatar' => __('Avatar only', 'stackless-theme'),
+            'name' => __('Name only', 'stackless-theme'),
+            'off' => __('Hidden', 'stackless-theme'),
+        ],
+        'active_callback' => $rail,
+    ]);
+    $checkbox('stackless_header_account_role', 'stackless_theme_header', __('Show the user\'s role under the name', 'stackless-theme'), __('Such as Administrator or Customer.', 'stackless-theme'), static function () use ($account, $wp_customize): bool {
+        return $account() && $wp_customize->get_setting('stackless_header_account_in')->value() !== 'avatar';
+    });
+    $checkbox('stackless_header_account_dashboard', 'stackless_theme_header', __('Dashboard link', 'stackless-theme'), __('Only for users who can write posts.', 'stackless-theme'), $account);
+    $checkbox('stackless_header_account_profile', 'stackless_theme_header', __('Edit profile link', 'stackless-theme'), '', $account);
+    $checkbox('stackless_header_account_extras', 'stackless_theme_header', __('Add these links and Log out after the Account menu', 'stackless-theme'), __('Without an Account menu they always show.', 'stackless-theme'), $account);
+    $wp_customize->add_setting('stackless_header_account_logout', ['default' => stackless_theme_option_defaults()['stackless_header_account_logout'], 'sanitize_callback' => 'stackless_theme_sanitize_account_logout']);
+    $wp_customize->add_control('stackless_header_account_logout', [
+        'label' => __('After logging out', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'type' => 'radio',
+        'choices' => [
+            'home' => __('Go to the home page', 'stackless-theme'),
+            'current' => __('Stay on the same page', 'stackless-theme'),
+            'login' => __('Go to the sign-in page', 'stackless-theme'),
+        ],
+        'active_callback' => $account,
+    ]);
+    $wp_customize->add_setting('stackless_header_account_out', ['default' => stackless_theme_option_defaults()['stackless_header_account_out'], 'sanitize_callback' => 'stackless_theme_sanitize_account_out']);
+    $wp_customize->add_control('stackless_header_account_out', [
+        'label' => __('Account area for signed-out visitors', 'stackless-theme'),
+        'description' => __('Create account shows only when the site accepts registrations or a store plugin handles them on its account page.', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'type' => 'radio',
+        'choices' => [
+            'signin' => __('Sign in link', 'stackless-theme'),
+            'both' => __('Sign in and Create account', 'stackless-theme'),
+            'off' => __('Hidden', 'stackless-theme'),
+        ],
+        'active_callback' => $rail,
+    ]);
+    $signed_out = static function () use ($rail, $wp_customize): bool {
+        return $rail() && $wp_customize->get_setting('stackless_header_account_out')->value() !== 'off';
+    };
+    $wp_customize->add_setting('stackless_header_account_signin_label', ['default' => '', 'sanitize_callback' => 'sanitize_text_field']);
+    $wp_customize->add_control('stackless_header_account_signin_label', [
+        'label' => __('Sign in label', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'type' => 'text',
+        'input_attrs' => ['placeholder' => __('Sign in', 'stackless-theme')],
+        'active_callback' => $signed_out,
+    ]);
+    $wp_customize->add_setting('stackless_header_account_signin_url', ['default' => '', 'sanitize_callback' => 'esc_url_raw']);
+    $wp_customize->add_control('stackless_header_account_signin_url', [
+        'label' => __('Sign in link', 'stackless-theme'),
+        'description' => __('Empty uses the store account page, or the WordPress sign-in page that returns visitors to where they were.', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'type' => 'url',
+        'active_callback' => $signed_out,
+    ]);
+    $checkbox('stackless_header_lean_menus', 'stackless_theme_header', __('Lean menu markup', 'stackless-theme'), __('Drops the id and the generated classes WordPress gives every menu item (menu-item-123, menu-item-type-..., menu-item-object-...). Keeps menu-item, menu-item-has-children, the current-menu classes and any CSS classes you add to an item. Custom CSS aimed at the dropped ones stops matching.', 'stackless-theme'));
     $wp_customize->add_setting('stackless_header_transparent', ['default' => stackless_theme_option_defaults()['stackless_header_transparent'], 'sanitize_callback' => 'stackless_theme_sanitize_header_transparent']);
     $wp_customize->add_control('stackless_header_transparent', [
         'label' => __('Header over the first section', 'stackless-theme'),

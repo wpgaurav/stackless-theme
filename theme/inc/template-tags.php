@@ -256,6 +256,45 @@ function stackless_theme_account_url(): string
     return (string) apply_filters('stackless_theme_account_url', '');
 }
 
+/** The address of the page being shown, for sign-in and log-out redirects back to it. */
+function stackless_theme_account_current_url(): string
+{
+    $host = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
+    $path = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '/';
+    $url = $host !== '' ? set_url_scheme('//' . $host . $path) : home_url('/');
+    // Only an address on this site; anything else returns home.
+    return wp_validate_redirect($url, home_url('/'));
+}
+
+/** Where Log out returns to (Header and menu > After logging out). */
+function stackless_theme_account_logout_redirect(): string
+{
+    switch (stackless_theme_sanitize_account_logout(stackless_theme_option('stackless_header_account_logout'))) {
+        case 'current':
+            return stackless_theme_account_current_url();
+        case 'login':
+            return wp_login_url();
+        default:
+            return home_url('/');
+    }
+}
+
+/**
+ * The Create account link for signed-out visitors: the WordPress registration page when the site
+ * accepts registrations, else the WooCommerce account page when it registers customers, else ''.
+ * Filter stackless_theme_account_register_url for another store's sign-up page.
+ */
+function stackless_theme_account_register_url(): string
+{
+    $url = '';
+    if (get_option('users_can_register')) {
+        $url = wp_registration_url();
+    } elseif (function_exists('wc_get_page_permalink') && get_option('woocommerce_enable_myaccount_registration') === 'yes') {
+        $url = (string) wc_get_page_permalink('myaccount');
+    }
+    return (string) apply_filters('stackless_theme_account_register_url', $url);
+}
+
 /** "4 min read", from the post's word count at about 220 words a minute (Unicode-safe). */
 function stackless_theme_reading_time(): string
 {

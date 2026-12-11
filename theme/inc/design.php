@@ -90,6 +90,47 @@ function stackless_theme_design_bundled_font(string $where): string
     return isset($fonts[$slug]) && ($where === 'heading' || $fonts[$slug]['use'] === 'both') ? $slug : '';
 }
 
+/**
+ * Each bundled face ships as a Latin file and, when the font has more, a Latin Extended file
+ * (scripts/split-fonts.py): 'slug/File.woff2' => the extended file's unicode-range, '' when there
+ * is none. A face missing here (one a filter added) loads its single file as before.
+ */
+function stackless_theme_font_subsets(): array
+{
+    static $subsets = null;
+    if ($subsets === null) {
+        $subsets = (array) require STACKLESS_THEME_DIR . '/inc/font-subsets.php';
+    }
+    return $subsets;
+}
+
+/** Font character sets: 'latin' (default) or 'extended'. */
+function stackless_theme_sanitize_font_charsets($value): string
+{
+    return $value === 'extended' ? 'extended' : 'latin';
+}
+
+/**
+ * The files a bundled face loads: [[url, unicode-range or ''], ...]. Latin always; Latin Extended
+ * too when Typography > Font character sets asks for it. Each carries its unicode-range, so the
+ * browser fetches the extended file only for a page that uses those characters.
+ */
+function stackless_theme_font_face_files(string $slug, string $file): array
+{
+    $base = STACKLESS_THEME_URI . '/assets/fonts/' . $slug . '/';
+    $subsets = stackless_theme_font_subsets();
+    $key = $slug . '/' . $file;
+    if (!array_key_exists($key, $subsets)) {
+        return [[$base . $file, '']];
+    }
+    $stem = substr($file, 0, -strlen('.woff2'));
+    $files = [[$base . $stem . '-Latin.woff2', STACKLESS_THEME_FONT_LATIN]];
+    if ($subsets[$key] !== '' && stackless_theme_sanitize_font_charsets(get_theme_mod('stackless_font_charsets', 'latin')) === 'extended') {
+        $files[] = [$base . $stem . '-LatinExt.woff2', $subsets[$key]];
+    }
+    return $files;
+}
+
 /** @font-face rules for the bundled fonts in use, and nothing for the rest. */
 function stackless_theme_font_face_css(): string
 {
@@ -97,13 +138,16 @@ function stackless_theme_font_face_css(): string
     $css = '';
     foreach (array_unique(array_filter([stackless_theme_design_bundled_font('body'), stackless_theme_design_bundled_font('heading')])) as $slug) {
         foreach ($fonts[$slug]['faces'] as [$file, $weight, $style]) {
-            $css .= sprintf(
-                '@font-face{font-family:"%1$s";src:url("%2$s") format("woff2");font-weight:%3$s;font-style:%4$s;font-display:swap}',
-                $fonts[$slug]['name'],
-                esc_url(STACKLESS_THEME_URI . '/assets/fonts/' . $slug . '/' . $file),
-                $weight,
-                $style
-            );
+            foreach (stackless_theme_font_face_files($slug, $file) as [$url, $range]) {
+                $css .= sprintf(
+                    '@font-face{font-family:"%1$s";src:url("%2$s") format("woff2");font-weight:%3$s;font-style:%4$s;font-display:swap%5$s}',
+                    $fonts[$slug]['name'],
+                    esc_url($url),
+                    $weight,
+                    $style,
+                    $range !== '' ? ';unicode-range:' . $range : ''
+                );
+            }
         }
     }
     return $css;
@@ -119,10 +163,10 @@ function stackless_theme_font_preload_url(string $slug, int $weight): string
     foreach ($font['faces'] as [$file, $range, $style]) {
         $bounds = array_map('intval', explode(' ', $range));
         if ($style === 'normal' && $weight >= $bounds[0] && $weight <= ($bounds[1] ?? $bounds[0])) {
-            return STACKLESS_THEME_URI . '/assets/fonts/' . $slug . '/' . $file;
+            return stackless_theme_font_face_files($slug, $file)[0][0];
         }
     }
-    return STACKLESS_THEME_URI . '/assets/fonts/' . $slug . '/' . $font['faces'][0][0];
+    return stackless_theme_font_face_files($slug, $font['faces'][0][0])[0][0];
 }
 
 /** Preloads the bundled fonts in use, so text does not swap late. */
@@ -215,6 +259,16 @@ function stackless_theme_type_weights(): array
         $weights['h' . $n . '_weight'] = ['--st-h' . $n . '-weight', ['300', '400', '500', '600', '700', '800', '900']];
     }
     return $weights;
+}
+
+/** A custom text weight: '' or a whole number from 100 to 900, for variable fonts. */
+function stackless_theme_sanitize_custom_weight($value): string
+{
+    $value = trim((string) $value);
+    if ($value === '' || !is_numeric($value)) {
+        return '';
+    }
+    return (string) max(100, min(900, (int) round((float) $value)));
 }
 
 /** A body or bold weight: '' (theme default) or one of the allowed values. */
@@ -315,6 +369,11 @@ function stackless_theme_type_vars(): array
         if (in_array($weight, $allowed, true)) {
             $vars[$property] = $weight;
         }
+    }
+    // A custom text weight wins over the Light / Medium buttons.
+    $custom = stackless_theme_sanitize_custom_weight(get_theme_mod('stackless_type_body_weight_custom', ''));
+    if ($custom !== '' && $custom !== '400') {
+        $vars['--st-body-weight'] = $custom;
     }
     $mono = stackless_theme_sanitize_font_stack(get_theme_mod('stackless_font_mono_custom', ''));
     if ($mono !== '') {
@@ -778,9 +837,11 @@ function stackless_theme_design_preview_script(): void
         $fonts[$slug] = [
             'name' => $font['name'],
             'use' => $font['use'],
-            'faces' => array_map(static function (array $face) use ($slug): array {
-                return [esc_url_raw(STACKLESS_THEME_URI . '/assets/fonts/' . $slug . '/' . $face[0]), $face[1], $face[2]];
-            }, $font['faces']),
+            'faces' => array_merge(...array_map(static function (array $face) use ($slug): array {
+                return array_map(static function (array $file) use ($face): array {
+                    return [esc_url_raw($file[0]), $face[1], $face[2], $file[1]];
+                }, stackless_theme_font_face_files($slug, $face[0]));
+            }, $font['faces'])),
             'heading' => $font['heading'] ?? (object) [],
         ];
     }
@@ -1147,6 +1208,19 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         'input_attrs' => ['placeholder' => 'ui-monospace, SFMono-Regular, Menlo, monospace'],
     ]);
 
+    $wp_customize->add_setting('stackless_font_charsets', ['default' => 'latin', 'sanitize_callback' => 'stackless_theme_sanitize_font_charsets']);
+    $wp_customize->add_control('stackless_font_charsets', [
+        'label' => __('Font character sets', 'stackless-theme'),
+        'description' => __('For the included fonts. Latin covers English and most Western European text. Latin Extended adds Central European and Vietnamese letters, more currency signs and symbols; a browser downloads it only on a page that uses those characters.', 'stackless-theme'),
+        'section' => $typography,
+        'priority' => $priority++,
+        'type' => 'radio',
+        'choices' => [
+            'latin' => __('Latin only (smallest)', 'stackless-theme'),
+            'extended' => __('Latin and Latin Extended, loaded when needed', 'stackless-theme'),
+        ],
+    ]);
+
     /* Headings */
     $group('headings', 30, 'heading', __('Headings', 'stackless-theme'), __('Settings for all headings first, then any single level.', 'stackless-theme'));
     $wp_customize->add_setting('stackless_type_heading_scale', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_type_scale', 'transport' => 'postMessage']);
@@ -1163,7 +1237,7 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
     $wp_customize->add_setting('stackless_type_heading_weight', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_heading_weight', 'transport' => 'postMessage']);
     $wp_customize->add_control('stackless_type_heading_weight', [
         'label' => __('Heading weight', 'stackless-theme'),
-        'description' => __('Fonts without that weight show the nearest one they have.', 'stackless-theme'),
+        'description' => __('Fonts without that weight show the nearest one they have. Without a choice here, h1 is 800 and the other levels 600.', 'stackless-theme'),
         'section' => $typography,
         'priority' => 32,
         'type' => 'select',
@@ -1231,6 +1305,15 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         $where = (string) ($setting[10] ?? 'body');
         $range($key, $order[$key] ?? $extra[$where] ?? 78);
     }
+    $wp_customize->add_setting('stackless_type_body_weight_custom', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_custom_weight', 'transport' => 'postMessage']);
+    $wp_customize->add_control('stackless_type_body_weight_custom', [
+        'label' => __('Custom text weight', 'stackless-theme'),
+        'description' => __('Any weight from 100 to 900, such as 380 or 420, for variable fonts like Gatilab Sans and Inter. Overrides Text weight; empty uses it.', 'stackless-theme'),
+        'section' => $typography,
+        'priority' => 75,
+        'type' => 'number',
+        'input_attrs' => ['min' => 100, 'max' => 900, 'step' => 10, 'placeholder' => '400'],
+    ]);
     $level_weights = ['' => __('All', 'stackless-theme'), '300' => '300', '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800', '900' => '900'];
     foreach (range(1, 6) as $n) {
         $weights['h' . $n . '_weight'] = [__('Weight', 'stackless-theme'), '', $level_weights];

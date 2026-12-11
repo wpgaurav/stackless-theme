@@ -88,11 +88,41 @@ function stackless_theme_menu_icon_class(array $classes, $item): array
     return $classes;
 }
 
-/** A second copy of a menu on the page (the merged Header right menu) prints no item ids. */
+/** Header and menu > Lean menu markup, on the front end only. */
+function stackless_theme_lean_menus(): bool
+{
+    return !is_admin() && (bool) stackless_theme_option('stackless_header_lean_menus');
+}
+
+/**
+ * A second copy of a menu on the page (the merged Header right menu) prints no item ids, and with
+ * lean menu markup no menu item prints one.
+ */
 add_filter('nav_menu_item_id', 'stackless_theme_menu_item_id', 10, 3);
 function stackless_theme_menu_item_id($id, $item, $args)
 {
-    return is_object($args) && !empty($args->stackless_no_item_ids) ? '' : $id;
+    return (is_object($args) && !empty($args->stackless_no_item_ids)) || stackless_theme_lean_menus() ? '' : $id;
+}
+
+/**
+ * Lean menu markup: drops the classes WordPress generates for every item: menu-item-123,
+ * menu-item-type-*, menu-item-object-*, menu-item-home, page_item, page-item-123, and
+ * current_page_item and current_page_ancestor, which repeat current-menu-*. current_page_parent
+ * stays: it is what marks the posts page while a post is open. Classes typed into an item's CSS
+ * Classes field and those plugins add stay too. Runs last, after the theme, Pro and plugins.
+ */
+add_filter('nav_menu_css_class', 'stackless_theme_lean_menu_classes', PHP_INT_MAX, 2);
+function stackless_theme_lean_menu_classes(array $classes, $item): array
+{
+    if (!stackless_theme_lean_menus()) {
+        return $classes;
+    }
+    // $item->classes already holds the generated classes; the item's own CSS Classes live in its meta.
+    $own = is_object($item) && !empty($item->ID) ? array_filter((array) get_post_meta((int) $item->ID, '_menu_item_classes', true)) : [];
+    $pattern = '/^(menu-item-(type|object)-.+|menu-item-\d+|menu-item-home|page_item|page-item-\d+|current_page_(item|ancestor))$/';
+    return array_values(array_unique(array_filter($classes, static function ($class) use ($own, $pattern): bool {
+        return $class !== '' && (in_array($class, $own, true) || !preg_match($pattern, (string) $class));
+    })));
 }
 
 add_filter('nav_menu_item_title', 'stackless_theme_menu_icon_title', 10, 4);

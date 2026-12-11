@@ -161,19 +161,42 @@ $stackless_theme_header_part = static function (string $slug) use ($stackless_th
 			break;
 		case 'account_menu':
 			$stackless_theme_account_url = stackless_theme_account_url();
+			$stackless_theme_signed_in = is_user_logged_in();
+			$stackless_theme_show = $stackless_theme_signed_in
+				? stackless_theme_sanitize_account_in(stackless_theme_option('stackless_header_account_in'))
+				: stackless_theme_sanitize_account_out(stackless_theme_option('stackless_header_account_out'));
 			?>
-			<?php if (stackless_theme_part_start('header_account_menu', ['url' => $stackless_theme_account_url])) : ?>
-			<div class="<?php echo stackless_theme_class('header_account_menu', ['site-account']); ?>">
-				<?php if (is_user_logged_in()) : ?>
-				<?php $stackless_theme_user = wp_get_current_user(); ?>
+			<?php if ($stackless_theme_show !== 'off' && stackless_theme_part_start('header_account_menu', ['url' => $stackless_theme_account_url])) : ?>
+			<div class="<?php echo stackless_theme_class('header_account_menu', ['site-account', 'site-account--' . $stackless_theme_show]); ?>">
+				<?php if ($stackless_theme_signed_in) : ?>
+				<?php
+				$stackless_theme_user = wp_get_current_user();
+				$stackless_theme_role = '';
+				if (stackless_theme_option('stackless_header_account_role') && $stackless_theme_user->roles) {
+					$stackless_theme_role_names = wp_roles()->role_names;
+					$stackless_theme_first_role = (string) reset($stackless_theme_user->roles);
+					$stackless_theme_role = isset($stackless_theme_role_names[$stackless_theme_first_role]) ? translate_user_role($stackless_theme_role_names[$stackless_theme_first_role]) : '';
+				}
+				?>
 				<button type="button" class="site-account__toggle" aria-controls="site-account-menu" aria-expanded="false" data-st-account>
+					<?php if ($stackless_theme_show !== 'name') : ?>
 					<?php echo get_avatar($stackless_theme_user->ID, 32, '', '', ['class' => 'site-account__avatar']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core avatar markup. ?>
+					<?php else : ?>
+					<span class="menu-item-initial" aria-hidden="true"><?php echo esc_html(function_exists('mb_substr') ? mb_substr($stackless_theme_user->display_name, 0, 1) : substr($stackless_theme_user->display_name, 0, 1)); ?></span>
+					<?php endif; ?>
+					<?php if ($stackless_theme_show === 'avatar') : ?>
+					<span class="screen-reader-text"><?php echo esc_html($stackless_theme_user->display_name); ?></span>
+					<?php elseif ($stackless_theme_role !== '') : ?>
+					<span class="site-account__who menu-item-label"><span class="site-account__name"><?php echo esc_html($stackless_theme_user->display_name); ?></span><span class="site-account__role"><?php echo esc_html($stackless_theme_role); ?></span></span>
+					<?php else : ?>
 					<span class="site-account__name menu-item-label"><?php echo esc_html($stackless_theme_user->display_name); ?></span>
+					<?php endif; ?>
 					<?php stackless_theme_the_icon('chevron-up', 16); ?>
 				</button>
 				<div id="site-account-menu" class="site-account__menu" hidden>
 					<?php
-					if (has_nav_menu('account')) {
+					$stackless_theme_menu = has_nav_menu('account');
+					if ($stackless_theme_menu) {
 						wp_nav_menu((array) apply_filters('stackless_theme_account_menu_args', [
 							'theme_location' => 'account',
 							'menu_id' => 'account-menu',
@@ -181,21 +204,46 @@ $stackless_theme_header_part = static function (string $slug) use ($stackless_th
 							'depth' => 1,
 							'fallback_cb' => false,
 						]));
-					} else {
-						echo '<ul id="account-menu" class="menu">';
-						if ($stackless_theme_account_url !== '') {
-							printf('<li class="menu-item"><a href="%1$s">%2$s</a></li>', esc_url($stackless_theme_account_url), esc_html(stackless_theme_text('my_account', __('My account', 'stackless-theme'))));
+					}
+					if (!$stackless_theme_menu || stackless_theme_option('stackless_header_account_extras')) {
+						$stackless_theme_links = [];
+						if (stackless_theme_option('stackless_header_account_dashboard') && current_user_can('edit_posts')) {
+							$stackless_theme_links[] = [admin_url(), stackless_theme_text('dashboard', __('Dashboard', 'stackless-theme'))];
 						}
-						printf('<li class="menu-item"><a href="%1$s">%2$s</a></li>', esc_url(wp_logout_url(home_url('/'))), esc_html(stackless_theme_text('log_out', __('Log out', 'stackless-theme'))));
+						if (!$stackless_theme_menu && $stackless_theme_account_url !== '') {
+							$stackless_theme_links[] = [$stackless_theme_account_url, stackless_theme_text('my_account', __('My account', 'stackless-theme'))];
+						}
+						if (stackless_theme_option('stackless_header_account_profile')) {
+							$stackless_theme_links[] = [get_edit_profile_url($stackless_theme_user->ID), stackless_theme_text('edit_profile', __('Edit profile', 'stackless-theme'))];
+						}
+						$stackless_theme_links[] = [wp_logout_url(stackless_theme_account_logout_redirect()), stackless_theme_text('log_out', __('Log out', 'stackless-theme'))];
+						echo $stackless_theme_menu ? '<ul class="menu site-account__extras">' : '<ul id="account-menu" class="menu">';
+						foreach ($stackless_theme_links as [$stackless_theme_href, $stackless_theme_label]) {
+							printf('<li class="menu-item"><a href="%1$s">%2$s</a></li>', esc_url($stackless_theme_href), esc_html($stackless_theme_label));
+						}
 						echo '</ul>';
 					}
 					?>
 				</div>
 				<?php else : ?>
-				<a class="site-account__signin" href="<?php echo esc_url($stackless_theme_account_url !== '' ? $stackless_theme_account_url : wp_login_url()); ?>">
+				<?php
+				$stackless_theme_signin_url = trim((string) stackless_theme_option('stackless_header_account_signin_url'));
+				if ($stackless_theme_signin_url === '') {
+					$stackless_theme_signin_url = $stackless_theme_account_url !== '' ? $stackless_theme_account_url : wp_login_url(stackless_theme_account_current_url());
+				}
+				$stackless_theme_signin_label = trim((string) stackless_theme_option('stackless_header_account_signin_label'));
+				$stackless_theme_register_url = $stackless_theme_show === 'both' ? stackless_theme_account_register_url() : '';
+				?>
+				<a class="site-account__signin" href="<?php echo esc_url($stackless_theme_signin_url); ?>">
 					<?php stackless_theme_the_icon('login', 20); ?>
-					<span class="menu-item-label"><?php echo esc_html(stackless_theme_text('sign_in', __('Sign in', 'stackless-theme'))); ?></span>
+					<span class="menu-item-label"><?php echo esc_html($stackless_theme_signin_label !== '' ? $stackless_theme_signin_label : stackless_theme_text('sign_in', __('Sign in', 'stackless-theme'))); ?></span>
 				</a>
+				<?php if ($stackless_theme_register_url !== '') : ?>
+				<a class="site-account__signin site-account__register" href="<?php echo esc_url($stackless_theme_register_url); ?>">
+					<?php stackless_theme_the_icon('user-plus', 20); ?>
+					<span class="menu-item-label"><?php echo esc_html(stackless_theme_text('create_account', __('Create account', 'stackless-theme'))); ?></span>
+				</a>
+				<?php endif; ?>
 				<?php endif; ?>
 			</div>
 			<?php stackless_theme_part_end(); endif; ?>

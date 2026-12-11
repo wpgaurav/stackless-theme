@@ -26,7 +26,14 @@ function stackless_theme_performance_defaults(): array
         'stackless_perf_body_classes' => false,
         'stackless_perf_dashicons' => false,
         'stackless_perf_jquery_migrate' => false,
+        'stackless_perf_global_styles' => 'inline',
     ];
+}
+
+/** How WordPress' global styles (theme.json CSS) reach the page: 'inline', 'file' or 'preload'. */
+function stackless_theme_sanitize_global_styles($value): string
+{
+    return in_array($value, ['inline', 'file', 'preload'], true) ? $value : 'inline';
 }
 
 add_filter('stackless_theme_option_defaults', static function (array $defaults): array {
@@ -90,6 +97,20 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
         ]);
         $priority += 10;
     }
+
+    $wp_customize->add_setting('stackless_perf_global_styles', ['default' => 'inline', 'sanitize_callback' => 'stackless_theme_sanitize_global_styles']);
+    $wp_customize->add_control('stackless_perf_global_styles', [
+        'label' => __('Global styles', 'stackless-theme'),
+        'description' => __('The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change.', 'stackless-theme'),
+        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
+        'type' => 'radio',
+        'priority' => $priority,
+        'choices' => [
+            'inline' => __('Inline in every page (WordPress default)', 'stackless-theme'),
+            'file' => __('A cached file', 'stackless-theme'),
+            'preload' => __('A cached file, preloaded', 'stackless-theme'),
+        ],
+    ]);
 }
 
 /* ------------------------------------------------------------------ Front end */
@@ -234,4 +255,86 @@ function stackless_theme_performance_emoji_hints(array $urls, string $relation_t
         $href = is_array($url) ? (string) ($url['href'] ?? '') : (string) $url;
         return strpos($href, 's.w.org/images/core/emoji') === false;
     }));
+}
+
+/* ------------------------------------------------------------------ Global styles as a file */
+
+/** Where the global styles file lives: [directory, URL], in uploads/stackless. */
+function stackless_theme_global_styles_location(): array
+{
+    $uploads = wp_upload_dir(null, false);
+    return [trailingslashit($uploads['basedir']) . 'stackless', trailingslashit($uploads['baseurl']) . 'stackless'];
+}
+
+/**
+ * Writes the CSS to uploads/stackless/global-styles-{hash}.css once per distinct stylesheet and
+ * returns its URL, or '' when the folder cannot be written (the styles then stay inline). Older
+ * copies are removed, and the name is remembered for the preload link.
+ */
+function stackless_theme_global_styles_file(string $css): string
+{
+    [$dir, $url] = stackless_theme_global_styles_location();
+    $name = 'global-styles-' . substr(md5($css), 0, 12) . '.css';
+    $path = $dir . '/' . $name;
+    if (!is_file($path)) {
+        if (!wp_mkdir_p($dir) || !is_writable($dir)) {
+            return '';
+        }
+        $temp = $path . '.' . wp_generate_password(6, false) . '.tmp';
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a plain cache file.
+        if (file_put_contents($temp, $css) === false || !rename($temp, $path)) {
+            wp_delete_file($temp);
+            return '';
+        }
+        foreach ((array) glob($dir . '/global-styles-*.css') as $old) {
+            if ($old !== $path) {
+                wp_delete_file($old);
+            }
+        }
+    }
+    if (get_option('stackless_theme_global_styles_file') !== $name) {
+        update_option('stackless_theme_global_styles_file', $name, true);
+    }
+    return $url . '/' . $name;
+}
+
+/**
+ * Swaps the inline global styles for a link to the cached file. WordPress registers them at
+ * wp_enqueue_scripts or, for classic themes loading block styles on demand (the default since 6.9),
+ * at wp_footer priority 1 and then moves them into the head; either way the link takes their place.
+ * The Customizer preview keeps them inline so its live changes show.
+ */
+add_action('wp_enqueue_scripts', 'stackless_theme_performance_global_styles', 20);
+add_action('wp_footer', 'stackless_theme_performance_global_styles', 2);
+function stackless_theme_performance_global_styles(): void
+{
+    if (stackless_theme_sanitize_global_styles(stackless_theme_option('stackless_perf_global_styles')) === 'inline' || is_customize_preview()) {
+        return;
+    }
+    $style = wp_styles()->registered['global-styles'] ?? null;
+    if (!$style || $style->src || empty($style->extra['after'])) {
+        return;
+    }
+    $url = stackless_theme_global_styles_file(implode("\n", (array) $style->extra['after']));
+    if ($url === '') {
+        return;
+    }
+    $style->src = $url;
+    $style->ver = null;
+    unset($style->extra['after']);
+}
+
+/** Preloads the global styles file named on the last page built, before any stylesheet link. */
+add_action('wp_head', 'stackless_theme_performance_global_styles_preload', 1);
+function stackless_theme_performance_global_styles_preload(): void
+{
+    if (stackless_theme_sanitize_global_styles(stackless_theme_option('stackless_perf_global_styles')) !== 'preload' || is_customize_preview()) {
+        return;
+    }
+    $name = (string) get_option('stackless_theme_global_styles_file', '');
+    [$dir, $url] = stackless_theme_global_styles_location();
+    if ($name === '' || !preg_match('/^global-styles-[0-9a-f]{12}\.css$/', $name) || !is_file($dir . '/' . $name)) {
+        return;
+    }
+    printf('<link rel="preload" href="%s" as="style">' . "\n", esc_url($url . '/' . $name));
 }
