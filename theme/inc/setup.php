@@ -39,7 +39,7 @@ function stackless_theme_setup(): void
     add_theme_support('link-color');
     add_theme_support('border');
     add_theme_support('appearance-tools');
-    add_editor_style([stackless_theme_asset('assets/css/base.css'), stackless_theme_asset('assets/css/editor.css')]);
+    add_editor_style([stackless_theme_asset('assets/css/base.css'), stackless_theme_asset('assets/css/utilities.css'), stackless_theme_asset('assets/css/editor.css')]);
 
     register_nav_menus([
         'primary' => __('Primary menu', 'stackless-theme'),
@@ -129,6 +129,11 @@ function stackless_theme_assets(): void
     stackless_theme_style_parts('layout', stackless_theme_layout_parts());
     if (function_exists('stackless_theme_is_woo_surface') && stackless_theme_is_woo_surface()) {
         stackless_theme_woo_enqueue_style();
+    }
+    // Spacing, grid, width and visibility classes (block-*, mt-*, grid-*...). Filter
+    // stackless_theme_utilities to false on a site whose content uses none of them.
+    if (apply_filters('stackless_theme_utilities', true)) {
+        stackless_theme_style('stackless-theme-utilities', 'assets/css/utilities.css', ['stackless-theme-layout']);
     }
     if (defined('STACKLESS_VERSION') && stackless_theme_needs_stackless_layer()) {
         stackless_theme_style('stackless-theme-stackless', 'assets/css/stackless.css', ['stackless-theme-layout']);
