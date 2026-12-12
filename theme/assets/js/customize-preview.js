@@ -15,7 +15,7 @@
 	Object.keys(data.colors).forEach(function (key) {
 		ids.push('stackless_color_' + key);
 	});
-	ids.push('stackless_type_heading_scale', 'stackless_type_heading_weight', 'stackless_font_mono_custom', 'stackless_type_link_underline', 'stackless_type_control_height', 'stackless_type_button_case', 'stackless_type_quote_heading_font', 'stackless_logo_width', 'stackless_header_height', 'stackless_header_nav_size', 'stackless_header_nav_case', 'stackless_header_rail_width', 'stackless_archive_image_ratio', 'stackless_single_image_ratio', 'stackless_related_columns', 'stackless_store_card_ratio', 'stackless_store_card_fit');
+	ids.push('stackless_type_heading_scale', 'stackless_type_heading_weight', 'stackless_type_body_weight_custom', 'stackless_font_mono_custom', 'stackless_type_link_underline', 'stackless_type_control_height', 'stackless_type_button_case', 'stackless_type_quote_heading_font', 'stackless_logo_width', 'stackless_header_height', 'stackless_header_nav_size', 'stackless_header_nav_case', 'stackless_header_rail_width', 'stackless_archive_image_ratio', 'stackless_single_image_ratio', 'stackless_related_columns', 'stackless_store_card_ratio', 'stackless_store_card_fit');
 	Object.keys(data.weights || {}).forEach(function (key) {
 		ids.push('stackless_type_' + key);
 	});
@@ -238,7 +238,9 @@
 		var custom = value('stackless_type_body_weight_custom').trim();
 		if (custom !== '' && !isNaN(Number(custom))) {
 			var w = Math.min(900, Math.max(100, Math.round(Number(custom))));
-			if (w !== 400) {
+			if (w === 400) {
+				delete out['--st-body-weight'];
+			} else {
 				out['--st-body-weight'] = String(w);
 			}
 		}

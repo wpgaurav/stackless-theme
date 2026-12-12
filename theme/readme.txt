@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.3.1 =
+* New: Added 10 curated WCAG-AA color palettes in Customizer > Colors (Harbor Navy, Ocean Teal, Royal Indigo, Journal Crimson, Rose Editorial, Plum Berry, Olive Studio, Espresso, Nordic Slate and Charcoal & Brass), bringing the total to 16 palettes in a compact scrollable grid.
+* New: Complete German (de_DE), French (fr_FR), Spanish (es_ES) and Italian (it_IT) translations covering all 1,389 theme, Customizer and block editor strings (.po, .mo, WP 6.5+ .l10n.php and script .json bundles), plus an updated stackless-theme.pot template.
+* Fixed: Custom text weight in Customizer > Typography now updates live in the Customizer preview and overrides the preset Text weight even when set to 400.
 
 = 2.3.0 =
 * New: Customizer > Colors adds one-click Color Palettes, live WCAG 2.1 contrast readouts, separate Link, Muted text, Border, Header background and Footer background swatches, plus a Reset colors button and Stackless Tools shortcut.

@@ -1,0 +1,6289 @@
+# Copyright (C) 2026 Gaurav Tiwari
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Stackless 2.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackless-theme\n"
+"Last-Translator: Gaurav Tiwari <gaurav@gauravtiwari.org>\n"
+"Language-Team: Spanish <es@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Stackless i18n\n"
+"X-Domain: stackless-theme\n"
+
+#. Theme Name of the theme
+#: style.css
+#: inc/admin/tools.php:386
+#: inc/blocks/blocks.php:549
+msgid "Stackless"
+msgstr "Stackless"
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://wpstackless.com/"
+msgstr "https://wpstackless.com/"
+
+#. Description of the theme
+#: style.css
+msgid "A minimal classic theme for blogs, sites and stores. It needs no plugin. With WooCommerce, Easy Digital Downloads or FluentCart active it styles every store screen, every Stackless module and FluentCart's storefront. Built on the Tabler design foundation with Tabler Icons and full Block Editor support."
+msgstr "Un tema clásico minimalista para blogs, sitios web y tiendas. No necesita ningún plugin. Con WooCommerce, Easy Digital Downloads o FluentCart activo da estilo a todas las pantallas de la tienda, a todos los módulos de Stackless y al escaparate de FluentCart. Construido sobre la base de diseño Tabler, con Tabler Icons y compatibilidad total con el editor de bloques."
+
+#. Author of the theme
+#: style.css
+msgid "Gaurav Tiwari"
+msgstr "Gaurav Tiwari"
+
+#. Author URI of the theme
+#: style.css
+msgid "https://gauravtiwari.org/"
+msgstr "https://gauravtiwari.org/"
+
+#: 404.php:18
+msgid "This page could not be found"
+msgstr "No se ha encontrado esta página"
+
+#: 404.php:19
+msgid "The link may be old or mistyped. Try a search, or head back to the home page."
+msgstr "Puede que el enlace sea antiguo o esté mal escrito. Prueba con una búsqueda o vuelve a la página de inicio."
+
+#: 404.php:21
+msgid "Back to home"
+msgstr "Volver al inicio"
+
+#. translators: %s: search query
+#: archive-download.php:26
+#: index.php:32
+#, php-format
+msgid "Results for \"%s\""
+msgstr "Resultados para «%s»"
+
+#. translators: %s: number of comments
+#: comments.php:21
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s comentario"
+msgstr[1] "%s comentarios"
+
+#: comments.php:29
+msgid "Comments are closed."
+msgstr "Los comentarios están cerrados."
+
+#: header.php:18
+msgid "Skip to content"
+msgstr "Ir al contenido"
+
+#: inc/admin/tools.php:22
+msgid "Stackless tools"
+msgstr "Herramientas de Stackless"
+
+#: inc/admin/tools.php:179
+msgid "You are not allowed to manage the theme settings."
+msgstr "No tienes permisos para gestionar los ajustes del tema."
+
+#: inc/admin/tools.php:232
+msgid "Before importing a settings file"
+msgstr "Antes de importar un archivo de ajustes"
+
+#: inc/admin/tools.php:280
+msgid "Tools and backups"
+msgstr "Herramientas y copias de seguridad"
+
+#: inc/admin/tools.php:281
+msgid "Customize"
+msgstr "Personalizar"
+
+#: inc/admin/tools.php:282
+#: inc/admin/tools.php:466
+#: inc/performance.php:55
+msgid "Performance"
+msgstr "Rendimiento"
+
+#: inc/admin/tools.php:313
+msgid "Stackless screens"
+msgstr "Pantallas de Stackless"
+
+#: inc/admin/tools.php:341
+msgid "Choose a .json file to import."
+msgstr "Elige un archivo .json para importar."
+
+#: inc/admin/tools.php:342
+msgid "That file is not a Stackless settings export."
+msgstr "Ese archivo no es una exportación de ajustes de Stackless."
+
+#. translators: 1: settings imported, 2: settings skipped
+#: inc/admin/tools.php:344
+#, php-format
+msgid "Imported %1$d settings (%2$d skipped). The previous settings are saved as a backup below."
+msgstr "Se han importado %1$d ajustes (%2$d omitidos). Los ajustes anteriores se han guardado como copia de seguridad más abajo."
+
+#: inc/admin/tools.php:345
+msgid "Backup restored."
+msgstr "Copia de seguridad restaurada."
+
+#: inc/admin/tools.php:346
+msgid "That backup no longer exists."
+msgstr "Esa copia de seguridad ya no existe."
+
+#: inc/admin/tools.php:357
+msgid "Emoji script"
+msgstr "Script de emojis"
+
+#: inc/admin/tools.php:358
+msgid "Extra head links"
+msgstr "Enlaces adicionales en head"
+
+#: inc/admin/tools.php:359
+msgid "Embed cards"
+msgstr "Tarjetas incrustadas"
+
+#: inc/admin/tools.php:360
+msgid "Body classes"
+msgstr "Clases de body"
+
+#: inc/admin/tools.php:361
+msgid "Dashicons"
+msgstr "Dashicons"
+
+#: inc/admin/tools.php:362
+msgid "jQuery Migrate"
+msgstr "jQuery Migrate"
+
+#: inc/admin/tools.php:387
+msgid "Move the theme settings between sites, and go back to the settings you had before an import."
+msgstr "Mueve los ajustes del tema entre sitios y vuelve a los ajustes que tenías antes de una importación."
+
+#. translators: %s: theme version
+#: inc/admin/tools.php:389
+#, php-format
+msgid "Theme %s"
+msgstr "Tema %s"
+
+#: inc/admin/tools.php:396
+msgid "Export settings"
+msgstr "Exportar ajustes"
+
+#: inc/admin/tools.php:398
+msgid "A JSON file with every Stackless Customizer setting: design, header, blog, store, footer, code and performance. Menus, widgets and the logo stay with this site."
+msgstr "Un archivo JSON con todos los ajustes de Stackless en el Personalizador: diseño, cabecera, blog, tienda, pie de página, código y rendimiento. Los menús, widgets y el logotipo permanecen en este sitio."
+
+#: inc/admin/tools.php:403
+msgid "Nothing on this site changes."
+msgstr "No cambia nada en este sitio."
+
+#: inc/admin/tools.php:404
+msgid "Download settings"
+msgstr "Descargar ajustes"
+
+#: inc/admin/tools.php:409
+msgid "Import settings"
+msgstr "Importar ajustes"
+
+#: inc/admin/tools.php:415
+msgid "Settings file"
+msgstr "Archivo de ajustes"
+
+#: inc/admin/tools.php:420
+msgid "Replaces the current settings. They are backed up first."
+msgstr "Reemplaza los ajustes actuales. Primero se hace una copia de seguridad."
+
+#: inc/admin/tools.php:421
+msgid "Import"
+msgstr "Importar"
+
+#: inc/admin/tools.php:428
+msgid "Backups"
+msgstr "Copias de seguridad"
+
+#. translators: 1: backups saved, 2: backups kept
+#. translators: 1: slide number, 2: number of slides.
+#: inc/admin/tools.php:430
+#: inc/blocks/slider.php:120
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d de %2$d"
+
+#: inc/admin/tools.php:434
+msgid "Every import saves the settings, logo, menu locations, widget areas and changed page layouts first. The last three are kept here."
+msgstr "Cada importación guarda primero los ajustes, el logotipo, las ubicaciones de menú, las áreas de widgets y los diseños de página modificados. Aquí se conservan las últimas tres."
+
+#. translators: %d: number of posts
+#: inc/admin/tools.php:447
+#, php-format
+msgid "%d post layout"
+msgid_plural "%d post layouts"
+msgstr[0] "%d diseño de entrada"
+msgstr[1] "%d diseños de entrada"
+
+#: inc/admin/tools.php:451
+msgid "Restore this backup? The current settings are replaced."
+msgstr "¿Restaurar esta copia de seguridad? Se reemplazarán los ajustes actuales."
+
+#. translators: %s: backup label
+#: inc/admin/tools.php:455
+#, php-format
+msgid "Restore: %s"
+msgstr "Restaurar: %s"
+
+#. translators: %s: backup label
+#: inc/admin/tools.php:455
+msgid "Restore"
+msgstr "Restaurar"
+
+#. translators: 1: options on, 2: all options
+#: inc/admin/tools.php:468
+#, php-format
+msgid "%1$d of %2$d on"
+msgstr "%1$d de %2$d activadas"
+
+#. translators: %s: list of options, e.g. "Emoji script, Dashicons"
+#: inc/admin/tools.php:475
+#, php-format
+msgid "Left out of every page: %s."
+msgstr "Omitido en cada página: %s."
+
+#: inc/admin/tools.php:476
+msgid "WordPress adds an emoji script, head links, embed discovery and more to every page. Choose what this site can do without."
+msgstr "WordPress añade un script de emojis, enlaces en head, descubrimiento de incrustados y más en cada página. Elige de qué puede prescindir este sitio."
+
+#: inc/admin/tools.php:479
+msgid "Open Performance in the Customizer"
+msgstr "Abrir Rendimiento en el Personalizador"
+
+#: inc/blocks/blocks.php:50
+#: inc/blocks/core-styles.php:162
+#: assets/js/blocks/editor/arrow.js:20
+msgid "Arrow"
+msgstr "Flecha"
+
+#: inc/blocks/blocks.php:51
+#: assets/js/blocks/editor/arrow.js:21
+msgid "Show an icon to encourage scrolling or draw attention."
+msgstr "Muestra un icono para animar a desplazarse o llamar la atención."
+
+#: inc/blocks/blocks.php:56
+#: assets/js/blocks/editor/book-card.js:95
+msgid "Book Card"
+msgstr "Tarjeta de libro"
+
+#: inc/blocks/blocks.php:57
+#: assets/js/blocks/editor/book-card.js:96
+msgid "Display book information. Fetch data automatically from Open Library."
+msgstr "Muestra información de un libro. Obtiene los datos automáticamente de Open Library."
+
+#: inc/blocks/blocks.php:62
+#: assets/js/blocks/editor/callout.js:32
+msgid "Callout"
+msgstr "Aviso destacado"
+
+#: inc/blocks/blocks.php:63
+#: assets/js/blocks/editor/callout.js:33
+msgid "Create a helpful callout with icon, bullet list, and text."
+msgstr "Crea un aviso útil con icono, lista con viñetas y texto."
+
+#: inc/blocks/blocks.php:68
+#: assets/js/blocks/editor/content-upgrade.js:31
+msgid "Content Upgrade"
+msgstr "Mejora de contenido"
+
+#: inc/blocks/blocks.php:69
+msgid "Display an offer box in your content with a link."
+msgstr "Muestra una caja de oferta en tu contenido con un enlace."
+
+#: inc/blocks/blocks.php:74
+#: assets/js/blocks/editor/faq.js:28
+msgid "FAQ"
+msgstr "Preguntas frecuentes"
+
+#: inc/blocks/blocks.php:75
+#: assets/js/blocks/editor/faq.js:29
+msgid "Create a schema-ready FAQ section with accordions."
+msgstr "Crea una sección de preguntas frecuentes lista para schema con acordeones."
+
+#: inc/blocks/blocks.php:86
+#: assets/js/blocks/editor/faq.js:138
+msgid "FAQ Item"
+msgstr "Elemento de preguntas frecuentes"
+
+#: inc/blocks/blocks.php:87
+#: assets/js/blocks/editor/faq.js:139
+msgid "A single question and answer pair."
+msgstr "Un par individual de pregunta y respuesta."
+
+#: inc/blocks/blocks.php:95
+#: assets/js/blocks/editor/github-card.js:139
+msgid "GitHub Card"
+msgstr "Tarjeta de GitHub"
+
+#: inc/blocks/blocks.php:96
+#: assets/js/blocks/editor/github-card.js:140
+msgid "Display GitHub repository information. Fetch data automatically from GitHub."
+msgstr "Muestra información de un repositorio de GitHub. Obtiene los datos automáticamente de GitHub."
+
+#: inc/blocks/blocks.php:101
+#: inc/blocks/render.php:632
+#: assets/js/blocks/editor/key-takeaway.js:38
+msgid "Key Takeaway"
+msgstr "Idea clave"
+
+#: inc/blocks/blocks.php:102
+#: assets/js/blocks/editor/key-takeaway.js:39
+msgid "Highlight important points or TL;DR summaries."
+msgstr "Destaca puntos importantes o resúmenes rápidos."
+
+#: inc/blocks/blocks.php:107
+#: assets/js/blocks/editor/npm-card.js:151
+msgid "npm Package Card"
+msgstr "Tarjeta de paquete npm"
+
+#: inc/blocks/blocks.php:108
+#: assets/js/blocks/editor/npm-card.js:152
+msgid "Display npm package information. Fetch data automatically from the npm registry."
+msgstr "Muestra información de un paquete npm. Obtiene los datos automáticamente del registro de npm."
+
+#: inc/blocks/blocks.php:113
+#: assets/js/blocks/editor/plugin-card.js:226
+msgid "Plugin Card"
+msgstr "Tarjeta de plugin"
+
+#: inc/blocks/blocks.php:114
+#: assets/js/blocks/editor/plugin-card.js:227
+msgid "Display WordPress plugin information. Fetch data automatically from WordPress.org."
+msgstr "Muestra información de un plugin de WordPress. Obtiene los datos automáticamente de WordPress.org."
+
+#: inc/blocks/blocks.php:119
+#: assets/js/blocks/editor/podcast-card.js:77
+msgid "Podcast Card"
+msgstr "Tarjeta de pódcast"
+
+#: inc/blocks/blocks.php:120
+#: assets/js/blocks/editor/podcast-card.js:78
+msgid "Display a podcast episode card with artwork, metadata, and playback link. Fetches data from RSS feeds."
+msgstr "Muestra una tarjeta de episodio de pódcast con carátula, metadatos y enlace de reproducción. Obtiene los datos de feeds RSS."
+
+#: inc/blocks/blocks.php:125
+#: assets/js/blocks/editor/pull-quote.js:26
+msgid "Pull Quote"
+msgstr "Cita destacada"
+
+#: inc/blocks/blocks.php:126
+#: assets/js/blocks/editor/pull-quote.js:27
+msgid "Highlight a key quote or statement from your content."
+msgstr "Destaca una cita o frase clave de tu contenido."
+
+#: inc/blocks/blocks.php:131
+#: assets/js/blocks/editor/query-loop.js:28
+msgid "Query Loop"
+msgstr "Bucle de consulta"
+
+#: inc/blocks/blocks.php:132
+msgid "Display posts in a grid or list with a custom query."
+msgstr "Muestra entradas en cuadrícula o lista con una consulta personalizada."
+
+#: inc/blocks/blocks.php:179
+#: inc/blocks/core-styles.php:35
+#: assets/js/blocks/editor/quote.js:141
+msgid "Quote"
+msgstr "Cita"
+
+#: inc/blocks/blocks.php:180
+#: assets/js/blocks/editor/quote.js:142
+msgid "Versatile quote block with blockquote styles, testimonials, callout quotes, and more."
+msgstr "Bloque de cita versátil con estilos de cita en bloque, testimonios, citas destacadas y más."
+
+#: inc/blocks/blocks.php:185
+#: assets/js/blocks/editor/related-content.js:31
+msgid "Related Content"
+msgstr "Contenido relacionado"
+
+#: inc/blocks/blocks.php:186
+#: assets/js/blocks/editor/related-content.js:32
+msgid "Link to related articles to keep readers engaged."
+msgstr "Enlaza a artículos relacionados para mantener el interés de los lectores."
+
+#: inc/blocks/blocks.php:191
+#: inc/blocks/core-styles.php:41
+#: assets/js/blocks/editor/section.js:103
+#: assets/js/blocks/editor/section.js:110
+msgid "Section"
+msgstr "Sección"
+
+#: inc/blocks/blocks.php:192
+#: assets/js/blocks/editor/section.js:111
+msgid "A flexible container with semantic HTML tags, layout controls, custom attributes, and CSS."
+msgstr "Un contenedor flexible con etiquetas HTML semánticas, controles de diseño, atributos personalizados y CSS."
+
+#: inc/blocks/blocks.php:212
+#: assets/js/blocks/editor/share-notice.js:22
+msgid "Share Notice"
+msgstr "Aviso para compartir"
+
+#: inc/blocks/blocks.php:213
+#: assets/js/blocks/editor/share-notice.js:23
+msgid "Display quoteable text with social media share buttons."
+msgstr "Muestra texto citable con botones para compartir en redes sociales."
+
+#: inc/blocks/blocks.php:218
+#: assets/js/blocks/editor/side-promotion.js:27
+#: assets/js/blocks/editor/side-promotion.js:80
+msgid "Side Promotion"
+msgstr "Promoción lateral"
+
+#: inc/blocks/blocks.php:219
+#: assets/js/blocks/editor/side-promotion.js:28
+msgid "Display promotional panels in the sidebar or content margins."
+msgstr "Muestra paneles promocionales en la barra lateral o en los márgenes del contenido."
+
+#: inc/blocks/blocks.php:224
+#: assets/js/blocks/editor/slider.js:57
+#: assets/js/blocks/editor/slider.js:153
+msgid "Slider"
+msgstr "Carrusel de diapositivas"
+
+#: inc/blocks/blocks.php:225
+#: assets/js/blocks/editor/slider.js:58
+msgid "Full-width photo slides with a heading, text and buttons on each."
+msgstr "Diapositivas fotográficas de ancho completo con encabezado, texto y botones en cada una."
+
+#: inc/blocks/blocks.php:251
+#: assets/js/blocks/editor/slider.js:211
+msgid "Slide"
+msgstr "Diapositiva"
+
+#: inc/blocks/blocks.php:252
+#: assets/js/blocks/editor/slider.js:212
+msgid "One slide: a photo, an overlay, and blocks laid over it."
+msgstr "Una diapositiva: una foto, una superposición y bloques colocados encima."
+
+#: inc/blocks/blocks.php:275
+#: inc/blocks/slider.php:406
+#: assets/js/blocks/editor/carousel.js:32
+msgid "Carousel"
+msgstr "Carrusel"
+
+#: inc/blocks/blocks.php:276
+#: assets/js/blocks/editor/carousel.js:33
+msgid "A row of cards, images, products or posts that scrolls sideways."
+msgstr "Una fila de tarjetas, imágenes, productos o entradas que se desplaza lateralmente."
+
+#: inc/blocks/blocks.php:305
+#: assets/js/blocks/editor/side-promotion.js:97
+msgid "Promotion Item"
+msgstr "Elemento promocional"
+
+#: inc/blocks/blocks.php:306
+#: assets/js/blocks/editor/side-promotion.js:98
+msgid "A single promotional panel with image, title, and link."
+msgstr "Un panel promocional individual con imagen, título y enlace."
+
+#: inc/blocks/blocks.php:314
+#: assets/js/blocks/editor/spoiler.js:23
+msgid "Spoiler"
+msgstr "Spoiler"
+
+#: inc/blocks/blocks.php:315
+#: assets/js/blocks/editor/spoiler.js:24
+msgid "Click to reveal hidden content."
+msgstr "Haz clic para revelar contenido oculto."
+
+#: inc/blocks/blocks.php:321
+#: assets/js/blocks/editor/steps.js:117
+msgid "Step"
+msgstr "Paso"
+
+#: inc/blocks/blocks.php:329
+#: assets/js/blocks/editor/steps.js:75
+msgid "Steps"
+msgstr "Pasos"
+
+#: inc/blocks/blocks.php:330
+#: assets/js/blocks/editor/steps.js:76
+msgid "Create a sequence of steps."
+msgstr "Crea una secuencia de pasos."
+
+#: inc/blocks/blocks.php:335
+#: assets/js/blocks/editor/theme-card.js:209
+msgid "Theme Card"
+msgstr "Tarjeta de tema"
+
+#: inc/blocks/blocks.php:336
+#: assets/js/blocks/editor/theme-card.js:210
+msgid "Display WordPress theme information. Fetch data automatically from WordPress.org."
+msgstr "Muestra información de un tema de WordPress. Obtiene los datos automáticamente de WordPress.org."
+
+#: inc/blocks/blocks.php:341
+#: inc/blocks/toc.php:19
+#: assets/js/blocks/editor/table-of-contents.js:39
+#: assets/js/blocks/editor/table-of-contents.js:97
+#: assets/js/blocks/editor/table-of-contents.js:188
+msgid "Table of Contents"
+msgstr "Tabla de contenidos"
+
+#: inc/blocks/blocks.php:342
+#: assets/js/blocks/editor/table-of-contents.js:99
+msgid "List the headings in this post, with links that jump to each section."
+msgstr "Enumera los encabezados de esta entrada con enlaces para saltar a cada sección."
+
+#: inc/blocks/blocks.php:361
+#: assets/js/blocks/editor/youtube-card.js:88
+msgid "YouTube Card"
+msgstr "Tarjeta de YouTube"
+
+#: inc/blocks/blocks.php:362
+#: assets/js/blocks/editor/youtube-card.js:89
+msgid "Display a YouTube video card. Fetch title and channel automatically from YouTube."
+msgstr "Muestra una tarjeta de vídeo de YouTube. Obtiene el título y el canal automáticamente de YouTube."
+
+#: inc/blocks/blocks.php:742
+#: inc/design.php:802
+#: inc/design.php:1612
+#: inc/menus.php:55
+#: assets/js/blocks/editor/book-card.js:225
+#: assets/js/blocks/editor/callout.js:223
+#: assets/js/blocks/editor/callout.js:236
+#: assets/js/blocks/editor/carousel.js:114
+#: assets/js/blocks/editor/content-upgrade.js:240
+#: assets/js/blocks/editor/content-upgrade.js:256
+#: assets/js/blocks/editor/github-card.js:262
+#: assets/js/blocks/editor/key-takeaway.js:132
+#: assets/js/blocks/editor/key-takeaway.js:168
+#: assets/js/blocks/editor/npm-card.js:283
+#: assets/js/blocks/editor/plugin-card.js:500
+#: assets/js/blocks/editor/podcast-card.js:217
+#: assets/js/blocks/editor/pull-quote.js:211
+#: assets/js/blocks/editor/query-loop.js:269
+#: assets/js/blocks/editor/query-loop.js:361
+#: assets/js/blocks/editor/quote.js:447
+#: assets/js/blocks/editor/related-content.js:471
+#: assets/js/blocks/editor/section.js:39
+#: assets/js/blocks/editor/share-notice.js:161
+#: assets/js/blocks/editor/share-notice.js:177
+#: assets/js/blocks/editor/spoiler.js:108
+#: assets/js/blocks/editor/table-of-contents.js:205
+#: assets/js/blocks/editor/theme-card.js:435
+#: assets/js/blocks/editor/youtube-card.js:190
+msgid "None"
+msgstr "Ninguno"
+
+#: inc/blocks/blocks.php:753
+msgid "You do not have permission to search posts."
+msgstr "No tienes permisos para buscar entradas."
+
+#: inc/blocks/cards.php:183
+#: inc/edd.php:395
+msgid "Free"
+msgstr "Gratis"
+
+#. translators: %s: the plugin's author.
+#. translators: %s: the theme's author.
+#: inc/blocks/cards.php:256
+#: inc/blocks/cards.php:347
+#, php-format
+msgid "by %s"
+msgstr "por %s"
+
+#: inc/blocks/cards.php:283
+msgid "Tested up to:"
+msgstr "Probado hasta:"
+
+#: inc/blocks/cards.php:286
+#: inc/blocks/cards.php:372
+msgid "Requires WP:"
+msgstr "Requiere WP:"
+
+#: inc/blocks/cards.php:289
+#: inc/blocks/cards.php:375
+msgid "Requires PHP:"
+msgstr "Requiere PHP:"
+
+#: inc/blocks/cards.php:295
+#: inc/blocks/cards.php:381
+#: assets/js/blocks/editor/plugin-card.js:542
+#: assets/js/blocks/editor/theme-card.js:473
+msgid "View on WordPress.org"
+msgstr "Ver en WordPress.org"
+
+#: inc/blocks/cards.php:298
+#: assets/js/blocks/editor/plugin-card.js:543
+msgid "Download"
+msgstr "Descargar"
+
+#: inc/blocks/cards.php:338
+#: assets/js/blocks/editor/theme-card.js:450
+msgid "Preview"
+msgstr "Vista previa"
+
+#: inc/blocks/cards.php:384
+#: assets/js/blocks/editor/theme-card.js:474
+msgid "Live Preview"
+msgstr "Vista previa en vivo"
+
+#. translators: %s: a time span such as "3 days".
+#: inc/blocks/cards.php:466
+#, php-format
+msgid "%s ago"
+msgstr "hace %s"
+
+#: inc/blocks/cards.php:478
+#: assets/js/blocks/editor/github-card.js:304
+msgid "View on GitHub"
+msgstr "Ver en GitHub"
+
+#. translators: %s: a download count such as "1.2M".
+#: inc/blocks/cards.php:542
+#, php-format
+msgid "%s/wk"
+msgstr "%s/sem."
+
+#: inc/blocks/cards.php:560
+#: assets/js/blocks/editor/npm-card.js:318
+msgid "View on npm"
+msgstr "Ver en npm"
+
+#: inc/blocks/cards.php:563
+#: assets/js/blocks/editor/npm-card.js:264
+#: assets/js/blocks/editor/npm-card.js:319
+msgid "Homepage"
+msgstr "Página de inicio"
+
+#. translators: %s: a number of pages.
+#: inc/blocks/cards.php:634
+#, php-format
+msgid "%s page"
+msgid_plural "%s pages"
+msgstr[0] "%s página"
+msgstr[1] "%s páginas"
+
+#: inc/blocks/cards.php:649
+#: assets/js/blocks/editor/book-card.js:260
+msgid "View on Open Library"
+msgstr "Ver en Open Library"
+
+#: inc/blocks/cards.php:688
+#: assets/js/blocks/editor/youtube-card.js:211
+msgid "Watch on YouTube"
+msgstr "Ver en YouTube"
+
+#: inc/blocks/cards.php:756
+#: assets/js/blocks/editor/podcast-card.js:243
+msgid "Listen"
+msgstr "Escuchar"
+
+#: inc/blocks/cards.php:759
+#: assets/js/blocks/editor/podcast-card.js:244
+msgid "View Episode"
+msgstr "Ver episodio"
+
+#: inc/blocks/cards.php:971
+msgid "You do not have permission to upload files."
+msgstr "No tienes permisos para subir archivos."
+
+#: inc/blocks/cards.php:979
+msgid "Missing parameters."
+msgstr "Faltan parámetros."
+
+#: inc/blocks/cards.php:1024
+msgid "Invalid image source."
+msgstr "Origen de imagen no válido."
+
+#: inc/blocks/cards.php:1066
+msgid "You do not have permission to fetch feeds."
+msgstr "No tienes permisos para obtener feeds."
+
+#: inc/blocks/cards.php:1073
+msgid "Invalid feed URL."
+msgstr "URL de feed no válida."
+
+#: inc/blocks/cards.php:1082
+msgid "This server cannot read feeds: PHP's SimpleXML extension is missing."
+msgstr "Este servidor no puede leer feeds: falta la extensión SimpleXML de PHP."
+
+#: inc/blocks/cards.php:1096
+msgid "The feed could not be read."
+msgstr "No se ha podido leer el feed."
+
+#: inc/blocks/cards.php:1108
+msgid "Failed to parse feed XML."
+msgstr "Error al analizar el XML del feed."
+
+#: inc/blocks/cards.php:1114
+msgid "Episode not found at the specified index."
+msgstr "No se ha encontrado el episodio en el índice especificado."
+
+#: inc/blocks/core-styles.php:29
+#: assets/js/blocks/editor/key-takeaway.js:124
+msgid "Warning"
+msgstr "Advertencia"
+
+#: inc/blocks/core-styles.php:30
+msgid "Error"
+msgstr "Error"
+
+#: inc/blocks/core-styles.php:31
+#: assets/js/blocks/editor/key-takeaway.js:123
+msgid "Info"
+msgstr "Información"
+
+#: inc/blocks/core-styles.php:32
+msgid "Tip"
+msgstr "Consejo"
+
+#: inc/blocks/core-styles.php:33
+msgid "Note"
+msgstr "Nota"
+
+#: inc/blocks/core-styles.php:34
+msgid "Lead"
+msgstr "Entradilla"
+
+#: inc/blocks/core-styles.php:36
+msgid "Key Point"
+msgstr "Punto clave"
+
+#: inc/blocks/core-styles.php:39
+#: inc/blocks/core-styles.php:113
+#: inc/blocks/core-styles.php:134
+#: assets/js/blocks/editor/quote.js:379
+msgid "Serif"
+msgstr "Serif"
+
+#: inc/blocks/core-styles.php:40
+msgid "Accent Bar"
+msgstr "Barra de acento"
+
+#: inc/blocks/core-styles.php:44
+#: inc/blocks/core-styles.php:117
+#: inc/blocks/core-styles.php:123
+msgid "Numbered"
+msgstr "Numerado"
+
+#: inc/blocks/core-styles.php:45
+#: assets/js/blocks/editor/key-takeaway.js:125
+msgid "Checkmark"
+msgstr "Marca de verificación"
+
+#: inc/blocks/core-styles.php:46
+msgid "Cross"
+msgstr "Cruz"
+
+#: inc/blocks/core-styles.php:49
+#: inc/blocks/core-styles.php:53
+msgid "Rounder"
+msgstr "Más redondeado"
+
+#: inc/blocks/core-styles.php:50
+#: inc/blocks/core-styles.php:54
+msgid "Browser Shot"
+msgstr "Captura de navegador"
+
+#: inc/blocks/core-styles.php:57
+#: assets/js/blocks/editor/query-loop.js:87
+msgid "Cards"
+msgstr "Tarjetas"
+
+#: inc/blocks/core-styles.php:58
+msgid "Magazine"
+msgstr "Revista"
+
+#: inc/blocks/core-styles.php:59
+#: inc/blocks/core-styles.php:139
+#: inc/content-options.php:560
+#: inc/content-options.php:811
+#: assets/js/blocks/editor/query-loop.js:89
+msgid "List"
+msgstr "Lista"
+
+#: inc/blocks/core-styles.php:62
+#: inc/blocks/core-styles.php:118
+msgid "Aside L"
+msgstr "Lateral izq."
+
+#: inc/blocks/core-styles.php:63
+#: inc/blocks/core-styles.php:119
+msgid "Aside R"
+msgstr "Lateral der."
+
+#: inc/blocks/core-styles.php:64
+msgid "Bordered Accent"
+msgstr "Acento con borde"
+
+#: inc/blocks/core-styles.php:65
+#: inc/blocks/core-styles.php:166
+msgid "Dashed"
+msgstr "Discontinuo"
+
+#: inc/blocks/core-styles.php:68
+#: template-parts/site-header.php:53
+msgid "Primary"
+msgstr "Primario"
+
+#: inc/blocks/core-styles.php:69
+#: template-parts/site-header.php:75
+msgid "Secondary"
+msgstr "Secundario"
+
+#: inc/blocks/core-styles.php:73
+msgid "Link"
+msgstr "Enlace"
+
+#: inc/blocks/core-styles.php:76
+msgid "Small Table"
+msgstr "Tabla pequeña"
+
+#: inc/blocks/core-styles.php:77
+msgid "Striped"
+msgstr "Con rayas"
+
+#: inc/blocks/core-styles.php:78
+msgid "Ratings"
+msgstr "Valoraciones"
+
+#: inc/blocks/core-styles.php:79
+msgid "Services"
+msgstr "Servicios"
+
+#: inc/blocks/core-styles.php:80
+msgid "Comparison"
+msgstr "Comparativa"
+
+#: inc/blocks/core-styles.php:83
+#: inc/design.php:793
+msgid "Rounded"
+msgstr "Redondeado"
+
+#: inc/blocks/core-styles.php:85
+msgid "Linked tile"
+msgstr "Mosaico enlazado"
+
+#: inc/blocks/core-styles.php:88
+#: assets/js/blocks/editor/pull-quote.js:148
+#: assets/js/blocks/editor/spoiler.js:99
+msgid "Boxed"
+msgstr "En caja"
+
+#: inc/blocks/core-styles.php:110
+msgid "Notice"
+msgstr "Aviso"
+
+#: inc/blocks/core-styles.php:111
+#: assets/js/blocks/editor/book-card.js:217
+#: assets/js/blocks/editor/github-card.js:254
+#: assets/js/blocks/editor/key-takeaway.js:112
+#: assets/js/blocks/editor/npm-card.js:275
+#: assets/js/blocks/editor/plugin-card.js:487
+#: assets/js/blocks/editor/podcast-card.js:209
+#: assets/js/blocks/editor/pull-quote.js:149
+#: assets/js/blocks/editor/share-notice.js:136
+#: assets/js/blocks/editor/spoiler.js:100
+#: assets/js/blocks/editor/theme-card.js:427
+#: assets/js/blocks/editor/youtube-card.js:182
+msgid "Minimal"
+msgstr "Minimalista"
+
+#: inc/blocks/core-styles.php:112
+#: inc/blocks/core-styles.php:133
+msgid "Intro"
+msgstr "Introducción"
+
+#: inc/blocks/core-styles.php:114
+#: inc/blocks/core-styles.php:151
+msgid "Glass"
+msgstr "Cristal"
+
+#: inc/blocks/core-styles.php:115
+#: inc/blocks/core-styles.php:154
+msgid "Spotlight"
+msgstr "Destacado"
+
+#: inc/blocks/core-styles.php:116
+#: inc/blocks/core-styles.php:127
+msgid "Ribbon"
+msgstr "Cinta"
+
+#: inc/blocks/core-styles.php:122
+#: assets/js/blocks/editor/carousel.js:124
+#: assets/js/blocks/editor/key-takeaway.js:102
+#: assets/js/blocks/editor/related-content.js:315
+#: assets/js/blocks/editor/slider.js:155
+msgid "Label"
+msgstr "Etiqueta"
+
+#: inc/blocks/core-styles.php:124
+#: inc/content-options.php:638
+#: inc/content-options.php:660
+#: inc/content-options.php:797
+#: inc/design.php:1589
+#: inc/design.php:1928
+msgid "Centered"
+msgstr "Centrado"
+
+#: inc/blocks/core-styles.php:125
+msgid "Thick Border"
+msgstr "Borde grueso"
+
+#: inc/blocks/core-styles.php:126
+msgid "Box Heading"
+msgstr "Encabezado en caja"
+
+#: inc/blocks/core-styles.php:128
+msgid "Highlight"
+msgstr "Resaltado"
+
+#: inc/blocks/core-styles.php:129
+msgid "Sticker"
+msgstr "Adhesivo"
+
+#: inc/blocks/core-styles.php:130
+msgid "Brackets"
+msgstr "Corchetes"
+
+#: inc/blocks/core-styles.php:135
+#: assets/js/blocks/editor/carousel.js:115
+#: assets/js/blocks/editor/slider.js:164
+msgid "Small"
+msgstr "Pequeño"
+
+#: inc/blocks/core-styles.php:136
+#: inc/design.php:615
+#: assets/js/blocks/editor/carousel.js:117
+#: assets/js/blocks/editor/query-loop.js:142
+#: assets/js/blocks/editor/slider.js:166
+msgid "Large"
+msgstr "Grande"
+
+#: inc/blocks/core-styles.php:137
+msgid "Checked"
+msgstr "Marcado"
+
+#: inc/blocks/core-styles.php:138
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: inc/blocks/core-styles.php:140
+msgid "Arrow Right"
+msgstr "Flecha derecha"
+
+#: inc/blocks/core-styles.php:143
+#: inc/blocks/core-styles.php:147
+msgid "Shadow"
+msgstr "Sombra"
+
+#: inc/blocks/core-styles.php:144
+#: inc/blocks/core-styles.php:148
+msgid "Shadow Round"
+msgstr "Sombra redondeada"
+
+#: inc/blocks/core-styles.php:152
+msgid "Soft Glow"
+msgstr "Resplandor suave"
+
+#: inc/blocks/core-styles.php:153
+msgid "Raised"
+msgstr "Elevado"
+
+#: inc/blocks/core-styles.php:157
+msgid "Glow"
+msgstr "Resplandor"
+
+#: inc/blocks/core-styles.php:158
+#: assets/js/blocks/editor/share-notice.js:137
+#: assets/js/blocks/editor/share-notice.js:150
+msgid "Pill"
+msgstr "Píldora"
+
+#: inc/blocks/core-styles.php:159
+msgid "3D"
+msgstr "3D"
+
+#: inc/blocks/core-styles.php:160
+msgid "Ghost"
+msgstr "Fantasma"
+
+#: inc/blocks/core-styles.php:161
+msgid "Shine"
+msgstr "Brillo"
+
+#: inc/blocks/core-styles.php:165
+msgid "Dotted"
+msgstr "Punteado"
+
+#: inc/blocks/core-styles.php:167
+msgid "Wave"
+msgstr "Onda"
+
+#: inc/blocks/core-styles.php:168
+msgid "Slash"
+msgstr "Barra diagonal"
+
+#: inc/blocks/core-styles.php:171
+msgid "Blur Image"
+msgstr "Desenfocar imagen"
+
+#: inc/blocks/core-styles.php:172
+msgid "Blur More"
+msgstr "Más desenfoque"
+
+#: inc/blocks/core-styles.php:175
+msgid "Box Shadow"
+msgstr "Sombra de caja"
+
+#: inc/blocks/query-loop.php:101
+msgid "No posts found."
+msgstr "No se han encontrado entradas."
+
+#: inc/blocks/render.php:181
+#: assets/js/blocks/editor/content-upgrade.js:64
+msgid "Download now"
+msgstr "Descargar ahora"
+
+#: inc/blocks/render.php:829
+#, php-format
+msgid "%d out of 5 stars"
+msgstr "%d de 5 estrellas"
+
+#: inc/blocks/render.php:920
+msgid "Recommended Reading"
+msgstr "Lectura recomendada"
+
+#: inc/blocks/render.php:921
+#: assets/js/blocks/editor/query-loop.js:344
+msgid "Read More"
+msgstr "Leer más"
+
+#: inc/blocks/render.php:1071
+#: assets/js/blocks/editor/share-notice.js:198
+msgid "Enter share text here..."
+msgstr "Escribe aquí el texto para compartir..."
+
+#: inc/blocks/render.php:1109
+msgid "Share"
+msgstr "Compartir"
+
+#: inc/blocks/render.php:1129
+#: assets/js/blocks/editor/share-notice.js:75
+msgid "Tweet This"
+msgstr "Tuitear esto"
+
+#: inc/blocks/render.php:1131
+#: assets/js/blocks/editor/share-notice.js:77
+msgid "Post to Facebook"
+msgstr "Publicar en Facebook"
+
+#: inc/blocks/render.php:1133
+#: assets/js/blocks/editor/share-notice.js:79
+msgid "Pin This"
+msgstr "Guardar en Pinterest"
+
+#: inc/blocks/render.php:1135
+#: assets/js/blocks/editor/share-notice.js:81
+msgid "Share on LinkedIn"
+msgstr "Compartir en LinkedIn"
+
+#: inc/blocks/render.php:1137
+#: assets/js/blocks/editor/share-notice.js:83
+msgid "Share on Reddit"
+msgstr "Compartir en Reddit"
+
+#: inc/blocks/render.php:1139
+#: assets/js/blocks/editor/share-notice.js:85
+msgid "Send via WhatsApp"
+msgstr "Enviar por WhatsApp"
+
+#: inc/blocks/render.php:1141
+#: assets/js/blocks/editor/share-notice.js:87
+msgid "Send via Telegram"
+msgstr "Enviar por Telegram"
+
+#: inc/blocks/render.php:1328
+msgid "Click to reveal"
+msgstr "Haz clic para revelar"
+
+#: inc/blocks/render.php:1329
+#: inc/customizer.php:498
+msgid "Hide"
+msgstr "Ocultar"
+
+#: inc/blocks/slider.php:142
+msgid "carousel"
+msgstr "carrusel"
+
+#. translators: %d: slide number.
+#: inc/blocks/slider.php:148
+#, php-format
+msgid "Go to slide %d"
+msgstr "Ir a la diapositiva %d"
+
+#. translators: %d: slide number.
+#: inc/blocks/slider.php:148
+#, php-format
+msgid "Go to page %d"
+msgstr "Ir a la página %d"
+
+#. translators: 1: current slide number, 2: number of slides.
+#. translators: 1: slide number, 2: number of slides.
+#: inc/blocks/slider.php:150
+#: assets/js/blocks/editor/slider.js:133
+#, php-format,js-format
+msgid "Slide %1$d of %2$d"
+msgstr "Diapositiva %1$d de %2$d"
+
+#. translators: 1: current slide number, 2: number of slides.
+#: inc/blocks/slider.php:150
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Página %1$d de %2$d"
+
+#: inc/blocks/slider.php:151
+msgid "Choose a slide"
+msgstr "Elegir una diapositiva"
+
+#: inc/blocks/slider.php:151
+msgid "Choose a page"
+msgstr "Elegir una página"
+
+#: inc/blocks/slider.php:152
+#: inc/blocks/slider.php:188
+msgid "Pause the slideshow"
+msgstr "Pausar la presentación"
+
+#: inc/blocks/slider.php:152
+#: inc/blocks/slider.php:188
+msgid "Pause the carousel"
+msgstr "Pausar el carrusel"
+
+#: inc/blocks/slider.php:153
+msgid "Play the slideshow"
+msgstr "Reproducir la presentación"
+
+#: inc/blocks/slider.php:153
+msgid "Play the carousel"
+msgstr "Reproducir el carrusel"
+
+#: inc/blocks/slider.php:177
+#: assets/js/blocks/editor/slider.js:135
+msgid "Previous slide"
+msgstr "Diapositiva anterior"
+
+#: inc/blocks/slider.php:177
+msgid "Previous items"
+msgstr "Elementos anteriores"
+
+#: inc/blocks/slider.php:178
+#: assets/js/blocks/editor/slider.js:136
+msgid "Next slide"
+msgstr "Diapositiva siguiente"
+
+#: inc/blocks/slider.php:178
+msgid "Next items"
+msgstr "Elementos siguientes"
+
+#: inc/blocks/slider.php:232
+msgid "Slideshow"
+msgstr "Presentación"
+
+#: inc/blocks/slider.php:308
+#: inc/blocks/slider.php:359
+#: inc/blocks/slider.php:430
+msgid "slide"
+msgstr "diapositiva"
+
+#. translators: %d: number of headings listed in the table of contents
+#: inc/blocks/toc.php:147
+#: assets/js/blocks/editor/table-of-contents.js:326
+#, php-format,js-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d sección"
+msgstr[1] "%d secciones"
+
+#: inc/blocks/toc.php:150
+msgid "Toggle table of contents"
+msgstr "Alternar tabla de contenidos"
+
+#: inc/content-options.php:147
+msgid "Single post"
+msgstr "Entrada individual"
+
+#: inc/content-options.php:149
+msgid "Beside a blog post when Single posts > Layout has a sidebar. Leave empty to show the Blog sidebar there."
+msgstr "Junto a una entrada del blog cuando Entradas individuales > Diseño tiene barra lateral. Déjalo vacío para mostrar ahí la barra lateral del blog."
+
+#: inc/content-options.php:207
+#: inc/content-options.php:237
+#: inc/content-options.php:290
+#: inc/woocommerce.php:63
+#: single-download.php:31
+#: single-fluent-products.php:36
+msgid "Breadcrumb"
+msgstr "Migas de pan"
+
+#: inc/content-options.php:275
+#: single-download.php:32
+#: single-fluent-products.php:37
+msgid "Home"
+msgstr "Inicio"
+
+#: inc/content-options.php:458
+#: inc/design.php:1667
+#: inc/design.php:1863
+#: inc/store.php:217
+msgid "All"
+msgstr "Todo"
+
+#: inc/content-options.php:461
+msgid "Subcategories"
+msgstr "Subcategorías"
+
+#. translators: %s: date the post was last updated
+#: inc/content-options.php:491
+#, php-format
+msgid "Updated %s"
+msgstr "Actualizado el %s"
+
+#. translators: %s: post type name, e.g. "Case studies"
+#: inc/content-options.php:514
+#, php-format
+msgid "More %s"
+msgstr "Más %s"
+
+#: inc/content-options.php:551
+msgid "Layout and cards"
+msgstr "Diseño y tarjetas"
+
+#: inc/content-options.php:551
+msgid "Grid columns, card style and image ratio."
+msgstr "Columnas de cuadrícula, estilo de tarjeta y proporción de imagen."
+
+#: inc/content-options.php:557
+msgid "Post list layout"
+msgstr "Diseño de la lista de entradas"
+
+#: inc/content-options.php:561
+#: assets/js/blocks/editor/related-content.js:414
+msgid "2 columns"
+msgstr "2 columnas"
+
+#: inc/content-options.php:562
+#: assets/js/blocks/editor/related-content.js:415
+msgid "3 columns"
+msgstr "3 columnas"
+
+#: inc/content-options.php:564
+msgid "Grids drop to fewer columns on smaller screens and beside the sidebar."
+msgstr "Las cuadrículas se reducen a menos columnas en pantallas pequeñas y junto a la barra lateral."
+
+#: inc/content-options.php:568
+msgid "Card style"
+msgstr "Estilo de tarjeta"
+
+#: inc/content-options.php:571
+#: assets/js/blocks/editor/book-card.js:215
+#: assets/js/blocks/editor/github-card.js:252
+#: assets/js/blocks/editor/npm-card.js:273
+#: assets/js/blocks/editor/podcast-card.js:207
+#: assets/js/blocks/editor/theme-card.js:424
+#: assets/js/blocks/editor/youtube-card.js:180
+msgid "Card"
+msgstr "Tarjeta"
+
+#: inc/content-options.php:572
+msgid "Plain"
+msgstr "Sencillo"
+
+#: inc/content-options.php:573
+msgid "Elevated"
+msgstr "Elevado"
+
+#: inc/content-options.php:578
+#: inc/content-options.php:730
+msgid "Featured image ratio"
+msgstr "Proporción de imagen destacada"
+
+#: inc/content-options.php:579
+msgid "Keeps grid cards even when images have mixed dimensions."
+msgstr "Mantiene las tarjetas alineadas incluso cuando las imágenes tienen dimensiones distintas."
+
+#: inc/content-options.php:582
+#: inc/customizer.php:651
+#: inc/customizer.php:664
+#: inc/design.php:571
+#: inc/design.php:1571
+#: inc/design.php:1580
+#: inc/design.php:1602
+#: inc/design.php:1612
+#: inc/design.php:1790
+#: inc/layout.php:79
+#: assets/js/blocks/editor/query-loop.js:92
+#: assets/js/blocks/editor/query-loop.js:139
+#: assets/js/blocks/editor/spoiler.js:98
+msgid "Default"
+msgstr "Por defecto"
+
+#: inc/content-options.php:587
+#: inc/content-options.php:734
+msgid "Original"
+msgstr "Original"
+
+#: inc/content-options.php:591
+msgid "Card content"
+msgstr "Contenido de la tarjeta"
+
+#: inc/content-options.php:591
+msgid "What each post card displays."
+msgstr "Lo que muestra cada tarjeta de entrada."
+
+#: inc/content-options.php:592
+msgid "Featured images"
+msgstr "Imágenes destacadas"
+
+#: inc/content-options.php:593
+msgid "Category label"
+msgstr "Etiqueta de categoría"
+
+#: inc/content-options.php:593
+msgid "Shows the primary category above the card title."
+msgstr "Muestra la categoría principal encima del título de la tarjeta."
+
+#: inc/content-options.php:594
+msgid "Date and author"
+msgstr "Fecha y autor"
+
+#: inc/content-options.php:595
+#: inc/content-options.php:717
+msgid "Reading time"
+msgstr "Tiempo de lectura"
+
+#: inc/content-options.php:596
+msgid "Excerpts"
+msgstr "Extractos"
+
+#: inc/content-options.php:599
+msgid "Excerpt length"
+msgstr "Longitud del extracto"
+
+#: inc/content-options.php:600
+msgid "Words for generated excerpts. A handwritten excerpt shows in full. Default 28."
+msgstr "Palabras para los extractos generados. Un extracto manual se muestra completo. Por defecto, 28."
+
+#: inc/content-options.php:605
+msgid "\"Read more\" link"
+msgstr "Enlace «Leer más»"
+
+#: inc/content-options.php:607
+msgid "\"Read more\" label"
+msgstr "Etiqueta «Leer más»"
+
+#: inc/content-options.php:610
+#: inc/template-tags.php:843
+#: template-parts/content-summary.php:107
+msgid "Read more"
+msgstr "Leer más"
+
+#: inc/content-options.php:616
+msgid "Archive header and pagination"
+msgstr "Cabecera de archivo y paginación"
+
+#: inc/content-options.php:616
+msgid "Titles, descriptions, subcategories and page links."
+msgstr "Títulos, descripciones, subcategorías y enlaces de página."
+
+#: inc/content-options.php:617
+msgid "Archive type before the title"
+msgstr "Tipo de archivo antes del título"
+
+#: inc/content-options.php:617
+msgid "\"Category: Design\" instead of \"Design\"."
+msgstr "«Categoría: Diseño» en lugar de «Diseño»."
+
+#: inc/content-options.php:618
+msgid "Category and tag descriptions"
+msgstr "Descripciones de categorías y etiquetas"
+
+#: inc/content-options.php:618
+msgid "Shown under the archive title when the term has one."
+msgstr "Se muestra debajo del título del archivo cuando el término tiene una."
+
+#: inc/content-options.php:619
+msgid "Subcategories on category archives"
+msgstr "Subcategorías en archivos de categoría"
+
+#: inc/content-options.php:619
+msgid "Links to the subcategories under the title. A subcategory shows the others beside it and a link back to its parent. Empty categories stay hidden."
+msgstr "Enlaces a las subcategorías debajo del título. Una subcategoría muestra las demás a su lado y un enlace de vuelta a su superior. Las categorías vacías permanecen ocultas."
+
+#: inc/content-options.php:622
+msgid "Pagination style"
+msgstr "Estilo de paginación"
+
+#: inc/content-options.php:625
+msgid "Page numbers"
+msgstr "Números de página"
+
+#: inc/content-options.php:626
+msgid "Previous / Next"
+msgstr "Anterior / Siguiente"
+
+#: inc/content-options.php:632
+msgid "Layout and header"
+msgstr "Diseño y cabecera"
+
+#: inc/content-options.php:632
+msgid "Sidebar placement and how the post opens."
+msgstr "Posición de la barra lateral y cómo comienza la entrada."
+
+#: inc/content-options.php:635
+#: inc/customizer.php:348
+#: inc/layout.php:338
+#: inc/layout.php:361
+#: assets/js/blocks/editor/query-loop.js:83
+#: assets/js/blocks/editor/quote.js:443
+#: assets/js/blocks/editor/related-content.js:395
+msgid "Layout"
+msgstr "Diseño"
+
+#: inc/content-options.php:639
+#: inc/content-options.php:798
+#: inc/design.php:1590
+msgid "Sidebar right"
+msgstr "Barra lateral derecha"
+
+#: inc/content-options.php:640
+#: inc/content-options.php:799
+#: inc/design.php:1591
+msgid "Sidebar left"
+msgstr "Barra lateral izquierda"
+
+#: inc/content-options.php:642
+msgid "The sidebar shows the Single post widget area, or the Blog one while that is empty. It moves below the post on phones."
+msgstr "La barra lateral muestra el área de widgets de Entrada individual, o la del Blog mientras esté vacía. En móviles se coloca debajo de la entrada."
+
+#: inc/content-options.php:646
+msgid "Keep the sidebar in view while scrolling"
+msgstr "Mantener visible la barra lateral al desplazarse"
+
+#: inc/content-options.php:647
+msgid "The last widget stays in view below the header on screens tall enough for it; the widgets above it scroll normally."
+msgstr "El último widget permanece visible debajo de la cabecera en pantallas suficientemente altas; los widgets superiores se desplazan con normalidad."
+
+#: inc/content-options.php:657
+#: inc/layout.php:52
+msgid "Header style"
+msgstr "Estilo de cabecera"
+
+#: inc/content-options.php:661
+#: assets/js/blocks/editor/slider.js:310
+msgid "Left"
+msgstr "Izquierda"
+
+#: inc/content-options.php:662
+msgid "Image first"
+msgstr "Imagen primero"
+
+#: inc/content-options.php:663
+msgid "Full hero"
+msgstr "Cabecera completa"
+
+#: inc/content-options.php:665
+msgid "With a sidebar the title is always left-aligned."
+msgstr "Con barra lateral el título siempre está alineado a la izquierda."
+
+#: inc/content-options.php:668
+msgid "Meta and featured image"
+msgstr "Metadatos e imagen destacada"
+
+#: inc/content-options.php:668
+msgid "Breadcrumbs, byline, date and featured media."
+msgstr "Migas de pan, firma, fecha y medios destacados."
+
+#: inc/content-options.php:675
+msgid "Breadcrumbs"
+msgstr "Migas de pan"
+
+#. translators: %s: SEO plugin name, e.g. "Rank Math"
+#: inc/content-options.php:678
+#, php-format
+msgid "Uses the breadcrumb trail from %s, with its own settings and schema. Also shown on custom post type singles."
+msgstr "Usa la ruta de migas de pan de %s, con sus propios ajustes y schema. También se muestra en entradas individuales de tipos de contenido personalizado."
+
+#: inc/content-options.php:679
+msgid "Home / Category / Post title. With Yoast SEO, Rank Math, SEOPress, All in One SEO, The SEO Framework, Slim SEO or Breadcrumb NavXT active, their trail is used instead. Also shown on custom post type singles."
+msgstr "Inicio / Categoría / Título de la entrada. Con Yoast SEO, Rank Math, SEOPress, All in One SEO, The SEO Framework, Slim SEO o Breadcrumb NavXT activo, se usa su ruta en su lugar. También se muestra en entradas individuales de tipos de contenido personalizado."
+
+#: inc/content-options.php:683
+#: assets/js/blocks/editor/query-loop.js:175
+msgid "Category"
+msgstr "Categoría"
+
+#: inc/content-options.php:687
+msgid "Above the title, as a label"
+msgstr "Encima del título, como etiqueta"
+
+#: inc/content-options.php:688
+msgid "In the byline, with the author and date"
+msgstr "En la firma, con el autor y la fecha"
+
+#: inc/content-options.php:689
+msgid "After the post, with the tags"
+msgstr "Después de la entrada, con las etiquetas"
+
+#: inc/content-options.php:690
+#: inc/content-options.php:713
+#: inc/content-options.php:725
+#: inc/customizer.php:538
+#: inc/customizer.php:568
+#: inc/store.php:367
+msgid "Hidden"
+msgstr "Oculto"
+
+#: inc/content-options.php:694
+msgid "Byline (author, date and reading time)"
+msgstr "Firma (autor, fecha y tiempo de lectura)"
+
+#: inc/content-options.php:698
+msgid "Below the title"
+msgstr "Debajo del título"
+
+#: inc/content-options.php:699
+msgid "Above the title"
+msgstr "Encima del título"
+
+#: inc/content-options.php:700
+#: inc/content-options.php:742
+msgid "After the post"
+msgstr "Después de la entrada"
+
+#: inc/content-options.php:702
+msgid "Pick \"In the byline\" for the category to keep the two together, or place them apart."
+msgstr "Elige «En la firma» para la categoría si quieres mantener ambos juntos, o colócalos por separado."
+
+#: inc/content-options.php:704
+msgid "Excerpt under the title"
+msgstr "Extracto debajo del título"
+
+#: inc/content-options.php:704
+msgid "Only for posts with a handwritten excerpt."
+msgstr "Solo para entradas con extracto manual."
+
+#: inc/content-options.php:705
+msgid "Author photo and name"
+msgstr "Foto y nombre del autor"
+
+#: inc/content-options.php:708
+#: assets/js/blocks/editor/query-loop.js:190
+#: assets/js/blocks/editor/query-loop.js:215
+msgid "Date"
+msgstr "Fecha"
+
+#: inc/content-options.php:711
+msgid "Published"
+msgstr "Publicada"
+
+#: inc/content-options.php:712
+msgid "Updated"
+msgstr "Actualizada"
+
+#: inc/content-options.php:715
+msgid "\"Updated\" shows the published date until the post is edited."
+msgstr "«Actualizada» muestra la fecha de publicación hasta que se edita la entrada."
+
+#: inc/content-options.php:720
+msgid "Featured image"
+msgstr "Imagen destacada"
+
+#: inc/content-options.php:723
+#: assets/js/blocks/editor/pull-quote.js:199
+msgid "Wide"
+msgstr "Ancho"
+
+#: inc/content-options.php:724
+msgid "Text width"
+msgstr "Ancho del texto"
+
+#: inc/content-options.php:731
+msgid "Caps tall images so the opening paragraph stays in view."
+msgstr "Limita las imágenes altas para que el primer párrafo permanezca visible."
+
+#: inc/content-options.php:742
+msgid "Tags, author bio, navigation and related posts."
+msgstr "Etiquetas, biografía del autor, navegación y entradas relacionadas."
+
+#: inc/content-options.php:743
+#: assets/js/blocks/editor/query-loop.js:262
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: inc/content-options.php:744
+msgid "Author box"
+msgstr "Caja de autor"
+
+#: inc/content-options.php:744
+msgid "Photo, name and the biographical info from the user profile."
+msgstr "Foto, nombre e información biográfica del perfil de usuario."
+
+#: inc/content-options.php:745
+msgid "Previous and next post links"
+msgstr "Enlaces a entrada anterior y siguiente"
+
+#: inc/content-options.php:747
+msgid "Related posts heading"
+msgstr "Encabezado de entradas relacionadas"
+
+#: inc/content-options.php:749
+#: inc/content-options.php:757
+#: template-parts/related-posts.php:21
+msgid "More from the journal"
+msgstr "Más del diario"
+
+#: inc/content-options.php:764
+msgid "Related posts columns"
+msgstr "Columnas de entradas relacionadas"
+
+#: inc/content-options.php:772
+msgid "Show dates on related posts"
+msgstr "Mostrar fechas en las entradas relacionadas"
+
+#: inc/content-options.php:777
+msgid "Custom post types"
+msgstr "Tipos de contenido personalizado"
+
+#: inc/content-options.php:779
+msgid "Single and archive layouts for custom post types. Store products have options of their own."
+msgstr "Diseños de entrada individual y archivo para tipos de contenido personalizado. Los productos de la tienda tienen sus propias opciones."
+
+#: inc/content-options.php:780
+msgid "No custom post types are registered. Post types added by a plugin, for example portfolio items or case studies, get options here."
+msgstr "No hay tipos de contenido personalizado registrados. Los tipos de contenido añadidos por un plugin, como elementos de portafolio o casos de estudio, aparecerán aquí."
+
+#. translators: %s: post type name
+#: inc/content-options.php:793
+#, php-format
+msgid "%s: single layout"
+msgstr "%s: diseño individual"
+
+#. translators: %s: post type name
+#: inc/content-options.php:806
+#, php-format
+msgid "%s: archive layout"
+msgstr "%s: diseño de archivo"
+
+#: inc/content-options.php:810
+msgid "Blog default"
+msgstr "Por defecto del blog"
+
+#: inc/content-options.php:812
+msgid "2 cols"
+msgstr "2 cols."
+
+#: inc/content-options.php:813
+msgid "3 cols"
+msgstr "3 cols."
+
+#. translators: %s: post type name
+#: inc/content-options.php:819
+#, php-format
+msgid "%s: featured image"
+msgstr "%s: imagen destacada"
+
+#. translators: %s: post type name
+#: inc/content-options.php:821
+#, php-format
+msgid "%s: date and author"
+msgstr "%s: fecha y autor"
+
+#. translators: %s: post type name
+#: inc/content-options.php:823
+#, php-format
+msgid "%s: previous and next links"
+msgstr "%s: enlaces anterior y siguiente"
+
+#. translators: %s: post type name
+#: inc/content-options.php:832
+#, php-format
+msgid "%s: related items"
+msgstr "%s: elementos relacionados"
+
+#: inc/content-options.php:833
+msgid "Shown below each single, sharing a category or term first. 0 hides them."
+msgstr "Se muestra debajo de cada entrada individual, priorizando la misma categoría o término. 0 los oculta."
+
+#: inc/currency.php:89
+#: inc/template-tags.php:408
+#: assets/js/blocks/editor/plugin-card.js:327
+#: assets/js/blocks/editor/theme-card.js:302
+msgid "Currency"
+msgstr "Moneda"
+
+#: inc/currency.php:105
+msgid "Updating prices…"
+msgstr "Actualizando precios…"
+
+#: inc/currency.php:106
+msgid "The currency could not be changed. Please try again."
+msgstr "No se ha podido cambiar la moneda. Inténtalo de nuevo."
+
+#: inc/customizer-controls.php:82
+msgid "Use the default"
+msgstr "Usar el valor por defecto"
+
+#. translators: %s: setting name
+#: inc/customizer-controls.php:87
+#, php-format
+msgid "Reset %s to the default"
+msgstr "Restablecer %s al valor por defecto"
+
+#. translators: %d: heading level
+#: inc/customizer-controls.php:171
+#, php-format
+msgid "Heading %d"
+msgstr "Encabezado %d"
+
+#: inc/customizer-controls.php:257
+msgid "Contrast check"
+msgstr "Comprobación de contraste"
+
+#: inc/customizer-controls.php:259
+msgid "Text on page background"
+msgstr "Texto sobre el fondo de página"
+
+#: inc/customizer-controls.php:263
+msgid "Headings on cards"
+msgstr "Encabezados en tarjetas"
+
+#: inc/customizer-controls.php:272
+msgid "Reset section to defaults"
+msgstr "Restablecer sección a valores por defecto"
+
+#: inc/customizer-controls.php:277
+msgid "Export, import & backups"
+msgstr "Exportar, importar y copias de seguridad"
+
+#: inc/customizer.php:162
+msgid "Logo and menu on the left, buttons on the right"
+msgstr "Logotipo y menú a la izquierda, botones a la derecha"
+
+#: inc/customizer.php:163
+msgid "Centered logo, menu on the left, buttons on the right"
+msgstr "Logotipo centrado, menú a la izquierda, botones a la derecha"
+
+#: inc/customizer.php:164
+msgid "Menu split around a centered logo (primary left, Header right menu right)"
+msgstr "Menú dividido alrededor de un logotipo centrado (principal a la izquierda, menú derecho de cabecera a la derecha)"
+
+#: inc/customizer.php:165
+msgid "Sidebar: a fixed side rail with the menus, and a slim top bar"
+msgstr "Barra lateral: un panel lateral fijo con los menús y una barra superior delgada"
+
+#: inc/customizer.php:329
+msgid "Colors, type, header, store and footer options for the Stackless theme."
+msgstr "Opciones de colores, tipografía, cabecera, tienda y pie de página del tema Stackless."
+
+#: inc/customizer.php:330
+msgid "Colors, type, header and footer options for the Stackless theme."
+msgstr "Opciones de colores, tipografía, cabecera y pie de página del tema Stackless."
+
+#. translators: %s: "Stackless Theme Pro", linked to its product page
+#: inc/customizer.php:335
+#, php-format
+msgid "More header layouts, design presets and modules come with %s."
+msgstr "Más diseños de cabecera, ajustes preestablecidos de diseño y módulos están incluidos en %s."
+
+#: inc/customizer.php:336
+msgid "Stackless Theme Pro"
+msgstr "Stackless Theme Pro"
+
+#: inc/customizer.php:340
+msgid "Stackless Theme"
+msgstr "Tema Stackless"
+
+#: inc/customizer.php:346
+#: assets/js/blocks/editor/callout.js:185
+#: assets/js/blocks/editor/content-upgrade.js:155
+#: assets/js/blocks/editor/key-takeaway.js:139
+#: assets/js/blocks/editor/pull-quote.js:168
+#: assets/js/blocks/editor/quote.js:425
+#: assets/js/blocks/editor/related-content.js:432
+#: assets/js/blocks/editor/spoiler.js:118
+msgid "Colors"
+msgstr "Colores"
+
+#: inc/customizer.php:346
+msgid "Leave a color empty to keep the theme default."
+msgstr "Deja un color vacío para conservar el valor por defecto del tema."
+
+#: inc/customizer.php:347
+msgid "Typography"
+msgstr "Tipografía"
+
+#: inc/customizer.php:347
+msgid "Fonts, sizes and spacing for text and headings. The preview updates as you change them."
+msgstr "Fuentes, tamaños y espaciado para texto y encabezados. La vista previa se actualiza al cambiarlos."
+
+#: inc/customizer.php:348
+msgid "Widths, spacing, sidebars, corners and shadows. The preview updates as you change them; the arrow beside a setting puts it back to the default."
+msgstr "Anchos, espaciado, barras laterales, esquinas y sombras. La vista previa se actualiza al cambiarlos; la flecha junto a un ajuste lo devuelve a su valor por defecto."
+
+#: inc/customizer.php:349
+msgid "Header and menu"
+msgstr "Cabecera y menú"
+
+#: inc/customizer.php:349
+msgid "The bar at the top of every page and the menu on phones and tablets."
+msgstr "La barra en la parte superior de cada página y el menú en móviles y tabletas."
+
+#: inc/customizer.php:350
+msgid "Blog and archives"
+msgstr "Blog y archivos"
+
+#: inc/customizer.php:350
+msgid "The blog page, category, tag, author and date archives, custom post type archives and search results."
+msgstr "La página del blog, archivos de categorías, etiquetas, autor y fecha, archivos de tipos de contenido personalizado y resultados de búsqueda."
+
+#: inc/customizer.php:351
+msgid "Single posts"
+msgstr "Entradas individuales"
+
+#: inc/customizer.php:351
+msgid "What a blog post shows around its content."
+msgstr "Lo que muestra una entrada del blog alrededor de su contenido."
+
+#: inc/customizer.php:356
+msgid "Store"
+msgstr "Tienda"
+
+#. translators: %s: store plugin names, e.g. "FluentCart"
+#: inc/customizer.php:358
+#, php-format
+msgid "Store elements the theme adds. Detected: %s. Options for store plugins that are not active stay hidden."
+msgstr "Elementos de tienda que añade el tema. Detectado: %s. Las opciones de plugins de tienda que no estén activos permanecen ocultas."
+
+#: inc/customizer.php:361
+#: inc/setup.php:58
+#: template-parts/site-footer.php:36
+msgid "Footer"
+msgstr "Pie de página"
+
+#: inc/customizer.php:362
+msgid "Widgets"
+msgstr "Widgets"
+
+#: inc/customizer.php:362
+msgid "How widgets are edited in wp-admin. Nothing here changes what visitors see."
+msgstr "Cómo se editan los widgets en wp-admin. Nada aquí cambia lo que ven los visitantes."
+
+#: inc/customizer.php:363
+msgid "Custom code"
+msgstr "Código personalizado"
+
+#: inc/customizer.php:363
+msgid "Analytics, verification tags and similar snippets. Printed on every front-end page."
+msgstr "Analítica, etiquetas de verificación y fragmentos similares. Se imprime en todas las páginas públicas."
+
+#: inc/customizer.php:411
+msgid "Header bar"
+msgstr "Barra de cabecera"
+
+#: inc/customizer.php:411
+msgid "Layout, height, width and scrolling behavior."
+msgstr "Diseño, altura, ancho y comportamiento al desplazarse."
+
+#: inc/customizer.php:414
+msgid "Header layout"
+msgstr "Diseño de cabecera"
+
+#: inc/customizer.php:415
+msgid "Split needs a menu in the Header right menu location. On phones and tablets both menus open from the Menu button."
+msgstr "El diseño dividido necesita un menú en la ubicación Menú derecho de cabecera. En móviles y tabletas ambos menús se abren desde el botón Menú."
+
+#: inc/customizer.php:422
+msgid "Header height"
+msgstr "Altura de la cabecera"
+
+#: inc/customizer.php:423
+msgid "Default 64 px."
+msgstr "Por defecto, 64 px."
+
+#: inc/customizer.php:432
+msgid "Header width"
+msgstr "Ancho de la cabecera"
+
+#: inc/customizer.php:435
+msgid "Wide container"
+msgstr "Contenedor ancho"
+
+#: inc/customizer.php:436
+msgid "Full width"
+msgstr "Ancho completo"
+
+#: inc/customizer.php:440
+msgid "Keep the header in view while scrolling"
+msgstr "Mantener visible la cabecera al desplazarse"
+
+#: inc/customizer.php:440
+msgid "Off, the header scrolls away with the page."
+msgstr "Si está desactivado, la cabecera se desplaza con la página."
+
+#: inc/customizer.php:441
+msgid "Hide the header while scrolling down"
+msgstr "Ocultar la cabecera al desplazarse hacia abajo"
+
+#: inc/customizer.php:441
+msgid "It slides back as soon as the visitor scrolls up, and stays while the menu or search is open. In the sidebar layout it hides only the top bar."
+msgstr "Vuelve a aparecer en cuanto el visitante se desplaza hacia arriba y permanece visible mientras el menú o la búsqueda estén abiertos. En el diseño con barra lateral oculta solo la barra superior."
+
+#: inc/customizer.php:445
+msgid "Bottom hairline border"
+msgstr "Borde inferior fino"
+
+#: inc/customizer.php:446
+msgid "Translucent blur backdrop"
+msgstr "Fondo translúcido con desenfoque"
+
+#: inc/customizer.php:446
+msgid "Off uses a solid header background."
+msgstr "Desactivado usa un fondo de cabecera sólido."
+
+#: inc/customizer.php:448
+msgid "Navigation and mobile"
+msgstr "Navegación y móvil"
+
+#: inc/customizer.php:448
+msgid "Menu typography, search and small-screen behavior."
+msgstr "Tipografía del menú, búsqueda y comportamiento en pantallas pequeñas."
+
+#: inc/customizer.php:451
+msgid "Menu link size"
+msgstr "Tamaño de los enlaces del menú"
+
+#: inc/customizer.php:452
+msgid "Default 15 px."
+msgstr "Por defecto, 15 px."
+
+#: inc/customizer.php:460
+msgid "Menu link case"
+msgstr "Mayúsculas en los enlaces del menú"
+
+#: inc/customizer.php:463
+#: inc/design.php:1782
+#: inc/design.php:1829
+msgid "As written"
+msgstr "Tal como está escrito"
+
+#: inc/customizer.php:464
+#: inc/design.php:1783
+#: inc/design.php:1830
+msgid "Capitals"
+msgstr "Mayúsculas"
+
+#: inc/customizer.php:469
+msgid "Mobile menu style"
+msgstr "Estilo del menú móvil"
+
+#: inc/customizer.php:470
+msgid "How the menu opens below 1080px wide."
+msgstr "Cómo se abre el menú por debajo de 1080px de ancho."
+
+#: inc/customizer.php:473
+msgid "Dropdown"
+msgstr "Desplegable"
+
+#: inc/customizer.php:474
+msgid "Full-screen drawer"
+msgstr "Panel a pantalla completa"
+
+#: inc/customizer.php:477
+msgid "Search button"
+msgstr "Botón de búsqueda"
+
+#: inc/customizer.php:477
+msgid "Opens full-screen search from the header."
+msgstr "Abre la búsqueda a pantalla completa desde la cabecera."
+
+#: inc/customizer.php:478
+msgid "Lean menu markup"
+msgstr "Marcado ligero del menú"
+
+#: inc/customizer.php:478
+msgid "Drops the id and the generated classes WordPress gives every menu item (menu-item-123, menu-item-type-..., menu-item-object-...). Keeps menu-item, menu-item-has-children, the current-menu classes and any CSS classes you add to an item. Custom CSS aimed at the dropped ones stops matching."
+msgstr "Elimina el id y las clases generadas que WordPress asigna a cada elemento del menú (menu-item-123, menu-item-type-..., menu-item-object-...). Conserva menu-item, menu-item-has-children, las clases current-menu y cualquier clase CSS que añadas a un elemento. El CSS personalizado dirigido a las clases eliminadas dejará de aplicarse."
+
+#: inc/customizer.php:480
+msgid "Sidebar rail"
+msgstr "Panel de barra lateral"
+
+#: inc/customizer.php:480
+msgid "Width, collapse behavior and sidebar search."
+msgstr "Ancho, comportamiento de plegado y búsqueda en la barra lateral."
+
+#: inc/customizer.php:483
+#: inc/design.php:771
+msgid "Sidebar width"
+msgstr "Ancho de la barra lateral"
+
+#: inc/customizer.php:484
+msgid "In pixels, 240 to 320. Default 280 px."
+msgstr "En píxeles, de 240 a 320. Por defecto, 280 px."
+
+#: inc/customizer.php:493
+msgid "Sidebar collapse button"
+msgstr "Botón para plegar la barra lateral"
+
+#: inc/customizer.php:494
+msgid "On screens 1080px and wider. Each visitor's choice is remembered in their browser."
+msgstr "En pantallas de 1080px o más. La elección de cada visitante se recuerda en su navegador."
+
+#: inc/customizer.php:497
+msgid "Icons"
+msgstr "Iconos"
+
+#: inc/customizer.php:499
+#: inc/customizer.php:600
+msgid "Off"
+msgstr "Desactivado"
+
+#: inc/customizer.php:505
+msgid "Sidebar on a first visit"
+msgstr "Barra lateral en la primera visita"
+
+#: inc/customizer.php:508
+msgid "Expanded"
+msgstr "Expandida"
+
+#: inc/customizer.php:509
+msgid "Collapsed"
+msgstr "Plegada"
+
+#: inc/customizer.php:515
+msgid "Search field in the sidebar"
+msgstr "Campo de búsqueda en la barra lateral"
+
+#: inc/customizer.php:518
+msgid "Sidebar list title"
+msgstr "Título de la lista de la barra lateral"
+
+#: inc/customizer.php:519
+msgid "A heading over the Sidebar list menu. Give a menu item the CSS class has-dot for a small dot beside it."
+msgstr "Un encabezado sobre el menú Lista de la barra lateral. Asigna la clase CSS has-dot a un elemento del menú para mostrar un pequeño punto junto a él."
+
+#: inc/customizer.php:525
+msgid "Sidebar account area"
+msgstr "Área de cuenta en la barra lateral"
+
+#: inc/customizer.php:525
+msgid "Signed-in and signed-out controls at the bottom of the rail."
+msgstr "Controles para usuarios conectados y desconectados en la parte inferior del panel."
+
+#: inc/customizer.php:531
+msgid "Account button for signed-in users"
+msgstr "Botón de cuenta para usuarios conectados"
+
+#: inc/customizer.php:532
+msgid "At the bottom of the sidebar. It opens the Account menu, or the links below when no menu is set."
+msgstr "En la parte inferior de la barra lateral. Abre el menú Cuenta, o los enlaces de abajo cuando no hay menú asignado."
+
+#: inc/customizer.php:535
+#: inc/customizer.php:567
+msgid "Both"
+msgstr "Ambos"
+
+#: inc/customizer.php:536
+#: assets/js/blocks/editor/quote.js:401
+msgid "Avatar"
+msgstr "Avatar"
+
+#: inc/customizer.php:537
+#: assets/js/blocks/editor/section.js:293
+msgid "Name"
+msgstr "Nombre"
+
+#: inc/customizer.php:542
+msgid "Show the user's role under the name"
+msgstr "Mostrar el perfil del usuario debajo del nombre"
+
+#: inc/customizer.php:542
+msgid "Such as Administrator or Customer."
+msgstr "Como Administrador o Cliente."
+
+#: inc/customizer.php:545
+msgid "Dashboard link"
+msgstr "Enlace al Escritorio"
+
+#: inc/customizer.php:545
+msgid "Only for users who can write posts."
+msgstr "Solo para usuarios que pueden escribir entradas."
+
+#: inc/customizer.php:546
+msgid "Edit profile link"
+msgstr "Enlace para editar el perfil"
+
+#: inc/customizer.php:547
+msgid "Add these links and Log out after the Account menu"
+msgstr "Añadir estos enlaces y Cerrar sesión después del menú Cuenta"
+
+#: inc/customizer.php:547
+msgid "Without an Account menu they always show."
+msgstr "Sin un menú Cuenta se muestran siempre."
+
+#: inc/customizer.php:550
+msgid "After logging out"
+msgstr "Tras cerrar sesión"
+
+#: inc/customizer.php:554
+msgid "Go to the home page"
+msgstr "Ir a la página de inicio"
+
+#: inc/customizer.php:555
+msgid "Stay on the same page"
+msgstr "Permanecer en la misma página"
+
+#: inc/customizer.php:556
+msgid "Go to the sign-in page"
+msgstr "Ir a la página de inicio de sesión"
+
+#: inc/customizer.php:562
+msgid "Account area for signed-out visitors"
+msgstr "Área de cuenta para visitantes desconectados"
+
+#: inc/customizer.php:563
+msgid "Create account shows only when the site accepts registrations or a store plugin handles them on its account page."
+msgstr "Crear cuenta solo se muestra cuando el sitio acepta registros o un plugin de tienda los gestiona en su página de cuenta."
+
+#: inc/customizer.php:566
+#: inc/customizer.php:580
+#: template-parts/site-header.php:102
+#: template-parts/site-header.php:239
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#: inc/customizer.php:577
+msgid "Sign in label"
+msgstr "Etiqueta de iniciar sesión"
+
+#: inc/customizer.php:585
+msgid "Sign in link"
+msgstr "Enlace de iniciar sesión"
+
+#: inc/customizer.php:586
+msgid "Empty uses the store account page, or the WordPress sign-in page that returns visitors to where they were."
+msgstr "Si se deja vacío usa la página de cuenta de la tienda o la página de acceso de WordPress que devuelve a los visitantes a donde estaban."
+
+#: inc/customizer.php:592
+msgid "Transparent header"
+msgstr "Cabecera transparente"
+
+#: inc/customizer.php:592
+msgid "Overlay the header over a full-width Cover block or hero."
+msgstr "Superpone la cabecera sobre un bloque Fondo de ancho completo o una portada."
+
+#: inc/customizer.php:595
+#: inc/layout.php:21
+msgid "Header over the first section"
+msgstr "Cabecera sobre la primera sección"
+
+#: inc/customizer.php:596
+msgid "A clear header over a full-width Cover block, featured image or hero. Pages that open with a title keep the solid header. A page can also turn it on from its own Layout panel."
+msgstr "Una cabecera transparente sobre un bloque Fondo de ancho completo, imagen destacada o portada. Las páginas que empiezan con un título mantienen la cabecera sólida. Cada página también puede activarla desde su panel Diseño."
+
+#: inc/customizer.php:601
+msgid "Front page only"
+msgstr "Solo en la página de inicio"
+
+#: inc/customizer.php:602
+msgid "Pages that open with a Cover block or hero"
+msgstr "Páginas que empiezan con un bloque Fondo o portada"
+
+#: inc/customizer.php:603
+msgid "Every page that opens with a full-width section"
+msgstr "Todas las páginas que empiezan con una sección de ancho completo"
+
+#: inc/customizer.php:609
+msgid "Header text over the first section"
+msgstr "Texto de la cabecera sobre la primera sección"
+
+#: inc/customizer.php:610
+msgid "Logo text, menu and buttons while the header is clear. They take the usual colors once it turns solid."
+msgstr "Texto del logotipo, menú y botones mientras la cabecera es transparente. Toman sus colores habituales en cuanto pasa a ser sólida."
+
+#: inc/customizer.php:613
+#: inc/design.php:1790
+msgid "Light"
+msgstr "Claro"
+
+#: inc/customizer.php:614
+#: inc/design.php:1939
+msgid "Dark"
+msgstr "Oscuro"
+
+#: inc/customizer.php:623
+msgid "Classic widgets"
+msgstr "Widgets clásicos"
+
+#: inc/customizer.php:623
+msgid "Edit widgets under Appearance > Widgets and in the Customizer with the classic widget forms instead of the block editor. Block widgets already in a widget area keep working and show as Block widgets. Save, then reload the Customizer."
+msgstr "Edita widgets en Apariencia > Widgets y en el Personalizador con los formularios clásicos en lugar del editor de bloques. Los widgets de bloque ya añadidos a un área siguen funcionando y aparecen como widgets de bloque. Guarda y recarga el Personalizador."
+
+#: inc/customizer.php:624
+msgid "Sidebar on the blog, archives and search"
+msgstr "Barra lateral en el blog, archivos y búsqueda"
+
+#: inc/customizer.php:624
+msgid "Shows the Blog widget area, or search, recent posts and categories until widgets are added."
+msgstr "Muestra el área de widgets del Blog, o búsqueda, entradas recientes y categorías hasta que se añadan widgets."
+
+#: inc/customizer.php:628
+msgid "Related posts"
+msgstr "Entradas relacionadas"
+
+#: inc/customizer.php:629
+msgid "How many to show below the post, from the same category first. 0 hides them."
+msgstr "Cuántas mostrar debajo de la entrada, primero de la misma categoría. 0 las oculta."
+
+#: inc/customizer.php:636
+msgid "Header and product page"
+msgstr "Cabecera y página de producto"
+
+#: inc/customizer.php:636
+msgid "Store buttons, product metadata and sticky summary."
+msgstr "Botones de tienda, metadatos del producto y resumen fijo."
+
+#: inc/customizer.php:637
+msgid "Cart button in the header"
+msgstr "Botón del carrito en la cabecera"
+
+#: inc/customizer.php:637
+msgid "With the item count. Hide it for stores that only sell through Buy Now."
+msgstr "Con el número de artículos. Ocúltalo en tiendas que solo venden mediante Compra inmediata."
+
+#: inc/customizer.php:638
+msgid "Account button in the header"
+msgstr "Botón de cuenta en la cabecera"
+
+#: inc/customizer.php:638
+msgid "Links to the customer account page, or sign-in for visitors."
+msgstr "Enlaza a la página de cuenta del cliente o al inicio de sesión para visitantes."
+
+#: inc/customizer.php:639
+msgid "Breadcrumb on product pages"
+msgstr "Migas de pan en páginas de producto"
+
+#: inc/customizer.php:640
+msgid "Category line on product pages"
+msgstr "Línea de categoría en páginas de producto"
+
+#: inc/customizer.php:641
+msgid "Sticky purchase summary on product pages"
+msgstr "Resumen de compra fijo en páginas de producto"
+
+#: inc/customizer.php:641
+msgid "Keeps the price and buy buttons in view beside the gallery on wide screens."
+msgstr "Mantiene el precio y los botones de compra visibles junto a la galería en pantallas anchas."
+
+#: inc/customizer.php:642
+msgid "Show sale badges"
+msgstr "Mostrar etiquetas de oferta"
+
+#: inc/customizer.php:642
+msgid "Off hides automatic sale badges on cards and single products."
+msgstr "Desactivado oculta las etiquetas automáticas de oferta en tarjetas y productos individuales."
+
+#: inc/customizer.php:644
+msgid "Product cards and related items"
+msgstr "Tarjetas de producto y artículos relacionados"
+
+#: inc/customizer.php:644
+msgid "Thumbnail aspect ratio, fit and related product counts."
+msgstr "Proporción de miniaturas, ajuste y número de productos relacionados."
+
+#: inc/customizer.php:647
+msgid "Product card image ratio"
+msgstr "Proporción de imagen de la tarjeta de producto"
+
+#: inc/customizer.php:648
+msgid "Keeps product grids aligned even when photos have different dimensions."
+msgstr "Mantiene alineadas las cuadrículas de productos incluso cuando las fotos tienen dimensiones distintas."
+
+#: inc/customizer.php:660
+msgid "Product card image fit"
+msgstr "Ajuste de imagen de la tarjeta de producto"
+
+#: inc/customizer.php:661
+msgid "Contain shows full book covers or packaging without cropping."
+msgstr "Ajustar muestra portadas de libros o envases completos sin recortar."
+
+#: inc/customizer.php:665
+msgid "Fill (cover)"
+msgstr "Rellenar (cover)"
+
+#: inc/customizer.php:666
+msgid "Fit (contain)"
+msgstr "Ajustar (contain)"
+
+#: inc/customizer.php:670
+msgid "Related products on FluentCart product pages"
+msgstr "Productos relacionados en páginas de producto de FluentCart"
+
+#: inc/customizer.php:670
+msgid "Also needs \"Show Relevant In Single Page\" on in FluentCart store settings, under Product Page."
+msgstr "También requiere activar «Show Relevant In Single Page» en los ajustes de tienda de FluentCart, en Product Page."
+
+#: inc/customizer.php:673
+msgid "Related FluentCart products"
+msgstr "Productos relacionados de FluentCart"
+
+#: inc/customizer.php:674
+msgid "How many to show below a product, from the same category first. 0 hides them."
+msgstr "Cuántos mostrar debajo de un producto, primero de la misma categoría. 0 los oculta."
+
+#: inc/customizer.php:680
+msgid "Related WooCommerce products"
+msgstr "Productos relacionados de WooCommerce"
+
+#: inc/customizer.php:681
+msgid "Shown below a single product. 0 hides them."
+msgstr "Se muestran debajo de un producto individual. 0 los oculta."
+
+#: inc/customizer.php:687
+msgid "Related downloads"
+msgstr "Descargas relacionadas"
+
+#: inc/customizer.php:688
+msgid "Shown below a single download, from the same category first. 0 hides them."
+msgstr "Se muestran debajo de una descarga individual, primero de la misma categoría. 0 las oculta."
+
+#: inc/customizer.php:691
+msgid "Store search"
+msgstr "Búsqueda en la tienda"
+
+#: inc/customizer.php:691
+msgid "How products appear in header search and search results."
+msgstr "Cómo aparecen los productos en la búsqueda de la cabecera y en los resultados."
+
+#: inc/customizer.php:693
+msgid "Live product results in header search"
+msgstr "Resultados de productos en vivo en la búsqueda de la cabecera"
+
+#: inc/customizer.php:693
+msgid "Products appear while typing. Off, search goes straight to the results page."
+msgstr "Los productos aparecen mientras escribes. Desactivado va directamente a la página de resultados."
+
+#: inc/customizer.php:695
+msgid "Products in search results show image and price"
+msgstr "Los productos en resultados de búsqueda muestran imagen y precio"
+
+#: inc/customizer.php:695
+msgid "Off, products are listed like posts, with an excerpt."
+msgstr "Desactivado muestra los productos como entradas, con un extracto."
+
+#: inc/customizer.php:696
+msgid "Shop links when a search finds nothing"
+msgstr "Enlaces de tienda cuando una búsqueda no encuentra nada"
+
+#: inc/customizer.php:696
+msgid "Browse all products and the product categories that have products."
+msgstr "Explorar todos los productos y las categorías de producto que tengan productos."
+
+#: inc/design.php:16
+msgid "Primary (buttons and accents)"
+msgstr "Primario (botones y acentos)"
+
+#: inc/design.php:17
+msgid "Links (optional override)"
+msgstr "Enlaces (anulación opcional)"
+
+#: inc/design.php:18
+msgid "Text"
+msgstr "Texto"
+
+#: inc/design.php:19
+#: inc/design.php:1745
+#: assets/js/blocks/editor/table-of-contents.js:214
+msgid "Headings"
+msgstr "Encabezados"
+
+#: inc/design.php:20
+msgid "Muted text"
+msgstr "Texto atenuado"
+
+#: inc/design.php:21
+msgid "Page background"
+msgstr "Fondo de página"
+
+#: inc/design.php:22
+msgid "Cards and surfaces"
+msgstr "Tarjetas y superficies"
+
+#: inc/design.php:23
+msgid "Borders and dividers"
+msgstr "Bordes y separadores"
+
+#: inc/design.php:24
+msgid "Header background"
+msgstr "Fondo de cabecera"
+
+#: inc/design.php:25
+msgid "Footer background"
+msgstr "Fondo de pie de página"
+
+#: inc/design.php:46
+msgid "Stackless Blue"
+msgstr "Azul Stackless"
+
+#: inc/design.php:51
+msgid "Editorial Ink"
+msgstr "Tinta editorial"
+
+#: inc/design.php:63
+msgid "Warm Paper"
+msgstr "Papel cálido"
+
+#: inc/design.php:76
+msgid "Forest"
+msgstr "Bosque"
+
+#: inc/design.php:86
+msgid "Terracotta"
+msgstr "Terracota"
+
+#: inc/design.php:96
+msgid "Monochrome"
+msgstr "Monocromo"
+
+#: inc/design.php:106
+msgid "Harbor Navy"
+msgstr "Azul marino puerto"
+
+#: inc/design.php:122
+msgid "Ocean Teal"
+msgstr "Verde azulado océano"
+
+#: inc/design.php:136
+msgid "Royal Indigo"
+msgstr "Índigo real"
+
+#: inc/design.php:150
+msgid "Journal Crimson"
+msgstr "Carmesí diario"
+
+#: inc/design.php:165
+msgid "Rose Editorial"
+msgstr "Rosa editorial"
+
+#: inc/design.php:180
+msgid "Plum Berry"
+msgstr "Ciruela baya"
+
+#: inc/design.php:195
+msgid "Olive Studio"
+msgstr "Estudio oliva"
+
+#: inc/design.php:210
+msgid "Espresso"
+msgstr "Espresso"
+
+#: inc/design.php:226
+msgid "Nordic Slate"
+msgstr "Pizarra nórdica"
+
+#: inc/design.php:242
+msgid "Charcoal & Brass"
+msgstr "Carbón y latón"
+
+#: inc/design.php:264
+msgid "System Default"
+msgstr "Por defecto del sistema"
+
+#: inc/design.php:265
+msgid "Zero font requests"
+msgstr "Cero peticiones de fuentes"
+
+#: inc/design.php:270
+msgid "Editorial"
+msgstr "Editorial"
+
+#: inc/design.php:271
+msgid "Newsreader + Inter"
+msgstr "Newsreader + Inter"
+
+#: inc/design.php:276
+msgid "Clean Tech"
+msgstr "Tecnología limpia"
+
+#: inc/design.php:277
+msgid "Geist + Geist"
+msgstr "Geist + Geist"
+
+#: inc/design.php:282
+msgid "Studio Sans"
+msgstr "Estudio Sans"
+
+#: inc/design.php:283
+msgid "Gatilab Sans"
+msgstr "Gatilab Sans"
+
+#: inc/design.php:288
+msgid "Bold Display"
+msgstr "Display audaz"
+
+#: inc/design.php:289
+msgid "Oswald + Inter"
+msgstr "Oswald + Inter"
+
+#: inc/design.php:294
+msgid "Classic Journal"
+msgstr "Diario clásico"
+
+#: inc/design.php:295
+msgid "Geist Serif + Intern"
+msgstr "Geist Serif + Intern"
+
+#. translators: %s: font name, e.g. Inter
+#: inc/design.php:342
+#, php-format
+msgid "%s (included, headings)"
+msgstr "%s (incluida, encabezados)"
+
+#. translators: %s: font name, e.g. Inter
+#: inc/design.php:342
+#, php-format
+msgid "%s (included)"
+msgstr "%s (incluida)"
+
+#: inc/design.php:347
+msgid "System sans (default)"
+msgstr "Sans del sistema (por defecto)"
+
+#: inc/design.php:348
+msgid "System serif"
+msgstr "Serif del sistema"
+
+#: inc/design.php:349
+msgid "Humanist sans"
+msgstr "Sans humanista"
+
+#: inc/design.php:350
+msgid "Geometric sans"
+msgstr "Sans geométrica"
+
+#: inc/design.php:351
+msgid "Rounded sans"
+msgstr "Sans redondeada"
+
+#: inc/design.php:352
+msgid "Monospace"
+msgstr "Monoespaciada"
+
+#: inc/design.php:354
+msgid "Custom stack"
+msgstr "Pila personalizada"
+
+#: inc/design.php:483
+msgid "Empty follows Heading sizes."
+msgstr "Vacío sigue los tamaños de encabezado."
+
+#: inc/design.php:485
+msgid "Text size"
+msgstr "Tamaño del texto"
+
+#: inc/design.php:485
+#: inc/design.php:493
+msgid "Default 16 px."
+msgstr "Por defecto, 16 px."
+
+#: inc/design.php:486
+#: inc/design.php:506
+msgid "Line height"
+msgstr "Altura de línea"
+
+#: inc/design.php:486
+msgid "Space between lines, as a multiple of the text size. Default 1.6."
+msgstr "Espacio entre líneas como múltiplo del tamaño del texto. Por defecto, 1.6."
+
+#: inc/design.php:487
+#: inc/design.php:507
+msgid "Letter spacing"
+msgstr "Espaciado entre letras"
+
+#: inc/design.php:487
+msgid "Default 0. Small steps: 0.01 is already visible."
+msgstr "Por defecto, 0. Pasos pequeños: 0.01 ya es visible."
+
+#: inc/design.php:488
+msgid "Paragraph spacing"
+msgstr "Espaciado de párrafos"
+
+#: inc/design.php:488
+msgid "Space after paragraphs, lists, quotes and tables, as a multiple of the text size. Default 1.25."
+msgstr "Espacio después de párrafos, listas, citas y tablas como múltiplo del tamaño del texto. Por defecto, 1.25."
+
+#: inc/design.php:489
+#: inc/design.php:490
+#: inc/design.php:491
+#: inc/design.php:492
+#: inc/design.php:493
+#: inc/design.php:494
+msgid "Size"
+msgstr "Tamaño"
+
+#: inc/design.php:489
+#: inc/design.php:490
+msgid "Shrinks a little on phones."
+msgstr "Se reduce un poco en móviles."
+
+#: inc/design.php:494
+msgid "Default 14 px."
+msgstr "Por defecto, 14 px."
+
+#: inc/design.php:495
+msgid "Post title size"
+msgstr "Tamaño del título de entrada"
+
+#: inc/design.php:495
+msgid "The title at the top of a single post. Shrinks a little on phones."
+msgstr "El título en la parte superior de una entrada individual. Se reduce un poco en móviles."
+
+#: inc/design.php:496
+msgid "Heading line height"
+msgstr "Altura de línea de encabezados"
+
+#: inc/design.php:496
+msgid "Default 1.25. Tighter suits large and condensed headings."
+msgstr "Por defecto, 1.25. Más ajustado encaja mejor en encabezados grandes y condensados."
+
+#: inc/design.php:497
+msgid "Heading letter spacing"
+msgstr "Espaciado entre letras de encabezados"
+
+#: inc/design.php:497
+msgid "Empty keeps the heading font's own spacing."
+msgstr "Vacío conserva el espaciado propio de la fuente de encabezados."
+
+#: inc/design.php:570
+#: inc/design.php:585
+#: inc/design.php:613
+#: inc/design.php:1580
+#: assets/js/blocks/editor/book-card.js:216
+#: assets/js/blocks/editor/github-card.js:253
+#: assets/js/blocks/editor/npm-card.js:274
+#: assets/js/blocks/editor/plugin-card.js:486
+#: assets/js/blocks/editor/podcast-card.js:208
+#: assets/js/blocks/editor/theme-card.js:426
+#: assets/js/blocks/editor/youtube-card.js:181
+msgid "Compact"
+msgstr "Compacto"
+
+#: inc/design.php:572
+msgid "Tall"
+msgstr "Alto"
+
+#: inc/design.php:586
+#: inc/design.php:1580
+msgid "Roomy"
+msgstr "Amplio"
+
+#: inc/design.php:599
+#: inc/design.php:1620
+msgid "Borderless"
+msgstr "Sin bordes"
+
+#: inc/design.php:600
+#: inc/design.php:1620
+msgid "Defined"
+msgstr "Definido"
+
+#: inc/design.php:614
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#: inc/design.php:616
+msgid "Dramatic"
+msgstr "Dramático"
+
+#: inc/design.php:769
+msgid "Side spacing"
+msgstr "Espaciado lateral"
+
+#: inc/design.php:769
+msgid "Space between the content and the screen edges. Narrow screens use less. Default 32 px."
+msgstr "Espacio entre el contenido y los bordes de la pantalla. Las pantallas estrechas usan menos. Por defecto, 32 px."
+
+#: inc/design.php:770
+msgid "Space above and below content"
+msgstr "Espacio encima y debajo del contenido"
+
+#: inc/design.php:770
+msgid "Between the header, the page content and the footer. Phones use about three quarters. Default 56 px."
+msgstr "Entre la cabecera, el contenido de la página y el pie de página. Los móviles usan unas tres cuartas partes. Por defecto, 56 px."
+
+#: inc/design.php:771
+msgid "The blog sidebar and the sidebar beside posts. Default 288 px."
+msgstr "La barra lateral del blog y la barra lateral junto a las entradas. Por defecto, 288 px."
+
+#: inc/design.php:772
+msgid "Space beside the sidebar"
+msgstr "Espacio junto a la barra lateral"
+
+#: inc/design.php:772
+msgid "Empty keeps 48 px on the blog and 64 px beside posts."
+msgstr "Vacío mantiene 48 px en el blog y 64 px junto a las entradas."
+
+#: inc/design.php:792
+#: inc/design.php:1602
+#: assets/js/blocks/editor/query-loop.js:143
+msgid "Square"
+msgstr "Cuadrado"
+
+#: inc/design.php:794
+msgid "Soft"
+msgstr "Suave"
+
+#: inc/design.php:803
+#: inc/design.php:1612
+msgid "Deeper"
+msgstr "Más profundo"
+
+#. translators: %s: theme name linked to its home page
+#: inc/design.php:1423
+#, php-format
+msgid "Built with %s"
+msgstr "Creado con %s"
+
+#: inc/design.php:1471
+msgid "Color palettes"
+msgstr "Paletas de color"
+
+#: inc/design.php:1471
+msgid "One-click starting points. Every swatch below stays editable."
+msgstr "Puntos de partida en un clic. Cada muestra de abajo sigue siendo editable."
+
+#: inc/design.php:1473
+msgid "Quick palettes"
+msgstr "Paletas rápidas"
+
+#: inc/design.php:1480
+msgid "Brand and text"
+msgstr "Marca y texto"
+
+#: inc/design.php:1480
+msgid "Primary accents, prose links and body ink."
+msgstr "Acentos primarios, enlaces en texto y color del cuerpo."
+
+#: inc/design.php:1481
+msgid "Surfaces and borders"
+msgstr "Superficies y bordes"
+
+#: inc/design.php:1481
+msgid "Page canvas, cards and hairline dividers."
+msgstr "Lienzo de página, tarjetas y separadores finos."
+
+#: inc/design.php:1482
+msgid "Header and footer"
+msgstr "Cabecera y pie de página"
+
+#: inc/design.php:1482
+msgid "Optional surface overrides independent of cards."
+msgstr "Anulaciones opcionales de superficie independientes de las tarjetas."
+
+#. translators: %s: default hex color
+#: inc/design.php:1504
+#, php-format
+msgid "Default %s"
+msgstr "Por defecto %s"
+
+#: inc/design.php:1510
+msgid "Reset colors"
+msgstr "Restablecer colores"
+
+#: inc/design.php:1531
+msgid "Widths"
+msgstr "Anchos"
+
+#: inc/design.php:1531
+msgid "How wide text and wide content can run."
+msgstr "Hasta dónde pueden extenderse el texto y el contenido ancho."
+
+#: inc/design.php:1533
+msgid "Reading width"
+msgstr "Ancho de lectura"
+
+#: inc/design.php:1533
+msgid "The text column of posts and pages. Default 720 px."
+msgstr "La columna de texto de entradas y páginas. Por defecto, 720 px."
+
+#: inc/design.php:1534
+msgid "Wide width"
+msgstr "Ancho amplio"
+
+#: inc/design.php:1534
+msgid "Header, footer, grids and wide blocks. Default 1200 px."
+msgstr "Cabecera, pie de página, cuadrículas y bloques anchos. Por defecto, 1200 px."
+
+#: inc/design.php:1555
+msgid "Spacing"
+msgstr "Espaciado"
+
+#: inc/design.php:1555
+msgid "Room around the page content and inside grids."
+msgstr "Espacio alrededor del contenido de la página y dentro de las cuadrículas."
+
+#: inc/design.php:1556
+msgid "Sidebars and pages"
+msgstr "Barras laterales y páginas"
+
+#: inc/design.php:1556
+msgid "The blog sidebar, post sidebar and default static page layout."
+msgstr "La barra lateral del blog, la barra lateral de entradas y el diseño por defecto de páginas estáticas."
+
+#: inc/design.php:1576
+msgid "Grid and utility spacing"
+msgstr "Espaciado de cuadrícula y utilidades"
+
+#: inc/design.php:1577
+msgid "Scales spacing and grid gaps across utility classes and Stackless Blocks."
+msgstr "Escala el espaciado y la separación de cuadrículas en las clases de utilidad y en los bloques de Stackless."
+
+#: inc/design.php:1584
+msgid "Default static page layout"
+msgstr "Diseño por defecto de páginas estáticas"
+
+#: inc/design.php:1585
+msgid "Pages using the default template. Individual pages can still override this in their Layout panel."
+msgstr "Páginas que usan la plantilla por defecto. Las páginas individuales aún pueden anular esto desde su panel Diseño."
+
+#: inc/design.php:1595
+msgid "Shape"
+msgstr "Forma"
+
+#: inc/design.php:1595
+msgid "Corners, shadows and borders of cards, buttons, fields and images."
+msgstr "Esquinas, sombras y bordes de tarjetas, botones, campos e imágenes."
+
+#: inc/design.php:1598
+msgid "Corners"
+msgstr "Esquinas"
+
+#: inc/design.php:1599
+msgid "Rounded and Soft also turn tags and badges into pills."
+msgstr "Redondeado y Suave también convierten etiquetas e insignias en píldoras."
+
+#: inc/design.php:1608
+msgid "Shadows"
+msgstr "Sombras"
+
+#: inc/design.php:1609
+msgid "Under cards, menus and popovers."
+msgstr "Debajo de tarjetas, menús y paneles emergentes."
+
+#: inc/design.php:1616
+msgid "Borders"
+msgstr "Bordes"
+
+#: inc/design.php:1617
+msgid "Hairline borders on cards, dividers and panels."
+msgstr "Bordes finos en tarjetas, separadores y paneles."
+
+#: inc/design.php:1620
+msgid "Hairline"
+msgstr "Fino"
+
+#: inc/design.php:1623
+msgid "Motion"
+msgstr "Movimiento"
+
+#: inc/design.php:1623
+msgid "Movement between pages."
+msgstr "Transición entre páginas."
+
+#: inc/design.php:1625
+msgid "Reset layout"
+msgstr "Restablecer diseño"
+
+#: inc/design.php:1667
+msgid "Font default"
+msgstr "Por defecto de la fuente"
+
+#: inc/design.php:1672
+msgid "Font pairings"
+msgstr "Combinaciones de fuentes"
+
+#: inc/design.php:1672
+msgid "Quick combinations from the bundled fonts."
+msgstr "Combinaciones rápidas a partir de las fuentes incluidas."
+
+#: inc/design.php:1674
+msgid "Quick pairings"
+msgstr "Combinaciones rápidas"
+
+#: inc/design.php:1683
+msgid "Fonts"
+msgstr "Fuentes"
+
+#: inc/design.php:1683
+msgid "System fonts load nothing extra."
+msgstr "Las fuentes del sistema no cargan nada adicional."
+
+#: inc/design.php:1689
+msgid "Body font"
+msgstr "Fuente del cuerpo"
+
+#: inc/design.php:1689
+msgid "Heading font"
+msgstr "Fuente de encabezados"
+
+#: inc/design.php:1695
+msgid "\"Included\" fonts ship with the theme and load only when picked. The \"headings\" ones are bold display faces."
+msgstr "Las fuentes «incluidas» vienen con el tema y solo se cargan cuando se eligen. Las de «encabezados» son tipografías display gruesas."
+
+#: inc/design.php:1696
+msgid "\"Included\" fonts ship with the theme and load only when picked."
+msgstr "Las fuentes «incluidas» vienen con el tema y solo se cargan cuando se eligen."
+
+#. translators: %s: Body font or Heading font
+#: inc/design.php:1708
+#, php-format
+msgid "%s: custom stack"
+msgstr "%s: pila personalizada"
+
+#. translators: %s: link to the Functionalities plugin on WordPress.org
+#: inc/design.php:1711
+#, php-format
+msgid "Used when \"Custom stack\" is picked, e.g. Inter, system-ui, sans-serif. Stackless loads no web fonts itself: add them first with the free %s plugin, whose Fonts module adds web fonts to your site."
+msgstr "Se usa cuando se elige «Pila personalizada», por ejemplo Inter, system-ui, sans-serif. Stackless no carga fuentes web por sí solo: añádelas primero con el plugin gratuito %s, cuyo módulo Fonts añade fuentes web a tu sitio."
+
+#: inc/design.php:1712
+msgid "Functionalities"
+msgstr "Functionalities"
+
+#: inc/design.php:1724
+msgid "Code font"
+msgstr "Fuente de código"
+
+#: inc/design.php:1725
+msgid "A font stack for code and preformatted text, e.g. \"JetBrains Mono\", ui-monospace, monospace. Empty uses the system monospace font."
+msgstr "Una pila de fuentes para código y texto preformateado, por ejemplo \"JetBrains Mono\", ui-monospace, monospace. Vacío usa la fuente monoespaciada del sistema."
+
+#: inc/design.php:1734
+msgid "Font character sets"
+msgstr "Conjuntos de caracteres de fuentes"
+
+#: inc/design.php:1735
+msgid "For included fonts. Latin Extended downloads only on pages that use those characters."
+msgstr "Para fuentes incluidas. Latín extendido solo se descarga en páginas que usan esos caracteres."
+
+#: inc/design.php:1739
+msgid "Latin only"
+msgstr "Solo latín"
+
+#: inc/design.php:1740
+msgid "Latin Extended"
+msgstr "Latín extendido"
+
+#: inc/design.php:1745
+msgid "Settings for all headings first, then any single level."
+msgstr "Primero los ajustes para todos los encabezados y luego cualquier nivel individual."
+
+#: inc/design.php:1748
+msgid "Heading sizes"
+msgstr "Tamaños de encabezados"
+
+#: inc/design.php:1749
+msgid "How much larger each heading level is than the next. The largest headings shrink a little on phones."
+msgstr "Cuánto más grande es cada nivel de encabezado respecto al siguiente. Los encabezados más grandes se reducen un poco en móviles."
+
+#: inc/design.php:1753
+msgid "Theme default"
+msgstr "Por defecto del tema"
+
+#: inc/design.php:1759
+msgid "Heading weight"
+msgstr "Grosor de encabezados"
+
+#: inc/design.php:1760
+msgid "Fonts without that weight show the nearest one they have. Without a choice here, h1 is 800 and the other levels 600."
+msgstr "Las fuentes sin ese grosor muestran el más cercano disponible. Sin elegir nada aquí, h1 es 800 y los demás niveles 600."
+
+#: inc/design.php:1765
+msgid "The font's default"
+msgstr "El valor por defecto de la fuente"
+
+#: inc/design.php:1766
+msgid "300 Light"
+msgstr "300 Fina"
+
+#: inc/design.php:1767
+msgid "400 Regular"
+msgstr "400 Normal"
+
+#: inc/design.php:1768
+msgid "500 Medium"
+msgstr "500 Media"
+
+#: inc/design.php:1769
+msgid "600 Semibold"
+msgstr "600 Seminegrita"
+
+#: inc/design.php:1770
+msgid "700 Bold"
+msgstr "700 Negrita"
+
+#: inc/design.php:1771
+msgid "800 Extra bold"
+msgstr "800 Extranegrita"
+
+#: inc/design.php:1772
+msgid "900 Black"
+msgstr "900 Negra"
+
+#: inc/design.php:1777
+msgid "Heading letter case"
+msgstr "Mayúsculas en encabezados"
+
+#: inc/design.php:1778
+msgid "Capitals suit the condensed display faces."
+msgstr "Las mayúsculas encajan bien con las tipografías display condensadas."
+
+#: inc/design.php:1788
+msgid "Body text"
+msgstr "Texto del cuerpo"
+
+#: inc/design.php:1788
+msgid "Paragraphs, lists and everything that is not a heading."
+msgstr "Párrafos, listas y todo lo que no sea un encabezado."
+
+#: inc/design.php:1790
+msgid "Text weight"
+msgstr "Grosor del texto"
+
+#: inc/design.php:1790
+msgid "Fonts without that weight show the nearest one they have."
+msgstr "Las fuentes sin ese grosor muestran el más cercano disponible."
+
+#: inc/design.php:1790
+#: assets/js/blocks/editor/carousel.js:116
+#: assets/js/blocks/editor/query-loop.js:141
+#: assets/js/blocks/editor/slider.js:165
+msgid "Medium"
+msgstr "Medio"
+
+#: inc/design.php:1791
+msgid "Bold weight"
+msgstr "Grosor de negrita"
+
+#: inc/design.php:1791
+msgid "How heavy bold and strong text is. Default 600."
+msgstr "Qué tan marcado es el texto en negrita. Por defecto, 600."
+
+#: inc/design.php:1795
+msgid "Use heading font for blockquotes and standfirsts"
+msgstr "Usar fuente de encabezados en citas y entradillas"
+
+#: inc/design.php:1796
+msgid "Pairs well when your heading font is a serif such as Newsreader or Geist Serif."
+msgstr "Combina bien cuando la fuente de encabezados es una serif como Newsreader o Geist Serif."
+
+#: inc/design.php:1803
+msgid "Links and buttons"
+msgstr "Enlaces y botones"
+
+#: inc/design.php:1803
+msgid "Links in prose and button/form control sizing."
+msgstr "Enlaces en el texto y tamaño de botones y controles de formulario."
+
+#: inc/design.php:1806
+msgid "Link underline"
+msgstr "Subrayado de enlaces"
+
+#: inc/design.php:1807
+msgid "On hover keeps text cleaner. Pick it only when your link color stands out from the text color, so links stay easy to spot."
+msgstr "Al pasar el cursor mantiene el texto más limpio. Elígelo solo cuando el color del enlace destaque respecto al texto para que siga siendo fácil de localizar."
+
+#: inc/design.php:1811
+msgid "Always"
+msgstr "Siempre"
+
+#: inc/design.php:1812
+msgid "On hover"
+msgstr "Al pasar el cursor"
+
+#: inc/design.php:1817
+msgid "Button and input height"
+msgstr "Altura de botones y campos"
+
+#: inc/design.php:1818
+msgid "Default 44 px meets touch-target guidelines."
+msgstr "Por defecto, 44 px cumple las directrices de tamaño táctil."
+
+#: inc/design.php:1821
+msgid "Compact (40 px)"
+msgstr "Compacto (40 px)"
+
+#: inc/design.php:1821
+msgid "Default (44 px)"
+msgstr "Por defecto (44 px)"
+
+#: inc/design.php:1821
+msgid "Tall (48 px)"
+msgstr "Alto (48 px)"
+
+#: inc/design.php:1825
+msgid "Button letter case"
+msgstr "Mayúsculas en botones"
+
+#: inc/design.php:1843
+msgid "Fine-tune one level"
+msgstr "Ajustar un nivel concreto"
+
+#: inc/design.php:1844
+msgid "Empty fields follow the settings for all headings above. A dot marks levels you have changed."
+msgstr "Los campos vacíos siguen los ajustes de todos los encabezados de arriba. Un punto marca los niveles que has cambiado."
+
+#: inc/design.php:1856
+msgid "Custom text weight"
+msgstr "Grosor de texto personalizado"
+
+#: inc/design.php:1857
+msgid "Any weight from 100 to 900, such as 380 or 420, for variable fonts like Gatilab Sans and Inter. Overrides Text weight."
+msgstr "Cualquier grosor de 100 a 900, como 380 o 420, para fuentes variables como Gatilab Sans e Inter. Anula Grosor del texto."
+
+#: inc/design.php:1865
+msgid "Weight"
+msgstr "Grosor"
+
+#: inc/design.php:1880
+msgid "Reset typography"
+msgstr "Restablecer tipografía"
+
+#: inc/design.php:1891
+msgid "Logo width"
+msgstr "Ancho del logotipo"
+
+#: inc/design.php:1892
+msgid "Empty fits the logo to the header height."
+msgstr "Vacío ajusta el logotipo a la altura de la cabecera."
+
+#: inc/design.php:1898
+msgid "Auto"
+msgstr "Automático"
+
+#: inc/design.php:1903
+msgid "Show the site title next to the logo"
+msgstr "Mostrar el título del sitio junto al logotipo"
+
+#: inc/design.php:1904
+msgid "For a logo that is a mark or icon rather than the full name."
+msgstr "Para un logotipo que sea un símbolo o icono en lugar del nombre completo."
+
+#: inc/design.php:1912
+msgid "Fade between pages"
+msgstr "Fundido entre páginas"
+
+#: inc/design.php:1913
+msgid "A short cross-fade when moving between pages, in browsers that support it. Skipped for visitors who prefer reduced motion."
+msgstr "Un breve fundido al pasar de una página a otra en navegadores compatibles. Se omite para visitantes que prefieren movimiento reducido."
+
+#: inc/design.php:1923
+msgid "Footer bar alignment"
+msgstr "Alineación de la barra del pie de página"
+
+#: inc/design.php:1927
+msgid "Split"
+msgstr "Dividido"
+
+#: inc/design.php:1933
+msgid "Footer style"
+msgstr "Estilo del pie de página"
+
+#: inc/design.php:1934
+msgid "Dark uses an inverted dark footer surface on light sites."
+msgstr "Oscuro usa una superficie oscura invertida en el pie de página para sitios claros."
+
+#: inc/design.php:1938
+msgid "Surface"
+msgstr "Superficie"
+
+#: inc/design.php:1944
+msgid "Footer text"
+msgstr "Texto del pie de página"
+
+#: inc/design.php:1945
+msgid "Replaces the default \"© year Site name · Built with Stackless\" line. {year} and {site} are filled in; links, bold and italics are allowed."
+msgstr "Reemplaza la línea por defecto «© año Nombre del sitio · Creado con Stackless». Se rellenan {year} y {site}; se permiten enlaces, negrita y cursiva."
+
+#: inc/design.php:1952
+msgid "Theme credit"
+msgstr "Crédito del tema"
+
+#: inc/design.php:1953
+msgid "\"Built with Stackless\" after the copyright. Only shown with the default footer line."
+msgstr "«Creado con Stackless» después del copyright. Solo se muestra con la línea por defecto del pie de página."
+
+#: inc/design.php:1969
+msgid "Code in the page head"
+msgstr "Código en la cabecera de la página (head)"
+
+#: inc/design.php:1969
+msgid "Code at the end of the page"
+msgstr "Código al final de la página"
+
+#. translators: %d: number of items in the cart
+#: inc/edd.php:280
+#: inc/edd.php:321
+#: inc/fluentcart.php:200
+#: inc/fluentcart.php:224
+#: inc/template-tags.php:317
+#, php-format
+msgid "Cart, %d item"
+msgid_plural "Cart, %d items"
+msgstr[0] "Carrito, %d artículo"
+msgstr[1] "Carrito, %d artículos"
+
+#: inc/edd.php:487
+#: template-parts/content-download-card.php:34
+msgid "Choose an option"
+msgstr "Elige una opción"
+
+#: inc/edd.php:605
+#, php-format
+msgid "No downloads match \"%s\". Try a shorter or different word."
+msgstr "Ninguna descarga coincide con «%s». Prueba con una palabra más corta o diferente."
+
+#: inc/edd.php:606
+#, php-format
+msgid "Downloads for \"%s\""
+msgstr "Descargas para «%s»"
+
+#: inc/fluentcart.php:140
+#: assets/js/blocks/editor/query-loop.js:254
+msgid "Filters"
+msgstr "Filtros"
+
+#. translators: word after the item count in the cart drawer heading, as in "Shopping Cart (1 item)"
+#. translators: word after the item count in the cart drawer heading, as in "Shopping Cart (3 items)"
+#: inc/fluentcart.php:142
+#: inc/fluentcart.php:144
+msgid "item"
+msgid_plural "items"
+msgstr[0] "artículo"
+msgstr[1] "artículos"
+
+#: inc/fluentcart.php:332
+msgid "Related products"
+msgstr "Productos relacionados"
+
+#: inc/layout.php:18
+msgid "Hide the title"
+msgstr "Ocultar el título"
+
+#: inc/layout.php:19
+msgid "Hide the site header"
+msgstr "Ocultar la cabecera del sitio"
+
+#: inc/layout.php:20
+msgid "Hide the site footer"
+msgstr "Ocultar el pie de página del sitio"
+
+#: inc/layout.php:24
+msgid "Top header instead of the sidebar"
+msgstr "Cabecera superior en lugar de la barra lateral"
+
+#: inc/layout.php:38
+msgid "Site default (Customizer)"
+msgstr "Por defecto del sitio (Personalizador)"
+
+#: inc/layout.php:42
+#: inc/layout.php:82
+msgid "Post layout"
+msgstr "Diseño de entrada"
+
+#: inc/layout.php:46
+msgid "Centered, no sidebar"
+msgstr "Centrado, sin barra lateral"
+
+#: inc/layout.php:47
+msgid "Sidebar on the right"
+msgstr "Barra lateral a la derecha"
+
+#: inc/layout.php:48
+msgid "Sidebar on the left"
+msgstr "Barra lateral a la izquierda"
+
+#: inc/layout.php:56
+msgid "Centered title"
+msgstr "Título centrado"
+
+#: inc/layout.php:57
+msgid "Left-aligned title"
+msgstr "Título alineado a la izquierda"
+
+#: inc/layout.php:58
+msgid "Featured image above the title"
+msgstr "Imagen destacada encima del título"
+
+#: inc/layout.php:59
+msgid "Full-width featured image above the post and sidebar"
+msgstr "Imagen destacada de ancho completo encima de la entrada y la barra lateral"
+
+#: inc/layout.php:83
+#: sidebar-single.php:19
+#: template-parts/site-header.php:157
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#. Template Name of the theme
+#: inc/layout.php:167
+msgid "Full width (no title)"
+msgstr "Ancho completo (sin título)"
+
+#. Template Name of the theme
+#: inc/layout.php:168
+msgid "Canvas (no header or footer)"
+msgstr "Lienzo (sin cabecera ni pie de página)"
+
+#: inc/layout.php:349
+msgid "This post uses a page template with its own layout, so the post layout and header style do not apply."
+msgstr "Esta entrada usa una plantilla de página con su propio diseño, por lo que no se aplican el diseño de entrada ni el estilo de cabecera."
+
+#: inc/layout.php:350
+msgid "The header sits over the first section and turns solid once you scroll. Give the first section a background and room at the top."
+msgstr "La cabecera se sitúa sobre la primera sección y pasa a ser sólida al desplazarse. Añade un fondo y espacio superior a la primera sección."
+
+#: inc/menus.php:53
+#: assets/js/blocks/editor/arrow.js:38
+#: assets/js/blocks/editor/callout.js:142
+#: assets/js/blocks/editor/content-upgrade.js:120
+#: assets/js/blocks/editor/key-takeaway.js:118
+#: assets/js/blocks/editor/plugin-card.js:387
+msgid "Icon"
+msgstr "Icono"
+
+#: inc/page-blocks.php:97
+msgid "Stackless: Post sidebar (top, posts with a sidebar layout)"
+msgstr "Stackless: Barra lateral de entrada (arriba, entradas con diseño de barra lateral)"
+
+#: inc/page-blocks.php:99
+msgid "Stackless: Above the shop grid"
+msgstr "Stackless: Encima de la cuadrícula de la tienda"
+
+#: inc/page-blocks.php:102
+msgid "Stackless: Above the download grid"
+msgstr "Stackless: Encima de la cuadrícula de descargas"
+
+#: inc/performance.php:56
+msgid "Leave out what WordPress adds to every page that this site does not need. All start off and none touch wp-admin. If something stops working, untick the last one you ticked."
+msgstr "Omite lo que WordPress añade a cada página y este sitio no necesita. Todo empieza desactivado y nada afecta a wp-admin. Si algo deja de funcionar, desmarca la última opción que marcaste."
+
+#: inc/performance.php:64
+msgid "Leave out the emoji script"
+msgstr "Omitir el script de emojis"
+
+#: inc/performance.php:65
+msgid "Browsers draw emoji themselves. Saves a 23 KB script on every page."
+msgstr "Los navegadores dibujan los emojis por sí mismos. Ahorra un script de 23 KB en cada página."
+
+#: inc/performance.php:68
+msgid "Leave out extra head links"
+msgstr "Omitir enlaces adicionales en head"
+
+#: inc/performance.php:69
+msgid "Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working."
+msgstr "Antiguos enlaces de editores de blog (RSD, Windows Live Writer), el enlace corto, el enlace de la API REST y la etiqueta de versión de WordPress. La API REST sigue funcionando."
+
+#: inc/performance.php:72
+msgid "Stop other sites embedding your posts as cards"
+msgstr "Evitar que otros sitios incrusten tus entradas como tarjetas"
+
+#: inc/performance.php:73
+msgid "Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working."
+msgstr "Otros sitios de WordPress mostrarán un enlace simple a tus entradas en lugar de una tarjeta. Tus propias incrustaciones de YouTube, X y otras siguen funcionando."
+
+#: inc/performance.php:76
+msgid "Shorter body class list"
+msgstr "Lista más corta de clases en body"
+
+#: inc/performance.php:77
+msgid "Drops classes that name one item, like postid-42 or category-news, and the theme-name classes. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching."
+msgstr "Elimina las clases que nombran un elemento concreto, como postid-42 o category-news, y las clases del nombre del tema. Las clases que usan el tema y los plugins de tienda se conservan. El CSS personalizado dirigido a esas clases dejará de aplicarse."
+
+#: inc/performance.php:80
+msgid "Dashicons only for signed-in users"
+msgstr "Dashicons solo para usuarios conectados"
+
+#: inc/performance.php:81
+msgid "The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin's front-end Dashicons disappear for visitors."
+msgstr "La fuente de iconos de administración de 36 KB se omite para visitantes; los usuarios conectados la conservan para la barra de administración. Los Dashicons públicos de un plugin desaparecerán para visitantes."
+
+#: inc/performance.php:84
+msgid "Leave out jQuery Migrate"
+msgstr "Omitir jQuery Migrate"
+
+#: inc/performance.php:85
+msgid "A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this."
+msgstr "Un auxiliar de 13 KB para código jQuery anterior a 2016. El tema no usa jQuery. Si se rompe un carrusel, formulario o ventana emergente, desmarca esto."
+
+#: inc/performance.php:103
+msgid "Global styles"
+msgstr "Estilos globales"
+
+#: inc/performance.php:104
+msgid "The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change."
+msgstr "El CSS que WordPress genera desde theme.json (el bloque global-styles-inline-css). Como archivo, los navegadores lo guardan en caché entre páginas; la precarga lo solicita antes. El archivo se regenera automáticamente cuando cambian los estilos."
+
+#: inc/performance.php:109
+msgid "Inline in every page (WordPress default)"
+msgstr "En línea en cada página (por defecto de WordPress)"
+
+#: inc/performance.php:110
+msgid "A cached file"
+msgstr "Archivo en caché"
+
+#: inc/performance.php:111
+msgid "A cached file, preloaded"
+msgstr "Archivo en caché, precargado"
+
+#: inc/setup.php:45
+msgid "Primary menu"
+msgstr "Menú principal"
+
+#: inc/setup.php:46
+msgid "Header right menu (split header layout)"
+msgstr "Menú derecho de cabecera (diseño de cabecera dividida)"
+
+#: inc/setup.php:47
+msgid "Sidebar list (sidebar header layout)"
+msgstr "Lista de la barra lateral (diseño de cabecera con barra lateral)"
+
+#: inc/setup.php:48
+msgid "Account menu (sidebar header layout, signed-in visitors)"
+msgstr "Menú de cuenta (diseño de cabecera con barra lateral, usuarios conectados)"
+
+#: inc/setup.php:49
+msgid "Footer menu"
+msgstr "Menú del pie de página"
+
+#: inc/setup.php:50
+msgid "Social links (footer)"
+msgstr "Enlaces sociales (pie de página)"
+
+#: inc/setup.php:60
+msgid "Widgets in the site footer, laid out in columns."
+msgstr "Widgets en el pie de página del sitio, dispuestos en columnas."
+
+#: inc/setup.php:67
+msgid "Blog"
+msgstr "Blog"
+
+#: inc/setup.php:69
+msgid "Beside the post list on the blog, post archives and search results. Leave empty to show search, recent posts and categories."
+msgstr "Junto a la lista de entradas en el blog, archivos de entradas y resultados de búsqueda. Déjalo vacío para mostrar búsqueda, entradas recientes y categorías."
+
+#: inc/setup.php:77
+msgid "Shop"
+msgstr "Tienda"
+
+#: inc/setup.php:79
+msgid "Filters and widgets above the product grid. Leave empty for a clean shop."
+msgstr "Filtros y widgets encima de la cuadrícula de productos. Déjalo vacío para una tienda limpia."
+
+#: inc/setup.php:151
+#, php-format
+msgid "No products match \"%s\". Try a shorter or different word."
+msgstr "Ningún producto coincide con «%s». Prueba con una palabra más corta o diferente."
+
+#: inc/setup.php:152
+#, php-format
+msgid "Products for \"%s\""
+msgstr "Productos para «%s»"
+
+#: inc/setup.php:153
+msgid "Searching…"
+msgstr "Buscando…"
+
+#: inc/store.php:99
+#: inc/store.php:108
+msgid "Wishlist"
+msgstr "Lista de deseos"
+
+#: inc/store.php:102
+msgid "Saved carts"
+msgstr "Carritos guardados"
+
+#: inc/store.php:105
+#: inc/store.php:108
+msgid "Request a quote"
+msgstr "Solicitar presupuesto"
+
+#: inc/store.php:117
+msgid "Pricing"
+msgstr "Precios"
+
+#: inc/store.php:139
+msgid "Newest"
+msgstr "Más recientes"
+
+#: inc/store.php:140
+msgid "Most popular"
+msgstr "Más populares"
+
+#: inc/store.php:141
+msgid "Price: low to high"
+msgstr "Precio: de menor a mayor"
+
+#: inc/store.php:142
+msgid "Price: high to low"
+msgstr "Precio: de mayor a menor"
+
+#: inc/store.php:182
+msgid "Code:"
+msgstr "Código:"
+
+#: inc/store.php:191
+#: inc/store.php:194
+#: template-parts/header-search.php:72
+msgid "Search downloads"
+msgstr "Buscar descargas"
+
+#: inc/store.php:197
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: inc/store.php:203
+#: inc/template-tags.php:886
+#: searchform.php:16
+#: searchform.php:17
+#: sidebar-blog.php:28
+#: template-parts/header-search.php:63
+#: template-parts/header-search.php:72
+#: template-parts/header-search.php:80
+#: template-parts/site-header.php:91
+#: template-parts/site-header.php:123
+#: assets/js/blocks/editor/related-content.js:230
+msgid "Search"
+msgstr "Buscar"
+
+#: inc/store.php:215
+#: sidebar-blog.php:50
+#: assets/js/blocks/editor/query-loop.js:256
+msgid "Categories"
+msgstr "Categorías"
+
+#: inc/store.php:330
+msgid "Shop toolbar: Easy Digital Downloads"
+msgstr "Barra de herramientas de la tienda: Easy Digital Downloads"
+
+#: inc/store.php:331
+msgid "Search, sorting, category chips and a promo line above the download grid on the store page and download archives."
+msgstr "Búsqueda, ordenación, etiquetas de categoría y una línea promocional encima de la cuadrícula de descargas en la página de la tienda y archivos de descargas."
+
+#: inc/store.php:336
+msgid "Shop toolbar: WooCommerce"
+msgstr "Barra de herramientas de la tienda: WooCommerce"
+
+#: inc/store.php:337
+msgid "Category chips, quick links and a promo line above the shop grid. Off by default; WooCommerce keeps its own sorting and result count."
+msgstr "Etiquetas de categoría, enlaces rápidos y una línea promocional encima de la cuadrícula de la tienda. Desactivada por defecto; WooCommerce conserva su propia ordenación y recuento de resultados."
+
+#: inc/store.php:352
+msgid "Store page"
+msgstr "Página de tienda"
+
+#: inc/store.php:353
+msgid "Gets the toolbar above its blocks. Empty uses the page with the slug \"store\"."
+msgstr "Muestra la barra de herramientas encima de sus bloques. Vacío usa la página con el slug «store»."
+
+#: inc/store.php:358
+msgid "Show the toolbar"
+msgstr "Mostrar la barra de herramientas"
+
+#: inc/store.php:360
+msgid "Currency switcher"
+msgstr "Selector de moneda"
+
+#: inc/store.php:361
+msgid "Shown only while the Stackless Currency Selector module is on."
+msgstr "Solo se muestra mientras el módulo Selector de moneda de Stackless está activo."
+
+#: inc/store.php:365
+msgid "Beside the search and sorting"
+msgstr "Junto a la búsqueda y ordenación"
+
+#: inc/store.php:366
+msgid "Beside the category chips"
+msgstr "Junto a las etiquetas de categoría"
+
+#: inc/store.php:370
+msgid "Category chips"
+msgstr "Etiquetas de categoría"
+
+#: inc/store.php:372
+msgid "Search and sorting"
+msgstr "Búsqueda y ordenación"
+
+#: inc/store.php:375
+msgid "Quick links"
+msgstr "Enlaces rápidos"
+
+#: inc/store.php:376
+msgid "Wishlist, saved carts, request a quote and pricing, when those pages exist."
+msgstr "Lista de deseos, carritos guardados, solicitar presupuesto y precios, cuando esas páginas existen."
+
+#: inc/store.php:381
+msgid "Promo line"
+msgstr "Línea promocional"
+
+#: inc/store.php:382
+msgid "For example: 10% off your first order."
+msgstr "Por ejemplo: 10 % de descuento en tu primer pedido."
+
+#: inc/store.php:387
+msgid "Promo code"
+msgstr "Código promocional"
+
+#: inc/template-tags.php:203
+msgid "Categories:"
+msgstr "Categorías:"
+
+#: inc/template-tags.php:208
+#: single-download.php:97
+msgid "Tags:"
+msgstr "Etiquetas:"
+
+#: inc/template-tags.php:214
+msgid "Leave a comment"
+msgstr "Deja un comentario"
+
+#: inc/template-tags.php:223
+msgid "Older posts"
+msgstr "Entradas anteriores"
+
+#: inc/template-tags.php:224
+msgid "Newer posts"
+msgstr "Entradas más recientes"
+
+#: inc/template-tags.php:230
+msgid "Previous page"
+msgstr "Página anterior"
+
+#: inc/template-tags.php:231
+msgid "Next page"
+msgstr "Página siguiente"
+
+#: inc/template-tags.php:285
+msgid "Social links"
+msgstr "Enlaces sociales"
+
+#. translators: %d: minutes
+#: inc/template-tags.php:386
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d min de lectura"
+msgstr[1] "%d min de lectura"
+
+#: inc/template-tags.php:559
+msgid "Sale"
+msgstr "Oferta"
+
+#: inc/template-tags.php:654
+msgid "Website"
+msgstr "Sitio web"
+
+#: inc/template-tags.php:732
+msgid "Credentials"
+msgstr "Credenciales"
+
+#: inc/template-tags.php:745
+#: inc/template-tags.php:870
+msgid "Writes about"
+msgstr "Escribe sobre"
+
+#: inc/template-tags.php:772
+msgid "Profiles"
+msgstr "Perfiles"
+
+#. translators: %s: author name
+#: inc/template-tags.php:848
+#, php-format
+msgid "About %s"
+msgstr "Acerca de %s"
+
+#. translators: %s: number of posts
+#: inc/template-tags.php:855
+msgid "article"
+msgid_plural "articles"
+msgstr[0] "artículo"
+msgstr[1] "artículos"
+
+#: inc/template-tags.php:858
+msgid "writing since"
+msgstr "escribiendo desde"
+
+#. translators: %s: author's first name
+#: inc/template-tags.php:881
+#, php-format
+msgid "Search %s's posts"
+msgstr "Buscar en las entradas de %s"
+
+#: inc/template-tags.php:884
+msgid "Search these posts"
+msgstr "Buscar en estas entradas"
+
+#: inc/woocommerce.php:53
+msgid "Product filters"
+msgstr "Filtros de productos"
+
+#: searchform.php:14
+#: template-parts/site-header.php:121
+msgid "Search for:"
+msgstr "Buscar:"
+
+#: sidebar-blog.php:18
+msgid "Blog sidebar"
+msgstr "Barra lateral del blog"
+
+#: sidebar-blog.php:30
+msgid "Recent posts"
+msgstr "Entradas recientes"
+
+#: sidebar-blog.php:38
+#: template-parts/content-none.php:32
+msgid "Product categories"
+msgstr "Categorías de productos"
+
+#: single-download.php:35
+#: template-parts/header-search.php:86
+msgid "Downloads"
+msgstr "Descargas"
+
+#: single-download.php:94
+#: single-fluent-products.php:92
+msgid "Category:"
+msgstr "Categoría:"
+
+#: single-download.php:118
+msgid "You may also like"
+msgstr "También te puede interesar"
+
+#: template-parts/content-download-card.php:42
+msgid "Choose options"
+msgstr "Elegir opciones"
+
+#: template-parts/content-none.php:19
+msgid "Nothing here yet"
+msgstr "Todavía no hay nada aquí"
+
+#: template-parts/content-none.php:23
+msgid "No results matched your search. Try different words."
+msgstr "No se han encontrado resultados para tu búsqueda. Prueba con otras palabras."
+
+#: template-parts/content-none.php:24
+msgid "There is nothing to show here yet. A search might help."
+msgstr "Todavía no hay nada que mostrar aquí. Puede que una búsqueda ayude."
+
+#: template-parts/content-none.php:30
+msgid "Browse all products"
+msgstr "Explorar todos los productos"
+
+#: template-parts/content-post.php:138
+#: template-parts/content-single.php:66
+msgid "Page"
+msgstr "Página"
+
+#: template-parts/content-post.php:164
+msgid "Filed under"
+msgstr "Archivado en"
+
+#: template-parts/content-post.php:175
+msgid "About the author"
+msgstr "Acerca del autor"
+
+#: template-parts/content-post.php:179
+msgid "Written by"
+msgstr "Escrito por"
+
+#: template-parts/content-post.php:197
+#: template-parts/content-single.php:79
+msgid "Previous"
+msgstr "Anterior"
+
+#: template-parts/content-post.php:198
+#: template-parts/content-single.php:80
+msgid "Next"
+msgstr "Siguiente"
+
+#: template-parts/content-summary.php:45
+msgid "View product"
+msgstr "Ver producto"
+
+#: template-parts/header-search.php:63
+msgid "Search the store"
+msgstr "Buscar en la tienda"
+
+#: template-parts/header-search.php:66
+msgid "Close search"
+msgstr "Cerrar búsqueda"
+
+#: template-parts/header-search.php:72
+msgid "Search products"
+msgstr "Buscar productos"
+
+#: template-parts/header-search.php:74
+msgid "What are you looking for?"
+msgstr "¿Qué estás buscando?"
+
+#: template-parts/header-search.php:74
+msgid "Search…"
+msgstr "Buscar…"
+
+#: template-parts/header-search.php:86
+msgid "Products"
+msgstr "Productos"
+
+#: template-parts/header-search.php:87
+msgid "View all results"
+msgstr "Ver todos los resultados"
+
+#: template-parts/header-search.php:96
+msgid "Popular categories"
+msgstr "Categorías populares"
+
+#: template-parts/header-search.php:112
+#: template-parts/header-search.php:133
+msgid "Best sellers"
+msgstr "Más vendidos"
+
+#: template-parts/header-search.php:156
+msgid "Latest posts"
+msgstr "Últimas entradas"
+
+#: template-parts/site-header.php:102
+#: template-parts/site-header.php:214
+msgid "My account"
+msgstr "Mi cuenta"
+
+#: template-parts/site-header.php:132
+msgid "Lists"
+msgstr "Listas"
+
+#: template-parts/site-header.php:211
+msgid "Dashboard"
+msgstr "Escritorio"
+
+#: template-parts/site-header.php:217
+msgid "Edit profile"
+msgstr "Editar perfil"
+
+#: template-parts/site-header.php:219
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: template-parts/site-header.php:244
+msgid "Create account"
+msgstr "Crear cuenta"
+
+#: template-parts/site-header.php:258
+#: template-parts/site-header.php:281
+msgid "Menu"
+msgstr "Menú"
+
+#: assets/js/blocks/editor/arrow.js:36
+msgid "Icon Settings"
+msgstr "Ajustes del icono"
+
+#: assets/js/blocks/editor/book-card.js:26
+msgid "Please enter an ISBN"
+msgstr "Introduce un ISBN"
+
+#: assets/js/blocks/editor/book-card.js:33
+msgid "Please enter a valid ISBN"
+msgstr "Introduce un ISBN válido"
+
+#: assets/js/blocks/editor/book-card.js:53
+msgid "Book not found. Check the ISBN and try again."
+msgstr "Libro no encontrado. Comprueba el ISBN e inténtalo de nuevo."
+
+#: assets/js/blocks/editor/book-card.js:89
+msgid "Failed to fetch book data: "
+msgstr "No se pudieron obtener los datos del libro: "
+
+#: assets/js/blocks/editor/book-card.js:155
+msgid "Fetch from Open Library"
+msgstr "Obtener de Open Library"
+
+#: assets/js/blocks/editor/book-card.js:157
+msgid "ISBN"
+msgstr "ISBN"
+
+#: assets/js/blocks/editor/book-card.js:158
+msgid "Enter ISBN-10 or ISBN-13, e.g., 9780316769488"
+msgstr "Introduce ISBN-10 o ISBN-13, p. ej., 9780316769488"
+
+#: assets/js/blocks/editor/book-card.js:169
+msgid "Fetch Book Data"
+msgstr "Obtener datos del libro"
+
+#: assets/js/blocks/editor/book-card.js:176
+msgid "Book Details"
+msgstr "Detalles del libro"
+
+#: assets/js/blocks/editor/book-card.js:178
+#: assets/js/blocks/editor/query-loop.js:216
+#: assets/js/blocks/editor/query-loop.js:326
+#: assets/js/blocks/editor/related-content.js:320
+#: assets/js/blocks/editor/side-promotion.js:157
+#: assets/js/blocks/editor/table-of-contents.js:190
+#: assets/js/blocks/editor/youtube-card.js:161
+msgid "Title"
+msgstr "Título"
+
+#: assets/js/blocks/editor/book-card.js:183
+msgid "Authors"
+msgstr "Autores"
+
+#: assets/js/blocks/editor/book-card.js:184
+msgid "Fetched from API. Comma-separated if multiple."
+msgstr "Obtenido de la API. Separado por comas si hay varios."
+
+#: assets/js/blocks/editor/book-card.js:191
+msgid "Publisher"
+msgstr "Editorial"
+
+#: assets/js/blocks/editor/book-card.js:196
+msgid "Publish Year"
+msgstr "Año de publicación"
+
+#: assets/js/blocks/editor/book-card.js:201
+#: assets/js/blocks/editor/github-card.js:233
+#: assets/js/blocks/editor/npm-card.js:244
+#: assets/js/blocks/editor/plugin-card.js:358
+#: assets/js/blocks/editor/related-content.js:326
+#: assets/js/blocks/editor/theme-card.js:333
+msgid "Description"
+msgstr "Descripción"
+
+#: assets/js/blocks/editor/book-card.js:206
+msgid "Cover Image URL"
+msgstr "URL de la portada"
+
+#: assets/js/blocks/editor/book-card.js:211
+#: assets/js/blocks/editor/callout.js:196
+#: assets/js/blocks/editor/content-upgrade.js:201
+#: assets/js/blocks/editor/github-card.js:248
+#: assets/js/blocks/editor/key-takeaway.js:164
+#: assets/js/blocks/editor/npm-card.js:269
+#: assets/js/blocks/editor/plugin-card.js:480
+#: assets/js/blocks/editor/podcast-card.js:203
+#: assets/js/blocks/editor/related-content.js:467
+#: assets/js/blocks/editor/theme-card.js:420
+#: assets/js/blocks/editor/youtube-card.js:176
+msgid "Design"
+msgstr "Diseño"
+
+#: assets/js/blocks/editor/book-card.js:213
+#: assets/js/blocks/editor/github-card.js:250
+#: assets/js/blocks/editor/key-takeaway.js:107
+#: assets/js/blocks/editor/npm-card.js:271
+#: assets/js/blocks/editor/plugin-card.js:482
+#: assets/js/blocks/editor/podcast-card.js:205
+#: assets/js/blocks/editor/pull-quote.js:144
+#: assets/js/blocks/editor/quote.js:347
+#: assets/js/blocks/editor/spoiler.js:96
+#: assets/js/blocks/editor/theme-card.js:422
+#: assets/js/blocks/editor/youtube-card.js:178
+msgid "Style"
+msgstr "Estilo"
+
+#: assets/js/blocks/editor/book-card.js:223
+#: assets/js/blocks/editor/callout.js:221
+#: assets/js/blocks/editor/content-upgrade.js:237
+#: assets/js/blocks/editor/github-card.js:260
+#: assets/js/blocks/editor/key-takeaway.js:166
+#: assets/js/blocks/editor/npm-card.js:281
+#: assets/js/blocks/editor/plugin-card.js:498
+#: assets/js/blocks/editor/podcast-card.js:215
+#: assets/js/blocks/editor/pull-quote.js:209
+#: assets/js/blocks/editor/quote.js:445
+#: assets/js/blocks/editor/related-content.js:469
+#: assets/js/blocks/editor/share-notice.js:158
+#: assets/js/blocks/editor/spoiler.js:106
+#: assets/js/blocks/editor/theme-card.js:433
+#: assets/js/blocks/editor/youtube-card.js:188
+msgid "Margin Bottom"
+msgstr "Margen inferior"
+
+#: assets/js/blocks/editor/book-card.js:226
+#: assets/js/blocks/editor/callout.js:224
+#: assets/js/blocks/editor/callout.js:237
+#: assets/js/blocks/editor/content-upgrade.js:241
+#: assets/js/blocks/editor/content-upgrade.js:257
+#: assets/js/blocks/editor/github-card.js:263
+#: assets/js/blocks/editor/key-takeaway.js:169
+#: assets/js/blocks/editor/npm-card.js:284
+#: assets/js/blocks/editor/plugin-card.js:501
+#: assets/js/blocks/editor/podcast-card.js:218
+#: assets/js/blocks/editor/pull-quote.js:212
+#: assets/js/blocks/editor/quote.js:448
+#: assets/js/blocks/editor/related-content.js:472
+#: assets/js/blocks/editor/share-notice.js:162
+#: assets/js/blocks/editor/share-notice.js:178
+#: assets/js/blocks/editor/spoiler.js:109
+#: assets/js/blocks/editor/theme-card.js:436
+#: assets/js/blocks/editor/youtube-card.js:191
+msgid "Half"
+msgstr "Mitad"
+
+#: assets/js/blocks/editor/book-card.js:227
+#: assets/js/blocks/editor/callout.js:225
+#: assets/js/blocks/editor/callout.js:238
+#: assets/js/blocks/editor/content-upgrade.js:242
+#: assets/js/blocks/editor/github-card.js:264
+#: assets/js/blocks/editor/key-takeaway.js:170
+#: assets/js/blocks/editor/npm-card.js:285
+#: assets/js/blocks/editor/plugin-card.js:502
+#: assets/js/blocks/editor/podcast-card.js:219
+#: assets/js/blocks/editor/pull-quote.js:213
+#: assets/js/blocks/editor/quote.js:449
+#: assets/js/blocks/editor/related-content.js:473
+#: assets/js/blocks/editor/share-notice.js:163
+#: assets/js/blocks/editor/share-notice.js:179
+#: assets/js/blocks/editor/spoiler.js:110
+#: assets/js/blocks/editor/theme-card.js:437
+#: assets/js/blocks/editor/youtube-card.js:192
+msgid "Single"
+msgstr "Simple"
+
+#: assets/js/blocks/editor/book-card.js:228
+#: assets/js/blocks/editor/callout.js:227
+#: assets/js/blocks/editor/github-card.js:265
+#: assets/js/blocks/editor/key-takeaway.js:171
+#: assets/js/blocks/editor/npm-card.js:286
+#: assets/js/blocks/editor/plugin-card.js:503
+#: assets/js/blocks/editor/podcast-card.js:220
+#: assets/js/blocks/editor/pull-quote.js:214
+#: assets/js/blocks/editor/quote.js:450
+#: assets/js/blocks/editor/related-content.js:474
+#: assets/js/blocks/editor/spoiler.js:111
+#: assets/js/blocks/editor/theme-card.js:438
+#: assets/js/blocks/editor/youtube-card.js:193
+msgid "Double (default)"
+msgstr "Doble (por defecto)"
+
+#: assets/js/blocks/editor/book-card.js:243
+msgid "Book Title"
+msgstr "Título del libro"
+
+#: assets/js/blocks/editor/book-card.js:251
+msgid "pages"
+msgstr "páginas"
+
+#: assets/js/blocks/editor/callout.js:117
+#: assets/js/blocks/editor/content-upgrade.js:117
+#: assets/js/blocks/editor/faq.js:49
+#: assets/js/blocks/editor/key-takeaway.js:100
+#: assets/js/blocks/editor/pull-quote.js:142
+#: assets/js/blocks/editor/share-notice.js:111
+#: assets/js/blocks/editor/spoiler.js:83
+msgid "Settings"
+msgstr "Ajustes"
+
+#: assets/js/blocks/editor/callout.js:119
+msgid "Preset Style"
+msgstr "Estilo preestablecido"
+
+#: assets/js/blocks/editor/callout.js:121
+msgid "Default (Custom Colors)"
+msgstr "Por defecto (colores personalizados)"
+
+#: assets/js/blocks/editor/callout.js:122
+msgid "Tip (Green)"
+msgstr "Consejo (verde)"
+
+#: assets/js/blocks/editor/callout.js:123
+#: assets/js/blocks/editor/key-takeaway.js:110
+msgid "Info (Blue)"
+msgstr "Información (azul)"
+
+#: assets/js/blocks/editor/callout.js:124
+msgid "Warning (Amber)"
+msgstr "Advertencia (ámbar)"
+
+#: assets/js/blocks/editor/callout.js:125
+msgid "Success (Emerald)"
+msgstr "Éxito (esmeralda)"
+
+#: assets/js/blocks/editor/callout.js:126
+msgid "Error (Red)"
+msgstr "Error (rojo)"
+
+#: assets/js/blocks/editor/callout.js:132
+msgid "Layout Style"
+msgstr "Estilo de diseño"
+
+#: assets/js/blocks/editor/callout.js:134
+msgid "Tinted Surface (default)"
+msgstr "Superficie tintada (por defecto)"
+
+#: assets/js/blocks/editor/callout.js:135
+msgid "Left Accent Bar"
+msgstr "Barra de acento izquierda"
+
+#: assets/js/blocks/editor/callout.js:136
+msgid "Minimal Inline"
+msgstr "En línea minimalista"
+
+#: assets/js/blocks/editor/callout.js:143
+#: assets/js/blocks/editor/content-upgrade.js:121
+msgid "Select an icon..."
+msgstr "Selecciona un icono..."
+
+#: assets/js/blocks/editor/callout.js:159
+msgid "Select icon image"
+msgstr "Seleccionar imagen de icono"
+
+#: assets/js/blocks/editor/callout.js:166
+#: assets/js/blocks/editor/callout.js:215
+#: assets/js/blocks/editor/content-upgrade.js:230
+#: assets/js/blocks/editor/slider.js:295
+msgid "Remove image"
+msgstr "Eliminar imagen"
+
+#: assets/js/blocks/editor/callout.js:172
+#: assets/js/blocks/editor/content-upgrade.js:129
+msgid "Button Text"
+msgstr "Texto del botón"
+
+#: assets/js/blocks/editor/callout.js:173
+#: assets/js/blocks/editor/content-upgrade.js:137
+msgid "Button URL"
+msgstr "URL del botón"
+
+#: assets/js/blocks/editor/callout.js:176
+#: assets/js/blocks/editor/content-upgrade.js:145
+msgid "Popup"
+msgstr "Ventana emergente"
+
+#: assets/js/blocks/editor/callout.js:177
+#: assets/js/blocks/editor/content-upgrade.js:146
+msgid "Select a popup..."
+msgstr "Selecciona una ventana emergente..."
+
+#: assets/js/blocks/editor/callout.js:187
+#: assets/js/blocks/editor/content-upgrade.js:159
+#: assets/js/blocks/editor/key-takeaway.js:144
+#: assets/js/blocks/editor/spoiler.js:123
+msgid "Background Color"
+msgstr "Color de fondo"
+
+#: assets/js/blocks/editor/callout.js:188
+#: assets/js/blocks/editor/related-content.js:452
+msgid "Border Color"
+msgstr "Color del borde"
+
+#: assets/js/blocks/editor/callout.js:189
+#: assets/js/blocks/editor/key-takeaway.js:154
+msgid "Icon Color"
+msgstr "Color del icono"
+
+#: assets/js/blocks/editor/callout.js:190
+#: assets/js/blocks/editor/content-upgrade.js:169
+#: assets/js/blocks/editor/key-takeaway.js:159
+#: assets/js/blocks/editor/spoiler.js:128
+msgid "Text Color"
+msgstr "Color del texto"
+
+#: assets/js/blocks/editor/callout.js:191
+#: assets/js/blocks/editor/content-upgrade.js:179
+msgid "Button Color"
+msgstr "Color del botón"
+
+#: assets/js/blocks/editor/callout.js:192
+#: assets/js/blocks/editor/content-upgrade.js:189
+msgid "Button Text Color"
+msgstr "Color del texto del botón"
+
+#: assets/js/blocks/editor/callout.js:208
+#: assets/js/blocks/editor/content-upgrade.js:219
+msgid "Select background image"
+msgstr "Seleccionar imagen de fondo"
+
+#: assets/js/blocks/editor/callout.js:226
+#: assets/js/blocks/editor/content-upgrade.js:259
+msgid "Mid"
+msgstr "Medio"
+
+#: assets/js/blocks/editor/callout.js:228
+#: assets/js/blocks/editor/callout.js:241
+#: assets/js/blocks/editor/content-upgrade.js:245
+#: assets/js/blocks/editor/content-upgrade.js:261
+#: assets/js/blocks/editor/key-takeaway.js:172
+#: assets/js/blocks/editor/pull-quote.js:215
+#: assets/js/blocks/editor/quote.js:451
+#: assets/js/blocks/editor/related-content.js:475
+#: assets/js/blocks/editor/share-notice.js:166
+#: assets/js/blocks/editor/share-notice.js:182
+msgid "Triple"
+msgstr "Triple"
+
+#: assets/js/blocks/editor/callout.js:234
+#: assets/js/blocks/editor/content-upgrade.js:253
+#: assets/js/blocks/editor/share-notice.js:174
+msgid "Padding"
+msgstr "Relleno"
+
+#: assets/js/blocks/editor/callout.js:239
+#: assets/js/blocks/editor/content-upgrade.js:243
+#: assets/js/blocks/editor/share-notice.js:164
+#: assets/js/blocks/editor/share-notice.js:180
+msgid "Mid (default)"
+msgstr "Medio (por defecto)"
+
+#: assets/js/blocks/editor/callout.js:240
+#: assets/js/blocks/editor/content-upgrade.js:244
+#: assets/js/blocks/editor/content-upgrade.js:260
+#: assets/js/blocks/editor/share-notice.js:165
+#: assets/js/blocks/editor/share-notice.js:181
+msgid "Double"
+msgstr "Doble"
+
+#: assets/js/blocks/editor/callout.js:247
+#: assets/js/blocks/editor/content-upgrade.js:276
+#: assets/js/blocks/editor/quote.js:457
+#: assets/js/blocks/editor/related-content.js:481
+msgid "Add shadow"
+msgstr "Añadir sombra"
+
+#: assets/js/blocks/editor/callout.js:267
+msgid "Enter Title Here..."
+msgstr "Escribe el título aquí..."
+
+#: assets/js/blocks/editor/callout.js:275
+msgid "Enter text here..."
+msgstr "Escribe el texto aquí..."
+
+#: assets/js/blocks/editor/callout.js:285
+msgid "Enter list item here..."
+msgstr "Escribe un elemento de lista aquí..."
+
+#: assets/js/blocks/editor/carousel.js:71
+#: assets/js/blocks/editor/carousel.js:72
+#: assets/js/blocks/editor/carousel.js:73
+msgid "Card title"
+msgstr "Título de la tarjeta"
+
+#: assets/js/blocks/editor/carousel.js:105
+msgid "Items in view"
+msgstr "Elementos visibles"
+
+#: assets/js/blocks/editor/carousel.js:106
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: assets/js/blocks/editor/carousel.js:107
+msgid "Tablet (under 1024px)"
+msgstr "Tableta (menos de 1024px)"
+
+#: assets/js/blocks/editor/carousel.js:108
+msgid "Phone (under 600px)"
+msgstr "Móvil (menos de 600px)"
+
+#: assets/js/blocks/editor/carousel.js:109
+msgid "A fraction such as 1.2 lets the next item peek in."
+msgstr "Una fracción como 1.2 deja asomar el siguiente elemento."
+
+#: assets/js/blocks/editor/carousel.js:111
+msgid "Gap"
+msgstr "Separación"
+
+#: assets/js/blocks/editor/carousel.js:122
+msgid "Controls"
+msgstr "Controles"
+
+#: assets/js/blocks/editor/carousel.js:125
+msgid "Read out by screen readers, as in \"New arrivals\". Defaults to \"Carousel\"."
+msgstr "Leído por lectores de pantalla, como «Novedades». Por defecto es «Carrusel»."
+
+#: assets/js/blocks/editor/carousel.js:129
+#: assets/js/blocks/editor/slider.js:178
+msgid "Arrows"
+msgstr "Flechas"
+
+#: assets/js/blocks/editor/carousel.js:131
+msgid "Below the row"
+msgstr "Debajo de la fila"
+
+#: assets/js/blocks/editor/carousel.js:134
+#: assets/js/blocks/editor/slider.js:179
+msgid "Dots"
+msgstr "Puntos"
+
+#: assets/js/blocks/editor/carousel.js:135
+msgid "Progress bar"
+msgstr "Barra de progreso"
+
+#: assets/js/blocks/editor/carousel.js:136
+msgid "Nothing"
+msgstr "Nada"
+
+#: assets/js/blocks/editor/carousel.js:140
+msgid "Snap to items"
+msgstr "Ajustar a los elementos"
+
+#: assets/js/blocks/editor/carousel.js:140
+msgid "Scrolling settles with an item at the edge."
+msgstr "El desplazamiento se detiene alineando un elemento al borde."
+
+#: assets/js/blocks/editor/carousel.js:141
+#: assets/js/blocks/editor/slider.js:180
+msgid "Loop"
+msgstr "Bucle"
+
+#: assets/js/blocks/editor/carousel.js:141
+msgid "The arrows go from the end back to the start."
+msgstr "Las flechas pasan del final de vuelta al principio."
+
+#: assets/js/blocks/editor/carousel.js:142
+#: assets/js/blocks/editor/slider.js:184
+msgid "Play automatically"
+msgstr "Reproducir automáticamente"
+
+#: assets/js/blocks/editor/carousel.js:142
+msgid "Adds a pause button. Pauses while the pointer or keyboard is on the carousel, and never plays for visitors who ask for reduced motion."
+msgstr "Añade un botón de pausa. Se pausa mientras el puntero o el teclado están sobre el carrusel y nunca se reproduce para visitantes que solicitan movimiento reducido."
+
+#: assets/js/blocks/editor/carousel.js:144
+msgid "Seconds per step"
+msgstr "Segundos por paso"
+
+#: assets/js/blocks/editor/carousel.js:153
+msgid "List class to scroll"
+msgstr "Clase de lista para desplazar"
+
+#: assets/js/blocks/editor/carousel.js:154
+msgid "With a single block inside, the class of its list to scroll, if it is not found on its own."
+msgstr "Con un solo bloque dentro, la clase de su lista para desplazar si no se detecta automáticamente."
+
+#: assets/js/blocks/editor/content-upgrade.js:32
+msgid "Display an offer box in your content with a link or popup offer."
+msgstr "Muestra una caja de oferta en tu contenido con un enlace o una oferta emergente."
+
+#: assets/js/blocks/editor/content-upgrade.js:239
+#: assets/js/blocks/editor/share-notice.js:160
+msgid "Select margin..."
+msgstr "Seleccionar margen..."
+
+#: assets/js/blocks/editor/content-upgrade.js:255
+#: assets/js/blocks/editor/share-notice.js:176
+msgid "Select padding..."
+msgstr "Seleccionar relleno..."
+
+#: assets/js/blocks/editor/content-upgrade.js:258
+msgid "Single (default)"
+msgstr "Simple (por defecto)"
+
+#: assets/js/blocks/editor/content-upgrade.js:269
+msgid "Align text left/right"
+msgstr "Alinear texto izquierda/derecha"
+
+#: assets/js/blocks/editor/content-upgrade.js:303
+msgid "Enter Title Here"
+msgstr "Escribe el título aquí"
+
+#: assets/js/blocks/editor/content-upgrade.js:312
+msgid "Enter description text (optional)"
+msgstr "Escribe una descripción (opcional)"
+
+#: assets/js/blocks/editor/faq.js:50
+msgid "Include FAQ schema"
+msgstr "Incluir schema de FAQ"
+
+#: assets/js/blocks/editor/faq.js:50
+msgid "Optional vocabulary for other consumers. Google no longer displays FAQ rich results."
+msgstr "Vocabulario opcional para otros consumidores. Google ya no muestra resultados enriquecidos de preguntas frecuentes."
+
+#: assets/js/blocks/editor/faq.js:52
+msgid "Allow multiple open"
+msgstr "Permitir varios abiertos"
+
+#: assets/js/blocks/editor/faq.js:53
+msgid "When enabled, opening one item does not close others."
+msgstr "Cuando está activado, abrir un elemento no cierra los demás."
+
+#: assets/js/blocks/editor/faq.js:58
+msgid "First item open by default"
+msgstr "Primer elemento abierto por defecto"
+
+#: assets/js/blocks/editor/faq.js:83
+msgid "Write the answer…"
+msgstr "Escribe la respuesta…"
+
+#: assets/js/blocks/editor/faq.js:189
+msgid "Write your question…"
+msgstr "Escribe tu pregunta…"
+
+#: assets/js/blocks/editor/github-card.js:81
+msgid "Please enter a repository slug"
+msgstr "Introduce el slug de un repositorio"
+
+#: assets/js/blocks/editor/github-card.js:89
+msgid "Invalid format. Use \"owner/repo\" (e.g., \"facebook/react\")"
+msgstr "Formato no válido. Usa «propietario/repo» (p. ej., «facebook/react»)"
+
+#: assets/js/blocks/editor/github-card.js:103
+msgid "Repository not found"
+msgstr "Repositorio no encontrado"
+
+#: assets/js/blocks/editor/github-card.js:106
+msgid "GitHub API rate limit exceeded. Try again later."
+msgstr "Se ha superado el límite de peticiones de la API de GitHub. Inténtalo más tarde."
+
+#: assets/js/blocks/editor/github-card.js:109
+msgid "Failed to fetch repository data"
+msgstr "No se pudieron obtener los datos del repositorio"
+
+#: assets/js/blocks/editor/github-card.js:205
+msgid "Fetch from GitHub"
+msgstr "Obtener de GitHub"
+
+#: assets/js/blocks/editor/github-card.js:207
+msgid "Repository Slug"
+msgstr "Slug del repositorio"
+
+#: assets/js/blocks/editor/github-card.js:208
+msgid "e.g., \"facebook/react\""
+msgstr "p. ej., «facebook/react»"
+
+#: assets/js/blocks/editor/github-card.js:219
+msgid "Fetch Repo Data"
+msgstr "Obtener datos del repo"
+
+#: assets/js/blocks/editor/github-card.js:226
+msgid "Repository Details"
+msgstr "Detalles del repositorio"
+
+#: assets/js/blocks/editor/github-card.js:228
+msgid "Repository Name"
+msgstr "Nombre del repositorio"
+
+#: assets/js/blocks/editor/github-card.js:238
+msgid "Language"
+msgstr "Lenguaje"
+
+#: assets/js/blocks/editor/github-card.js:243
+msgid "Owner"
+msgstr "Propietario"
+
+#: assets/js/blocks/editor/github-card.js:279
+msgid "owner/repo"
+msgstr "propietario/repo"
+
+#: assets/js/blocks/editor/key-takeaway.js:109
+msgid "Highlight (Yellow)"
+msgstr "Resaltado (amarillo)"
+
+#: assets/js/blocks/editor/key-takeaway.js:111
+msgid "Success (Green)"
+msgstr "Éxito (verde)"
+
+#: assets/js/blocks/editor/key-takeaway.js:120
+msgid "Bolt"
+msgstr "Rayo"
+
+#: assets/js/blocks/editor/key-takeaway.js:121
+msgid "Fire"
+msgstr "Fuego"
+
+#: assets/js/blocks/editor/key-takeaway.js:122
+msgid "Star"
+msgstr "Estrella"
+
+#: assets/js/blocks/editor/key-takeaway.js:126
+msgid "Gift"
+msgstr "Regalo"
+
+#: assets/js/blocks/editor/key-takeaway.js:127
+msgid "Trophy"
+msgstr "Trofeo"
+
+#: assets/js/blocks/editor/key-takeaway.js:128
+msgid "Rocket"
+msgstr "Cohete"
+
+#: assets/js/blocks/editor/key-takeaway.js:129
+msgid "Heart"
+msgstr "Corazón"
+
+#: assets/js/blocks/editor/key-takeaway.js:130
+msgid "Bell"
+msgstr "Campana"
+
+#: assets/js/blocks/editor/key-takeaway.js:131
+msgid "Gem"
+msgstr "Gema"
+
+#: assets/js/blocks/editor/key-takeaway.js:149
+msgid "Accent Color"
+msgstr "Color de acento"
+
+#: assets/js/blocks/editor/key-takeaway.js:190
+msgid "Write your key takeaway or summary here..."
+msgstr "Escribe aquí tu idea clave o resumen..."
+
+#: assets/js/blocks/editor/npm-card.js:35
+#: assets/js/blocks/editor/npm-card.js:41
+msgid "Please enter a package name"
+msgstr "Introduce el nombre de un paquete"
+
+#: assets/js/blocks/editor/npm-card.js:53
+msgid "Package not found on npm"
+msgstr "Paquete no encontrado en npm"
+
+#: assets/js/blocks/editor/npm-card.js:56
+#: assets/js/blocks/editor/npm-card.js:145
+msgid "Failed to fetch package data"
+msgstr "No se pudieron obtener los datos del paquete"
+
+#: assets/js/blocks/editor/npm-card.js:62
+msgid "Invalid package data"
+msgstr "Datos del paquete no válidos"
+
+#: assets/js/blocks/editor/npm-card.js:216
+msgid "Fetch from npm"
+msgstr "Obtener de npm"
+
+#: assets/js/blocks/editor/npm-card.js:218
+#: assets/js/blocks/editor/npm-card.js:239
+msgid "Package Name"
+msgstr "Nombre del paquete"
+
+#: assets/js/blocks/editor/npm-card.js:219
+msgid "e.g., \"express\", \"react\""
+msgstr "p. ej., «express», «react»"
+
+#: assets/js/blocks/editor/npm-card.js:230
+msgid "Fetch Package Data"
+msgstr "Obtener datos del paquete"
+
+#: assets/js/blocks/editor/npm-card.js:237
+msgid "Package Details"
+msgstr "Detalles del paquete"
+
+#: assets/js/blocks/editor/npm-card.js:249
+#: assets/js/blocks/editor/plugin-card.js:363
+#: assets/js/blocks/editor/query-loop.js:180
+#: assets/js/blocks/editor/query-loop.js:280
+#: assets/js/blocks/editor/theme-card.js:338
+msgid "Author"
+msgstr "Autor"
+
+#: assets/js/blocks/editor/npm-card.js:254
+#: assets/js/blocks/editor/plugin-card.js:368
+#: assets/js/blocks/editor/theme-card.js:343
+msgid "Version"
+msgstr "Versión"
+
+#: assets/js/blocks/editor/npm-card.js:259
+msgid "License"
+msgstr "Licencia"
+
+#: assets/js/blocks/editor/npm-card.js:298
+msgid "package-name"
+msgstr "nombre-del-paquete"
+
+#: assets/js/blocks/editor/plugin-card.js:105
+msgid "Please enter a plugin slug"
+msgstr "Introduce el slug de un plugin"
+
+#: assets/js/blocks/editor/plugin-card.js:141
+msgid "Plugin not found"
+msgstr "Plugin no encontrado"
+
+#: assets/js/blocks/editor/plugin-card.js:220
+msgid "Failed to fetch plugin data: "
+msgstr "No se pudieron obtener los datos del plugin: "
+
+#: assets/js/blocks/editor/plugin-card.js:324
+#: assets/js/blocks/editor/theme-card.js:299
+msgid "Structured data"
+msgstr "Datos estructurados"
+
+#: assets/js/blocks/editor/plugin-card.js:325
+#: assets/js/blocks/editor/theme-card.js:300
+msgid "Include eligible software schema"
+msgstr "Incluir schema de software elegible"
+
+#: assets/js/blocks/editor/plugin-card.js:325
+#: assets/js/blocks/editor/theme-card.js:300
+msgid "Requires a real rating count and offer. WordPress.org directory listings describe their free version."
+msgstr "Requiere un recuento real de valoraciones y una oferta. Las fichas del directorio de WordPress.org describen su versión gratuita."
+
+#: assets/js/blocks/editor/plugin-card.js:326
+#: assets/js/blocks/editor/theme-card.js:301
+msgid "Price (leave empty for WordPress.org free listing)"
+msgstr "Precio (déjalo vacío para la ficha gratuita de WordPress.org)"
+
+#: assets/js/blocks/editor/plugin-card.js:328
+#: assets/js/blocks/editor/theme-card.js:303
+msgid "Author type"
+msgstr "Tipo de autor"
+
+#: assets/js/blocks/editor/plugin-card.js:328
+#: assets/js/blocks/editor/theme-card.js:303
+msgid "Unspecified"
+msgstr "Sin especificar"
+
+#: assets/js/blocks/editor/plugin-card.js:328
+#: assets/js/blocks/editor/theme-card.js:303
+msgid "Person"
+msgstr "Persona"
+
+#: assets/js/blocks/editor/plugin-card.js:328
+#: assets/js/blocks/editor/theme-card.js:303
+msgid "Organization"
+msgstr "Organización"
+
+#: assets/js/blocks/editor/plugin-card.js:330
+#: assets/js/blocks/editor/theme-card.js:305
+msgid "Fetch from WordPress.org"
+msgstr "Obtener de WordPress.org"
+
+#: assets/js/blocks/editor/plugin-card.js:332
+msgid "Plugin Slug"
+msgstr "Slug del plugin"
+
+#: assets/js/blocks/editor/plugin-card.js:333
+msgid "e.g., \"jetpack\", \"woocommerce\", \"contact-form-7\""
+msgstr "p. ej., «jetpack», «woocommerce», «contact-form-7»"
+
+#: assets/js/blocks/editor/plugin-card.js:344
+msgid "Fetch Plugin Data"
+msgstr "Obtener datos del plugin"
+
+#: assets/js/blocks/editor/plugin-card.js:351
+msgid "Plugin Details"
+msgstr "Detalles del plugin"
+
+#: assets/js/blocks/editor/plugin-card.js:353
+#: assets/js/blocks/editor/plugin-card.js:520
+msgid "Plugin Name"
+msgstr "Nombre del plugin"
+
+#: assets/js/blocks/editor/plugin-card.js:373
+#: assets/js/blocks/editor/theme-card.js:348
+msgid "Active Installs"
+msgstr "Instalaciones activas"
+
+#: assets/js/blocks/editor/plugin-card.js:378
+#: assets/js/blocks/editor/theme-card.js:353
+msgid "Rating"
+msgstr "Valoración"
+
+#: assets/js/blocks/editor/plugin-card.js:386
+msgid "Images"
+msgstr "Imágenes"
+
+#: assets/js/blocks/editor/plugin-card.js:393
+msgid "Icon URL"
+msgstr "URL del icono"
+
+#: assets/js/blocks/editor/plugin-card.js:406
+#: assets/js/blocks/editor/plugin-card.js:435
+#: assets/js/blocks/editor/theme-card.js:380
+msgid "Upload"
+msgstr "Subir"
+
+#: assets/js/blocks/editor/plugin-card.js:414
+#: assets/js/blocks/editor/plugin-card.js:443
+#: assets/js/blocks/editor/quote.js:417
+#: assets/js/blocks/editor/related-content.js:297
+#: assets/js/blocks/editor/related-content.js:380
+#: assets/js/blocks/editor/section.js:76
+#: assets/js/blocks/editor/side-promotion.js:146
+#: assets/js/blocks/editor/theme-card.js:388
+msgid "Remove"
+msgstr "Eliminar"
+
+#: assets/js/blocks/editor/plugin-card.js:416
+#: assets/js/blocks/editor/query-loop.js:144
+msgid "Banner"
+msgstr "Banner"
+
+#: assets/js/blocks/editor/plugin-card.js:422
+msgid "Banner URL"
+msgstr "URL del banner"
+
+#: assets/js/blocks/editor/plugin-card.js:446
+#: assets/js/blocks/editor/theme-card.js:391
+msgid "Links"
+msgstr "Enlaces"
+
+#: assets/js/blocks/editor/plugin-card.js:448
+#: assets/js/blocks/editor/theme-card.js:393
+msgid "WordPress.org URL"
+msgstr "URL de WordPress.org"
+
+#: assets/js/blocks/editor/plugin-card.js:453
+msgid "Download URL"
+msgstr "URL de descarga"
+
+#: assets/js/blocks/editor/plugin-card.js:458
+#: assets/js/blocks/editor/theme-card.js:403
+msgid "Requirements"
+msgstr "Requisitos"
+
+#: assets/js/blocks/editor/plugin-card.js:460
+msgid "Tested up to WP"
+msgstr "Probado hasta WP"
+
+#: assets/js/blocks/editor/plugin-card.js:465
+#: assets/js/blocks/editor/theme-card.js:405
+msgid "Requires WordPress"
+msgstr "Requiere WordPress"
+
+#: assets/js/blocks/editor/plugin-card.js:470
+#: assets/js/blocks/editor/theme-card.js:410
+msgid "Requires PHP"
+msgstr "Requiere PHP"
+
+#: assets/js/blocks/editor/plugin-card.js:475
+#: assets/js/blocks/editor/theme-card.js:415
+msgid "Show requirements in card"
+msgstr "Mostrar requisitos en la tarjeta"
+
+#: assets/js/blocks/editor/plugin-card.js:484
+msgid "Card (with banner)"
+msgstr "Tarjeta (con banner)"
+
+#: assets/js/blocks/editor/plugin-card.js:485
+#: assets/js/blocks/editor/slider.js:307
+#: assets/js/blocks/editor/theme-card.js:425
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: assets/js/blocks/editor/plugin-card.js:493
+msgid "Show banner image"
+msgstr "Mostrar imagen de banner"
+
+#: assets/js/blocks/editor/plugin-card.js:537
+msgid "Tested up to: "
+msgstr "Probado hasta: "
+
+#: assets/js/blocks/editor/plugin-card.js:538
+#: assets/js/blocks/editor/theme-card.js:469
+msgid "Requires WP: "
+msgstr "Requiere WP: "
+
+#: assets/js/blocks/editor/plugin-card.js:539
+#: assets/js/blocks/editor/theme-card.js:470
+msgid "Requires PHP: "
+msgstr "Requiere PHP: "
+
+#: assets/js/blocks/editor/podcast-card.js:27
+msgid "Please enter a podcast feed URL"
+msgstr "Introduce la URL de un feed de pódcast"
+
+#: assets/js/blocks/editor/podcast-card.js:32
+msgid "AJAX handler not available. Please reload the editor."
+msgstr "Manejador AJAX no disponible. Recarga el editor."
+
+#: assets/js/blocks/editor/podcast-card.js:66
+msgid "Failed to fetch podcast episode"
+msgstr "No se pudo obtener el episodio de pódcast"
+
+#: assets/js/blocks/editor/podcast-card.js:71
+msgid "Network error: "
+msgstr "Error de red: "
+
+#: assets/js/blocks/editor/podcast-card.js:137
+msgid "Fetch Podcast Episode"
+msgstr "Obtener episodio de pódcast"
+
+#: assets/js/blocks/editor/podcast-card.js:139
+msgid "Feed URL"
+msgstr "URL del feed"
+
+#: assets/js/blocks/editor/podcast-card.js:145
+msgid "Episode Index"
+msgstr "Índice del episodio"
+
+#: assets/js/blocks/editor/podcast-card.js:146
+msgid "0 = latest episode"
+msgstr "0 = último episodio"
+
+#: assets/js/blocks/editor/podcast-card.js:159
+msgid "Fetch Episode"
+msgstr "Obtener episodio"
+
+#: assets/js/blocks/editor/podcast-card.js:166
+msgid "Episode Details"
+msgstr "Detalles del episodio"
+
+#: assets/js/blocks/editor/podcast-card.js:168
+#: assets/js/blocks/editor/podcast-card.js:236
+msgid "Episode Title"
+msgstr "Título del episodio"
+
+#: assets/js/blocks/editor/podcast-card.js:173
+msgid "Episode Description"
+msgstr "Descripción del episodio"
+
+#: assets/js/blocks/editor/podcast-card.js:178
+msgid "Podcast Title"
+msgstr "Título del pódcast"
+
+#: assets/js/blocks/editor/podcast-card.js:183
+msgid "Artwork URL"
+msgstr "URL de la carátula"
+
+#: assets/js/blocks/editor/podcast-card.js:188
+msgid "Duration"
+msgstr "Duración"
+
+#: assets/js/blocks/editor/podcast-card.js:193
+msgid "Audio URL"
+msgstr "URL del audio"
+
+#: assets/js/blocks/editor/podcast-card.js:198
+msgid "Episode URL"
+msgstr "URL del episodio"
+
+#: assets/js/blocks/editor/pull-quote.js:146
+msgid "Border Left"
+msgstr "Borde izquierdo"
+
+#: assets/js/blocks/editor/pull-quote.js:147
+msgid "Large Quote Marks"
+msgstr "Comillas grandes"
+
+#: assets/js/blocks/editor/pull-quote.js:150
+msgid "Typographic Center"
+msgstr "Centro tipográfico"
+
+#: assets/js/blocks/editor/pull-quote.js:151
+msgid "Floating Sidebar"
+msgstr "Barra lateral flotante"
+
+#: assets/js/blocks/editor/pull-quote.js:152
+msgid "Double Bezel"
+msgstr "Bisel doble"
+
+#: assets/js/blocks/editor/pull-quote.js:153
+msgid "Dark Highlight"
+msgstr "Resaltado oscuro"
+
+#: assets/js/blocks/editor/pull-quote.js:159
+#: assets/js/blocks/editor/quote.js:385
+msgid "Font Size (%)"
+msgstr "Tamaño de fuente (%)"
+
+#: assets/js/blocks/editor/pull-quote.js:173
+msgid "Quote Text Color"
+msgstr "Color del texto de la cita"
+
+#: assets/js/blocks/editor/pull-quote.js:178
+msgid "Citation Color"
+msgstr "Color de la cita de autor"
+
+#: assets/js/blocks/editor/pull-quote.js:183
+msgid "Border/Accent Color"
+msgstr "Color de borde/acento"
+
+#: assets/js/blocks/editor/pull-quote.js:188
+msgid "Background Color (Boxed)"
+msgstr "Color de fondo (en caja)"
+
+#: assets/js/blocks/editor/pull-quote.js:193
+msgid "Layout & Design"
+msgstr "Diseño y estilo"
+
+#: assets/js/blocks/editor/pull-quote.js:195
+msgid "Block Width"
+msgstr "Ancho del bloque"
+
+#: assets/js/blocks/editor/pull-quote.js:196
+msgid "Control how the block extends beyond the content area."
+msgstr "Controla cuánto se extiende el bloque más allá del área de contenido."
+
+#: assets/js/blocks/editor/pull-quote.js:198
+msgid "Default (content width)"
+msgstr "Por defecto (ancho del contenido)"
+
+#: assets/js/blocks/editor/pull-quote.js:200
+msgid "Full Width"
+msgstr "Ancho completo"
+
+#: assets/js/blocks/editor/pull-quote.js:201
+msgid "Bleed Full"
+msgstr "Sangrado completo"
+
+#: assets/js/blocks/editor/pull-quote.js:202
+msgid "Float Left"
+msgstr "Flotar a la izquierda"
+
+#: assets/js/blocks/editor/pull-quote.js:203
+msgid "Float Right"
+msgstr "Flotar a la derecha"
+
+#: assets/js/blocks/editor/pull-quote.js:221
+msgid "Add shadow (Boxed style)"
+msgstr "Añadir sombra (estilo en caja)"
+
+#: assets/js/blocks/editor/pull-quote.js:235
+#: assets/js/blocks/editor/pull-quote.js:260
+msgid "Write a compelling quote..."
+msgstr "Escribe una cita impactante..."
+
+#: assets/js/blocks/editor/pull-quote.js:243
+#: assets/js/blocks/editor/pull-quote.js:268
+msgid "Citation (optional)"
+msgstr "Autoría (opcional)"
+
+#: assets/js/blocks/editor/query-loop.js:23
+msgid "Posts"
+msgstr "Entradas"
+
+#: assets/js/blocks/editor/query-loop.js:29
+msgid "Display posts using theme loop templates with custom queries."
+msgstr "Muestra entradas usando las plantillas de bucle del tema con consultas personalizadas."
+
+#: assets/js/blocks/editor/query-loop.js:85
+msgid "Template"
+msgstr "Plantilla"
+
+#: assets/js/blocks/editor/query-loop.js:88
+msgid "Blocks"
+msgstr "Bloques"
+
+#: assets/js/blocks/editor/query-loop.js:90
+msgid "Teasers"
+msgstr "Avances"
+
+#: assets/js/blocks/editor/query-loop.js:91
+msgid "Docs"
+msgstr "Documentación"
+
+#: assets/js/blocks/editor/query-loop.js:98
+#: assets/js/blocks/editor/related-content.js:412
+msgid "Columns"
+msgstr "Columnas"
+
+#: assets/js/blocks/editor/query-loop.js:105
+msgid "Featured Count"
+msgstr "Número de destacados"
+
+#: assets/js/blocks/editor/query-loop.js:106
+msgid "Number of items spanning full width"
+msgstr "Número de elementos que ocupan todo el ancho"
+
+#: assets/js/blocks/editor/query-loop.js:115
+msgid "Display"
+msgstr "Visualización"
+
+#: assets/js/blocks/editor/query-loop.js:117
+msgid "Title Tag"
+msgstr "Etiqueta del título"
+
+#: assets/js/blocks/editor/query-loop.js:118
+msgid "HTML element for the post title. Size stays the same — it is driven by the title class, not the tag."
+msgstr "Elemento HTML para el título de la entrada. El tamaño no cambia — viene determinado por la clase del título, no por la etiqueta."
+
+#: assets/js/blocks/editor/query-loop.js:120
+msgid "h2 (default)"
+msgstr "h2 (por defecto)"
+
+#: assets/js/blocks/editor/query-loop.js:121
+msgid "h3"
+msgstr "h3"
+
+#: assets/js/blocks/editor/query-loop.js:122
+msgid "h4"
+msgstr "h4"
+
+#: assets/js/blocks/editor/query-loop.js:123
+msgid "h5"
+msgstr "h5"
+
+#: assets/js/blocks/editor/query-loop.js:124
+msgid "h6"
+msgstr "h6"
+
+#: assets/js/blocks/editor/query-loop.js:125
+msgid "p"
+msgstr "p"
+
+#: assets/js/blocks/editor/query-loop.js:126
+msgid "div"
+msgstr "div"
+
+#: assets/js/blocks/editor/query-loop.js:132
+msgid "Featured Image"
+msgstr "Imagen destacada"
+
+#: assets/js/blocks/editor/query-loop.js:137
+msgid "Image Size"
+msgstr "Tamaño de imagen"
+
+#: assets/js/blocks/editor/query-loop.js:140
+msgid "Thumbnail"
+msgstr "Miniatura"
+
+#: assets/js/blocks/editor/query-loop.js:150
+#: assets/js/blocks/editor/query-loop.js:332
+msgid "Excerpt"
+msgstr "Extracto"
+
+#: assets/js/blocks/editor/query-loop.js:155
+msgid "Excerpt Words"
+msgstr "Palabras del extracto"
+
+#: assets/js/blocks/editor/query-loop.js:156
+msgid "0 = template default"
+msgstr "0 = valor por defecto de la plantilla"
+
+#: assets/js/blocks/editor/query-loop.js:163
+msgid "Read More Text"
+msgstr "Texto de «Leer más»"
+
+#: assets/js/blocks/editor/query-loop.js:164
+msgid "Leave empty to hide"
+msgstr "Déjalo vacío para ocultar"
+
+#: assets/js/blocks/editor/query-loop.js:169
+#: assets/js/blocks/editor/query-loop.js:338
+msgid "Byline"
+msgstr "Firma"
+
+#: assets/js/blocks/editor/query-loop.js:185
+msgid "Author Avatar"
+msgstr "Avatar del autor"
+
+#: assets/js/blocks/editor/query-loop.js:198
+msgid "Query"
+msgstr "Consulta"
+
+#: assets/js/blocks/editor/query-loop.js:200
+msgid "Post Type"
+msgstr "Tipo de contenido"
+
+#: assets/js/blocks/editor/query-loop.js:206
+msgid "Posts Per Page"
+msgstr "Entradas por página"
+
+#: assets/js/blocks/editor/query-loop.js:213
+msgid "Order By"
+msgstr "Ordenar por"
+
+#: assets/js/blocks/editor/query-loop.js:217
+msgid "Modified"
+msgstr "Modificación"
+
+#: assets/js/blocks/editor/query-loop.js:218
+msgid "Random"
+msgstr "Aleatorio"
+
+#: assets/js/blocks/editor/query-loop.js:219
+msgid "Comment Count"
+msgstr "Número de comentarios"
+
+#: assets/js/blocks/editor/query-loop.js:220
+msgid "Menu Order"
+msgstr "Orden del menú"
+
+#: assets/js/blocks/editor/query-loop.js:226
+msgid "Order"
+msgstr "Orden"
+
+#: assets/js/blocks/editor/query-loop.js:228
+msgid "Newest First"
+msgstr "Más recientes primero"
+
+#: assets/js/blocks/editor/query-loop.js:229
+msgid "Oldest First"
+msgstr "Más antiguos primero"
+
+#: assets/js/blocks/editor/query-loop.js:235
+msgid "Offset"
+msgstr "Desplazamiento"
+
+#: assets/js/blocks/editor/query-loop.js:241
+msgid "Exclude Current Post"
+msgstr "Excluir entrada actual"
+
+#: assets/js/blocks/editor/query-loop.js:246
+msgid "No Results Text"
+msgstr "Texto sin resultados"
+
+#: assets/js/blocks/editor/query-loop.js:247
+msgid "Custom message when no posts found"
+msgstr "Mensaje personalizado cuando no se encuentran entradas"
+
+#: assets/js/blocks/editor/query-loop.js:257
+#: assets/js/blocks/editor/query-loop.js:263
+#: assets/js/blocks/editor/query-loop.js:293
+msgid "Comma-separated IDs or slugs"
+msgstr "ID o slugs separados por comas"
+
+#: assets/js/blocks/editor/query-loop.js:268
+msgid "Taxonomy"
+msgstr "Taxonomía"
+
+#: assets/js/blocks/editor/query-loop.js:274
+#: assets/js/blocks/editor/query-loop.js:366
+msgid "Terms"
+msgstr "Términos"
+
+#: assets/js/blocks/editor/query-loop.js:275
+msgid "Comma-separated IDs or slugs for "
+msgstr "ID o slugs separados por comas para "
+
+#: assets/js/blocks/editor/query-loop.js:281
+msgid "ID or username"
+msgstr "ID o nombre de usuario"
+
+#: assets/js/blocks/editor/query-loop.js:286
+msgid "Include Posts"
+msgstr "Incluir entradas"
+
+#: assets/js/blocks/editor/query-loop.js:287
+msgid "Comma-separated IDs or slugs. Overrides order."
+msgstr "ID o slugs separados por comas. Anula el orden."
+
+#: assets/js/blocks/editor/query-loop.js:292
+msgid "Exclude Posts"
+msgstr "Excluir entradas"
+
+#: assets/js/blocks/editor/query-loop.js:300
+msgid "CSS Classes"
+msgstr "Clases CSS"
+
+#: assets/js/blocks/editor/query-loop.js:302
+msgid "Loop Wrapper"
+msgstr "Contenedor del bucle"
+
+#: assets/js/blocks/editor/query-loop.js:303
+msgid "Classes for the outer loop container"
+msgstr "Clases para el contenedor exterior del bucle"
+
+#: assets/js/blocks/editor/query-loop.js:308
+msgid "Item"
+msgstr "Elemento"
+
+#: assets/js/blocks/editor/query-loop.js:309
+msgid "Classes for each post article"
+msgstr "Clases para cada artículo de entrada"
+
+#: assets/js/blocks/editor/query-loop.js:314
+#: assets/js/blocks/editor/related-content.js:349
+msgid "Image"
+msgstr "Imagen"
+
+#: assets/js/blocks/editor/query-loop.js:315
+msgid "Classes for the featured image container"
+msgstr "Clases para el contenedor de la imagen destacada"
+
+#: assets/js/blocks/editor/query-loop.js:320
+#: assets/js/blocks/editor/related-content.js:313
+msgid "Content"
+msgstr "Contenido"
+
+#: assets/js/blocks/editor/query-loop.js:321
+msgid "Classes for the content wrapper"
+msgstr "Clases para el contenedor de contenido"
+
+#: assets/js/blocks/editor/query-loop.js:327
+msgid "Classes for the post title"
+msgstr "Clases para el título de la entrada"
+
+#: assets/js/blocks/editor/query-loop.js:333
+msgid "Classes for the excerpt text"
+msgstr "Clases para el texto del extracto"
+
+#: assets/js/blocks/editor/query-loop.js:339
+msgid "Classes for the byline container"
+msgstr "Clases para el contenedor de la firma"
+
+#: assets/js/blocks/editor/query-loop.js:345
+msgid "Classes for the read more link wrapper"
+msgstr "Clases para el contenedor del enlace «Leer más»"
+
+#: assets/js/blocks/editor/query-loop.js:352
+msgid "Combine Queries"
+msgstr "Combinar consultas"
+
+#: assets/js/blocks/editor/query-loop.js:354
+msgid "Additional Post Types"
+msgstr "Tipos de contenido adicionales"
+
+#: assets/js/blocks/editor/query-loop.js:355
+msgid "Comma-separated post type slugs"
+msgstr "Slugs de tipo de contenido separados por comas"
+
+#: assets/js/blocks/editor/query-loop.js:360
+msgid "Additional Taxonomy"
+msgstr "Taxonomía adicional"
+
+#: assets/js/blocks/editor/query-loop.js:367
+msgid "Comma-separated IDs or slugs (OR relation with primary)"
+msgstr "ID o slugs separados por comas (relación OR con la principal)"
+
+#: assets/js/blocks/editor/quote.js:260
+msgid "Name / Source"
+msgstr "Nombre / Fuente"
+
+#: assets/js/blocks/editor/quote.js:267
+msgid "Role / Company (optional)"
+msgstr "Cargo / Empresa (opcional)"
+
+#: assets/js/blocks/editor/quote.js:285
+#: assets/js/blocks/editor/quote.js:299
+#: assets/js/blocks/editor/quote.js:312
+#: assets/js/blocks/editor/quote.js:325
+#: assets/js/blocks/editor/quote.js:338
+msgid "Write your quote..."
+msgstr "Escribe tu cita..."
+
+#: assets/js/blocks/editor/quote.js:349
+msgid "Quote Style"
+msgstr "Estilo de cita"
+
+#: assets/js/blocks/editor/quote.js:351
+msgid "— Blockquote —"
+msgstr "— Cita en bloque —"
+
+#: assets/js/blocks/editor/quote.js:352
+msgid "Vertical Rule"
+msgstr "Línea vertical"
+
+#: assets/js/blocks/editor/quote.js:353
+msgid "Quote Mark"
+msgstr "Comillas"
+
+#: assets/js/blocks/editor/quote.js:354
+msgid "Editorial Band"
+msgstr "Banda editorial"
+
+#: assets/js/blocks/editor/quote.js:355
+msgid "Tinted Surface"
+msgstr "Superficie tintada"
+
+#: assets/js/blocks/editor/quote.js:356
+msgid "Boxed Accent"
+msgstr "Acento en caja"
+
+#: assets/js/blocks/editor/quote.js:357
+msgid "Inline Dash"
+msgstr "Guion en línea"
+
+#: assets/js/blocks/editor/quote.js:358
+msgid "— Success/Highlight —"
+msgstr "— Éxito/Destacado —"
+
+#: assets/js/blocks/editor/quote.js:359
+msgid "Success"
+msgstr "Éxito"
+
+#: assets/js/blocks/editor/quote.js:360
+msgid "Success Border"
+msgstr "Borde de éxito"
+
+#: assets/js/blocks/editor/quote.js:361
+msgid "Success Dark"
+msgstr "Éxito oscuro"
+
+#: assets/js/blocks/editor/quote.js:362
+msgid "— Lead/Intro —"
+msgstr "— Entradilla/Introducción —"
+
+#: assets/js/blocks/editor/quote.js:363
+msgid "Serif Lead"
+msgstr "Entradilla Serif"
+
+#: assets/js/blocks/editor/quote.js:364
+msgid "Sans Lead"
+msgstr "Entradilla Sans"
+
+#: assets/js/blocks/editor/quote.js:365
+msgid "Editorial Italic"
+msgstr "Cursiva editorial"
+
+#: assets/js/blocks/editor/quote.js:366
+msgid "— Testimonial —"
+msgstr "— Testimonio —"
+
+#: assets/js/blocks/editor/quote.js:367
+msgid "Classic Centered"
+msgstr "Clásico centrado"
+
+#: assets/js/blocks/editor/quote.js:368
+msgid "Card with Stars"
+msgstr "Tarjeta con estrellas"
+
+#: assets/js/blocks/editor/quote.js:369
+msgid "Dark Statement"
+msgstr "Declaración oscura"
+
+#: assets/js/blocks/editor/quote.js:370
+msgid "Asymmetric Mark"
+msgstr "Marca asimétrica"
+
+#: assets/js/blocks/editor/quote.js:376
+msgid "Quote Font"
+msgstr "Fuente de la cita"
+
+#: assets/js/blocks/editor/quote.js:378
+msgid "Sans-serif (default)"
+msgstr "Sans-serif (por defecto)"
+
+#: assets/js/blocks/editor/quote.js:393
+msgid "Star Rating"
+msgstr "Valoración con estrellas"
+
+#: assets/js/blocks/editor/quote.js:416
+#: assets/js/blocks/editor/related-content.js:373
+#: assets/js/blocks/editor/side-promotion.js:139
+msgid "Replace"
+msgstr "Reemplazar"
+
+#: assets/js/blocks/editor/quote.js:419
+msgid "Upload Avatar"
+msgstr "Subir avatar"
+
+#: assets/js/blocks/editor/quote.js:428
+msgid "Quote Text"
+msgstr "Texto de la cita"
+
+#: assets/js/blocks/editor/quote.js:429
+msgid "Citation"
+msgstr "Autoría"
+
+#: assets/js/blocks/editor/quote.js:430
+msgid "Background"
+msgstr "Fondo"
+
+#: assets/js/blocks/editor/quote.js:431
+msgid "Border/Accent"
+msgstr "Borde/Acento"
+
+#: assets/js/blocks/editor/quote.js:434
+msgid "Schema (testimonial only)"
+msgstr "Schema (solo testimonio)"
+
+#: assets/js/blocks/editor/quote.js:435
+msgid "Reviewed item type"
+msgstr "Tipo de elemento reseñado"
+
+#: assets/js/blocks/editor/quote.js:435
+msgid "Ordinary testimonial / unspecified"
+msgstr "Testimonio normal / sin especificar"
+
+#: assets/js/blocks/editor/quote.js:435
+msgid "Product"
+msgstr "Producto"
+
+#: assets/js/blocks/editor/quote.js:435
+msgid "Book"
+msgstr "Libro"
+
+#: assets/js/blocks/editor/quote.js:435
+msgid "Course"
+msgstr "Curso"
+
+#: assets/js/blocks/editor/quote.js:437
+msgid "Item reviewed (name)"
+msgstr "Elemento reseñado (nombre)"
+
+#: assets/js/blocks/editor/quote.js:438
+msgid "Required for Review rich results. Provide the product, service, or thing this testimonial is about. If empty, the block emits Quotation schema instead of Review."
+msgstr "Obligatorio para resultados enriquecidos de reseña. Indica el producto, servicio o elemento sobre el que trata este testimonio. Si está vacío, el bloque emite schema Quotation en lugar de Review."
+
+#: assets/js/blocks/editor/related-content.js:228
+msgid "Search Posts"
+msgstr "Buscar entradas"
+
+#: assets/js/blocks/editor/related-content.js:233
+msgid "Type to search posts..."
+msgstr "Escribe para buscar entradas..."
+
+#: assets/js/blocks/editor/related-content.js:237
+msgid "Searching..."
+msgstr "Buscando..."
+
+#: assets/js/blocks/editor/related-content.js:280
+msgid "Selected posts ("
+msgstr "Entradas seleccionadas ("
+
+#: assets/js/blocks/editor/related-content.js:295
+msgid "Move up"
+msgstr "Mover arriba"
+
+#: assets/js/blocks/editor/related-content.js:296
+msgid "Move down"
+msgstr "Mover abajo"
+
+#: assets/js/blocks/editor/related-content.js:303
+msgid "Linked to post #"
+msgstr "Enlazado a la entrada #"
+
+#: assets/js/blocks/editor/related-content.js:310
+msgid "Clear"
+msgstr "Limpiar"
+
+#: assets/js/blocks/editor/related-content.js:323
+msgid "Article title..."
+msgstr "Título del artículo..."
+
+#: assets/js/blocks/editor/related-content.js:329
+msgid "Brief description..."
+msgstr "Breve descripción..."
+
+#: assets/js/blocks/editor/related-content.js:333
+#: assets/js/blocks/editor/side-promotion.js:164
+#: assets/js/blocks/editor/side-promotion.js:226
+msgid "URL"
+msgstr "URL"
+
+#: assets/js/blocks/editor/related-content.js:339
+msgid "CTA Text"
+msgstr "Texto de llamada a la acción"
+
+#: assets/js/blocks/editor/related-content.js:344
+#: assets/js/blocks/editor/side-promotion.js:232
+msgid "Open in new tab"
+msgstr "Abrir en una pestaña nueva"
+
+#: assets/js/blocks/editor/related-content.js:386
+#: assets/js/blocks/editor/side-promotion.js:151
+msgid "Select Image"
+msgstr "Seleccionar imagen"
+
+#: assets/js/blocks/editor/related-content.js:392
+msgid "Image is shown in Card style only. Recommended: 16:9 aspect ratio."
+msgstr "La imagen solo se muestra en el estilo Tarjeta. Recomendado: relación de aspecto 16:9."
+
+#: assets/js/blocks/editor/related-content.js:397
+msgid "Variation"
+msgstr "Variación"
+
+#: assets/js/blocks/editor/related-content.js:398
+msgid "Card / Spotlight = single post. Grid / List / Inline = multi-post."
+msgstr "Tarjeta / Destacado = una entrada. Cuadrícula / Lista / En línea = varias entradas."
+
+#: assets/js/blocks/editor/related-content.js:400
+msgid "Card — image + text row"
+msgstr "Tarjeta — fila de imagen + texto"
+
+#: assets/js/blocks/editor/related-content.js:401
+msgid "Spotlight — large hero"
+msgstr "Destacado — portada grande"
+
+#: assets/js/blocks/editor/related-content.js:402
+msgid "Grid — square cards"
+msgstr "Cuadrícula — tarjetas cuadradas"
+
+#: assets/js/blocks/editor/related-content.js:403
+msgid "List — vertical rows"
+msgstr "Lista — filas verticales"
+
+#: assets/js/blocks/editor/related-content.js:404
+msgid "Inline — pill links"
+msgstr "En línea — enlaces en píldora"
+
+#: assets/js/blocks/editor/related-content.js:405
+msgid "Compact (legacy)"
+msgstr "Compacto (heredado)"
+
+#: assets/js/blocks/editor/related-content.js:406
+msgid "Minimal Link (legacy)"
+msgstr "Enlace minimalista (heredado)"
+
+#: assets/js/blocks/editor/related-content.js:421
+msgid "Show excerpts"
+msgstr "Mostrar extractos"
+
+#: assets/js/blocks/editor/related-content.js:426
+msgid "Show \"Read more\" CTA"
+msgstr "Mostrar llamada a la acción «Leer más»"
+
+#: assets/js/blocks/editor/related-content.js:437
+msgid "Label Background"
+msgstr "Fondo de la etiqueta"
+
+#: assets/js/blocks/editor/related-content.js:442
+msgid "Label Text"
+msgstr "Texto de la etiqueta"
+
+#: assets/js/blocks/editor/related-content.js:447
+msgid "Card Background"
+msgstr "Fondo de la tarjeta"
+
+#: assets/js/blocks/editor/related-content.js:457
+msgid "Title Color"
+msgstr "Color del título"
+
+#: assets/js/blocks/editor/related-content.js:462
+msgid "CTA Color"
+msgstr "Color de la llamada a la acción"
+
+#: assets/js/blocks/editor/related-content.js:510
+#: assets/js/blocks/editor/related-content.js:546
+msgid "Article Title"
+msgstr "Título del artículo"
+
+#: assets/js/blocks/editor/related-content.js:537
+msgid " Add Image"
+msgstr " Añadir imagen"
+
+#: assets/js/blocks/editor/related-content.js:548
+msgid "Description text..."
+msgstr "Texto de descripción..."
+
+#: assets/js/blocks/editor/section.js:35
+#: assets/js/blocks/editor/section.js:53
+msgid "Custom"
+msgstr "Personalizado"
+
+#: assets/js/blocks/editor/section.js:104
+msgid "A flexible container with semantic HTML tags, custom attributes, and CSS."
+msgstr "Un contenedor flexible con etiquetas HTML semánticas, atributos personalizados y CSS."
+
+#: assets/js/blocks/editor/section.js:119
+msgid "Section Band"
+msgstr "Banda de sección"
+
+#: assets/js/blocks/editor/section.js:120
+msgid "A full-width semantic section with constrained inner content."
+msgstr "Una sección semántica de ancho completo con contenido interior restringido."
+
+#: assets/js/blocks/editor/section.js:127
+msgid "Section Grid"
+msgstr "Cuadrícula de sección"
+
+#: assets/js/blocks/editor/section.js:128
+msgid "Arrange blocks in a responsive CSS Grid or Bento layout."
+msgstr "Organiza bloques en una cuadrícula CSS adaptable o un diseño Bento."
+
+#: assets/js/blocks/editor/section.js:135
+msgid "Section Split"
+msgstr "Sección dividida"
+
+#: assets/js/blocks/editor/section.js:136
+msgid "Two-column split layout for hero, feature or sticky panels."
+msgstr "Diseño dividido en dos columnas para portadas, características o paneles fijos."
+
+#: assets/js/blocks/editor/section.js:143
+msgid "Section Row"
+msgstr "Fila de sección"
+
+#: assets/js/blocks/editor/section.js:144
+msgid "Arrange blocks horizontally in a wrapping flex row."
+msgstr "Organiza bloques horizontalmente en una fila flexible con salto de línea."
+
+#: assets/js/blocks/editor/section.js:151
+msgid "Section Stack"
+msgstr "Pila de sección"
+
+#: assets/js/blocks/editor/section.js:152
+msgid "Arrange blocks vertically in a flex column."
+msgstr "Organiza bloques verticalmente en una columna flexible."
+
+#: assets/js/blocks/editor/section.js:235
+msgid "HTML Tag"
+msgstr "Etiqueta HTML"
+
+#: assets/js/blocks/editor/section.js:237
+msgid "Tag"
+msgstr "Etiqueta"
+
+#: assets/js/blocks/editor/section.js:238
+msgid "Semantic HTML element for this container"
+msgstr "Elemento HTML semántico para este contenedor"
+
+#: assets/js/blocks/editor/section.js:244
+msgid "Custom Tag"
+msgstr "Etiqueta personalizada"
+
+#: assets/js/blocks/editor/section.js:250
+msgid "Accessibility"
+msgstr "Accesibilidad"
+
+#: assets/js/blocks/editor/section.js:252
+msgid "Role"
+msgstr "Rol"
+
+#: assets/js/blocks/editor/section.js:258
+msgid "Custom Role"
+msgstr "Rol personalizado"
+
+#: assets/js/blocks/editor/section.js:263
+msgid "aria-label"
+msgstr "aria-label"
+
+#: assets/js/blocks/editor/section.js:264
+msgid "Accessible label for this section"
+msgstr "Etiqueta accesible para esta sección"
+
+#: assets/js/blocks/editor/section.js:269
+msgid "aria-labelledby"
+msgstr "aria-labelledby"
+
+#: assets/js/blocks/editor/section.js:270
+msgid "ID of the element that labels this section"
+msgstr "ID del elemento que etiqueta esta sección"
+
+#: assets/js/blocks/editor/section.js:275
+msgid "aria-hidden"
+msgstr "aria-hidden"
+
+#: assets/js/blocks/editor/section.js:276
+msgid "Hide from screen readers (decorative elements)"
+msgstr "Ocultar a lectores de pantalla (elementos decorativos)"
+
+#: assets/js/blocks/editor/section.js:281
+msgid "hidden"
+msgstr "hidden"
+
+#: assets/js/blocks/editor/section.js:282
+msgid "Hide element from display (e.g. inactive tab panels)"
+msgstr "Ocultar elemento en pantalla (p. ej., paneles de pestañas inactivos)"
+
+#: assets/js/blocks/editor/section.js:288
+msgid "HTML Attributes"
+msgstr "Atributos HTML"
+
+#: assets/js/blocks/editor/section.js:290
+msgid "Add data-*, tabindex, or other safe attributes."
+msgstr "Añade data-*, tabindex u otros atributos seguros."
+
+#: assets/js/blocks/editor/section.js:294
+msgid "Value"
+msgstr "Valor"
+
+#: assets/js/blocks/editor/section.js:324
+msgid "+ Add Attribute"
+msgstr "+ Añadir atributo"
+
+#: assets/js/blocks/editor/section.js:327
+msgid "Section CSS"
+msgstr "CSS de la sección"
+
+#: assets/js/blocks/editor/share-notice.js:89
+msgid "Share This"
+msgstr "Compartir esto"
+
+#: assets/js/blocks/editor/share-notice.js:114
+msgid "Social Media"
+msgstr "Redes sociales"
+
+#: assets/js/blocks/editor/share-notice.js:116
+msgid "Select network to share to..."
+msgstr "Selecciona la red donde compartir..."
+
+#: assets/js/blocks/editor/share-notice.js:117
+msgid "X"
+msgstr "X"
+
+#: assets/js/blocks/editor/share-notice.js:118
+msgid "Facebook"
+msgstr "Facebook"
+
+#: assets/js/blocks/editor/share-notice.js:119
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#: assets/js/blocks/editor/share-notice.js:120
+msgid "Pinterest"
+msgstr "Pinterest"
+
+#: assets/js/blocks/editor/share-notice.js:121
+msgid "Reddit"
+msgstr "Reddit"
+
+#: assets/js/blocks/editor/share-notice.js:122
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: assets/js/blocks/editor/share-notice.js:123
+msgid "Telegram"
+msgstr "Telegram"
+
+#: assets/js/blocks/editor/share-notice.js:131
+msgid "Box Style"
+msgstr "Estilo de caja"
+
+#: assets/js/blocks/editor/share-notice.js:133
+msgid "Select box style..."
+msgstr "Selecciona el estilo de caja..."
+
+#: assets/js/blocks/editor/share-notice.js:134
+#: assets/js/blocks/editor/share-notice.js:148
+msgid "Outline (default)"
+msgstr "Contorno (por defecto)"
+
+#: assets/js/blocks/editor/share-notice.js:135
+#: assets/js/blocks/editor/share-notice.js:149
+msgid "Full Color"
+msgstr "Color completo"
+
+#: assets/js/blocks/editor/share-notice.js:145
+msgid "Button Style"
+msgstr "Estilo de botón"
+
+#: assets/js/blocks/editor/share-notice.js:147
+msgid "Select button style..."
+msgstr "Selecciona el estilo de botón..."
+
+#: assets/js/blocks/editor/side-promotion.js:45
+msgid "Display Settings"
+msgstr "Ajustes de visualización"
+
+#: assets/js/blocks/editor/side-promotion.js:47
+msgid "Position"
+msgstr "Posición"
+
+#: assets/js/blocks/editor/side-promotion.js:48
+msgid "Right/Left positions float outside content on wide screens (1200px+). Inline displays within content flow."
+msgstr "Las posiciones derecha/izquierda flotan fuera del contenido en pantallas anchas (1200px+). En línea se muestra dentro del flujo del contenido."
+
+#: assets/js/blocks/editor/side-promotion.js:50
+msgid "Right Side (floating)"
+msgstr "Lado derecho (flotante)"
+
+#: assets/js/blocks/editor/side-promotion.js:51
+msgid "Left Side (floating)"
+msgstr "Lado izquierdo (flotante)"
+
+#: assets/js/blocks/editor/side-promotion.js:52
+msgid "Inline (within content)"
+msgstr "En línea (dentro del contenido)"
+
+#: assets/js/blocks/editor/side-promotion.js:58
+msgid "Panel Width"
+msgstr "Ancho del panel"
+
+#: assets/js/blocks/editor/side-promotion.js:59
+msgid "Width in pixels for promotion panels."
+msgstr "Ancho en píxeles para los paneles promocionales."
+
+#: assets/js/blocks/editor/side-promotion.js:67
+msgid "Usage Tips"
+msgstr "Consejos de uso"
+
+#: assets/js/blocks/editor/side-promotion.js:68
+msgid "Add promotion items inside this block. Each item can have:"
+msgstr "Añade elementos promocionales dentro de este bloque. Cada elemento puede tener:"
+
+#: assets/js/blocks/editor/side-promotion.js:70
+msgid "An image (recommended: 200-250px wide)"
+msgstr "Una imagen (recomendado: 200-250px de ancho)"
+
+#: assets/js/blocks/editor/side-promotion.js:71
+msgid "Optional title text"
+msgstr "Texto de título opcional"
+
+#: assets/js/blocks/editor/side-promotion.js:72
+msgid "Link URL"
+msgstr "URL del enlace"
+
+#: assets/js/blocks/editor/side-promotion.js:73
+msgid "Option to open in new tab"
+msgstr "Opción para abrir en una pestaña nueva"
+
+#: assets/js/blocks/editor/side-promotion.js:115
+msgid "Promotion Settings"
+msgstr "Ajustes de promoción"
+
+#: assets/js/blocks/editor/side-promotion.js:158
+msgid "Optional text shown below image."
+msgstr "Texto opcional que se muestra debajo de la imagen."
+
+#: assets/js/blocks/editor/side-promotion.js:161
+#: assets/js/blocks/editor/side-promotion.js:223
+msgid "Promotion title..."
+msgstr "Título de la promoción..."
+
+#: assets/js/blocks/editor/side-promotion.js:170
+msgid "Open link in new tab"
+msgstr "Abrir enlace en una pestaña nueva"
+
+#: assets/js/blocks/editor/side-promotion.js:213
+msgid " Select Image"
+msgstr " Seleccionar imagen"
+
+#: assets/js/blocks/editor/side-promotion.js:220
+msgid "Title (optional)"
+msgstr "Título (opcional)"
+
+#: assets/js/blocks/editor/slider.js:38
+msgid "Slide heading"
+msgstr "Encabezado de la diapositiva"
+
+#: assets/js/blocks/editor/slider.js:39
+msgid "A line or two about this slide."
+msgstr "Una o dos líneas sobre esta diapositiva."
+
+#: assets/js/blocks/editor/slider.js:40
+msgid "Shop now"
+msgstr "Comprar ahora"
+
+#: assets/js/blocks/editor/slider.js:74
+msgid "New season"
+msgstr "Nueva temporada"
+
+#. translators: %d: number of slides.
+#: assets/js/blocks/editor/slider.js:132
+#, js-format
+msgid "%d slides"
+msgstr "%d diapositivas"
+
+#: assets/js/blocks/editor/slider.js:137
+#: assets/js/blocks/editor/slider.js:149
+msgid "Add slide"
+msgstr "Añadir diapositiva"
+
+#: assets/js/blocks/editor/slider.js:139
+msgid "One at a time"
+msgstr "Una cada vez"
+
+#: assets/js/blocks/editor/slider.js:139
+#: assets/js/blocks/editor/slider.js:150
+msgid "Show all slides"
+msgstr "Mostrar todas las diapositivas"
+
+#: assets/js/blocks/editor/slider.js:150
+msgid "Show one slide at a time"
+msgstr "Mostrar una diapositiva cada vez"
+
+#: assets/js/blocks/editor/slider.js:156
+msgid "Read out by screen readers, as in \"Featured collections\". Defaults to \"Slideshow\"."
+msgstr "Leído por lectores de pantalla, como «Colecciones destacadas». Por defecto es «Presentación»."
+
+#: assets/js/blocks/editor/slider.js:161
+msgid "Height"
+msgstr "Altura"
+
+#: assets/js/blocks/editor/slider.js:167
+msgid "Screen height"
+msgstr "Altura de pantalla"
+
+#: assets/js/blocks/editor/slider.js:169
+msgid "Slides grow taller when their content needs the room."
+msgstr "Las diapositivas crecen en altura cuando su contenido necesita más espacio."
+
+#: assets/js/blocks/editor/slider.js:173
+msgid "Share of the screen height (%)"
+msgstr "Proporción de la altura de pantalla (%)"
+
+#: assets/js/blocks/editor/slider.js:180
+msgid "The arrows go from the last slide back to the first."
+msgstr "Las flechas pasan de la última diapositiva de vuelta a la primera."
+
+#: assets/js/blocks/editor/slider.js:182
+msgid "Autoplay"
+msgstr "Reproducción automática"
+
+#: assets/js/blocks/editor/slider.js:185
+msgid "Adds a pause button. Pauses while the pointer or keyboard is on the slider, and never plays for visitors who ask for reduced motion."
+msgstr "Añade un botón de pausa. Se pausa mientras el puntero o el teclado están sobre el carrusel y nunca se reproduce para visitantes que solicitan movimiento reducido."
+
+#: assets/js/blocks/editor/slider.js:190
+msgid "Seconds per slide"
+msgstr "Segundos por diapositiva"
+
+#: assets/js/blocks/editor/slider.js:270
+#: assets/js/blocks/editor/slider.js:305
+msgid "Content position"
+msgstr "Posición del contenido"
+
+#: assets/js/blocks/editor/slider.js:279
+#: assets/js/blocks/editor/slider.js:294
+msgid "Replace image"
+msgstr "Reemplazar imagen"
+
+#: assets/js/blocks/editor/slider.js:279
+msgid "Add image"
+msgstr "Añadir imagen"
+
+#: assets/js/blocks/editor/slider.js:285
+msgid "Slide image"
+msgstr "Imagen de la diapositiva"
+
+#: assets/js/blocks/editor/slider.js:287
+msgid "Focal point"
+msgstr "Punto focal"
+
+#: assets/js/blocks/editor/slider.js:288
+msgid "The part of the photo that stays in view when the slide is cropped."
+msgstr "La parte de la foto que permanece visible cuando se recorta la diapositiva."
+
+#: assets/js/blocks/editor/slider.js:294
+msgid "Choose image"
+msgstr "Elegir imagen"
+
+#: assets/js/blocks/editor/slider.js:298
+msgid "Overlay opacity (%)"
+msgstr "Opacidad de la superposición (%)"
+
+#: assets/js/blocks/editor/slider.js:299
+msgid "Darkens the photo so light text stays readable."
+msgstr "Oscurece la foto para que el texto claro siga siendo legible."
+
+#: assets/js/blocks/editor/slider.js:311
+msgid "Center"
+msgstr "Centro"
+
+#: assets/js/blocks/editor/slider.js:312
+msgid "Right"
+msgstr "Derecha"
+
+#: assets/js/blocks/editor/slider.js:317
+msgid "Vertical"
+msgstr "Vertical"
+
+#: assets/js/blocks/editor/slider.js:320
+msgid "Top"
+msgstr "Arriba"
+
+#: assets/js/blocks/editor/slider.js:321
+msgid "Middle"
+msgstr "Medio"
+
+#: assets/js/blocks/editor/slider.js:322
+msgid "Bottom"
+msgstr "Abajo"
+
+#: assets/js/blocks/editor/slider.js:337
+msgid "Add a slide image"
+msgstr "Añadir una imagen de diapositiva"
+
+#: assets/js/blocks/editor/spoiler.js:85
+msgid "Button Label"
+msgstr "Etiqueta del botón"
+
+#: assets/js/blocks/editor/spoiler.js:90
+msgid "Revealed Label"
+msgstr "Etiqueta al revelar"
+
+#: assets/js/blocks/editor/spoiler.js:91
+msgid "Text shown when content is visible"
+msgstr "Texto que se muestra cuando el contenido está visible"
+
+#: assets/js/blocks/editor/steps.js:20
+msgid "Describe the step…"
+msgstr "Describe el paso…"
+
+#: assets/js/blocks/editor/steps.js:177
+msgid "Step Title"
+msgstr "Título del paso"
+
+#: assets/js/blocks/editor/table-of-contents.js:98
+msgid "table of contents"
+msgstr "tabla de contenidos"
+
+#: assets/js/blocks/editor/table-of-contents.js:98
+msgid "toc"
+msgstr "índice"
+
+#: assets/js/blocks/editor/table-of-contents.js:98
+msgid "outline"
+msgstr "esquema"
+
+#: assets/js/blocks/editor/table-of-contents.js:98
+msgid "headings"
+msgstr "encabezados"
+
+#: assets/js/blocks/editor/table-of-contents.js:98
+msgid "jump links"
+msgstr "enlaces de salto"
+
+#: assets/js/blocks/editor/table-of-contents.js:196
+msgid "Nest headings by level"
+msgstr "Anidar encabezados por nivel"
+
+#: assets/js/blocks/editor/table-of-contents.js:201
+msgid "Numbering"
+msgstr "Numeración"
+
+#: assets/js/blocks/editor/table-of-contents.js:204
+msgid "Use site default"
+msgstr "Usar el valor por defecto del sitio"
+
+#: assets/js/blocks/editor/table-of-contents.js:206
+msgid "1, 2, 3"
+msgstr "1, 2, 3"
+
+#: assets/js/blocks/editor/table-of-contents.js:207
+msgid "i, ii, iii"
+msgstr "i, ii, iii"
+
+#: assets/js/blocks/editor/table-of-contents.js:208
+msgid "a, b, c"
+msgstr "a, b, c"
+
+#: assets/js/blocks/editor/table-of-contents.js:216
+msgid "Leave every level unchecked to use the site default."
+msgstr "Deja todos los niveles sin marcar para usar el valor por defecto del sitio."
+
+#: assets/js/blocks/editor/table-of-contents.js:227
+msgid "Exclude headings containing"
+msgstr "Excluir encabezados que contengan"
+
+#: assets/js/blocks/editor/table-of-contents.js:228
+msgid "Comma separated. To skip one heading instead, give it the class no-toc."
+msgstr "Separados por comas. Para omitir un solo encabezado, asígnale la clase no-toc."
+
+#: assets/js/blocks/editor/table-of-contents.js:233
+msgid "Minimum headings"
+msgstr "Mínimo de encabezados"
+
+#: assets/js/blocks/editor/table-of-contents.js:237
+msgid "Zero uses the site default."
+msgstr "Cero usa el valor por defecto del sitio."
+
+#: assets/js/blocks/editor/table-of-contents.js:242
+msgid "Behavior"
+msgstr "Comportamiento"
+
+#: assets/js/blocks/editor/table-of-contents.js:244
+msgid "Collapsible"
+msgstr "Plegable"
+
+#: assets/js/blocks/editor/table-of-contents.js:249
+msgid "Start collapsed"
+msgstr "Empezar plegado"
+
+#: assets/js/blocks/editor/table-of-contents.js:266
+msgid "Below the minimum for this block, so nothing will render. Headings found: "
+msgstr "Por debajo del mínimo para este bloque, por lo que no se mostrará nada. Encabezados encontrados: "
+
+#: assets/js/blocks/editor/table-of-contents.js:268
+msgid "No headings match the levels chosen for this block."
+msgstr "Ningún encabezado coincide con los niveles elegidos para este bloque."
+
+#: assets/js/blocks/editor/table-of-contents.js:269
+msgid "Add some headings and they will appear here."
+msgstr "Añade algunos encabezados y aparecerán aquí."
+
+#: assets/js/blocks/editor/theme-card.js:105
+msgid "Please enter a theme slug"
+msgstr "Introduce el slug de un tema"
+
+#: assets/js/blocks/editor/theme-card.js:126
+msgid "Theme not found"
+msgstr "Tema no encontrado"
+
+#: assets/js/blocks/editor/theme-card.js:203
+msgid "Failed to fetch theme data: "
+msgstr "No se pudieron obtener los datos del tema: "
+
+#: assets/js/blocks/editor/theme-card.js:307
+msgid "Theme Slug"
+msgstr "Slug del tema"
+
+#: assets/js/blocks/editor/theme-card.js:308
+msgid "e.g., \"twentytwentyfive\", \"developer\", \"flavor\""
+msgstr "p. ej., «twentytwentyfive», «developer», «flavor»"
+
+#: assets/js/blocks/editor/theme-card.js:319
+msgid "Fetch Theme Data"
+msgstr "Obtener datos del tema"
+
+#: assets/js/blocks/editor/theme-card.js:326
+msgid "Theme Details"
+msgstr "Detalles del tema"
+
+#: assets/js/blocks/editor/theme-card.js:328
+#: assets/js/blocks/editor/theme-card.js:454
+msgid "Theme Name"
+msgstr "Nombre del tema"
+
+#: assets/js/blocks/editor/theme-card.js:361
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+#: assets/js/blocks/editor/theme-card.js:367
+msgid "Screenshot URL"
+msgstr "URL de la captura de pantalla"
+
+#: assets/js/blocks/editor/theme-card.js:398
+msgid "Live Preview URL"
+msgstr "URL de vista previa en vivo"
+
+#: assets/js/blocks/editor/youtube-card.js:31
+msgid "Please enter a YouTube URL"
+msgstr "Introduce una URL de YouTube"
+
+#: assets/js/blocks/editor/youtube-card.js:38
+msgid "Invalid YouTube URL"
+msgstr "URL de YouTube no válida"
+
+#: assets/js/blocks/editor/youtube-card.js:48
+msgid "Failed to fetch video data"
+msgstr "No se pudieron obtener los datos del vídeo"
+
+#: assets/js/blocks/editor/youtube-card.js:82
+msgid "Failed to fetch video data: "
+msgstr "No se pudieron obtener los datos del vídeo: "
+
+#: assets/js/blocks/editor/youtube-card.js:138
+msgid "Fetch from YouTube"
+msgstr "Obtener de YouTube"
+
+#: assets/js/blocks/editor/youtube-card.js:140
+msgid "YouTube URL"
+msgstr "URL de YouTube"
+
+#: assets/js/blocks/editor/youtube-card.js:152
+msgid "Fetch Video Data"
+msgstr "Obtener datos del vídeo"
+
+#: assets/js/blocks/editor/youtube-card.js:159
+msgid "Video Details"
+msgstr "Detalles del vídeo"
+
+#: assets/js/blocks/editor/youtube-card.js:166
+msgid "Channel Name"
+msgstr "Nombre del canal"
+
+#: assets/js/blocks/editor/youtube-card.js:171
+msgid "Thumbnail URL"
+msgstr "URL de la miniatura"
+
+#: assets/js/blocks/editor/youtube-card.js:208
+msgid "Video Title"
+msgstr "Título del vídeo"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Primario"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary light"
+msgstr "Primario claro"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark"
+msgstr "Oscuro"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Body text"
+msgstr "Texto del cuerpo"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted"
+msgstr "Atenuado"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr "Borde"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr "Superficie"
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr "Blanco"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Success"
+msgstr "Éxito"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr "Advertencia"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Danger"
+msgstr "Peligro"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Info"
+msgstr "Información"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System sans"
+msgstr "Sans del sistema"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr "Monoespaciada"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Pequeño"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Mediano"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grande"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "Extragrande"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr "Enorme"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr "XS"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr "S"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr "M"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr "L"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr "XL"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Small"
+msgstr "Pequeña"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr "Mediana"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Large"
+msgstr "Grande"

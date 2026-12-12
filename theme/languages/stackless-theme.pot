@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless 2.2.7\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme\n"
+"Project-Id-Version: Stackless 2.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackless-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T04:58:13+00:00\n"
+"POT-Creation-Date: 2026-12-12T15:18:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Theme Name of the theme
 #: style.css
 #: inc/admin/tools.php:386
-#: inc/blocks/blocks.php:550
+#: inc/blocks/blocks.php:549
 msgid "Stackless"
 msgstr ""
 
@@ -98,7 +98,7 @@ msgstr ""
 
 #: inc/admin/tools.php:282
 #: inc/admin/tools.php:466
-#: inc/performance.php:48
+#: inc/performance.php:55
 msgid "Performance"
 msgstr ""
 
@@ -406,114 +406,115 @@ msgstr ""
 
 #: inc/blocks/blocks.php:191
 #: inc/blocks/core-styles.php:41
-#: assets/js/blocks/editor/section.js:102
+#: assets/js/blocks/editor/section.js:103
+#: assets/js/blocks/editor/section.js:110
 msgid "Section"
 msgstr ""
 
 #: inc/blocks/blocks.php:192
-#: assets/js/blocks/editor/section.js:103
-msgid "A flexible container with semantic HTML tags, custom attributes, and CSS."
+#: assets/js/blocks/editor/section.js:111
+msgid "A flexible container with semantic HTML tags, layout controls, custom attributes, and CSS."
 msgstr ""
 
-#: inc/blocks/blocks.php:213
+#: inc/blocks/blocks.php:212
 #: assets/js/blocks/editor/share-notice.js:22
 msgid "Share Notice"
 msgstr ""
 
-#: inc/blocks/blocks.php:214
+#: inc/blocks/blocks.php:213
 #: assets/js/blocks/editor/share-notice.js:23
 msgid "Display quoteable text with social media share buttons."
 msgstr ""
 
-#: inc/blocks/blocks.php:219
+#: inc/blocks/blocks.php:218
 #: assets/js/blocks/editor/side-promotion.js:27
 #: assets/js/blocks/editor/side-promotion.js:80
 msgid "Side Promotion"
 msgstr ""
 
-#: inc/blocks/blocks.php:220
+#: inc/blocks/blocks.php:219
 #: assets/js/blocks/editor/side-promotion.js:28
 msgid "Display promotional panels in the sidebar or content margins."
 msgstr ""
 
-#: inc/blocks/blocks.php:225
+#: inc/blocks/blocks.php:224
 #: assets/js/blocks/editor/slider.js:57
 #: assets/js/blocks/editor/slider.js:153
 msgid "Slider"
 msgstr ""
 
-#: inc/blocks/blocks.php:226
+#: inc/blocks/blocks.php:225
 #: assets/js/blocks/editor/slider.js:58
 msgid "Full-width photo slides with a heading, text and buttons on each."
 msgstr ""
 
-#: inc/blocks/blocks.php:252
+#: inc/blocks/blocks.php:251
 #: assets/js/blocks/editor/slider.js:211
 msgid "Slide"
 msgstr ""
 
-#: inc/blocks/blocks.php:253
+#: inc/blocks/blocks.php:252
 #: assets/js/blocks/editor/slider.js:212
 msgid "One slide: a photo, an overlay, and blocks laid over it."
 msgstr ""
 
-#: inc/blocks/blocks.php:276
+#: inc/blocks/blocks.php:275
 #: inc/blocks/slider.php:406
 #: assets/js/blocks/editor/carousel.js:32
 msgid "Carousel"
 msgstr ""
 
-#: inc/blocks/blocks.php:277
+#: inc/blocks/blocks.php:276
 #: assets/js/blocks/editor/carousel.js:33
 msgid "A row of cards, images, products or posts that scrolls sideways."
 msgstr ""
 
-#: inc/blocks/blocks.php:306
+#: inc/blocks/blocks.php:305
 #: assets/js/blocks/editor/side-promotion.js:97
 msgid "Promotion Item"
 msgstr ""
 
-#: inc/blocks/blocks.php:307
+#: inc/blocks/blocks.php:306
 #: assets/js/blocks/editor/side-promotion.js:98
 msgid "A single promotional panel with image, title, and link."
 msgstr ""
 
-#: inc/blocks/blocks.php:315
+#: inc/blocks/blocks.php:314
 #: assets/js/blocks/editor/spoiler.js:23
 msgid "Spoiler"
 msgstr ""
 
-#: inc/blocks/blocks.php:316
+#: inc/blocks/blocks.php:315
 #: assets/js/blocks/editor/spoiler.js:24
 msgid "Click to reveal hidden content."
 msgstr ""
 
-#: inc/blocks/blocks.php:322
+#: inc/blocks/blocks.php:321
 #: assets/js/blocks/editor/steps.js:117
 msgid "Step"
 msgstr ""
 
-#: inc/blocks/blocks.php:330
+#: inc/blocks/blocks.php:329
 #: assets/js/blocks/editor/steps.js:75
 msgid "Steps"
 msgstr ""
 
-#: inc/blocks/blocks.php:331
+#: inc/blocks/blocks.php:330
 #: assets/js/blocks/editor/steps.js:76
 msgid "Create a sequence of steps."
 msgstr ""
 
-#: inc/blocks/blocks.php:336
+#: inc/blocks/blocks.php:335
 #: assets/js/blocks/editor/theme-card.js:209
 msgid "Theme Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:337
+#: inc/blocks/blocks.php:336
 #: assets/js/blocks/editor/theme-card.js:210
 msgid "Display WordPress theme information. Fetch data automatically from WordPress.org."
 msgstr ""
 
-#: inc/blocks/blocks.php:342
+#: inc/blocks/blocks.php:341
 #: inc/blocks/toc.php:19
 #: assets/js/blocks/editor/table-of-contents.js:39
 #: assets/js/blocks/editor/table-of-contents.js:97
@@ -521,24 +522,24 @@ msgstr ""
 msgid "Table of Contents"
 msgstr ""
 
-#: inc/blocks/blocks.php:343
+#: inc/blocks/blocks.php:342
 #: assets/js/blocks/editor/table-of-contents.js:99
 msgid "List the headings in this post, with links that jump to each section."
 msgstr ""
 
-#: inc/blocks/blocks.php:362
+#: inc/blocks/blocks.php:361
 #: assets/js/blocks/editor/youtube-card.js:88
 msgid "YouTube Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:363
+#: inc/blocks/blocks.php:362
 #: assets/js/blocks/editor/youtube-card.js:89
 msgid "Display a YouTube video card. Fetch title and channel automatically from YouTube."
 msgstr ""
 
-#: inc/blocks/blocks.php:700
-#: inc/design.php:411
-#: inc/design.php:1062
+#: inc/blocks/blocks.php:742
+#: inc/design.php:802
+#: inc/design.php:1612
 #: inc/menus.php:55
 #: assets/js/blocks/editor/book-card.js:225
 #: assets/js/blocks/editor/callout.js:223
@@ -557,7 +558,7 @@ msgstr ""
 #: assets/js/blocks/editor/query-loop.js:361
 #: assets/js/blocks/editor/quote.js:447
 #: assets/js/blocks/editor/related-content.js:471
-#: assets/js/blocks/editor/section.js:38
+#: assets/js/blocks/editor/section.js:39
 #: assets/js/blocks/editor/share-notice.js:161
 #: assets/js/blocks/editor/share-notice.js:177
 #: assets/js/blocks/editor/spoiler.js:108
@@ -567,7 +568,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: inc/blocks/blocks.php:711
+#: inc/blocks/blocks.php:753
 msgid "You do not have permission to search posts."
 msgstr ""
 
@@ -789,6 +790,8 @@ msgstr ""
 
 #: inc/blocks/core-styles.php:59
 #: inc/blocks/core-styles.php:139
+#: inc/content-options.php:560
+#: inc/content-options.php:811
 #: assets/js/blocks/editor/query-loop.js:89
 msgid "List"
 msgstr ""
@@ -847,7 +850,7 @@ msgid "Comparison"
 msgstr ""
 
 #: inc/blocks/core-styles.php:83
-#: inc/design.php:402
+#: inc/design.php:793
 msgid "Rounded"
 msgstr ""
 
@@ -909,6 +912,11 @@ msgid "Label"
 msgstr ""
 
 #: inc/blocks/core-styles.php:124
+#: inc/content-options.php:638
+#: inc/content-options.php:660
+#: inc/content-options.php:797
+#: inc/design.php:1589
+#: inc/design.php:1928
 msgid "Centered"
 msgstr ""
 
@@ -939,7 +947,7 @@ msgid "Small"
 msgstr ""
 
 #: inc/blocks/core-styles.php:136
-#: inc/design.php:240
+#: inc/design.php:615
 #: assets/js/blocks/editor/carousel.js:117
 #: assets/js/blocks/editor/query-loop.js:142
 #: assets/js/blocks/editor/slider.js:166
@@ -1094,6 +1102,7 @@ msgid "Click to reveal"
 msgstr ""
 
 #: inc/blocks/render.php:1329
+#: inc/customizer.php:498
 msgid "Hide"
 msgstr ""
 
@@ -1194,122 +1203,239 @@ msgstr[1] ""
 msgid "Toggle table of contents"
 msgstr ""
 
-#: inc/content-options.php:124
+#: inc/content-options.php:147
 msgid "Single post"
 msgstr ""
 
-#: inc/content-options.php:126
+#: inc/content-options.php:149
 msgid "Beside a blog post when Single posts > Layout has a sidebar. Leave empty to show the Blog sidebar there."
 msgstr ""
 
-#: inc/content-options.php:184
-#: inc/content-options.php:214
-#: inc/content-options.php:267
+#: inc/content-options.php:207
+#: inc/content-options.php:237
+#: inc/content-options.php:290
 #: inc/woocommerce.php:63
 #: single-download.php:31
 #: single-fluent-products.php:36
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/content-options.php:252
+#: inc/content-options.php:275
 #: single-download.php:32
 #: single-fluent-products.php:37
 msgid "Home"
 msgstr ""
 
-#: inc/content-options.php:392
-#: inc/design.php:1096
-#: inc/design.php:1234
+#: inc/content-options.php:458
+#: inc/design.php:1667
+#: inc/design.php:1863
 #: inc/store.php:217
 msgid "All"
 msgstr ""
 
-#: inc/content-options.php:395
+#: inc/content-options.php:461
 msgid "Subcategories"
 msgstr ""
 
 #. translators: %s: date the post was last updated
-#: inc/content-options.php:425
+#: inc/content-options.php:491
 #, php-format
 msgid "Updated %s"
 msgstr ""
 
 #. translators: %s: post type name, e.g. "Case studies"
-#: inc/content-options.php:448
+#: inc/content-options.php:514
 #, php-format
 msgid "More %s"
 msgstr ""
 
-#: inc/content-options.php:469
+#: inc/content-options.php:551
+msgid "Layout and cards"
+msgstr ""
+
+#: inc/content-options.php:551
+msgid "Grid columns, card style and image ratio."
+msgstr ""
+
+#: inc/content-options.php:557
 msgid "Post list layout"
 msgstr ""
 
-#: inc/content-options.php:472
-msgid "List: image beside the text"
+#: inc/content-options.php:561
+#: assets/js/blocks/editor/related-content.js:414
+msgid "2 columns"
 msgstr ""
 
-#: inc/content-options.php:473
-msgid "Grid: two columns"
+#: inc/content-options.php:562
+#: assets/js/blocks/editor/related-content.js:415
+msgid "3 columns"
 msgstr ""
 
-#: inc/content-options.php:474
-msgid "Grid: three columns"
-msgstr ""
-
-#: inc/content-options.php:476
+#: inc/content-options.php:564
 msgid "Grids drop to fewer columns on smaller screens and beside the sidebar."
 msgstr ""
 
-#: inc/content-options.php:478
+#: inc/content-options.php:568
+msgid "Card style"
+msgstr ""
+
+#: inc/content-options.php:571
+#: assets/js/blocks/editor/book-card.js:215
+#: assets/js/blocks/editor/github-card.js:252
+#: assets/js/blocks/editor/npm-card.js:273
+#: assets/js/blocks/editor/podcast-card.js:207
+#: assets/js/blocks/editor/theme-card.js:424
+#: assets/js/blocks/editor/youtube-card.js:180
+msgid "Card"
+msgstr ""
+
+#: inc/content-options.php:572
+msgid "Plain"
+msgstr ""
+
+#: inc/content-options.php:573
+msgid "Elevated"
+msgstr ""
+
+#: inc/content-options.php:578
+#: inc/content-options.php:730
+msgid "Featured image ratio"
+msgstr ""
+
+#: inc/content-options.php:579
+msgid "Keeps grid cards even when images have mixed dimensions."
+msgstr ""
+
+#: inc/content-options.php:582
+#: inc/customizer.php:651
+#: inc/customizer.php:664
+#: inc/design.php:571
+#: inc/design.php:1571
+#: inc/design.php:1580
+#: inc/design.php:1602
+#: inc/design.php:1612
+#: inc/design.php:1790
+#: inc/layout.php:79
+#: assets/js/blocks/editor/query-loop.js:92
+#: assets/js/blocks/editor/query-loop.js:139
+#: assets/js/blocks/editor/spoiler.js:98
+msgid "Default"
+msgstr ""
+
+#: inc/content-options.php:587
+#: inc/content-options.php:734
+msgid "Original"
+msgstr ""
+
+#: inc/content-options.php:591
+msgid "Card content"
+msgstr ""
+
+#: inc/content-options.php:591
+msgid "What each post card displays."
+msgstr ""
+
+#: inc/content-options.php:592
 msgid "Featured images"
 msgstr ""
 
-#: inc/content-options.php:479
+#: inc/content-options.php:593
+msgid "Category label"
+msgstr ""
+
+#: inc/content-options.php:593
+msgid "Shows the primary category above the card title."
+msgstr ""
+
+#: inc/content-options.php:594
 msgid "Date and author"
 msgstr ""
 
-#: inc/content-options.php:480
+#: inc/content-options.php:595
+#: inc/content-options.php:717
+msgid "Reading time"
+msgstr ""
+
+#: inc/content-options.php:596
 msgid "Excerpts"
 msgstr ""
 
-#: inc/content-options.php:482
-msgid "Excerpt length (words)"
+#: inc/content-options.php:599
+msgid "Excerpt length"
 msgstr ""
 
-#: inc/content-options.php:483
-msgid "For excerpts made from the post text. A handwritten excerpt shows in full. Default 28."
+#: inc/content-options.php:600
+msgid "Words for generated excerpts. A handwritten excerpt shows in full. Default 28."
 msgstr ""
 
-#: inc/content-options.php:487
+#: inc/content-options.php:605
 msgid "\"Read more\" link"
 msgstr ""
 
-#: inc/content-options.php:488
+#: inc/content-options.php:607
+msgid "\"Read more\" label"
+msgstr ""
+
+#: inc/content-options.php:610
+#: inc/template-tags.php:843
+#: template-parts/content-summary.php:107
+msgid "Read more"
+msgstr ""
+
+#: inc/content-options.php:616
+msgid "Archive header and pagination"
+msgstr ""
+
+#: inc/content-options.php:616
+msgid "Titles, descriptions, subcategories and page links."
+msgstr ""
+
+#: inc/content-options.php:617
 msgid "Archive type before the title"
 msgstr ""
 
-#: inc/content-options.php:488
+#: inc/content-options.php:617
 msgid "\"Category: Design\" instead of \"Design\"."
 msgstr ""
 
-#: inc/content-options.php:489
+#: inc/content-options.php:618
 msgid "Category and tag descriptions"
 msgstr ""
 
-#: inc/content-options.php:489
+#: inc/content-options.php:618
 msgid "Shown under the archive title when the term has one."
 msgstr ""
 
-#: inc/content-options.php:490
+#: inc/content-options.php:619
 msgid "Subcategories on category archives"
 msgstr ""
 
-#: inc/content-options.php:490
+#: inc/content-options.php:619
 msgid "Links to the subcategories under the title. A subcategory shows the others beside it and a link back to its parent. Empty categories stay hidden."
 msgstr ""
 
-#: inc/content-options.php:495
-#: inc/customizer.php:244
+#: inc/content-options.php:622
+msgid "Pagination style"
+msgstr ""
+
+#: inc/content-options.php:625
+msgid "Page numbers"
+msgstr ""
+
+#: inc/content-options.php:626
+msgid "Previous / Next"
+msgstr ""
+
+#: inc/content-options.php:632
+msgid "Layout and header"
+msgstr ""
+
+#: inc/content-options.php:632
+msgid "Sidebar placement and how the post opens."
+msgstr ""
+
+#: inc/content-options.php:635
+#: inc/customizer.php:348
 #: inc/layout.php:338
 #: inc/layout.php:361
 #: assets/js/blocks/editor/query-loop.js:83
@@ -1318,237 +1444,273 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: inc/content-options.php:498
-#: inc/layout.php:46
-msgid "Centered, no sidebar"
+#: inc/content-options.php:639
+#: inc/content-options.php:798
+#: inc/design.php:1590
+msgid "Sidebar right"
 msgstr ""
 
-#: inc/content-options.php:499
-#: inc/layout.php:47
-msgid "Sidebar on the right"
+#: inc/content-options.php:640
+#: inc/content-options.php:799
+#: inc/design.php:1591
+msgid "Sidebar left"
 msgstr ""
 
-#: inc/content-options.php:500
-#: inc/layout.php:48
-msgid "Sidebar on the left"
-msgstr ""
-
-#: inc/content-options.php:502
+#: inc/content-options.php:642
 msgid "The sidebar shows the Single post widget area, or the Blog one while that is empty. It moves below the post on phones."
 msgstr ""
 
-#: inc/content-options.php:506
+#: inc/content-options.php:646
 msgid "Keep the sidebar in view while scrolling"
 msgstr ""
 
-#: inc/content-options.php:507
+#: inc/content-options.php:647
 msgid "The last widget stays in view below the header on screens tall enough for it; the widgets above it scroll normally."
 msgstr ""
 
-#: inc/content-options.php:515
+#: inc/content-options.php:657
 #: inc/layout.php:52
 msgid "Header style"
 msgstr ""
 
-#: inc/content-options.php:518
-#: inc/layout.php:56
-msgid "Centered title"
+#: inc/content-options.php:661
+#: assets/js/blocks/editor/slider.js:310
+msgid "Left"
 msgstr ""
 
-#: inc/content-options.php:519
-#: inc/layout.php:57
-msgid "Left-aligned title"
+#: inc/content-options.php:662
+msgid "Image first"
 msgstr ""
 
-#: inc/content-options.php:520
-#: inc/layout.php:58
-msgid "Featured image above the title"
+#: inc/content-options.php:663
+msgid "Full hero"
 msgstr ""
 
-#: inc/content-options.php:521
-#: inc/layout.php:59
-msgid "Full-width featured image above the post and sidebar"
-msgstr ""
-
-#: inc/content-options.php:523
+#: inc/content-options.php:665
 msgid "With a sidebar the title is always left-aligned."
 msgstr ""
 
-#: inc/content-options.php:531
+#: inc/content-options.php:668
+msgid "Meta and featured image"
+msgstr ""
+
+#: inc/content-options.php:668
+msgid "Breadcrumbs, byline, date and featured media."
+msgstr ""
+
+#: inc/content-options.php:675
 msgid "Breadcrumbs"
 msgstr ""
 
 #. translators: %s: SEO plugin name, e.g. "Rank Math"
-#: inc/content-options.php:534
+#: inc/content-options.php:678
 #, php-format
 msgid "Uses the breadcrumb trail from %s, with its own settings and schema. Also shown on custom post type singles."
 msgstr ""
 
-#: inc/content-options.php:535
+#: inc/content-options.php:679
 msgid "Home / Category / Post title. With Yoast SEO, Rank Math, SEOPress, All in One SEO, The SEO Framework, Slim SEO or Breadcrumb NavXT active, their trail is used instead. Also shown on custom post type singles."
 msgstr ""
 
-#: inc/content-options.php:538
+#: inc/content-options.php:683
 #: assets/js/blocks/editor/query-loop.js:175
 msgid "Category"
 msgstr ""
 
-#: inc/content-options.php:541
+#: inc/content-options.php:687
 msgid "Above the title, as a label"
 msgstr ""
 
-#: inc/content-options.php:542
+#: inc/content-options.php:688
 msgid "In the byline, with the author and date"
 msgstr ""
 
-#: inc/content-options.php:543
+#: inc/content-options.php:689
 msgid "After the post, with the tags"
 msgstr ""
 
-#: inc/content-options.php:544
-#: inc/content-options.php:576
+#: inc/content-options.php:690
+#: inc/content-options.php:713
+#: inc/content-options.php:725
+#: inc/customizer.php:538
+#: inc/customizer.php:568
 #: inc/store.php:367
 msgid "Hidden"
 msgstr ""
 
-#: inc/content-options.php:548
+#: inc/content-options.php:694
 msgid "Byline (author, date and reading time)"
 msgstr ""
 
-#: inc/content-options.php:551
+#: inc/content-options.php:698
 msgid "Below the title"
 msgstr ""
 
-#: inc/content-options.php:552
+#: inc/content-options.php:699
 msgid "Above the title"
 msgstr ""
 
-#: inc/content-options.php:553
+#: inc/content-options.php:700
+#: inc/content-options.php:742
 msgid "After the post"
 msgstr ""
 
-#: inc/content-options.php:555
+#: inc/content-options.php:702
 msgid "Pick \"In the byline\" for the category to keep the two together, or place them apart."
 msgstr ""
 
-#: inc/content-options.php:557
+#: inc/content-options.php:704
 msgid "Excerpt under the title"
 msgstr ""
 
-#: inc/content-options.php:557
+#: inc/content-options.php:704
 msgid "Only for posts with a handwritten excerpt."
 msgstr ""
 
-#: inc/content-options.php:558
+#: inc/content-options.php:705
 msgid "Author photo and name"
 msgstr ""
 
-#: inc/content-options.php:560
+#: inc/content-options.php:708
 #: assets/js/blocks/editor/query-loop.js:190
 #: assets/js/blocks/editor/query-loop.js:215
 msgid "Date"
 msgstr ""
 
-#: inc/content-options.php:563
-msgid "Date published"
+#: inc/content-options.php:711
+msgid "Published"
 msgstr ""
 
-#: inc/content-options.php:564
-msgid "Date last updated"
+#: inc/content-options.php:712
+msgid "Updated"
 msgstr ""
 
-#: inc/content-options.php:565
-msgid "No date"
+#: inc/content-options.php:715
+msgid "\"Updated\" shows the published date until the post is edited."
 msgstr ""
 
-#: inc/content-options.php:567
-msgid "\"Date last updated\" shows the published date until the post is edited."
-msgstr ""
-
-#: inc/content-options.php:569
-msgid "Reading time"
-msgstr ""
-
-#: inc/content-options.php:571
+#: inc/content-options.php:720
 msgid "Featured image"
 msgstr ""
 
-#: inc/content-options.php:574
-msgid "Wide, past the text column"
+#: inc/content-options.php:723
+#: assets/js/blocks/editor/pull-quote.js:199
+msgid "Wide"
 msgstr ""
 
-#: inc/content-options.php:575
-msgid "Text column width"
+#: inc/content-options.php:724
+msgid "Text width"
 msgstr ""
 
-#: inc/content-options.php:579
+#: inc/content-options.php:731
+msgid "Caps tall images so the opening paragraph stays in view."
+msgstr ""
+
+#: inc/content-options.php:742
+msgid "Tags, author bio, navigation and related posts."
+msgstr ""
+
+#: inc/content-options.php:743
 #: assets/js/blocks/editor/query-loop.js:262
 msgid "Tags"
 msgstr ""
 
-#: inc/content-options.php:580
+#: inc/content-options.php:744
 msgid "Author box"
 msgstr ""
 
-#: inc/content-options.php:580
+#: inc/content-options.php:744
 msgid "Photo, name and the biographical info from the user profile."
 msgstr ""
 
-#: inc/content-options.php:581
+#: inc/content-options.php:745
 msgid "Previous and next post links"
 msgstr ""
 
-#: inc/content-options.php:583
+#: inc/content-options.php:747
 msgid "Related posts heading"
 msgstr ""
 
-#: inc/content-options.php:585
+#: inc/content-options.php:749
+#: inc/content-options.php:757
 #: template-parts/related-posts.php:21
 msgid "More from the journal"
 msgstr ""
 
-#: inc/content-options.php:592
+#: inc/content-options.php:764
+msgid "Related posts columns"
+msgstr ""
+
+#: inc/content-options.php:772
+msgid "Show dates on related posts"
+msgstr ""
+
+#: inc/content-options.php:777
 msgid "Custom post types"
 msgstr ""
 
-#: inc/content-options.php:594
-msgid "Single pages of custom post types. Their archives follow Blog and archives. Store products have options of their own."
+#: inc/content-options.php:779
+msgid "Single and archive layouts for custom post types. Store products have options of their own."
 msgstr ""
 
-#: inc/content-options.php:595
+#: inc/content-options.php:780
 msgid "No custom post types are registered. Post types added by a plugin, for example portfolio items or case studies, get options here."
 msgstr ""
 
 #. translators: %s: post type name
-#: inc/content-options.php:605
+#: inc/content-options.php:793
+#, php-format
+msgid "%s: single layout"
+msgstr ""
+
+#. translators: %s: post type name
+#: inc/content-options.php:806
+#, php-format
+msgid "%s: archive layout"
+msgstr ""
+
+#: inc/content-options.php:810
+msgid "Blog default"
+msgstr ""
+
+#: inc/content-options.php:812
+msgid "2 cols"
+msgstr ""
+
+#: inc/content-options.php:813
+msgid "3 cols"
+msgstr ""
+
+#. translators: %s: post type name
+#: inc/content-options.php:819
 #, php-format
 msgid "%s: featured image"
 msgstr ""
 
 #. translators: %s: post type name
-#: inc/content-options.php:607
+#: inc/content-options.php:821
 #, php-format
 msgid "%s: date and author"
 msgstr ""
 
 #. translators: %s: post type name
-#: inc/content-options.php:609
+#: inc/content-options.php:823
 #, php-format
 msgid "%s: previous and next links"
 msgstr ""
 
 #. translators: %s: post type name
-#: inc/content-options.php:618
+#: inc/content-options.php:832
 #, php-format
 msgid "%s: related items"
 msgstr ""
 
-#: inc/content-options.php:619
+#: inc/content-options.php:833
 msgid "Shown below each single, sharing a category or term first. 0 hides them."
 msgstr ""
 
 #: inc/currency.php:89
-#: inc/template-tags.php:291
+#: inc/template-tags.php:408
 #: assets/js/blocks/editor/plugin-card.js:327
 #: assets/js/blocks/editor/theme-card.js:302
 msgid "Currency"
@@ -1578,45 +1740,65 @@ msgstr ""
 msgid "Heading %d"
 msgstr ""
 
-#: inc/customizer.php:130
+#: inc/customizer-controls.php:257
+msgid "Contrast check"
+msgstr ""
+
+#: inc/customizer-controls.php:259
+msgid "Text on page background"
+msgstr ""
+
+#: inc/customizer-controls.php:263
+msgid "Headings on cards"
+msgstr ""
+
+#: inc/customizer-controls.php:272
+msgid "Reset section to defaults"
+msgstr ""
+
+#: inc/customizer-controls.php:277
+msgid "Export, import & backups"
+msgstr ""
+
+#: inc/customizer.php:162
 msgid "Logo and menu on the left, buttons on the right"
 msgstr ""
 
-#: inc/customizer.php:131
+#: inc/customizer.php:163
 msgid "Centered logo, menu on the left, buttons on the right"
 msgstr ""
 
-#: inc/customizer.php:132
+#: inc/customizer.php:164
 msgid "Menu split around a centered logo (primary left, Header right menu right)"
 msgstr ""
 
-#: inc/customizer.php:133
+#: inc/customizer.php:165
 msgid "Sidebar: a fixed side rail with the menus, and a slim top bar"
 msgstr ""
 
-#: inc/customizer.php:225
+#: inc/customizer.php:329
 msgid "Colors, type, header, store and footer options for the Stackless theme."
 msgstr ""
 
-#: inc/customizer.php:226
+#: inc/customizer.php:330
 msgid "Colors, type, header and footer options for the Stackless theme."
 msgstr ""
 
 #. translators: %s: "Stackless Theme Pro", linked to its product page
-#: inc/customizer.php:231
+#: inc/customizer.php:335
 #, php-format
 msgid "More header layouts, design presets and modules come with %s."
 msgstr ""
 
-#: inc/customizer.php:232
+#: inc/customizer.php:336
 msgid "Stackless Theme Pro"
 msgstr ""
 
-#: inc/customizer.php:236
+#: inc/customizer.php:340
 msgid "Stackless Theme"
 msgstr ""
 
-#: inc/customizer.php:242
+#: inc/customizer.php:346
 #: assets/js/blocks/editor/callout.js:185
 #: assets/js/blocks/editor/content-upgrade.js:155
 #: assets/js/blocks/editor/key-takeaway.js:139
@@ -1627,468 +1809,860 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: inc/customizer.php:242
+#: inc/customizer.php:346
 msgid "Leave a color empty to keep the theme default."
 msgstr ""
 
-#: inc/customizer.php:243
+#: inc/customizer.php:347
 msgid "Typography"
 msgstr ""
 
-#: inc/customizer.php:243
+#: inc/customizer.php:347
 msgid "Fonts, sizes and spacing for text and headings. The preview updates as you change them."
 msgstr ""
 
-#: inc/customizer.php:244
+#: inc/customizer.php:348
 msgid "Widths, spacing, sidebars, corners and shadows. The preview updates as you change them; the arrow beside a setting puts it back to the default."
 msgstr ""
 
-#: inc/customizer.php:245
+#: inc/customizer.php:349
 msgid "Header and menu"
 msgstr ""
 
-#: inc/customizer.php:245
+#: inc/customizer.php:349
 msgid "The bar at the top of every page and the menu on phones and tablets."
 msgstr ""
 
-#: inc/customizer.php:246
+#: inc/customizer.php:350
 msgid "Blog and archives"
 msgstr ""
 
-#: inc/customizer.php:246
+#: inc/customizer.php:350
 msgid "The blog page, category, tag, author and date archives, custom post type archives and search results."
 msgstr ""
 
-#: inc/customizer.php:247
+#: inc/customizer.php:351
 msgid "Single posts"
 msgstr ""
 
-#: inc/customizer.php:247
+#: inc/customizer.php:351
 msgid "What a blog post shows around its content."
 msgstr ""
 
-#: inc/customizer.php:252
+#: inc/customizer.php:356
 msgid "Store"
 msgstr ""
 
 #. translators: %s: store plugin names, e.g. "FluentCart"
-#: inc/customizer.php:254
+#: inc/customizer.php:358
 #, php-format
 msgid "Store elements the theme adds. Detected: %s. Options for store plugins that are not active stay hidden."
 msgstr ""
 
-#: inc/customizer.php:257
-#: inc/setup.php:57
-#: template-parts/site-footer.php:33
+#: inc/customizer.php:361
+#: inc/setup.php:58
+#: template-parts/site-footer.php:36
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:258
+#: inc/customizer.php:362
 msgid "Widgets"
 msgstr ""
 
-#: inc/customizer.php:258
+#: inc/customizer.php:362
 msgid "How widgets are edited in wp-admin. Nothing here changes what visitors see."
 msgstr ""
 
-#: inc/customizer.php:259
+#: inc/customizer.php:363
 msgid "Custom code"
 msgstr ""
 
-#: inc/customizer.php:259
+#: inc/customizer.php:363
 msgid "Analytics, verification tags and similar snippets. Printed on every front-end page."
 msgstr ""
 
-#: inc/customizer.php:287
+#: inc/customizer.php:411
+msgid "Header bar"
+msgstr ""
+
+#: inc/customizer.php:411
+msgid "Layout, height, width and scrolling behavior."
+msgstr ""
+
+#: inc/customizer.php:414
 msgid "Header layout"
 msgstr ""
 
-#: inc/customizer.php:288
+#: inc/customizer.php:415
 msgid "Split needs a menu in the Header right menu location. On phones and tablets both menus open from the Menu button."
 msgstr ""
 
-#: inc/customizer.php:295
-msgid "Mobile menu style"
+#: inc/customizer.php:422
+msgid "Header height"
 msgstr ""
 
-#: inc/customizer.php:296
-msgid "How the menu opens below 1080px wide."
+#: inc/customizer.php:423
+msgid "Default 64 px."
 msgstr ""
 
-#: inc/customizer.php:300
-msgid "Dropdown below the header"
+#: inc/customizer.php:432
+msgid "Header width"
 msgstr ""
 
-#: inc/customizer.php:301
-msgid "Full-screen drawer"
+#: inc/customizer.php:435
+msgid "Wide container"
 msgstr ""
 
-#: inc/customizer.php:304
+#: inc/customizer.php:436
+msgid "Full width"
+msgstr ""
+
+#: inc/customizer.php:440
 msgid "Keep the header in view while scrolling"
 msgstr ""
 
-#: inc/customizer.php:304
+#: inc/customizer.php:440
 msgid "Off, the header scrolls away with the page."
 msgstr ""
 
-#: inc/customizer.php:307
+#: inc/customizer.php:441
 msgid "Hide the header while scrolling down"
 msgstr ""
 
-#: inc/customizer.php:307
+#: inc/customizer.php:441
 msgid "It slides back as soon as the visitor scrolls up, and stays while the menu or search is open. In the sidebar layout it hides only the top bar."
 msgstr ""
 
-#: inc/customizer.php:311
+#: inc/customizer.php:445
+msgid "Bottom hairline border"
+msgstr ""
+
+#: inc/customizer.php:446
+msgid "Translucent blur backdrop"
+msgstr ""
+
+#: inc/customizer.php:446
+msgid "Off uses a solid header background."
+msgstr ""
+
+#: inc/customizer.php:448
+msgid "Navigation and mobile"
+msgstr ""
+
+#: inc/customizer.php:448
+msgid "Menu typography, search and small-screen behavior."
+msgstr ""
+
+#: inc/customizer.php:451
+msgid "Menu link size"
+msgstr ""
+
+#: inc/customizer.php:452
+msgid "Default 15 px."
+msgstr ""
+
+#: inc/customizer.php:460
+msgid "Menu link case"
+msgstr ""
+
+#: inc/customizer.php:463
+#: inc/design.php:1782
+#: inc/design.php:1829
+msgid "As written"
+msgstr ""
+
+#: inc/customizer.php:464
+#: inc/design.php:1783
+#: inc/design.php:1830
+msgid "Capitals"
+msgstr ""
+
+#: inc/customizer.php:469
+msgid "Mobile menu style"
+msgstr ""
+
+#: inc/customizer.php:470
+msgid "How the menu opens below 1080px wide."
+msgstr ""
+
+#: inc/customizer.php:473
+msgid "Dropdown"
+msgstr ""
+
+#: inc/customizer.php:474
+msgid "Full-screen drawer"
+msgstr ""
+
+#: inc/customizer.php:477
 msgid "Search button"
 msgstr ""
 
-#: inc/customizer.php:311
+#: inc/customizer.php:477
 msgid "Opens full-screen search from the header."
 msgstr ""
 
-#: inc/customizer.php:317
-#: inc/design.php:380
+#: inc/customizer.php:478
+msgid "Lean menu markup"
+msgstr ""
+
+#: inc/customizer.php:478
+msgid "Drops the id and the generated classes WordPress gives every menu item (menu-item-123, menu-item-type-..., menu-item-object-...). Keeps menu-item, menu-item-has-children, the current-menu classes and any CSS classes you add to an item. Custom CSS aimed at the dropped ones stops matching."
+msgstr ""
+
+#: inc/customizer.php:480
+msgid "Sidebar rail"
+msgstr ""
+
+#: inc/customizer.php:480
+msgid "Width, collapse behavior and sidebar search."
+msgstr ""
+
+#: inc/customizer.php:483
+#: inc/design.php:771
 msgid "Sidebar width"
 msgstr ""
 
-#: inc/customizer.php:318
-msgid "In pixels, 240 to 320."
+#: inc/customizer.php:484
+msgid "In pixels, 240 to 320. Default 280 px."
 msgstr ""
 
-#: inc/customizer.php:326
+#: inc/customizer.php:493
 msgid "Sidebar collapse button"
 msgstr ""
 
-#: inc/customizer.php:327
+#: inc/customizer.php:494
 msgid "On screens 1080px and wider. Each visitor's choice is remembered in their browser."
 msgstr ""
 
-#: inc/customizer.php:331
-msgid "Collapse to icons"
+#: inc/customizer.php:497
+msgid "Icons"
 msgstr ""
 
-#: inc/customizer.php:332
-msgid "Hide the sidebar"
+#: inc/customizer.php:499
+#: inc/customizer.php:600
+msgid "Off"
 msgstr ""
 
-#: inc/customizer.php:333
-msgid "No collapse button"
-msgstr ""
-
-#: inc/customizer.php:339
+#: inc/customizer.php:505
 msgid "Sidebar on a first visit"
 msgstr ""
 
-#: inc/customizer.php:343
+#: inc/customizer.php:508
 msgid "Expanded"
 msgstr ""
 
-#: inc/customizer.php:344
+#: inc/customizer.php:509
 msgid "Collapsed"
 msgstr ""
 
-#: inc/customizer.php:350
+#: inc/customizer.php:515
 msgid "Search field in the sidebar"
 msgstr ""
 
-#: inc/customizer.php:353
+#: inc/customizer.php:518
 msgid "Sidebar list title"
 msgstr ""
 
-#: inc/customizer.php:354
+#: inc/customizer.php:519
 msgid "A heading over the Sidebar list menu. Give a menu item the CSS class has-dot for a small dot beside it."
 msgstr ""
 
-#: inc/customizer.php:361
+#: inc/customizer.php:525
+msgid "Sidebar account area"
+msgstr ""
+
+#: inc/customizer.php:525
+msgid "Signed-in and signed-out controls at the bottom of the rail."
+msgstr ""
+
+#: inc/customizer.php:531
+msgid "Account button for signed-in users"
+msgstr ""
+
+#: inc/customizer.php:532
+msgid "At the bottom of the sidebar. It opens the Account menu, or the links below when no menu is set."
+msgstr ""
+
+#: inc/customizer.php:535
+#: inc/customizer.php:567
+msgid "Both"
+msgstr ""
+
+#: inc/customizer.php:536
+#: assets/js/blocks/editor/quote.js:401
+msgid "Avatar"
+msgstr ""
+
+#: inc/customizer.php:537
+#: assets/js/blocks/editor/section.js:293
+msgid "Name"
+msgstr ""
+
+#: inc/customizer.php:542
+msgid "Show the user's role under the name"
+msgstr ""
+
+#: inc/customizer.php:542
+msgid "Such as Administrator or Customer."
+msgstr ""
+
+#: inc/customizer.php:545
+msgid "Dashboard link"
+msgstr ""
+
+#: inc/customizer.php:545
+msgid "Only for users who can write posts."
+msgstr ""
+
+#: inc/customizer.php:546
+msgid "Edit profile link"
+msgstr ""
+
+#: inc/customizer.php:547
+msgid "Add these links and Log out after the Account menu"
+msgstr ""
+
+#: inc/customizer.php:547
+msgid "Without an Account menu they always show."
+msgstr ""
+
+#: inc/customizer.php:550
+msgid "After logging out"
+msgstr ""
+
+#: inc/customizer.php:554
+msgid "Go to the home page"
+msgstr ""
+
+#: inc/customizer.php:555
+msgid "Stay on the same page"
+msgstr ""
+
+#: inc/customizer.php:556
+msgid "Go to the sign-in page"
+msgstr ""
+
+#: inc/customizer.php:562
+msgid "Account area for signed-out visitors"
+msgstr ""
+
+#: inc/customizer.php:563
+msgid "Create account shows only when the site accepts registrations or a store plugin handles them on its account page."
+msgstr ""
+
+#: inc/customizer.php:566
+#: inc/customizer.php:580
+#: template-parts/site-header.php:102
+#: template-parts/site-header.php:239
+msgid "Sign in"
+msgstr ""
+
+#: inc/customizer.php:577
+msgid "Sign in label"
+msgstr ""
+
+#: inc/customizer.php:585
+msgid "Sign in link"
+msgstr ""
+
+#: inc/customizer.php:586
+msgid "Empty uses the store account page, or the WordPress sign-in page that returns visitors to where they were."
+msgstr ""
+
+#: inc/customizer.php:592
+msgid "Transparent header"
+msgstr ""
+
+#: inc/customizer.php:592
+msgid "Overlay the header over a full-width Cover block or hero."
+msgstr ""
+
+#: inc/customizer.php:595
 #: inc/layout.php:21
 msgid "Header over the first section"
 msgstr ""
 
-#: inc/customizer.php:362
+#: inc/customizer.php:596
 msgid "A clear header over a full-width Cover block, featured image or hero. Pages that open with a title keep the solid header. A page can also turn it on from its own Layout panel."
 msgstr ""
 
-#: inc/customizer.php:366
-msgid "Off"
-msgstr ""
-
-#: inc/customizer.php:367
+#: inc/customizer.php:601
 msgid "Front page only"
 msgstr ""
 
-#: inc/customizer.php:368
+#: inc/customizer.php:602
 msgid "Pages that open with a Cover block or hero"
 msgstr ""
 
-#: inc/customizer.php:369
+#: inc/customizer.php:603
 msgid "Every page that opens with a full-width section"
 msgstr ""
 
-#: inc/customizer.php:377
+#: inc/customizer.php:609
 msgid "Header text over the first section"
 msgstr ""
 
-#: inc/customizer.php:378
+#: inc/customizer.php:610
 msgid "Logo text, menu and buttons while the header is clear. They take the usual colors once it turns solid."
 msgstr ""
 
-#: inc/customizer.php:382
-msgid "Light, for dark images"
+#: inc/customizer.php:613
+#: inc/design.php:1790
+msgid "Light"
 msgstr ""
 
-#: inc/customizer.php:383
-msgid "Dark, for light images"
+#: inc/customizer.php:614
+#: inc/design.php:1939
+msgid "Dark"
 msgstr ""
 
-#: inc/customizer.php:392
+#: inc/customizer.php:623
 msgid "Classic widgets"
 msgstr ""
 
-#: inc/customizer.php:392
+#: inc/customizer.php:623
 msgid "Edit widgets under Appearance > Widgets and in the Customizer with the classic widget forms instead of the block editor. Block widgets already in a widget area keep working and show as Block widgets. Save, then reload the Customizer."
 msgstr ""
 
-#: inc/customizer.php:393
+#: inc/customizer.php:624
 msgid "Sidebar on the blog, archives and search"
 msgstr ""
 
-#: inc/customizer.php:393
+#: inc/customizer.php:624
 msgid "Shows the Blog widget area, or search, recent posts and categories until widgets are added."
 msgstr ""
 
-#: inc/customizer.php:397
+#: inc/customizer.php:628
 msgid "Related posts"
 msgstr ""
 
-#: inc/customizer.php:398
+#: inc/customizer.php:629
 msgid "How many to show below the post, from the same category first. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:405
+#: inc/customizer.php:636
+msgid "Header and product page"
+msgstr ""
+
+#: inc/customizer.php:636
+msgid "Store buttons, product metadata and sticky summary."
+msgstr ""
+
+#: inc/customizer.php:637
 msgid "Cart button in the header"
 msgstr ""
 
-#: inc/customizer.php:405
+#: inc/customizer.php:637
 msgid "With the item count. Hide it for stores that only sell through Buy Now."
 msgstr ""
 
-#: inc/customizer.php:406
+#: inc/customizer.php:638
 msgid "Account button in the header"
 msgstr ""
 
-#: inc/customizer.php:406
+#: inc/customizer.php:638
 msgid "Links to the customer account page, or sign-in for visitors."
 msgstr ""
 
-#: inc/customizer.php:407
+#: inc/customizer.php:639
 msgid "Breadcrumb on product pages"
 msgstr ""
 
-#: inc/customizer.php:408
+#: inc/customizer.php:640
 msgid "Category line on product pages"
 msgstr ""
 
-#: inc/customizer.php:410
+#: inc/customizer.php:641
+msgid "Sticky purchase summary on product pages"
+msgstr ""
+
+#: inc/customizer.php:641
+msgid "Keeps the price and buy buttons in view beside the gallery on wide screens."
+msgstr ""
+
+#: inc/customizer.php:642
+msgid "Show sale badges"
+msgstr ""
+
+#: inc/customizer.php:642
+msgid "Off hides automatic sale badges on cards and single products."
+msgstr ""
+
+#: inc/customizer.php:644
+msgid "Product cards and related items"
+msgstr ""
+
+#: inc/customizer.php:644
+msgid "Thumbnail aspect ratio, fit and related product counts."
+msgstr ""
+
+#: inc/customizer.php:647
+msgid "Product card image ratio"
+msgstr ""
+
+#: inc/customizer.php:648
+msgid "Keeps product grids aligned even when photos have different dimensions."
+msgstr ""
+
+#: inc/customizer.php:660
+msgid "Product card image fit"
+msgstr ""
+
+#: inc/customizer.php:661
+msgid "Contain shows full book covers or packaging without cropping."
+msgstr ""
+
+#: inc/customizer.php:665
+msgid "Fill (cover)"
+msgstr ""
+
+#: inc/customizer.php:666
+msgid "Fit (contain)"
+msgstr ""
+
+#: inc/customizer.php:670
 msgid "Related products on FluentCart product pages"
 msgstr ""
 
-#: inc/customizer.php:410
+#: inc/customizer.php:670
 msgid "Also needs \"Show Relevant In Single Page\" on in FluentCart store settings, under Product Page."
 msgstr ""
 
-#: inc/customizer.php:413
+#: inc/customizer.php:673
 msgid "Related FluentCart products"
 msgstr ""
 
-#: inc/customizer.php:414
+#: inc/customizer.php:674
 msgid "How many to show below a product, from the same category first. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:420
+#: inc/customizer.php:680
 msgid "Related WooCommerce products"
 msgstr ""
 
-#: inc/customizer.php:421
+#: inc/customizer.php:681
 msgid "Shown below a single product. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:427
+#: inc/customizer.php:687
 msgid "Related downloads"
 msgstr ""
 
-#: inc/customizer.php:428
+#: inc/customizer.php:688
 msgid "Shown below a single download, from the same category first. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:432
+#: inc/customizer.php:691
+msgid "Store search"
+msgstr ""
+
+#: inc/customizer.php:691
+msgid "How products appear in header search and search results."
+msgstr ""
+
+#: inc/customizer.php:693
 msgid "Live product results in header search"
 msgstr ""
 
-#: inc/customizer.php:432
+#: inc/customizer.php:693
 msgid "Products appear while typing. Off, search goes straight to the results page."
 msgstr ""
 
-#: inc/customizer.php:434
+#: inc/customizer.php:695
 msgid "Products in search results show image and price"
 msgstr ""
 
-#: inc/customizer.php:434
+#: inc/customizer.php:695
 msgid "Off, products are listed like posts, with an excerpt."
 msgstr ""
 
-#: inc/customizer.php:435
+#: inc/customizer.php:696
 msgid "Shop links when a search finds nothing"
 msgstr ""
 
-#: inc/customizer.php:435
+#: inc/customizer.php:696
 msgid "Browse all products and the product categories that have products."
 msgstr ""
 
 #: inc/design.php:16
-msgid "Primary (links and buttons)"
+msgid "Primary (buttons and accents)"
 msgstr ""
 
 #: inc/design.php:17
-msgid "Text"
+msgid "Links (optional override)"
 msgstr ""
 
 #: inc/design.php:18
-#: inc/design.php:1151
+msgid "Text"
+msgstr ""
+
+#: inc/design.php:19
+#: inc/design.php:1745
 #: assets/js/blocks/editor/table-of-contents.js:214
 msgid "Headings"
 msgstr ""
 
-#: inc/design.php:19
+#: inc/design.php:20
+msgid "Muted text"
+msgstr ""
+
+#: inc/design.php:21
 msgid "Page background"
 msgstr ""
 
-#: inc/design.php:20
-msgid "Cards and header"
+#: inc/design.php:22
+msgid "Cards and surfaces"
+msgstr ""
+
+#: inc/design.php:23
+msgid "Borders and dividers"
+msgstr ""
+
+#: inc/design.php:24
+msgid "Header background"
+msgstr ""
+
+#: inc/design.php:25
+msgid "Footer background"
+msgstr ""
+
+#: inc/design.php:46
+msgid "Stackless Blue"
+msgstr ""
+
+#: inc/design.php:51
+msgid "Editorial Ink"
+msgstr ""
+
+#: inc/design.php:63
+msgid "Warm Paper"
+msgstr ""
+
+#: inc/design.php:76
+msgid "Forest"
+msgstr ""
+
+#: inc/design.php:86
+msgid "Terracotta"
+msgstr ""
+
+#: inc/design.php:96
+msgid "Monochrome"
+msgstr ""
+
+#: inc/design.php:106
+msgid "Harbor Navy"
+msgstr ""
+
+#: inc/design.php:122
+msgid "Ocean Teal"
+msgstr ""
+
+#: inc/design.php:136
+msgid "Royal Indigo"
+msgstr ""
+
+#: inc/design.php:150
+msgid "Journal Crimson"
+msgstr ""
+
+#: inc/design.php:165
+msgid "Rose Editorial"
+msgstr ""
+
+#: inc/design.php:180
+msgid "Plum Berry"
+msgstr ""
+
+#: inc/design.php:195
+msgid "Olive Studio"
+msgstr ""
+
+#: inc/design.php:210
+msgid "Espresso"
+msgstr ""
+
+#: inc/design.php:226
+msgid "Nordic Slate"
+msgstr ""
+
+#: inc/design.php:242
+msgid "Charcoal & Brass"
+msgstr ""
+
+#: inc/design.php:264
+msgid "System Default"
+msgstr ""
+
+#: inc/design.php:265
+msgid "Zero font requests"
+msgstr ""
+
+#: inc/design.php:270
+msgid "Editorial"
+msgstr ""
+
+#: inc/design.php:271
+msgid "Newsreader + Inter"
+msgstr ""
+
+#: inc/design.php:276
+msgid "Clean Tech"
+msgstr ""
+
+#: inc/design.php:277
+msgid "Geist + Geist"
+msgstr ""
+
+#: inc/design.php:282
+msgid "Studio Sans"
+msgstr ""
+
+#: inc/design.php:283
+msgid "Gatilab Sans"
+msgstr ""
+
+#: inc/design.php:288
+msgid "Bold Display"
+msgstr ""
+
+#: inc/design.php:289
+msgid "Oswald + Inter"
+msgstr ""
+
+#: inc/design.php:294
+msgid "Classic Journal"
+msgstr ""
+
+#: inc/design.php:295
+msgid "Geist Serif + Intern"
 msgstr ""
 
 #. translators: %s: font name, e.g. Inter
-#: inc/design.php:64
+#: inc/design.php:342
 #, php-format
 msgid "%s (included, headings)"
 msgstr ""
 
 #. translators: %s: font name, e.g. Inter
-#: inc/design.php:64
+#: inc/design.php:342
 #, php-format
 msgid "%s (included)"
 msgstr ""
 
-#: inc/design.php:69
+#: inc/design.php:347
 msgid "System sans (default)"
 msgstr ""
 
-#: inc/design.php:70
+#: inc/design.php:348
 msgid "System serif"
 msgstr ""
 
-#: inc/design.php:71
+#: inc/design.php:349
 msgid "Humanist sans"
 msgstr ""
 
-#: inc/design.php:72
+#: inc/design.php:350
 msgid "Geometric sans"
 msgstr ""
 
-#: inc/design.php:73
+#: inc/design.php:351
 msgid "Rounded sans"
 msgstr ""
 
-#: inc/design.php:74
+#: inc/design.php:352
 msgid "Monospace"
 msgstr ""
 
-#: inc/design.php:76
+#: inc/design.php:354
 msgid "Custom stack"
 msgstr ""
 
-#: inc/design.php:161
+#: inc/design.php:483
 msgid "Empty follows Heading sizes."
 msgstr ""
 
-#: inc/design.php:163
+#: inc/design.php:485
 msgid "Text size"
 msgstr ""
 
-#: inc/design.php:163
-#: inc/design.php:171
+#: inc/design.php:485
+#: inc/design.php:493
 msgid "Default 16 px."
 msgstr ""
 
-#: inc/design.php:164
-#: inc/design.php:184
+#: inc/design.php:486
+#: inc/design.php:506
 msgid "Line height"
 msgstr ""
 
-#: inc/design.php:164
+#: inc/design.php:486
 msgid "Space between lines, as a multiple of the text size. Default 1.6."
 msgstr ""
 
-#: inc/design.php:165
-#: inc/design.php:185
+#: inc/design.php:487
+#: inc/design.php:507
 msgid "Letter spacing"
 msgstr ""
 
-#: inc/design.php:165
+#: inc/design.php:487
 msgid "Default 0. Small steps: 0.01 is already visible."
 msgstr ""
 
-#: inc/design.php:166
+#: inc/design.php:488
 msgid "Paragraph spacing"
 msgstr ""
 
-#: inc/design.php:166
+#: inc/design.php:488
 msgid "Space after paragraphs, lists, quotes and tables, as a multiple of the text size. Default 1.25."
 msgstr ""
 
-#: inc/design.php:167
-#: inc/design.php:168
-#: inc/design.php:169
-#: inc/design.php:170
-#: inc/design.php:171
-#: inc/design.php:172
+#: inc/design.php:489
+#: inc/design.php:490
+#: inc/design.php:491
+#: inc/design.php:492
+#: inc/design.php:493
+#: inc/design.php:494
 msgid "Size"
 msgstr ""
 
-#: inc/design.php:167
-#: inc/design.php:168
+#: inc/design.php:489
+#: inc/design.php:490
 msgid "Shrinks a little on phones."
 msgstr ""
 
-#: inc/design.php:172
+#: inc/design.php:494
 msgid "Default 14 px."
 msgstr ""
 
-#: inc/design.php:173
+#: inc/design.php:495
 msgid "Post title size"
 msgstr ""
 
-#: inc/design.php:173
+#: inc/design.php:495
 msgid "The title at the top of a single post. Shrinks a little on phones."
 msgstr ""
 
-#: inc/design.php:174
+#: inc/design.php:496
 msgid "Heading line height"
 msgstr ""
 
-#: inc/design.php:174
+#: inc/design.php:496
 msgid "Default 1.25. Tighter suits large and condensed headings."
 msgstr ""
 
-#: inc/design.php:175
+#: inc/design.php:497
 msgid "Heading letter spacing"
 msgstr ""
 
-#: inc/design.php:175
+#: inc/design.php:497
 msgid "Empty keeps the heading font's own spacing."
 msgstr ""
 
-#: inc/design.php:238
+#: inc/design.php:570
+#: inc/design.php:585
+#: inc/design.php:613
+#: inc/design.php:1580
 #: assets/js/blocks/editor/book-card.js:216
 #: assets/js/blocks/editor/github-card.js:253
 #: assets/js/blocks/editor/npm-card.js:274
@@ -2099,391 +2673,556 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: inc/design.php:239
+#: inc/design.php:572
+msgid "Tall"
+msgstr ""
+
+#: inc/design.php:586
+#: inc/design.php:1580
+msgid "Roomy"
+msgstr ""
+
+#: inc/design.php:599
+#: inc/design.php:1620
+msgid "Borderless"
+msgstr ""
+
+#: inc/design.php:600
+#: inc/design.php:1620
+msgid "Defined"
+msgstr ""
+
+#: inc/design.php:614
 msgid "Balanced"
 msgstr ""
 
-#: inc/design.php:241
+#: inc/design.php:616
 msgid "Dramatic"
 msgstr ""
 
-#: inc/design.php:378
+#: inc/design.php:769
 msgid "Side spacing"
 msgstr ""
 
-#: inc/design.php:378
+#: inc/design.php:769
 msgid "Space between the content and the screen edges. Narrow screens use less. Default 32 px."
 msgstr ""
 
-#: inc/design.php:379
+#: inc/design.php:770
 msgid "Space above and below content"
 msgstr ""
 
-#: inc/design.php:379
+#: inc/design.php:770
 msgid "Between the header, the page content and the footer. Phones use about three quarters. Default 56 px."
 msgstr ""
 
-#: inc/design.php:380
+#: inc/design.php:771
 msgid "The blog sidebar and the sidebar beside posts. Default 288 px."
 msgstr ""
 
-#: inc/design.php:381
+#: inc/design.php:772
 msgid "Space beside the sidebar"
 msgstr ""
 
-#: inc/design.php:381
+#: inc/design.php:772
 msgid "Empty keeps 48 px on the blog and 64 px beside posts."
 msgstr ""
 
-#: inc/design.php:401
-#: inc/design.php:1052
+#: inc/design.php:792
+#: inc/design.php:1602
 #: assets/js/blocks/editor/query-loop.js:143
 msgid "Square"
 msgstr ""
 
-#: inc/design.php:403
+#: inc/design.php:794
 msgid "Soft"
 msgstr ""
 
-#: inc/design.php:412
-#: inc/design.php:1062
+#: inc/design.php:803
+#: inc/design.php:1612
 msgid "Deeper"
 msgstr ""
 
 #. translators: %s: theme name linked to its home page
-#: inc/design.php:947
+#: inc/design.php:1423
 #, php-format
 msgid "Built with %s"
 msgstr ""
 
+#: inc/design.php:1471
+msgid "Color palettes"
+msgstr ""
+
+#: inc/design.php:1471
+msgid "One-click starting points. Every swatch below stays editable."
+msgstr ""
+
+#: inc/design.php:1473
+msgid "Quick palettes"
+msgstr ""
+
+#: inc/design.php:1480
+msgid "Brand and text"
+msgstr ""
+
+#: inc/design.php:1480
+msgid "Primary accents, prose links and body ink."
+msgstr ""
+
+#: inc/design.php:1481
+msgid "Surfaces and borders"
+msgstr ""
+
+#: inc/design.php:1481
+msgid "Page canvas, cards and hairline dividers."
+msgstr ""
+
+#: inc/design.php:1482
+msgid "Header and footer"
+msgstr ""
+
+#: inc/design.php:1482
+msgid "Optional surface overrides independent of cards."
+msgstr ""
+
 #. translators: %s: default hex color
-#: inc/design.php:986
+#: inc/design.php:1504
 #, php-format
 msgid "Default %s"
 msgstr ""
 
-#: inc/design.php:1004
+#: inc/design.php:1510
+msgid "Reset colors"
+msgstr ""
+
+#: inc/design.php:1531
 msgid "Widths"
 msgstr ""
 
-#: inc/design.php:1004
+#: inc/design.php:1531
 msgid "How wide text and wide content can run."
 msgstr ""
 
-#: inc/design.php:1006
+#: inc/design.php:1533
 msgid "Reading width"
 msgstr ""
 
-#: inc/design.php:1006
+#: inc/design.php:1533
 msgid "The text column of posts and pages. Default 720 px."
 msgstr ""
 
-#: inc/design.php:1007
+#: inc/design.php:1534
 msgid "Wide width"
 msgstr ""
 
-#: inc/design.php:1007
+#: inc/design.php:1534
 msgid "Header, footer, grids and wide blocks. Default 1200 px."
 msgstr ""
 
-#: inc/design.php:1026
+#: inc/design.php:1555
 msgid "Spacing"
 msgstr ""
 
-#: inc/design.php:1026
-msgid "Room around the page content."
+#: inc/design.php:1555
+msgid "Room around the page content and inside grids."
 msgstr ""
 
-#: inc/design.php:1027
-msgid "Sidebars"
+#: inc/design.php:1556
+msgid "Sidebars and pages"
 msgstr ""
 
-#: inc/design.php:1027
-msgid "The blog sidebar and the sidebar beside posts."
+#: inc/design.php:1556
+msgid "The blog sidebar, post sidebar and default static page layout."
 msgstr ""
 
-#: inc/design.php:1041
-#: inc/design.php:1052
-#: inc/design.php:1062
-#: inc/design.php:1196
-#: inc/layout.php:79
-#: assets/js/blocks/editor/query-loop.js:92
-#: assets/js/blocks/editor/query-loop.js:139
-#: assets/js/blocks/editor/spoiler.js:98
-msgid "Default"
+#: inc/design.php:1576
+msgid "Grid and utility spacing"
 msgstr ""
 
-#: inc/design.php:1045
+#: inc/design.php:1577
+msgid "Scales spacing and grid gaps across utility classes and Stackless Blocks."
+msgstr ""
+
+#: inc/design.php:1584
+msgid "Default static page layout"
+msgstr ""
+
+#: inc/design.php:1585
+msgid "Pages using the default template. Individual pages can still override this in their Layout panel."
+msgstr ""
+
+#: inc/design.php:1595
 msgid "Shape"
 msgstr ""
 
-#: inc/design.php:1045
-msgid "Corners and shadows of cards, buttons, fields and images."
+#: inc/design.php:1595
+msgid "Corners, shadows and borders of cards, buttons, fields and images."
 msgstr ""
 
-#: inc/design.php:1048
+#: inc/design.php:1598
 msgid "Corners"
 msgstr ""
 
-#: inc/design.php:1049
+#: inc/design.php:1599
 msgid "Rounded and Soft also turn tags and badges into pills."
 msgstr ""
 
-#: inc/design.php:1058
+#: inc/design.php:1608
 msgid "Shadows"
 msgstr ""
 
-#: inc/design.php:1059
+#: inc/design.php:1609
 msgid "Under cards, menus and popovers."
 msgstr ""
 
-#: inc/design.php:1065
+#: inc/design.php:1616
+msgid "Borders"
+msgstr ""
+
+#: inc/design.php:1617
+msgid "Hairline borders on cards, dividers and panels."
+msgstr ""
+
+#: inc/design.php:1620
+msgid "Hairline"
+msgstr ""
+
+#: inc/design.php:1623
 msgid "Motion"
 msgstr ""
 
-#: inc/design.php:1065
+#: inc/design.php:1623
 msgid "Movement between pages."
 msgstr ""
 
-#: inc/design.php:1096
+#: inc/design.php:1625
+msgid "Reset layout"
+msgstr ""
+
+#: inc/design.php:1667
 msgid "Font default"
 msgstr ""
 
-#: inc/design.php:1101
+#: inc/design.php:1672
+msgid "Font pairings"
+msgstr ""
+
+#: inc/design.php:1672
+msgid "Quick combinations from the bundled fonts."
+msgstr ""
+
+#: inc/design.php:1674
+msgid "Quick pairings"
+msgstr ""
+
+#: inc/design.php:1683
 msgid "Fonts"
 msgstr ""
 
-#: inc/design.php:1101
+#: inc/design.php:1683
 msgid "System fonts load nothing extra."
 msgstr ""
 
-#: inc/design.php:1107
+#: inc/design.php:1689
 msgid "Body font"
 msgstr ""
 
-#: inc/design.php:1107
+#: inc/design.php:1689
 msgid "Heading font"
 msgstr ""
 
-#: inc/design.php:1113
+#: inc/design.php:1695
 msgid "\"Included\" fonts ship with the theme and load only when picked. The \"headings\" ones are bold display faces."
 msgstr ""
 
-#: inc/design.php:1114
+#: inc/design.php:1696
 msgid "\"Included\" fonts ship with the theme and load only when picked."
 msgstr ""
 
 #. translators: %s: Body font or Heading font
-#: inc/design.php:1126
+#: inc/design.php:1708
 #, php-format
 msgid "%s: custom stack"
 msgstr ""
 
 #. translators: %s: link to the Functionalities plugin on WordPress.org
-#: inc/design.php:1129
+#: inc/design.php:1711
 #, php-format
 msgid "Used when \"Custom stack\" is picked, e.g. Inter, system-ui, sans-serif. Stackless loads no web fonts itself: add them first with the free %s plugin, whose Fonts module adds web fonts to your site."
 msgstr ""
 
-#: inc/design.php:1130
+#: inc/design.php:1712
 msgid "Functionalities"
 msgstr ""
 
-#: inc/design.php:1142
+#: inc/design.php:1724
 msgid "Code font"
 msgstr ""
 
-#: inc/design.php:1143
+#: inc/design.php:1725
 msgid "A font stack for code and preformatted text, e.g. \"JetBrains Mono\", ui-monospace, monospace. Empty uses the system monospace font."
 msgstr ""
 
-#: inc/design.php:1151
+#: inc/design.php:1734
+msgid "Font character sets"
+msgstr ""
+
+#: inc/design.php:1735
+msgid "For included fonts. Latin Extended downloads only on pages that use those characters."
+msgstr ""
+
+#: inc/design.php:1739
+msgid "Latin only"
+msgstr ""
+
+#: inc/design.php:1740
+msgid "Latin Extended"
+msgstr ""
+
+#: inc/design.php:1745
 msgid "Settings for all headings first, then any single level."
 msgstr ""
 
-#: inc/design.php:1154
+#: inc/design.php:1748
 msgid "Heading sizes"
 msgstr ""
 
-#: inc/design.php:1155
+#: inc/design.php:1749
 msgid "How much larger each heading level is than the next. The largest headings shrink a little on phones."
 msgstr ""
 
-#: inc/design.php:1159
+#: inc/design.php:1753
 msgid "Theme default"
 msgstr ""
 
-#: inc/design.php:1165
+#: inc/design.php:1759
 msgid "Heading weight"
 msgstr ""
 
-#: inc/design.php:1166
-#: inc/design.php:1196
-msgid "Fonts without that weight show the nearest one they have."
+#: inc/design.php:1760
+msgid "Fonts without that weight show the nearest one they have. Without a choice here, h1 is 800 and the other levels 600."
 msgstr ""
 
-#: inc/design.php:1171
+#: inc/design.php:1765
 msgid "The font's default"
 msgstr ""
 
-#: inc/design.php:1172
+#: inc/design.php:1766
 msgid "300 Light"
 msgstr ""
 
-#: inc/design.php:1173
+#: inc/design.php:1767
 msgid "400 Regular"
 msgstr ""
 
-#: inc/design.php:1174
+#: inc/design.php:1768
 msgid "500 Medium"
 msgstr ""
 
-#: inc/design.php:1175
+#: inc/design.php:1769
 msgid "600 Semibold"
 msgstr ""
 
-#: inc/design.php:1176
+#: inc/design.php:1770
 msgid "700 Bold"
 msgstr ""
 
-#: inc/design.php:1177
+#: inc/design.php:1771
 msgid "800 Extra bold"
 msgstr ""
 
-#: inc/design.php:1178
+#: inc/design.php:1772
 msgid "900 Black"
 msgstr ""
 
-#: inc/design.php:1183
+#: inc/design.php:1777
 msgid "Heading letter case"
 msgstr ""
 
-#: inc/design.php:1184
+#: inc/design.php:1778
 msgid "Capitals suit the condensed display faces."
 msgstr ""
 
-#: inc/design.php:1188
-msgid "As written"
-msgstr ""
-
-#: inc/design.php:1189
-msgid "Capitals"
-msgstr ""
-
-#: inc/design.php:1194
+#: inc/design.php:1788
 msgid "Body text"
 msgstr ""
 
-#: inc/design.php:1194
+#: inc/design.php:1788
 msgid "Paragraphs, lists and everything that is not a heading."
 msgstr ""
 
-#: inc/design.php:1196
+#: inc/design.php:1790
 msgid "Text weight"
 msgstr ""
 
-#: inc/design.php:1196
-msgid "Light"
+#: inc/design.php:1790
+msgid "Fonts without that weight show the nearest one they have."
 msgstr ""
 
-#: inc/design.php:1196
+#: inc/design.php:1790
 #: assets/js/blocks/editor/carousel.js:116
 #: assets/js/blocks/editor/query-loop.js:141
 #: assets/js/blocks/editor/slider.js:165
 msgid "Medium"
 msgstr ""
 
-#: inc/design.php:1197
+#: inc/design.php:1791
 msgid "Bold weight"
 msgstr ""
 
-#: inc/design.php:1197
+#: inc/design.php:1791
 msgid "How heavy bold and strong text is. Default 600."
 msgstr ""
 
-#: inc/design.php:1201
-#: assets/js/blocks/editor/plugin-card.js:446
-#: assets/js/blocks/editor/theme-card.js:391
-msgid "Links"
+#: inc/design.php:1795
+msgid "Use heading font for blockquotes and standfirsts"
 msgstr ""
 
-#: inc/design.php:1201
-msgid "Links inside post and page text."
+#: inc/design.php:1796
+msgid "Pairs well when your heading font is a serif such as Newsreader or Geist Serif."
 msgstr ""
 
-#: inc/design.php:1204
+#: inc/design.php:1803
+msgid "Links and buttons"
+msgstr ""
+
+#: inc/design.php:1803
+msgid "Links in prose and button/form control sizing."
+msgstr ""
+
+#: inc/design.php:1806
 msgid "Link underline"
 msgstr ""
 
-#: inc/design.php:1205
+#: inc/design.php:1807
 msgid "On hover keeps text cleaner. Pick it only when your link color stands out from the text color, so links stay easy to spot."
 msgstr ""
 
-#: inc/design.php:1209
+#: inc/design.php:1811
 msgid "Always"
 msgstr ""
 
-#: inc/design.php:1210
+#: inc/design.php:1812
 msgid "On hover"
 msgstr ""
 
-#: inc/design.php:1223
+#: inc/design.php:1817
+msgid "Button and input height"
+msgstr ""
+
+#: inc/design.php:1818
+msgid "Default 44 px meets touch-target guidelines."
+msgstr ""
+
+#: inc/design.php:1821
+msgid "Compact (40 px)"
+msgstr ""
+
+#: inc/design.php:1821
+msgid "Default (44 px)"
+msgstr ""
+
+#: inc/design.php:1821
+msgid "Tall (48 px)"
+msgstr ""
+
+#: inc/design.php:1825
+msgid "Button letter case"
+msgstr ""
+
+#: inc/design.php:1843
 msgid "Fine-tune one level"
 msgstr ""
 
-#: inc/design.php:1224
+#: inc/design.php:1844
 msgid "Empty fields follow the settings for all headings above. A dot marks levels you have changed."
 msgstr ""
 
-#: inc/design.php:1236
+#: inc/design.php:1856
+msgid "Custom text weight"
+msgstr ""
+
+#: inc/design.php:1857
+msgid "Any weight from 100 to 900, such as 380 or 420, for variable fonts like Gatilab Sans and Inter. Overrides Text weight."
+msgstr ""
+
+#: inc/design.php:1865
 msgid "Weight"
 msgstr ""
 
-#: inc/design.php:1252
-msgid "Logo width (px)"
+#: inc/design.php:1880
+msgid "Reset typography"
 msgstr ""
 
-#: inc/design.php:1253
+#: inc/design.php:1891
+msgid "Logo width"
+msgstr ""
+
+#: inc/design.php:1892
 msgid "Empty fits the logo to the header height."
 msgstr ""
 
-#: inc/design.php:1262
+#: inc/design.php:1898
+msgid "Auto"
+msgstr ""
+
+#: inc/design.php:1903
 msgid "Show the site title next to the logo"
 msgstr ""
 
-#: inc/design.php:1263
+#: inc/design.php:1904
 msgid "For a logo that is a mark or icon rather than the full name."
 msgstr ""
 
-#: inc/design.php:1271
+#: inc/design.php:1912
 msgid "Fade between pages"
 msgstr ""
 
-#: inc/design.php:1272
+#: inc/design.php:1913
 msgid "A short cross-fade when moving between pages, in browsers that support it. Skipped for visitors who prefer reduced motion."
 msgstr ""
 
-#: inc/design.php:1280
+#: inc/design.php:1923
+msgid "Footer bar alignment"
+msgstr ""
+
+#: inc/design.php:1927
+msgid "Split"
+msgstr ""
+
+#: inc/design.php:1933
+msgid "Footer style"
+msgstr ""
+
+#: inc/design.php:1934
+msgid "Dark uses an inverted dark footer surface on light sites."
+msgstr ""
+
+#: inc/design.php:1938
+msgid "Surface"
+msgstr ""
+
+#: inc/design.php:1944
 msgid "Footer text"
 msgstr ""
 
-#: inc/design.php:1281
+#: inc/design.php:1945
 msgid "Replaces the default \"© year Site name · Built with Stackless\" line. {year} and {site} are filled in; links, bold and italics are allowed."
 msgstr ""
 
-#: inc/design.php:1287
+#: inc/design.php:1952
 msgid "Theme credit"
 msgstr ""
 
-#: inc/design.php:1288
+#: inc/design.php:1953
 msgid "\"Built with Stackless\" after the copyright. Only shown with the default footer line."
 msgstr ""
 
-#: inc/design.php:1295
+#: inc/design.php:1969
 msgid "Code in the page head"
 msgstr ""
 
-#: inc/design.php:1295
+#: inc/design.php:1969
 msgid "Code at the end of the page"
 msgstr ""
 
@@ -2492,7 +3231,7 @@ msgstr ""
 #: inc/edd.php:321
 #: inc/fluentcart.php:200
 #: inc/fluentcart.php:224
-#: inc/template-tags.php:239
+#: inc/template-tags.php:317
 #, php-format
 msgid "Cart, %d item"
 msgid_plural "Cart, %d items"
@@ -2557,6 +3296,34 @@ msgstr ""
 msgid "Post layout"
 msgstr ""
 
+#: inc/layout.php:46
+msgid "Centered, no sidebar"
+msgstr ""
+
+#: inc/layout.php:47
+msgid "Sidebar on the right"
+msgstr ""
+
+#: inc/layout.php:48
+msgid "Sidebar on the left"
+msgstr ""
+
+#: inc/layout.php:56
+msgid "Centered title"
+msgstr ""
+
+#: inc/layout.php:57
+msgid "Left-aligned title"
+msgstr ""
+
+#: inc/layout.php:58
+msgid "Featured image above the title"
+msgstr ""
+
+#: inc/layout.php:59
+msgid "Full-width featured image above the post and sidebar"
+msgstr ""
+
 #: inc/layout.php:83
 #: sidebar-single.php:19
 #: template-parts/site-header.php:157
@@ -2602,56 +3369,76 @@ msgstr ""
 msgid "Stackless: Above the download grid"
 msgstr ""
 
-#: inc/performance.php:49
+#: inc/performance.php:56
 msgid "Leave out what WordPress adds to every page that this site does not need. All start off and none touch wp-admin. If something stops working, untick the last one you ticked."
 msgstr ""
 
-#: inc/performance.php:57
+#: inc/performance.php:64
 msgid "Leave out the emoji script"
 msgstr ""
 
-#: inc/performance.php:58
+#: inc/performance.php:65
 msgid "Browsers draw emoji themselves. Saves a 23 KB script on every page."
 msgstr ""
 
-#: inc/performance.php:61
+#: inc/performance.php:68
 msgid "Leave out extra head links"
 msgstr ""
 
-#: inc/performance.php:62
+#: inc/performance.php:69
 msgid "Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working."
 msgstr ""
 
-#: inc/performance.php:65
+#: inc/performance.php:72
 msgid "Stop other sites embedding your posts as cards"
 msgstr ""
 
-#: inc/performance.php:66
+#: inc/performance.php:73
 msgid "Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working."
 msgstr ""
 
-#: inc/performance.php:69
+#: inc/performance.php:76
 msgid "Shorter body class list"
 msgstr ""
 
-#: inc/performance.php:70
+#: inc/performance.php:77
 msgid "Drops classes that name one item, like postid-42 or category-news, and the theme-name classes. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching."
 msgstr ""
 
-#: inc/performance.php:73
+#: inc/performance.php:80
 msgid "Dashicons only for signed-in users"
 msgstr ""
 
-#: inc/performance.php:74
+#: inc/performance.php:81
 msgid "The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin's front-end Dashicons disappear for visitors."
 msgstr ""
 
-#: inc/performance.php:77
+#: inc/performance.php:84
 msgid "Leave out jQuery Migrate"
 msgstr ""
 
-#: inc/performance.php:78
+#: inc/performance.php:85
 msgid "A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this."
+msgstr ""
+
+#: inc/performance.php:103
+msgid "Global styles"
+msgstr ""
+
+#: inc/performance.php:104
+msgid "The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change."
+msgstr ""
+
+#: inc/performance.php:109
+msgid "Inline in every page (WordPress default)"
+msgstr ""
+
+#: inc/performance.php:110
+msgid "A cached file"
+msgstr ""
+
+#: inc/performance.php:111
+msgid "A cached file, preloaded"
 msgstr ""
 
 #: inc/setup.php:45
@@ -2674,37 +3461,41 @@ msgstr ""
 msgid "Footer menu"
 msgstr ""
 
-#: inc/setup.php:59
+#: inc/setup.php:50
+msgid "Social links (footer)"
+msgstr ""
+
+#: inc/setup.php:60
 msgid "Widgets in the site footer, laid out in columns."
 msgstr ""
 
-#: inc/setup.php:66
+#: inc/setup.php:67
 msgid "Blog"
 msgstr ""
 
-#: inc/setup.php:68
+#: inc/setup.php:69
 msgid "Beside the post list on the blog, post archives and search results. Leave empty to show search, recent posts and categories."
 msgstr ""
 
-#: inc/setup.php:76
+#: inc/setup.php:77
 msgid "Shop"
 msgstr ""
 
-#: inc/setup.php:78
+#: inc/setup.php:79
 msgid "Filters and widgets above the product grid. Leave empty for a clean shop."
 msgstr ""
 
-#: inc/setup.php:145
+#: inc/setup.php:151
 #, php-format
 msgid "No products match \"%s\". Try a shorter or different word."
 msgstr ""
 
-#: inc/setup.php:146
+#: inc/setup.php:152
 #, php-format
 msgid "Products for \"%s\""
 msgstr ""
 
-#: inc/setup.php:147
+#: inc/setup.php:153
 msgid "Searching…"
 msgstr ""
 
@@ -2757,7 +3548,7 @@ msgid "Sort by"
 msgstr ""
 
 #: inc/store.php:203
-#: inc/template-tags.php:769
+#: inc/template-tags.php:886
 #: searchform.php:16
 #: searchform.php:17
 #: sidebar-blog.php:28
@@ -2862,71 +3653,78 @@ msgid "Leave a comment"
 msgstr ""
 
 #: inc/template-tags.php:223
-msgid "Previous page"
+msgid "Older posts"
 msgstr ""
 
 #: inc/template-tags.php:224
+msgid "Newer posts"
+msgstr ""
+
+#: inc/template-tags.php:230
+msgid "Previous page"
+msgstr ""
+
+#: inc/template-tags.php:231
 msgid "Next page"
 msgstr ""
 
+#: inc/template-tags.php:285
+msgid "Social links"
+msgstr ""
+
 #. translators: %d: minutes
-#: inc/template-tags.php:269
+#: inc/template-tags.php:386
 #, php-format
 msgid "%d min read"
 msgid_plural "%d min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:442
+#: inc/template-tags.php:559
 msgid "Sale"
 msgstr ""
 
-#: inc/template-tags.php:537
+#: inc/template-tags.php:654
 msgid "Website"
 msgstr ""
 
-#: inc/template-tags.php:615
+#: inc/template-tags.php:732
 msgid "Credentials"
 msgstr ""
 
-#: inc/template-tags.php:628
-#: inc/template-tags.php:753
+#: inc/template-tags.php:745
+#: inc/template-tags.php:870
 msgid "Writes about"
 msgstr ""
 
-#: inc/template-tags.php:655
+#: inc/template-tags.php:772
 msgid "Profiles"
 msgstr ""
 
-#: inc/template-tags.php:726
-#: template-parts/content-summary.php:80
-msgid "Read more"
-msgstr ""
-
 #. translators: %s: author name
-#: inc/template-tags.php:731
+#: inc/template-tags.php:848
 #, php-format
 msgid "About %s"
 msgstr ""
 
 #. translators: %s: number of posts
-#: inc/template-tags.php:738
+#: inc/template-tags.php:855
 msgid "article"
 msgid_plural "articles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:741
+#: inc/template-tags.php:858
 msgid "writing since"
 msgstr ""
 
 #. translators: %s: author's first name
-#: inc/template-tags.php:764
+#: inc/template-tags.php:881
 #, php-format
 msgid "Search %s's posts"
 msgstr ""
 
-#: inc/template-tags.php:767
+#: inc/template-tags.php:884
 msgid "Search these posts"
 msgstr ""
 
@@ -3059,25 +3857,32 @@ msgid "Latest posts"
 msgstr ""
 
 #: template-parts/site-header.php:102
-#: template-parts/site-header.php:187
+#: template-parts/site-header.php:214
 msgid "My account"
-msgstr ""
-
-#: template-parts/site-header.php:102
-#: template-parts/site-header.php:197
-msgid "Sign in"
 msgstr ""
 
 #: template-parts/site-header.php:132
 msgid "Lists"
 msgstr ""
 
-#: template-parts/site-header.php:189
+#: template-parts/site-header.php:211
+msgid "Dashboard"
+msgstr ""
+
+#: template-parts/site-header.php:217
+msgid "Edit profile"
+msgstr ""
+
+#: template-parts/site-header.php:219
 msgid "Log out"
 msgstr ""
 
-#: template-parts/site-header.php:210
-#: template-parts/site-header.php:233
+#: template-parts/site-header.php:244
+msgid "Create account"
+msgstr ""
+
+#: template-parts/site-header.php:258
+#: template-parts/site-header.php:281
 msgid "Menu"
 msgstr ""
 
@@ -3186,15 +3991,6 @@ msgstr ""
 #: assets/js/blocks/editor/theme-card.js:422
 #: assets/js/blocks/editor/youtube-card.js:178
 msgid "Style"
-msgstr ""
-
-#: assets/js/blocks/editor/book-card.js:215
-#: assets/js/blocks/editor/github-card.js:252
-#: assets/js/blocks/editor/npm-card.js:273
-#: assets/js/blocks/editor/podcast-card.js:207
-#: assets/js/blocks/editor/theme-card.js:424
-#: assets/js/blocks/editor/youtube-card.js:180
-msgid "Card"
 msgstr ""
 
 #: assets/js/blocks/editor/book-card.js:223
@@ -3900,7 +4696,7 @@ msgstr ""
 #: assets/js/blocks/editor/quote.js:417
 #: assets/js/blocks/editor/related-content.js:297
 #: assets/js/blocks/editor/related-content.js:380
-#: assets/js/blocks/editor/section.js:75
+#: assets/js/blocks/editor/section.js:76
 #: assets/js/blocks/editor/side-promotion.js:146
 #: assets/js/blocks/editor/theme-card.js:388
 msgid "Remove"
@@ -3913,6 +4709,11 @@ msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:422
 msgid "Banner URL"
+msgstr ""
+
+#: assets/js/blocks/editor/plugin-card.js:446
+#: assets/js/blocks/editor/theme-card.js:391
+msgid "Links"
 msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:448
@@ -4104,10 +4905,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/pull-quote.js:198
 msgid "Default (content width)"
-msgstr ""
-
-#: assets/js/blocks/editor/pull-quote.js:199
-msgid "Wide"
 msgstr ""
 
 #: assets/js/blocks/editor/pull-quote.js:200
@@ -4540,10 +5337,6 @@ msgstr ""
 msgid "Star Rating"
 msgstr ""
 
-#: assets/js/blocks/editor/quote.js:401
-msgid "Avatar"
-msgstr ""
-
 #: assets/js/blocks/editor/quote.js:416
 #: assets/js/blocks/editor/related-content.js:373
 #: assets/js/blocks/editor/side-promotion.js:139
@@ -4702,14 +5495,6 @@ msgstr ""
 msgid "Minimal Link (legacy)"
 msgstr ""
 
-#: assets/js/blocks/editor/related-content.js:414
-msgid "2 columns"
-msgstr ""
-
-#: assets/js/blocks/editor/related-content.js:415
-msgid "3 columns"
-msgstr ""
-
 #: assets/js/blocks/editor/related-content.js:421
 msgid "Show excerpts"
 msgstr ""
@@ -4751,92 +5536,132 @@ msgstr ""
 msgid "Description text..."
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:34
-#: assets/js/blocks/editor/section.js:52
+#: assets/js/blocks/editor/section.js:35
+#: assets/js/blocks/editor/section.js:53
 msgid "Custom"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:180
-msgid "HTML Tag"
+#: assets/js/blocks/editor/section.js:104
+msgid "A flexible container with semantic HTML tags, custom attributes, and CSS."
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:182
-msgid "Tag"
+#: assets/js/blocks/editor/section.js:119
+msgid "Section Band"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:183
-msgid "Semantic HTML element for this container"
+#: assets/js/blocks/editor/section.js:120
+msgid "A full-width semantic section with constrained inner content."
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:189
-msgid "Custom Tag"
+#: assets/js/blocks/editor/section.js:127
+msgid "Section Grid"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:195
-msgid "Accessibility"
+#: assets/js/blocks/editor/section.js:128
+msgid "Arrange blocks in a responsive CSS Grid or Bento layout."
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:197
-msgid "Role"
+#: assets/js/blocks/editor/section.js:135
+msgid "Section Split"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:203
-msgid "Custom Role"
+#: assets/js/blocks/editor/section.js:136
+msgid "Two-column split layout for hero, feature or sticky panels."
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:208
-msgid "aria-label"
+#: assets/js/blocks/editor/section.js:143
+msgid "Section Row"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:209
-msgid "Accessible label for this section"
+#: assets/js/blocks/editor/section.js:144
+msgid "Arrange blocks horizontally in a wrapping flex row."
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:214
-msgid "aria-labelledby"
+#: assets/js/blocks/editor/section.js:151
+msgid "Section Stack"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:215
-msgid "ID of the element that labels this section"
-msgstr ""
-
-#: assets/js/blocks/editor/section.js:220
-msgid "aria-hidden"
-msgstr ""
-
-#: assets/js/blocks/editor/section.js:221
-msgid "Hide from screen readers (decorative elements)"
-msgstr ""
-
-#: assets/js/blocks/editor/section.js:226
-msgid "hidden"
-msgstr ""
-
-#: assets/js/blocks/editor/section.js:227
-msgid "Hide element from display (e.g. inactive tab panels)"
-msgstr ""
-
-#: assets/js/blocks/editor/section.js:233
-msgid "HTML Attributes"
+#: assets/js/blocks/editor/section.js:152
+msgid "Arrange blocks vertically in a flex column."
 msgstr ""
 
 #: assets/js/blocks/editor/section.js:235
-msgid "Add data-*, tabindex, or other safe attributes."
+msgid "HTML Tag"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:237
+msgid "Tag"
 msgstr ""
 
 #: assets/js/blocks/editor/section.js:238
-msgid "Name"
+msgid "Semantic HTML element for this container"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:239
-msgid "Value"
+#: assets/js/blocks/editor/section.js:244
+msgid "Custom Tag"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:250
+msgid "Accessibility"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:252
+msgid "Role"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:258
+msgid "Custom Role"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:263
+msgid "aria-label"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:264
+msgid "Accessible label for this section"
 msgstr ""
 
 #: assets/js/blocks/editor/section.js:269
+msgid "aria-labelledby"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:270
+msgid "ID of the element that labels this section"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:275
+msgid "aria-hidden"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:276
+msgid "Hide from screen readers (decorative elements)"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:281
+msgid "hidden"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:282
+msgid "Hide element from display (e.g. inactive tab panels)"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:288
+msgid "HTML Attributes"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:290
+msgid "Add data-*, tabindex, or other safe attributes."
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:294
+msgid "Value"
+msgstr ""
+
+#: assets/js/blocks/editor/section.js:324
 msgid "+ Add Attribute"
 msgstr ""
 
-#: assets/js/blocks/editor/section.js:272
+#: assets/js/blocks/editor/section.js:327
 msgid "Section CSS"
 msgstr ""
 
@@ -5099,10 +5924,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/slider.js:299
 msgid "Darkens the photo so light text stays readable."
-msgstr ""
-
-#: assets/js/blocks/editor/slider.js:310
-msgid "Left"
 msgstr ""
 
 #: assets/js/blocks/editor/slider.js:311

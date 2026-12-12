@@ -66,7 +66,7 @@ function stackless_theme_color_presets(): array
                 'stackless_color_primary' => '#b45309',
                 'stackless_color_text' => '#292524',
                 'stackless_color_heading' => '#1c1917',
-                'stackless_color_muted' => '#78716c',
+                'stackless_color_muted' => '#706963',
                 'stackless_color_bg' => '#faf6f0',
                 'stackless_color_surface' => '#fffdf9',
                 'stackless_color_border' => '#e7e0d5',
@@ -100,6 +100,157 @@ function stackless_theme_color_presets(): array
                 'stackless_color_bg' => '#ffffff',
                 'stackless_color_surface' => '#f8f8f8',
                 'stackless_color_border' => '#e2e2e2',
+            ]),
+        ],
+        'navy' => [
+            'label' => __('Harbor Navy', 'stackless-theme'),
+            'swatches' => ['#1e3a8a', '#0f172a', '#ffffff', '#f5f8fc'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#1e3a8a',
+                'stackless_color_link' => '#1d4ed8',
+                'stackless_color_text' => '#1e293b',
+                'stackless_color_heading' => '#0f172a',
+                'stackless_color_muted' => '#5b6b82',
+                'stackless_color_bg' => '#ffffff',
+                'stackless_color_surface' => '#f5f8fc',
+                'stackless_color_border' => '#dce4f0',
+                'stackless_color_header_bg' => '#ffffff',
+                'stackless_color_footer_bg' => '#f0f4fa',
+            ]),
+        ],
+        'ocean' => [
+            'label' => __('Ocean Teal', 'stackless-theme'),
+            'swatches' => ['#0f766e', '#0f1f21', '#f4f9f9', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#0f766e',
+                'stackless_color_text' => '#1e2d2f',
+                'stackless_color_heading' => '#0f1f21',
+                'stackless_color_muted' => '#526b6e',
+                'stackless_color_bg' => '#f4f9f9',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#d8e7e7',
+                'stackless_color_footer_bg' => '#ebf3f3',
+            ]),
+        ],
+        'indigo' => [
+            'label' => __('Royal Indigo', 'stackless-theme'),
+            'swatches' => ['#4338ca', '#111026', '#f7f7fc', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#4338ca',
+                'stackless_color_text' => '#1f1e36',
+                'stackless_color_heading' => '#111026',
+                'stackless_color_muted' => '#5c5b78',
+                'stackless_color_bg' => '#f7f7fc',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#e0e1f2',
+                'stackless_color_footer_bg' => '#f0f0fa',
+            ]),
+        ],
+        'crimson' => [
+            'label' => __('Journal Crimson', 'stackless-theme'),
+            'swatches' => ['#b91c1c', '#141414', '#fcfbfa', '#f5f2ed'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#b91c1c',
+                'stackless_color_link' => '#991b1b',
+                'stackless_color_text' => '#262626',
+                'stackless_color_heading' => '#141414',
+                'stackless_color_muted' => '#66615d',
+                'stackless_color_bg' => '#fcfbfa',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#e6e0da',
+                'stackless_color_footer_bg' => '#f5f2ed',
+            ]),
+        ],
+        'rose' => [
+            'label' => __('Rose Editorial', 'stackless-theme'),
+            'swatches' => ['#be185d', '#1c1014', '#fdf8fa', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#be185d',
+                'stackless_color_link' => '#9d174d',
+                'stackless_color_text' => '#2b1d22',
+                'stackless_color_heading' => '#1c1014',
+                'stackless_color_muted' => '#6e5760',
+                'stackless_color_bg' => '#fdf8fa',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#eedce3',
+                'stackless_color_footer_bg' => '#f8eff3',
+            ]),
+        ],
+        'plum' => [
+            'label' => __('Plum Berry', 'stackless-theme'),
+            'swatches' => ['#7e22ce', '#16101f', '#faf8fd', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#7e22ce',
+                'stackless_color_link' => '#6b21a8',
+                'stackless_color_text' => '#251d2e',
+                'stackless_color_heading' => '#16101f',
+                'stackless_color_muted' => '#675a75',
+                'stackless_color_bg' => '#faf8fd',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#e7dff2',
+                'stackless_color_footer_bg' => '#f3eef9',
+            ]),
+        ],
+        'olive' => [
+            'label' => __('Olive Studio', 'stackless-theme'),
+            'swatches' => ['#4d5d2b', '#171a12', '#f7f7f2', '#efefe7'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#4d5d2b',
+                'stackless_color_link' => '#3f4d22',
+                'stackless_color_text' => '#26291f',
+                'stackless_color_heading' => '#171a12',
+                'stackless_color_muted' => '#5d6352',
+                'stackless_color_bg' => '#f7f7f2',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#dfe1d5',
+                'stackless_color_footer_bg' => '#efefe7',
+            ]),
+        ],
+        'espresso' => [
+            'label' => __('Espresso', 'stackless-theme'),
+            'swatches' => ['#5c3a21', '#1a120c', '#faf7f2', '#f2ebe1'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#5c3a21',
+                'stackless_color_link' => '#7c4a21',
+                'stackless_color_text' => '#2a2019',
+                'stackless_color_heading' => '#1a120c',
+                'stackless_color_muted' => '#6b5e54',
+                'stackless_color_bg' => '#faf7f2',
+                'stackless_color_surface' => '#fffdf9',
+                'stackless_color_border' => '#e5dcd0',
+                'stackless_color_header_bg' => '#fffdf9',
+                'stackless_color_footer_bg' => '#f2ebe1',
+            ]),
+        ],
+        'slate' => [
+            'label' => __('Nordic Slate', 'stackless-theme'),
+            'swatches' => ['#334155', '#0369a1', '#f1f5f9', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#334155',
+                'stackless_color_link' => '#0369a1',
+                'stackless_color_text' => '#1e293b',
+                'stackless_color_heading' => '#0f172a',
+                'stackless_color_muted' => '#59677a',
+                'stackless_color_bg' => '#f1f5f9',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#cbd5e1',
+                'stackless_color_header_bg' => '#ffffff',
+                'stackless_color_footer_bg' => '#e8eef5',
+            ]),
+        ],
+        'brass' => [
+            'label' => __('Charcoal & Brass', 'stackless-theme'),
+            'swatches' => ['#1c1917', '#92400e', '#faf9f6', '#f3f0e8'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#1c1917',
+                'stackless_color_link' => '#92400e',
+                'stackless_color_text' => '#292524',
+                'stackless_color_heading' => '#141210',
+                'stackless_color_muted' => '#66605a',
+                'stackless_color_bg' => '#faf9f6',
+                'stackless_color_surface' => '#ffffff',
+                'stackless_color_border' => '#e6e2d8',
+                'stackless_color_footer_bg' => '#f3f0e8',
             ]),
         ],
     ]);
@@ -542,8 +693,12 @@ function stackless_theme_type_vars(): array
     }
     // A custom text weight wins over the Light / Medium buttons.
     $custom = stackless_theme_sanitize_custom_weight(get_theme_mod('stackless_type_body_weight_custom', ''));
-    if ($custom !== '' && $custom !== '400') {
-        $vars['--st-body-weight'] = $custom;
+    if ($custom !== '') {
+        if ($custom === '400') {
+            unset($vars['--st-body-weight']);
+        } else {
+            $vars['--st-body-weight'] = $custom;
+        }
     }
     $mono = stackless_theme_sanitize_font_stack(get_theme_mod('stackless_font_mono_custom', ''));
     if ($mono !== '') {
