@@ -49,10 +49,24 @@ body {
 	top: 0;
 	z-index: 50;
 	border-bottom: 1px solid var(--st-border);
-	background: rgba(255, 255, 255, .92);
-	background: color-mix(in srgb, var(--st-surface) 92%, transparent);
+	background: var(--st-header-bg, var(--st-surface));
+	background: color-mix(in srgb, var(--st-header-bg, var(--st-surface)) 92%, transparent);
 	-webkit-backdrop-filter: saturate(180%) blur(12px);
 	backdrop-filter: saturate(180%) blur(12px);
+}
+
+.has-header-full .site-header > .container {
+	max-width: none;
+}
+
+.has-header-borderless .site-header {
+	border-bottom-color: transparent;
+}
+
+.has-header-solid .site-header {
+	background: var(--st-header-bg, var(--st-surface));
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
 }
 
 .admin-bar .site-header {
@@ -97,7 +111,7 @@ html.search-open .has-header-on-light .site-header,
 	display: flex;
 	align-items: center;
 	gap: 1.5rem;
-	min-height: 4rem;
+	min-height: var(--st-header-bar-h, 4rem);
 }
 
 .site-brand {
@@ -163,8 +177,9 @@ svg.custom-logo {
 	border-radius: var(--st-radius);
 	color: var(--st-gray-600);
 	white-space: nowrap;
-	font-size: .9375rem;
+	font-size: var(--st-nav-size, .9375rem);
 	font-weight: 500;
+	text-transform: var(--st-nav-transform, none);
 	text-decoration: none;
 	transition: background-color var(--st-ease), color var(--st-ease);
 }
@@ -1176,9 +1191,63 @@ a.page-numbers:hover {
 	margin-top: auto;
 	padding-block: 2.5rem 2rem;
 	border-top: 1px solid var(--st-border);
-	background: var(--st-surface);
+	background: var(--st-footer-bg, var(--st-surface));
 	color: var(--st-muted);
 	font-size: var(--st-text-sm);
+}
+
+.has-footer-dark .site-footer {
+	--st-surface: #171717;
+	--st-surface-muted: #232323;
+	--st-heading: #f5f5f5;
+	--st-text: #e0e0e0;
+	--st-muted: #a3a3a3;
+	--st-border: #2e2e2e;
+	border-top-color: #2e2e2e;
+	background: var(--st-footer-bg, #171717);
+	color: #a3a3a3;
+}
+
+.has-footer-centered .site-footer__bottom {
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+}
+
+.has-footer-centered .footer-nav ul,
+.has-footer-centered .footer-social ul {
+	justify-content: center;
+}
+
+.footer-social ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer-social li {
+	margin: 0;
+}
+
+.footer-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: var(--st-radius);
+	color: var(--st-muted);
+	text-decoration: none;
+	transition: background-color var(--st-ease), color var(--st-ease);
+}
+
+.footer-social a:hover {
+	background: var(--st-surface-muted);
+	color: var(--st-heading);
 }
 
 .footer-widgets {

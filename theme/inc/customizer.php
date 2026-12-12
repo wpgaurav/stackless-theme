@@ -33,6 +33,12 @@ function stackless_theme_core_option_defaults(): array
         'stackless_header_layout' => 'default',
         'stackless_header_sticky' => true,
         'stackless_header_hide_on_scroll' => false,
+        'stackless_header_height' => 64,
+        'stackless_header_width' => 'wide',
+        'stackless_header_border' => true,
+        'stackless_header_blur' => true,
+        'stackless_header_nav_size' => 15,
+        'stackless_header_nav_case' => 'none',
         'stackless_header_search' => true,
         'stackless_header_transparent' => 'off',
         'stackless_header_transparent_text' => 'light',
@@ -54,11 +60,17 @@ function stackless_theme_core_option_defaults(): array
         'stackless_blog_sidebar' => true,
         'stackless_classic_widgets' => false,
         'stackless_archive_layout' => 'list',
+        'stackless_archive_card_style' => 'card',
         'stackless_archive_image' => true,
+        'stackless_archive_image_ratio' => '',
+        'stackless_archive_category' => false,
         'stackless_archive_meta' => true,
+        'stackless_archive_reading_time' => false,
         'stackless_archive_excerpt' => true,
         'stackless_excerpt_length' => 28,
         'stackless_archive_read_more' => true,
+        'stackless_archive_read_more_text' => '',
+        'stackless_archive_pagination' => 'numbers',
         'stackless_archive_prefix' => true,
         'stackless_archive_description' => true,
         'stackless_archive_subcategories' => false,
@@ -68,22 +80,32 @@ function stackless_theme_core_option_defaults(): array
         'stackless_single_date' => 'published',
         'stackless_single_reading_time' => true,
         'stackless_single_image' => 'wide',
+        'stackless_single_image_ratio' => '',
         'stackless_single_tags' => true,
         'stackless_single_author_box' => true,
         'stackless_single_post_nav' => true,
         'stackless_related_title' => '',
+        'stackless_related_columns' => 3,
+        'stackless_related_date' => true,
         'stackless_single_layout' => 'centered',
+        'stackless_page_layout' => 'centered',
         'stackless_single_sidebar_sticky' => true,
         'stackless_single_header' => 'center',
         'stackless_single_breadcrumbs' => false,
         'stackless_single_category_position' => 'above',
         'stackless_single_byline_position' => 'below',
         'stackless_footer_credit' => true,
+        'stackless_footer_layout' => 'split',
+        'stackless_footer_tone' => 'surface',
         'stackless_store_header_cart' => true,
         'stackless_store_header_account' => true,
         'stackless_store_breadcrumb' => true,
         'stackless_store_categories' => true,
         'stackless_store_related' => true,
+        'stackless_store_sticky_summary' => true,
+        'stackless_store_sale_badge' => true,
+        'stackless_store_card_ratio' => '',
+        'stackless_store_card_fit' => '',
         'stackless_store_live_search' => true,
         'stackless_store_search_results' => true,
         'stackless_store_search_links' => true,
@@ -195,7 +217,34 @@ function stackless_theme_sanitize_header_transparent_text($value): string
     return in_array($value, ['light', 'dark'], true) ? $value : 'light';
 }
 
-/** Body classes for the header options. */
+function stackless_theme_sanitize_header_height($value): int
+{
+    $v = (int) $value;
+    return $v === 0 ? 64 : max(48, min(96, $v));
+}
+
+function stackless_theme_sanitize_header_width($value): string
+{
+    return $value === 'full' ? 'full' : 'wide';
+}
+
+function stackless_theme_sanitize_header_nav_size($value): int
+{
+    $v = (int) $value;
+    return $v === 0 ? 15 : max(13, min(18, $v));
+}
+
+function stackless_theme_sanitize_store_card_ratio($value): string
+{
+    return in_array((string) $value, ['1/1', '4/3', '3/4', '16/10'], true) ? (string) $value : '';
+}
+
+function stackless_theme_sanitize_store_card_fit($value): string
+{
+    return in_array((string) $value, ['cover', 'contain'], true) ? (string) $value : '';
+}
+
+/** Body classes for the header, footer, archive and store options. */
 add_filter('body_class', 'stackless_theme_option_body_class');
 function stackless_theme_option_body_class(array $classes): array
 {
@@ -210,11 +259,38 @@ function stackless_theme_option_body_class(array $classes): array
         if (stackless_theme_option('stackless_header_hide_on_scroll')) {
             $classes[] = 'has-bar-autohide';
         }
-    } elseif (!stackless_theme_option('stackless_header_sticky')) {
-        $classes[] = 'has-static-header';
-    } elseif (stackless_theme_option('stackless_header_hide_on_scroll')) {
-        // theme.js hides the sticky header on the way down and brings it back on the way up.
-        $classes[] = 'has-header-autohide';
+    } else {
+        if (!stackless_theme_option('stackless_header_sticky')) {
+            $classes[] = 'has-static-header';
+        } elseif (stackless_theme_option('stackless_header_hide_on_scroll')) {
+            // theme.js hides the sticky header on the way down and brings it back on the way up.
+            $classes[] = 'has-header-autohide';
+        }
+        if (stackless_theme_option('stackless_header_width') === 'full') {
+            $classes[] = 'has-header-full';
+        }
+        if (!stackless_theme_option('stackless_header_border')) {
+            $classes[] = 'has-header-borderless';
+        }
+        if (!stackless_theme_option('stackless_header_blur')) {
+            $classes[] = 'has-header-solid';
+        }
+    }
+    if (stackless_theme_option('stackless_footer_layout') === 'centered') {
+        $classes[] = 'has-footer-centered';
+    }
+    if (stackless_theme_option('stackless_footer_tone') === 'dark') {
+        $classes[] = 'has-footer-dark';
+    }
+    $card_style = (string) stackless_theme_option('stackless_archive_card_style');
+    if (in_array($card_style, ['plain', 'elevated'], true)) {
+        $classes[] = 'has-cards-' . $card_style;
+    }
+    if (!stackless_theme_option('stackless_store_sticky_summary')) {
+        $classes[] = 'has-static-product-summary';
+    }
+    if (!stackless_theme_option('stackless_store_sale_badge')) {
+        $classes[] = 'has-no-sale-badge';
     }
     return $classes;
 }
@@ -298,6 +374,21 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         $priority += $id === 'stackless_theme_store' ? 20 : 10;
     }
 
+    require_once STACKLESS_THEME_DIR . '/inc/customizer-controls.php';
+
+    $group = static function (string $id, string $section, string $icon, string $label, string $help = '', ?callable $active = null) use ($wp_customize): void {
+        $wp_customize->add_control(new Stackless_Theme_Heading_Control($wp_customize, 'stackless_group_' . $id, array_filter([
+            'label' => $label,
+            'description' => $help,
+            'icon' => $icon,
+            'section' => $section,
+            'settings' => [],
+            'active_callback' => $active,
+        ], static function ($v): bool {
+            return $v !== null;
+        })));
+    };
+
     $checkbox = static function (string $id, string $section, string $label, string $description = '', ?callable $active = null) use ($wp_customize): void {
         $wp_customize->add_setting($id, ['default' => stackless_theme_option_defaults()[$id], 'sanitize_callback' => 'rest_sanitize_boolean']);
         $wp_customize->add_control($id, array_filter([
@@ -310,6 +401,14 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
     };
 
     /* Header and menu */
+    $rail = static function () use ($wp_customize): bool {
+        return $wp_customize->get_setting('stackless_header_layout')->value() === 'sidebar';
+    };
+    $top_bar = static function () use ($rail): bool {
+        return !$rail();
+    };
+
+    $group('header_bar', 'stackless_theme_header', 'layout-navbar', __('Header bar', 'stackless-theme'), __('Layout, height, width and scrolling behavior.', 'stackless-theme'));
     $wp_customize->add_setting('stackless_header_layout', ['default' => stackless_theme_option_defaults()['stackless_header_layout'], 'sanitize_callback' => 'stackless_theme_sanitize_header_layout']);
     $wp_customize->add_control('stackless_header_layout', [
         'label' => __('Header layout', 'stackless-theme'),
@@ -318,55 +417,93 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         'type' => 'radio',
         'choices' => stackless_theme_header_layout_choices(),
     ]);
-    $wp_customize->add_setting('stackless_mobile_menu', ['default' => 'dropdown', 'sanitize_callback' => 'stackless_theme_sanitize_mobile_menu']);
-    $wp_customize->add_control('stackless_mobile_menu', [
-        'label' => __('Mobile menu style', 'stackless-theme'),
-        'description' => __('How the menu opens below 1080px wide.', 'stackless-theme'),
+    $wp_customize->add_setting('stackless_header_height', ['default' => 64, 'sanitize_callback' => 'stackless_theme_sanitize_header_height', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, 'stackless_header_height', [
+        'label' => __('Header height', 'stackless-theme'),
+        'description' => __('Default 64 px.', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'radio',
+        'unit' => 'px',
+        'start' => '64',
+        'input_attrs' => ['min' => 48, 'max' => 96, 'step' => 2, 'placeholder' => '64'],
+        'active_callback' => $top_bar,
+    ]));
+    $wp_customize->add_setting('stackless_header_width', ['default' => 'wide', 'sanitize_callback' => 'stackless_theme_sanitize_header_width']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_width', [
+        'label' => __('Header width', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
         'choices' => [
-            'dropdown' => __('Dropdown below the header', 'stackless-theme'),
-            'drawer' => __('Full-screen drawer', 'stackless-theme'),
+            'wide' => __('Wide container', 'stackless-theme'),
+            'full' => __('Full width', 'stackless-theme'),
         ],
-    ]);
-    $checkbox('stackless_header_sticky', 'stackless_theme_header', __('Keep the header in view while scrolling', 'stackless-theme'), __('Off, the header scrolls away with the page.', 'stackless-theme'), static function () use ($wp_customize): bool {
-        return $wp_customize->get_setting('stackless_header_layout')->value() !== 'sidebar';
-    });
+        'active_callback' => $top_bar,
+    ]));
+    $checkbox('stackless_header_sticky', 'stackless_theme_header', __('Keep the header in view while scrolling', 'stackless-theme'), __('Off, the header scrolls away with the page.', 'stackless-theme'), $top_bar);
     $checkbox('stackless_header_hide_on_scroll', 'stackless_theme_header', __('Hide the header while scrolling down', 'stackless-theme'), __('It slides back as soon as the visitor scrolls up, and stays while the menu or search is open. In the sidebar layout it hides only the top bar.', 'stackless-theme'), static function () use ($wp_customize): bool {
         $sticky = $wp_customize->get_setting('stackless_header_sticky');
         return !$sticky || (bool) $sticky->value() || $wp_customize->get_setting('stackless_header_layout')->value() === 'sidebar';
     });
-    $checkbox('stackless_header_search', 'stackless_theme_header', __('Search button', 'stackless-theme'), __('Opens full-screen search from the header.', 'stackless-theme'));
-    $rail = static function () use ($wp_customize): bool {
-        return $wp_customize->get_setting('stackless_header_layout')->value() === 'sidebar';
-    };
-    $wp_customize->add_setting('stackless_header_rail_width', ['default' => stackless_theme_option_defaults()['stackless_header_rail_width'], 'sanitize_callback' => 'stackless_theme_sanitize_rail_width']);
-    $wp_customize->add_control('stackless_header_rail_width', [
-        'label' => __('Sidebar width', 'stackless-theme'),
-        'description' => __('In pixels, 240 to 320.', 'stackless-theme'),
+    $checkbox('stackless_header_border', 'stackless_theme_header', __('Bottom hairline border', 'stackless-theme'), '', $top_bar);
+    $checkbox('stackless_header_blur', 'stackless_theme_header', __('Translucent blur backdrop', 'stackless-theme'), __('Off uses a solid header background.', 'stackless-theme'), $top_bar);
+
+    $group('header_nav', 'stackless_theme_header', 'menu-2', __('Navigation and mobile', 'stackless-theme'), __('Menu typography, search and small-screen behavior.', 'stackless-theme'));
+    $wp_customize->add_setting('stackless_header_nav_size', ['default' => 15, 'sanitize_callback' => 'stackless_theme_sanitize_header_nav_size', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, 'stackless_header_nav_size', [
+        'label' => __('Menu link size', 'stackless-theme'),
+        'description' => __('Default 15 px.', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'number',
-        'input_attrs' => ['min' => 240, 'max' => 320, 'step' => 4],
+        'unit' => 'px',
+        'start' => '15',
+        'input_attrs' => ['min' => 13, 'max' => 18, 'step' => 1, 'placeholder' => '15'],
+    ]));
+    $wp_customize->add_setting('stackless_header_nav_case', ['default' => 'none', 'sanitize_callback' => 'stackless_theme_sanitize_heading_case', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_nav_case', [
+        'label' => __('Menu link case', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'choices' => [
+            'none' => [__('As written', 'stackless-theme'), 'letter-case'],
+            'uppercase' => [__('Capitals', 'stackless-theme'), 'letter-case-upper'],
+        ],
+    ]));
+    $wp_customize->add_setting('stackless_mobile_menu', ['default' => 'dropdown', 'sanitize_callback' => 'stackless_theme_sanitize_mobile_menu']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_mobile_menu', [
+        'label' => __('Mobile menu style', 'stackless-theme'),
+        'description' => __('How the menu opens below 1080px wide.', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'choices' => [
+            'dropdown' => __('Dropdown', 'stackless-theme'),
+            'drawer' => __('Full-screen drawer', 'stackless-theme'),
+        ],
+    ]));
+    $checkbox('stackless_header_search', 'stackless_theme_header', __('Search button', 'stackless-theme'), __('Opens full-screen search from the header.', 'stackless-theme'));
+    $checkbox('stackless_header_lean_menus', 'stackless_theme_header', __('Lean menu markup', 'stackless-theme'), __('Drops the id and the generated classes WordPress gives every menu item (menu-item-123, menu-item-type-..., menu-item-object-...). Keeps menu-item, menu-item-has-children, the current-menu classes and any CSS classes you add to an item. Custom CSS aimed at the dropped ones stops matching.', 'stackless-theme'));
+
+    $group('header_rail', 'stackless_theme_header', 'layout-sidebar-right', __('Sidebar rail', 'stackless-theme'), __('Width, collapse behavior and sidebar search.', 'stackless-theme'), $rail);
+    $wp_customize->add_setting('stackless_header_rail_width', ['default' => stackless_theme_option_defaults()['stackless_header_rail_width'], 'sanitize_callback' => 'stackless_theme_sanitize_rail_width', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, 'stackless_header_rail_width', [
+        'label' => __('Sidebar width', 'stackless-theme'),
+        'description' => __('In pixels, 240 to 320. Default 280 px.', 'stackless-theme'),
+        'section' => 'stackless_theme_header',
+        'unit' => 'px',
+        'start' => '280',
+        'input_attrs' => ['min' => 240, 'max' => 320, 'step' => 4, 'placeholder' => '280'],
         'active_callback' => $rail,
-    ]);
+    ]));
     $wp_customize->add_setting('stackless_header_rail_collapse', ['default' => stackless_theme_option_defaults()['stackless_header_rail_collapse'], 'sanitize_callback' => 'stackless_theme_sanitize_rail_collapse']);
-    $wp_customize->add_control('stackless_header_rail_collapse', [
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_rail_collapse', [
         'label' => __('Sidebar collapse button', 'stackless-theme'),
         'description' => __('On screens 1080px and wider. Each visitor\'s choice is remembered in their browser.', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'radio',
         'choices' => [
-            'icons' => __('Collapse to icons', 'stackless-theme'),
-            'hidden' => __('Hide the sidebar', 'stackless-theme'),
-            'off' => __('No collapse button', 'stackless-theme'),
+            'icons' => __('Icons', 'stackless-theme'),
+            'hidden' => __('Hide', 'stackless-theme'),
+            'off' => __('Off', 'stackless-theme'),
         ],
         'active_callback' => $rail,
-    ]);
+    ]));
     $wp_customize->add_setting('stackless_header_rail_default', ['default' => stackless_theme_option_defaults()['stackless_header_rail_default'], 'sanitize_callback' => 'stackless_theme_sanitize_rail_default']);
-    $wp_customize->add_control('stackless_header_rail_default', [
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_rail_default', [
         'label' => __('Sidebar on a first visit', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'radio',
         'choices' => [
             'expanded' => __('Expanded', 'stackless-theme'),
             'collapsed' => __('Collapsed', 'stackless-theme'),
@@ -374,7 +511,7 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         'active_callback' => static function () use ($wp_customize, $rail): bool {
             return $rail() && $wp_customize->get_setting('stackless_header_rail_collapse')->value() !== 'off';
         },
-    ]);
+    ]));
     $checkbox('stackless_header_rail_search', 'stackless_theme_header', __('Search field in the sidebar', 'stackless-theme'), '', $rail);
     $wp_customize->add_setting('stackless_header_rail_list_title', ['default' => stackless_theme_option_defaults()['stackless_header_rail_list_title'], 'sanitize_callback' => 'sanitize_text_field']);
     $wp_customize->add_control('stackless_header_rail_list_title', [
@@ -384,23 +521,24 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         'type' => 'text',
         'active_callback' => $rail,
     ]);
+
+    $group('header_account', 'stackless_theme_header', 'user-circle', __('Sidebar account area', 'stackless-theme'), __('Signed-in and signed-out controls at the bottom of the rail.', 'stackless-theme'), $rail);
     $account = static function () use ($rail, $wp_customize): bool {
         return $rail() && $wp_customize->get_setting('stackless_header_account_in')->value() !== 'off';
     };
     $wp_customize->add_setting('stackless_header_account_in', ['default' => stackless_theme_option_defaults()['stackless_header_account_in'], 'sanitize_callback' => 'stackless_theme_sanitize_account_in']);
-    $wp_customize->add_control('stackless_header_account_in', [
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_account_in', [
         'label' => __('Account button for signed-in users', 'stackless-theme'),
         'description' => __('At the bottom of the sidebar. It opens the Account menu, or the links below when no menu is set.', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'radio',
         'choices' => [
-            'full' => __('Avatar and name', 'stackless-theme'),
-            'avatar' => __('Avatar only', 'stackless-theme'),
-            'name' => __('Name only', 'stackless-theme'),
+            'full' => __('Both', 'stackless-theme'),
+            'avatar' => __('Avatar', 'stackless-theme'),
+            'name' => __('Name', 'stackless-theme'),
             'off' => __('Hidden', 'stackless-theme'),
         ],
         'active_callback' => $rail,
-    ]);
+    ]));
     $checkbox('stackless_header_account_role', 'stackless_theme_header', __('Show the user\'s role under the name', 'stackless-theme'), __('Such as Administrator or Customer.', 'stackless-theme'), static function () use ($account, $wp_customize): bool {
         return $account() && $wp_customize->get_setting('stackless_header_account_in')->value() !== 'avatar';
     });
@@ -420,18 +558,17 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         'active_callback' => $account,
     ]);
     $wp_customize->add_setting('stackless_header_account_out', ['default' => stackless_theme_option_defaults()['stackless_header_account_out'], 'sanitize_callback' => 'stackless_theme_sanitize_account_out']);
-    $wp_customize->add_control('stackless_header_account_out', [
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_account_out', [
         'label' => __('Account area for signed-out visitors', 'stackless-theme'),
         'description' => __('Create account shows only when the site accepts registrations or a store plugin handles them on its account page.', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'radio',
         'choices' => [
-            'signin' => __('Sign in link', 'stackless-theme'),
-            'both' => __('Sign in and Create account', 'stackless-theme'),
+            'signin' => __('Sign in', 'stackless-theme'),
+            'both' => __('Both', 'stackless-theme'),
             'off' => __('Hidden', 'stackless-theme'),
         ],
         'active_callback' => $rail,
-    ]);
+    ]));
     $signed_out = static function () use ($rail, $wp_customize): bool {
         return $rail() && $wp_customize->get_setting('stackless_header_account_out')->value() !== 'off';
     };
@@ -451,7 +588,8 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
         'type' => 'url',
         'active_callback' => $signed_out,
     ]);
-    $checkbox('stackless_header_lean_menus', 'stackless_theme_header', __('Lean menu markup', 'stackless-theme'), __('Drops the id and the generated classes WordPress gives every menu item (menu-item-123, menu-item-type-..., menu-item-object-...). Keeps menu-item, menu-item-has-children, the current-menu classes and any CSS classes you add to an item. Custom CSS aimed at the dropped ones stops matching.', 'stackless-theme'));
+
+    $group('header_transparent', 'stackless_theme_header', 'eye', __('Transparent header', 'stackless-theme'), __('Overlay the header over a full-width Cover block or hero.', 'stackless-theme'), $top_bar);
     $wp_customize->add_setting('stackless_header_transparent', ['default' => stackless_theme_option_defaults()['stackless_header_transparent'], 'sanitize_callback' => 'stackless_theme_sanitize_header_transparent']);
     $wp_customize->add_control('stackless_header_transparent', [
         'label' => __('Header over the first section', 'stackless-theme'),
@@ -464,25 +602,22 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
             'hero' => __('Pages that open with a Cover block or hero', 'stackless-theme'),
             'all' => __('Every page that opens with a full-width section', 'stackless-theme'),
         ],
-        'active_callback' => static function () use ($rail): bool {
-            return !$rail();
-        },
+        'active_callback' => $top_bar,
     ]);
     $wp_customize->add_setting('stackless_header_transparent_text', ['default' => stackless_theme_option_defaults()['stackless_header_transparent_text'], 'sanitize_callback' => 'stackless_theme_sanitize_header_transparent_text', 'transport' => 'postMessage']);
-    $wp_customize->add_control('stackless_header_transparent_text', [
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_header_transparent_text', [
         'label' => __('Header text over the first section', 'stackless-theme'),
         'description' => __('Logo text, menu and buttons while the header is clear. They take the usual colors once it turns solid.', 'stackless-theme'),
         'section' => 'stackless_theme_header',
-        'type' => 'radio',
         'choices' => [
-            'light' => __('Light, for dark images', 'stackless-theme'),
-            'dark' => __('Dark, for light images', 'stackless-theme'),
+            'light' => [__('Light', 'stackless-theme'), 'sun'],
+            'dark' => [__('Dark', 'stackless-theme'), 'moon'],
         ],
         'active_callback' => static function () use ($wp_customize, $rail): bool {
             $mode = $wp_customize->get_setting('stackless_header_transparent');
             return $mode && $mode->value() !== 'off' && !$rail();
         },
-    ]);
+    ]));
 
     /* Blog */
     $checkbox('stackless_classic_widgets', 'stackless_theme_widgets', __('Classic widgets', 'stackless-theme'), __('Edit widgets under Appearance > Widgets and in the Customizer with the classic widget forms instead of the block editor. Block widgets already in a widget area keep working and show as Block widgets. Save, then reload the Customizer.', 'stackless-theme'));
@@ -498,10 +633,39 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
 
     /* Store: only what the active store plugins can use. */
     if ($store) {
+        $group('store_header', 'stackless_theme_store', 'shopping-bag', __('Header and product page', 'stackless-theme'), __('Store buttons, product metadata and sticky summary.', 'stackless-theme'));
         $checkbox('stackless_store_header_cart', 'stackless_theme_store', __('Cart button in the header', 'stackless-theme'), __('With the item count. Hide it for stores that only sell through Buy Now.', 'stackless-theme'));
         $checkbox('stackless_store_header_account', 'stackless_theme_store', __('Account button in the header', 'stackless-theme'), __('Links to the customer account page, or sign-in for visitors.', 'stackless-theme'));
         $checkbox('stackless_store_breadcrumb', 'stackless_theme_store', __('Breadcrumb on product pages', 'stackless-theme'));
         $checkbox('stackless_store_categories', 'stackless_theme_store', __('Category line on product pages', 'stackless-theme'));
+        $checkbox('stackless_store_sticky_summary', 'stackless_theme_store', __('Sticky purchase summary on product pages', 'stackless-theme'), __('Keeps the price and buy buttons in view beside the gallery on wide screens.', 'stackless-theme'));
+        $checkbox('stackless_store_sale_badge', 'stackless_theme_store', __('Show sale badges', 'stackless-theme'), __('Off hides automatic sale badges on cards and single products.', 'stackless-theme'));
+
+        $group('store_cards', 'stackless_theme_store', 'layout-grid', __('Product cards and related items', 'stackless-theme'), __('Thumbnail aspect ratio, fit and related product counts.', 'stackless-theme'));
+        $wp_customize->add_setting('stackless_store_card_ratio', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_store_card_ratio', 'transport' => 'postMessage']);
+        $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_store_card_ratio', [
+            'label' => __('Product card image ratio', 'stackless-theme'),
+            'description' => __('Keeps product grids aligned even when photos have different dimensions.', 'stackless-theme'),
+            'section' => 'stackless_theme_store',
+            'choices' => [
+                '' => __('Default', 'stackless-theme'),
+                '1/1' => '1:1',
+                '4/3' => '4:3',
+                '3/4' => '3:4',
+                '16/10' => '16:10',
+            ],
+        ]));
+        $wp_customize->add_setting('stackless_store_card_fit', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_store_card_fit', 'transport' => 'postMessage']);
+        $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_store_card_fit', [
+            'label' => __('Product card image fit', 'stackless-theme'),
+            'description' => __('Contain shows full book covers or packaging without cropping.', 'stackless-theme'),
+            'section' => 'stackless_theme_store',
+            'choices' => [
+                '' => __('Default', 'stackless-theme'),
+                'cover' => __('Fill (cover)', 'stackless-theme'),
+                'contain' => __('Fit (contain)', 'stackless-theme'),
+            ],
+        ]));
         if (isset($store['fluentcart'])) {
             $checkbox('stackless_store_related', 'stackless_theme_store', __('Related products on FluentCart product pages', 'stackless-theme'), __('Also needs "Show Relevant In Single Page" on in FluentCart store settings, under Product Page.', 'stackless-theme'));
             $related['fluentcart'] = [
@@ -524,6 +688,7 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
                 'description' => __('Shown below a single download, from the same category first. 0 hides them.', 'stackless-theme'),
             ];
         }
+        $group('store_search', 'stackless_theme_store', 'search', __('Store search', 'stackless-theme'), __('How products appear in header search and search results.', 'stackless-theme'));
         if (isset($store['woocommerce']) || isset($store['edd'])) {
             $checkbox('stackless_store_live_search', 'stackless_theme_store', __('Live product results in header search', 'stackless-theme'), __('Products appear while typing. Off, search goes straight to the results page.', 'stackless-theme'));
         }
@@ -536,10 +701,10 @@ function stackless_theme_customize_register(WP_Customize_Manager $wp_customize):
             'default' => STACKLESS_THEME_RELATED_DEFAULT,
             'sanitize_callback' => 'stackless_theme_sanitize_related_count',
         ]);
-        $wp_customize->add_control('stackless_related_' . $type, $control + [
-            'type' => 'number',
-            'input_attrs' => ['min' => 0, 'max' => STACKLESS_THEME_RELATED_MAX, 'step' => 1],
-        ]);
+        $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, 'stackless_related_' . $type, $control + [
+            'start' => (string) STACKLESS_THEME_RELATED_DEFAULT,
+            'input_attrs' => ['min' => 0, 'max' => STACKLESS_THEME_RELATED_MAX, 'step' => 1, 'placeholder' => (string) STACKLESS_THEME_RELATED_DEFAULT],
+        ]));
     }
 }
 

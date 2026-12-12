@@ -218,11 +218,89 @@ function stackless_theme_entry_footer(): void
 
 function stackless_theme_pagination(): void
 {
+    if (function_exists('stackless_theme_option') && stackless_theme_option('stackless_archive_pagination') === 'prev-next') {
+        the_posts_navigation([
+            'prev_text' => stackless_theme_icon('arrow-left', 16) . ' <span>' . esc_html__('Older posts', 'stackless-theme') . '</span>',
+            'next_text' => '<span>' . esc_html__('Newer posts', 'stackless-theme') . '</span> ' . stackless_theme_icon('arrow-right', 16),
+        ]);
+        return;
+    }
     the_posts_pagination([
         'mid_size' => 1,
         'prev_text' => stackless_theme_icon('chevron-left', 16) . '<span class="screen-reader-text">' . esc_html__('Previous page', 'stackless-theme') . '</span>',
         'next_text' => '<span class="screen-reader-text">' . esc_html__('Next page', 'stackless-theme') . '</span>' . stackless_theme_icon('chevron-right', 16),
     ]);
+}
+
+/** Matches a social profile URL to one of the theme's bundled Tabler brand icons. */
+function stackless_theme_social_icon_for_url(string $url): string
+{
+    $url = strtolower($url);
+    if (strpos($url, 'mailto:') === 0) {
+        return 'mail';
+    }
+    $map = [
+        'x.com' => 'brand-x',
+        'twitter.com' => 'brand-x',
+        'github.com' => 'brand-github',
+        'youtube.com' => 'brand-youtube',
+        'youtu.be' => 'brand-youtube',
+        'linkedin.com' => 'brand-linkedin',
+        'instagram.com' => 'brand-instagram',
+        'facebook.com' => 'brand-facebook',
+        'reddit.com' => 'brand-reddit',
+        'pinterest.com' => 'brand-pinterest',
+        'tiktok.com' => 'brand-tiktok',
+        't.me' => 'brand-telegram',
+        'telegram.me' => 'brand-telegram',
+        'wa.me' => 'brand-whatsapp',
+        'whatsapp.com' => 'brand-whatsapp',
+        'wordpress.org' => 'brand-wordpress',
+        'amazon.' => 'brand-amazon',
+        '/feed' => 'rss',
+    ];
+    foreach ($map as $needle => $icon) {
+        if (strpos($url, $needle) !== false) {
+            return $icon;
+        }
+    }
+    return 'world';
+}
+
+/** Prints the Social links footer menu with automatic brand SVG icons. */
+function stackless_theme_social_links(): void
+{
+    if (!has_nav_menu('social')) {
+        return;
+    }
+    $locations = get_nav_menu_locations();
+    $menu_id = (int) ($locations['social'] ?? 0);
+    if ($menu_id < 1) {
+        return;
+    }
+    $items = wp_get_nav_menu_items($menu_id);
+    if (!is_array($items) || !$items) {
+        return;
+    }
+    echo '<nav class="footer-social" aria-label="' . esc_attr__('Social links', 'stackless-theme') . '"><ul>';
+    foreach ($items as $item) {
+        if ((int) $item->menu_item_parent !== 0 || empty($item->url)) {
+            continue;
+        }
+        $icon = stackless_theme_social_icon_for_url((string) $item->url);
+        $target = !empty($item->target) ? ' target="' . esc_attr((string) $item->target) . '"' : '';
+        $rel = !empty($item->xfn) ? (string) $item->xfn : ($item->target === '_blank' ? 'noopener noreferrer' : '');
+        $rel_attr = $rel !== '' ? ' rel="' . esc_attr($rel) . '"' : '';
+        printf(
+            '<li><a href="%1$s" aria-label="%2$s"%3$s%4$s>%5$s</a></li>',
+            esc_url((string) $item->url),
+            esc_attr(wp_strip_all_tags((string) $item->title)),
+            $target, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+            $rel_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+            stackless_theme_icon($icon, 18) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bundled inline SVG.
+        );
+    }
+    echo '</ul></nav>';
 }
 
 /**

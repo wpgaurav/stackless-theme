@@ -47,6 +47,7 @@ function stackless_theme_setup(): void
         'sidebar-list' => __('Sidebar list (sidebar header layout)', 'stackless-theme'),
         'account' => __('Account menu (sidebar header layout, signed-in visitors)', 'stackless-theme'),
         'footer' => __('Footer menu', 'stackless-theme'),
+        'social' => __('Social links (footer)', 'stackless-theme'),
     ]);
 }
 

@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.8
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,15 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.3.0 =
+* New: Customizer > Colors adds one-click Color Palettes, live WCAG 2.1 contrast readouts, separate Link, Muted text, Border, Header background and Footer background swatches, plus a Reset colors button and Stackless Tools shortcut.
+* New: Customizer > Typography adds one-click Font Pairings from the bundled fonts, button/input height and letter case controls, an option to set blockquotes and standfirsts in the heading font, a slider for custom variable text weight and Reset typography.
+* New: Customizer > Layout adds Grid and utility spacing density (Compact, Default, Roomy), Borders style (Borderless, Hairline, Defined), Default static page layout (Centered or Sidebar) and Reset layout.
+* New: Customizer > Header and menu adds Header height, Full-width vs Wide header bar, bottom border and blur toggles, navigation link size and letter case, and groups every control under icon headings with instant conditional visibility.
+* New: Customizer > Footer adds Split vs Centered bar alignment, Dark inverted footer tone, live selective refresh for footer text, and a Social links menu location with automatic Tabler brand SVG icons.
+* New: Customizer > Blog and archives, Single posts, Custom post types and Store add card style (Card, Plain, Elevated), featured image aspect ratios, archive category badge, reading time, custom "Read more" label, Previous/Next pagination, related posts columns and date toggle, per-CPT single and archive layouts, and store product card image ratio, fit, sticky summary and sale badge toggles.
+* Improved: Sliders with reset buttons and segmented icon choices now cover Site Identity (live-preview logo width), Header and menu, Blog and archives, Single posts, Custom post types and Store.
 
 = 2.2.8 =
 * New: Stackless Section block gains full WordPress layout controls (Constrained, Flex Row, Flex Stack and CSS Grid with child column/row spans for Bento layouts), blockGap, border, shadow, min-height, aspect-ratio and sticky positioning, plus one-click Band, Grid, Split, Row and Stack inserter variations and responsive mobile collapse.

@@ -26,15 +26,29 @@ function stackless_theme_custom_post_types(): array
 /** Defaults for a custom post type's options: off, which is how those singles looked before. */
 function stackless_theme_cpt_option_defaults(string $post_type = ''): array
 {
-    return (array) apply_filters('stackless_theme_cpt_option_defaults', ['image' => false, 'meta' => false, 'nav' => false, 'related' => 0], $post_type);
+    return (array) apply_filters('stackless_theme_cpt_option_defaults', [
+        'image' => false,
+        'meta' => false,
+        'nav' => false,
+        'related' => 0,
+        'layout' => 'centered',
+        'archive_layout' => '',
+    ], $post_type);
 }
 
-/** One option for a custom post type: 'image', 'meta', 'nav' or 'related'. */
+/** One option for a custom post type: 'image', 'meta', 'nav', 'related', 'layout' or 'archive_layout'. */
 function stackless_theme_cpt_option(string $post_type, string $key)
 {
     $defaults = stackless_theme_cpt_option_defaults($post_type);
-    $value = get_theme_mod('stackless_cpt_' . $post_type . '_' . $key, $defaults[$key] ?? null);
-    $value = is_bool($defaults[$key] ?? null) ? (bool) $value : (int) $value;
+    $default = $defaults[$key] ?? null;
+    $value = get_theme_mod('stackless_cpt_' . $post_type . '_' . $key, $default);
+    if (is_bool($default)) {
+        $value = (bool) $value;
+    } elseif (is_int($default)) {
+        $value = (int) $value;
+    } elseif (is_string($default)) {
+        $value = is_scalar($value) ? (string) $value : $default;
+    }
     return apply_filters('stackless_theme_cpt_option', $value, $post_type, $key);
 }
 
@@ -47,17 +61,26 @@ function stackless_theme_is_custom_single(): bool
 /* ------------------------------------------------------------------ Single post layout */
 
 /**
- * 'centered' (no sidebar), 'sidebar-right' or 'sidebar-left': the post's own choice, else the
- * Customizer's. Pages and custom post types have no Customizer layout, so without a choice of their
- * own they stay 'centered'.
+ * 'centered' (no sidebar), 'sidebar-right' or 'sidebar-left': the item's own Layout panel choice,
+ * else the Customizer default for its type (Single posts, Layout > Default static page layout, or
+ * Custom post types).
  */
 function stackless_theme_single_layout(): string
 {
     $own = function_exists('stackless_theme_layout_choice') ? stackless_theme_layout_choice('_stackless_single_layout') : '';
-    if ($own === '' && is_singular() && !is_singular('post')) {
+    if ($own !== '') {
+        return stackless_theme_sanitize_single_layout($own);
+    }
+    if (is_singular('page')) {
+        return stackless_theme_sanitize_single_layout(stackless_theme_option('stackless_page_layout'));
+    }
+    if (stackless_theme_is_custom_single()) {
+        return stackless_theme_sanitize_single_layout((string) stackless_theme_cpt_option((string) get_post_type(), 'layout'));
+    }
+    if (is_singular() && !is_singular('post')) {
         return 'centered';
     }
-    return stackless_theme_sanitize_single_layout($own !== '' ? $own : stackless_theme_option('stackless_single_layout'));
+    return stackless_theme_sanitize_single_layout(stackless_theme_option('stackless_single_layout'));
 }
 
 /** 'center', 'left' or 'image-first': the post's own choice, else the Customizer's. */
@@ -320,6 +343,37 @@ function stackless_theme_sanitize_excerpt_length($value): int
     return max(10, min(80, (int) $value ?: 28));
 }
 
+function stackless_theme_sanitize_archive_card_style($value): string
+{
+    return in_array((string) $value, ['card', 'plain', 'elevated'], true) ? (string) $value : 'card';
+}
+
+function stackless_theme_sanitize_archive_image_ratio($value): string
+{
+    return in_array((string) $value, ['16/9', '4/3', '3/2', '1/1', 'auto'], true) ? (string) $value : '';
+}
+
+function stackless_theme_sanitize_archive_pagination($value): string
+{
+    return $value === 'prev-next' ? 'prev-next' : 'numbers';
+}
+
+function stackless_theme_sanitize_single_image_ratio($value): string
+{
+    return in_array((string) $value, ['16/9', '21/9', '4/3', '3/2'], true) ? (string) $value : '';
+}
+
+function stackless_theme_sanitize_related_columns($value): int
+{
+    $n = (int) $value;
+    return in_array($n, [2, 3, 4], true) ? $n : 3;
+}
+
+function stackless_theme_sanitize_cpt_archive_layout($value): string
+{
+    return in_array((string) $value, ['list', 'grid-2', 'grid-3'], true) ? (string) $value : '';
+}
+
 /* ------------------------------------------------------------------ Front end */
 
 add_filter('excerpt_length', static function (): int {
@@ -335,6 +389,18 @@ add_filter('get_the_archive_title_prefix', static function ($prefix) {
 function stackless_theme_post_list_class(): string
 {
     $layout = stackless_theme_option('stackless_archive_layout');
+    if (is_post_type_archive()) {
+        $pt = (string) get_query_var('post_type');
+        if (is_array($pt)) {
+            $pt = (string) reset($pt);
+        }
+        if ($pt !== '' && isset(stackless_theme_custom_post_types()[$pt])) {
+            $cpt_layout = (string) stackless_theme_cpt_option($pt, 'archive_layout');
+            if ($cpt_layout !== '') {
+                $layout = $cpt_layout;
+            }
+        }
+    }
     $author = is_author() ? ' post-list--author' : '';
     if ($layout === 'list') {
         return 'post-list' . $author;
@@ -454,50 +520,124 @@ function stackless_theme_cpt_related(): void
 add_action('customize_register', 'stackless_theme_content_customize_register', 12);
 function stackless_theme_content_customize_register(WP_Customize_Manager $wp_customize): void
 {
+    require_once STACKLESS_THEME_DIR . '/inc/customizer-controls.php';
     $defaults = stackless_theme_option_defaults();
-    $add = static function (string $id, string $section, array $control, string $sanitize) use ($wp_customize, $defaults): void {
-        $wp_customize->add_setting($id, ['default' => $defaults[$id], 'sanitize_callback' => $sanitize]);
-        $wp_customize->add_control($id, ['section' => $section] + $control);
+    $group = static function (string $id, string $section, int $priority, string $icon, string $label, string $help = '') use ($wp_customize): void {
+        $wp_customize->add_control(new Stackless_Theme_Heading_Control($wp_customize, 'stackless_group_' . $id, [
+            'label' => $label,
+            'description' => $help,
+            'icon' => $icon,
+            'section' => $section,
+            'settings' => [],
+            'priority' => $priority,
+        ]));
     };
-    $check = static function (string $id, string $section, string $label, string $description = '') use ($add): void {
-        $add($id, $section, array_filter(['label' => $label, 'description' => $description, 'type' => 'checkbox']), 'rest_sanitize_boolean');
+    $add = static function (string $id, string $section, array $control, string $sanitize, string $transport = 'refresh') use ($wp_customize, $defaults): void {
+        $wp_customize->add_setting($id, ['default' => $defaults[$id], 'sanitize_callback' => $sanitize, 'transport' => $transport]);
+        if (isset($control['class'])) {
+            $class = $control['class'];
+            unset($control['class']);
+            $wp_customize->add_control(new $class($wp_customize, $id, ['section' => $section] + $control));
+        } else {
+            $wp_customize->add_control($id, ['section' => $section] + $control);
+        }
+    };
+    $check = static function (string $id, string $section, string $label, string $description = '', int $priority = 10) use ($add): void {
+        $add($id, $section, array_filter(['label' => $label, 'description' => $description, 'type' => 'checkbox', 'priority' => $priority]), 'rest_sanitize_boolean');
     };
 
     /* Blog and archives (the section is registered in customizer.php). */
     $blog = 'stackless_theme';
+    $group('blog_layout', $blog, 1, 'layout-grid', __('Layout and cards', 'stackless-theme'), __('Grid columns, card style and image ratio.', 'stackless-theme'));
+    if ($ctrl = $wp_customize->get_control('stackless_blog_sidebar')) {
+        $ctrl->priority = 2;
+    }
     $add('stackless_archive_layout', $blog, [
+        'class' => 'Stackless_Theme_Choice_Control',
         'label' => __('Post list layout', 'stackless-theme'),
-        'type' => 'radio',
+        'priority' => 3,
         'choices' => [
-            'list' => __('List: image beside the text', 'stackless-theme'),
-            'grid-2' => __('Grid: two columns', 'stackless-theme'),
-            'grid-3' => __('Grid: three columns', 'stackless-theme'),
+            'list' => __('List', 'stackless-theme'),
+            'grid-2' => __('2 columns', 'stackless-theme'),
+            'grid-3' => __('3 columns', 'stackless-theme'),
         ],
         'description' => __('Grids drop to fewer columns on smaller screens and beside the sidebar.', 'stackless-theme'),
     ], 'stackless_theme_sanitize_archive_layout');
-    $check('stackless_archive_image', $blog, __('Featured images', 'stackless-theme'));
-    $check('stackless_archive_meta', $blog, __('Date and author', 'stackless-theme'));
-    $check('stackless_archive_excerpt', $blog, __('Excerpts', 'stackless-theme'));
+    $add('stackless_archive_card_style', $blog, [
+        'class' => 'Stackless_Theme_Choice_Control',
+        'label' => __('Card style', 'stackless-theme'),
+        'priority' => 4,
+        'choices' => [
+            'card' => __('Card', 'stackless-theme'),
+            'plain' => __('Plain', 'stackless-theme'),
+            'elevated' => __('Elevated', 'stackless-theme'),
+        ],
+    ], 'stackless_theme_sanitize_archive_card_style');
+    $add('stackless_archive_image_ratio', $blog, [
+        'class' => 'Stackless_Theme_Choice_Control',
+        'label' => __('Featured image ratio', 'stackless-theme'),
+        'description' => __('Keeps grid cards even when images have mixed dimensions.', 'stackless-theme'),
+        'priority' => 5,
+        'choices' => [
+            '' => __('Default', 'stackless-theme'),
+            '16/9' => '16:9',
+            '4/3' => '4:3',
+            '3/2' => '3:2',
+            '1/1' => '1:1',
+            'auto' => __('Original', 'stackless-theme'),
+        ],
+    ], 'stackless_theme_sanitize_archive_image_ratio', 'postMessage');
+
+    $group('blog_card', $blog, 20, 'list-details', __('Card content', 'stackless-theme'), __('What each post card displays.', 'stackless-theme'));
+    $check('stackless_archive_image', $blog, __('Featured images', 'stackless-theme'), '', 21);
+    $check('stackless_archive_category', $blog, __('Category label', 'stackless-theme'), __('Shows the primary category above the card title.', 'stackless-theme'), 22);
+    $check('stackless_archive_meta', $blog, __('Date and author', 'stackless-theme'), '', 23);
+    $check('stackless_archive_reading_time', $blog, __('Reading time', 'stackless-theme'), '', 24);
+    $check('stackless_archive_excerpt', $blog, __('Excerpts', 'stackless-theme'), '', 25);
     $add('stackless_excerpt_length', $blog, [
-        'label' => __('Excerpt length (words)', 'stackless-theme'),
-        'description' => __('For excerpts made from the post text. A handwritten excerpt shows in full. Default 28.', 'stackless-theme'),
-        'type' => 'number',
-        'input_attrs' => ['min' => 10, 'max' => 80, 'step' => 1],
+        'class' => 'Stackless_Theme_Range_Control',
+        'label' => __('Excerpt length', 'stackless-theme'),
+        'description' => __('Words for generated excerpts. A handwritten excerpt shows in full. Default 28.', 'stackless-theme'),
+        'priority' => 26,
+        'start' => '28',
+        'input_attrs' => ['min' => 10, 'max' => 80, 'step' => 1, 'placeholder' => '28'],
     ], 'stackless_theme_sanitize_excerpt_length');
-    $check('stackless_archive_read_more', $blog, __('"Read more" link', 'stackless-theme'));
-    $check('stackless_archive_prefix', $blog, __('Archive type before the title', 'stackless-theme'), __('"Category: Design" instead of "Design".', 'stackless-theme'));
-    $check('stackless_archive_description', $blog, __('Category and tag descriptions', 'stackless-theme'), __('Shown under the archive title when the term has one.', 'stackless-theme'));
-    $check('stackless_archive_subcategories', $blog, __('Subcategories on category archives', 'stackless-theme'), __('Links to the subcategories under the title. A subcategory shows the others beside it and a link back to its parent. Empty categories stay hidden.', 'stackless-theme'));
+    $check('stackless_archive_read_more', $blog, __('"Read more" link', 'stackless-theme'), '', 27);
+    $add('stackless_archive_read_more_text', $blog, [
+        'label' => __('"Read more" label', 'stackless-theme'),
+        'priority' => 28,
+        'type' => 'text',
+        'input_attrs' => ['placeholder' => __('Read more', 'stackless-theme')],
+        'active_callback' => static function (): bool {
+            return (bool) stackless_theme_option('stackless_archive_read_more');
+        },
+    ], 'sanitize_text_field');
+
+    $group('blog_header', $blog, 40, 'news', __('Archive header and pagination', 'stackless-theme'), __('Titles, descriptions, subcategories and page links.', 'stackless-theme'));
+    $check('stackless_archive_prefix', $blog, __('Archive type before the title', 'stackless-theme'), __('"Category: Design" instead of "Design".', 'stackless-theme'), 41);
+    $check('stackless_archive_description', $blog, __('Category and tag descriptions', 'stackless-theme'), __('Shown under the archive title when the term has one.', 'stackless-theme'), 42);
+    $check('stackless_archive_subcategories', $blog, __('Subcategories on category archives', 'stackless-theme'), __('Links to the subcategories under the title. A subcategory shows the others beside it and a link back to its parent. Empty categories stay hidden.', 'stackless-theme'), 43);
+    $add('stackless_archive_pagination', $blog, [
+        'class' => 'Stackless_Theme_Choice_Control',
+        'label' => __('Pagination style', 'stackless-theme'),
+        'priority' => 44,
+        'choices' => [
+            'numbers' => __('Page numbers', 'stackless-theme'),
+            'prev-next' => __('Previous / Next', 'stackless-theme'),
+        ],
+    ], 'stackless_theme_sanitize_archive_pagination');
 
     /* Single posts */
     $single = 'stackless_theme_single';
+    $group('single_layout', $single, 1, 'article', __('Layout and header', 'stackless-theme'), __('Sidebar placement and how the post opens.', 'stackless-theme'));
     $add('stackless_single_layout', $single, [
+        'class' => 'Stackless_Theme_Choice_Control',
         'label' => __('Layout', 'stackless-theme'),
-        'type' => 'radio',
+        'priority' => 2,
         'choices' => [
-            'centered' => __('Centered, no sidebar', 'stackless-theme'),
-            'sidebar-right' => __('Sidebar on the right', 'stackless-theme'),
-            'sidebar-left' => __('Sidebar on the left', 'stackless-theme'),
+            'centered' => __('Centered', 'stackless-theme'),
+            'sidebar-right' => __('Sidebar right', 'stackless-theme'),
+            'sidebar-left' => __('Sidebar left', 'stackless-theme'),
         ],
         'description' => __('The sidebar shows the Single post widget area, or the Blog one while that is empty. It moves below the post on phones.', 'stackless-theme'),
     ], 'stackless_theme_sanitize_single_layout');
@@ -506,22 +646,26 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
         'label' => __('Keep the sidebar in view while scrolling', 'stackless-theme'),
         'description' => __('The last widget stays in view below the header on screens tall enough for it; the widgets above it scroll normally.', 'stackless-theme'),
         'section' => $single,
+        'priority' => 3,
         'type' => 'checkbox',
         'active_callback' => static function (): bool {
             return stackless_theme_single_layout() !== 'centered' || stackless_theme_option('stackless_single_layout') !== 'centered';
         },
     ]);
     $add('stackless_single_header', $single, [
+        'class' => 'Stackless_Theme_Choice_Control',
         'label' => __('Header style', 'stackless-theme'),
-        'type' => 'radio',
+        'priority' => 4,
         'choices' => [
-            'center' => __('Centered title', 'stackless-theme'),
-            'left' => __('Left-aligned title', 'stackless-theme'),
-            'image-first' => __('Featured image above the title', 'stackless-theme'),
-            'image-full' => __('Full-width featured image above the post and sidebar', 'stackless-theme'),
+            'center' => __('Centered', 'stackless-theme'),
+            'left' => __('Left', 'stackless-theme'),
+            'image-first' => __('Image first', 'stackless-theme'),
+            'image-full' => __('Full hero', 'stackless-theme'),
         ],
         'description' => __('With a sidebar the title is always left-aligned.', 'stackless-theme'),
     ], 'stackless_theme_sanitize_single_header');
+
+    $group('single_meta', $single, 20, 'list-details', __('Meta and featured image', 'stackless-theme'), __('Breadcrumbs, byline, date and featured media.', 'stackless-theme'));
     $providers = array_map(static function (array $provider): string {
         return $provider[0];
     }, stackless_theme_breadcrumb_providers());
@@ -532,10 +676,12 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
         $providers
             /* translators: %s: SEO plugin name, e.g. "Rank Math" */
             ? sprintf(__('Uses the breadcrumb trail from %s, with its own settings and schema. Also shown on custom post type singles.', 'stackless-theme'), reset($providers))
-            : __('Home / Category / Post title. With Yoast SEO, Rank Math, SEOPress, All in One SEO, The SEO Framework, Slim SEO or Breadcrumb NavXT active, their trail is used instead. Also shown on custom post type singles.', 'stackless-theme')
+            : __('Home / Category / Post title. With Yoast SEO, Rank Math, SEOPress, All in One SEO, The SEO Framework, Slim SEO or Breadcrumb NavXT active, their trail is used instead. Also shown on custom post type singles.', 'stackless-theme'),
+        21
     );
     $add('stackless_single_category_position', $single, [
         'label' => __('Category', 'stackless-theme'),
+        'priority' => 22,
         'type' => 'select',
         'choices' => [
             'above' => __('Above the title, as a label', 'stackless-theme'),
@@ -546,6 +692,7 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
     ], 'stackless_theme_sanitize_category_position');
     $add('stackless_single_byline_position', $single, [
         'label' => __('Byline (author, date and reading time)', 'stackless-theme'),
+        'priority' => 23,
         'type' => 'select',
         'choices' => [
             'below' => __('Below the title', 'stackless-theme'),
@@ -554,52 +701,119 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
         ],
         'description' => __('Pick "In the byline" for the category to keep the two together, or place them apart.', 'stackless-theme'),
     ], 'stackless_theme_sanitize_byline_position');
-    $check('stackless_single_standfirst', $single, __('Excerpt under the title', 'stackless-theme'), __('Only for posts with a handwritten excerpt.', 'stackless-theme'));
-    $check('stackless_single_author', $single, __('Author photo and name', 'stackless-theme'));
+    $check('stackless_single_standfirst', $single, __('Excerpt under the title', 'stackless-theme'), __('Only for posts with a handwritten excerpt.', 'stackless-theme'), 24);
+    $check('stackless_single_author', $single, __('Author photo and name', 'stackless-theme'), '', 25);
     $add('stackless_single_date', $single, [
+        'class' => 'Stackless_Theme_Choice_Control',
         'label' => __('Date', 'stackless-theme'),
-        'type' => 'select',
+        'priority' => 26,
         'choices' => [
-            'published' => __('Date published', 'stackless-theme'),
-            'updated' => __('Date last updated', 'stackless-theme'),
-            'hidden' => __('No date', 'stackless-theme'),
+            'published' => __('Published', 'stackless-theme'),
+            'updated' => __('Updated', 'stackless-theme'),
+            'hidden' => __('Hidden', 'stackless-theme'),
         ],
-        'description' => __('"Date last updated" shows the published date until the post is edited.', 'stackless-theme'),
+        'description' => __('"Updated" shows the published date until the post is edited.', 'stackless-theme'),
     ], 'stackless_theme_sanitize_single_date');
-    $check('stackless_single_reading_time', $single, __('Reading time', 'stackless-theme'));
+    $check('stackless_single_reading_time', $single, __('Reading time', 'stackless-theme'), '', 27);
     $add('stackless_single_image', $single, [
+        'class' => 'Stackless_Theme_Choice_Control',
         'label' => __('Featured image', 'stackless-theme'),
-        'type' => 'select',
+        'priority' => 28,
         'choices' => [
-            'wide' => __('Wide, past the text column', 'stackless-theme'),
-            'content' => __('Text column width', 'stackless-theme'),
+            'wide' => __('Wide', 'stackless-theme'),
+            'content' => __('Text width', 'stackless-theme'),
             'hidden' => __('Hidden', 'stackless-theme'),
         ],
     ], 'stackless_theme_sanitize_single_image');
-    $check('stackless_single_tags', $single, __('Tags', 'stackless-theme'));
-    $check('stackless_single_author_box', $single, __('Author box', 'stackless-theme'), __('Photo, name and the biographical info from the user profile.', 'stackless-theme'));
-    $check('stackless_single_post_nav', $single, __('Previous and next post links', 'stackless-theme'));
+    $add('stackless_single_image_ratio', $single, [
+        'class' => 'Stackless_Theme_Choice_Control',
+        'label' => __('Featured image ratio', 'stackless-theme'),
+        'description' => __('Caps tall images so the opening paragraph stays in view.', 'stackless-theme'),
+        'priority' => 29,
+        'choices' => [
+            '' => __('Original', 'stackless-theme'),
+            '16/9' => '16:9',
+            '21/9' => '21:9',
+            '4/3' => '4:3',
+            '3/2' => '3:2',
+        ],
+    ], 'stackless_theme_sanitize_single_image_ratio', 'postMessage');
+
+    $group('single_after', $single, 180, 'tags', __('After the post', 'stackless-theme'), __('Tags, author bio, navigation and related posts.', 'stackless-theme'));
+    $check('stackless_single_tags', $single, __('Tags', 'stackless-theme'), '', 181);
+    $check('stackless_single_author_box', $single, __('Author box', 'stackless-theme'), __('Photo, name and the biographical info from the user profile.', 'stackless-theme'), 182);
+    $check('stackless_single_post_nav', $single, __('Previous and next post links', 'stackless-theme'), '', 183);
     $add('stackless_related_title', $single, [
         'label' => __('Related posts heading', 'stackless-theme'),
         'type' => 'text',
         'input_attrs' => ['placeholder' => __('More from the journal', 'stackless-theme')],
         'priority' => 210,
-    ], 'sanitize_text_field');
+    ], 'sanitize_text_field', 'postMessage');
+    if (isset($wp_customize->selective_refresh)) {
+        $wp_customize->selective_refresh->add_partial('stackless_related_title', [
+            'selector' => '#related-posts-title',
+            'settings' => ['stackless_related_title'],
+            'render_callback' => static function (): string {
+                return esc_html(trim((string) stackless_theme_option('stackless_related_title')) ?: stackless_theme_text('related_posts_title', __('More from the journal', 'stackless-theme')));
+            },
+            'fallback_refresh' => true,
+        ]);
+    }
+    $add('stackless_related_columns', $single, [
+        'class' => 'Stackless_Theme_Choice_Control',
+        'label' => __('Related posts columns', 'stackless-theme'),
+        'priority' => 211,
+        'choices' => [
+            '2' => '2',
+            '3' => '3',
+            '4' => '4',
+        ],
+    ], 'stackless_theme_sanitize_related_columns', 'postMessage');
+    $check('stackless_related_date', $single, __('Show dates on related posts', 'stackless-theme'), '', 212);
 
     /* Custom post types: a group of options per type. */
     $types = stackless_theme_custom_post_types();
     $wp_customize->add_section('stackless_theme_cpt', [
         'title' => __('Custom post types', 'stackless-theme'),
         'description' => $types
-            ? __('Single pages of custom post types. Their archives follow Blog and archives. Store products have options of their own.', 'stackless-theme')
+            ? __('Single and archive layouts for custom post types. Store products have options of their own.', 'stackless-theme')
             : __('No custom post types are registered. Post types added by a plugin, for example portfolio items or case studies, get options here.', 'stackless-theme'),
         'panel' => STACKLESS_THEME_PANEL,
         'priority' => 65,
     ]);
     $cpt_defaults = stackless_theme_cpt_option_defaults();
+    $cpt_priority = 10;
     foreach ($types as $type => $object) {
         $name = $object->labels->name;
         $prefix = 'stackless_cpt_' . $type . '_';
+        $group('cpt_' . $type, 'stackless_theme_cpt', $cpt_priority++, 'files', $name);
+        $wp_customize->add_setting($prefix . 'layout', ['default' => $cpt_defaults['layout'], 'sanitize_callback' => 'stackless_theme_sanitize_single_layout']);
+        $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, $prefix . 'layout', [
+            /* translators: %s: post type name */
+            'label' => sprintf(__('%s: single layout', 'stackless-theme'), $name),
+            'section' => 'stackless_theme_cpt',
+            'priority' => $cpt_priority++,
+            'choices' => [
+                'centered' => __('Centered', 'stackless-theme'),
+                'sidebar-right' => __('Sidebar right', 'stackless-theme'),
+                'sidebar-left' => __('Sidebar left', 'stackless-theme'),
+            ],
+        ]));
+        if ($object->has_archive) {
+            $wp_customize->add_setting($prefix . 'archive_layout', ['default' => $cpt_defaults['archive_layout'], 'sanitize_callback' => 'stackless_theme_sanitize_cpt_archive_layout']);
+            $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, $prefix . 'archive_layout', [
+                /* translators: %s: post type name */
+                'label' => sprintf(__('%s: archive layout', 'stackless-theme'), $name),
+                'section' => 'stackless_theme_cpt',
+                'priority' => $cpt_priority++,
+                'choices' => [
+                    '' => __('Blog default', 'stackless-theme'),
+                    'list' => __('List', 'stackless-theme'),
+                    'grid-2' => __('2 cols', 'stackless-theme'),
+                    'grid-3' => __('3 cols', 'stackless-theme'),
+                ],
+            ]));
+        }
         $labels = [
             /* translators: %s: post type name */
             'image' => sprintf(__('%s: featured image', 'stackless-theme'), $name),
@@ -610,16 +824,17 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
         ];
         foreach ($labels as $key => $label) {
             $wp_customize->add_setting($prefix . $key, ['default' => $cpt_defaults[$key], 'sanitize_callback' => 'rest_sanitize_boolean']);
-            $wp_customize->add_control($prefix . $key, ['label' => $label, 'section' => 'stackless_theme_cpt', 'type' => 'checkbox']);
+            $wp_customize->add_control($prefix . $key, ['label' => $label, 'section' => 'stackless_theme_cpt', 'priority' => $cpt_priority++, 'type' => 'checkbox']);
         }
         $wp_customize->add_setting($prefix . 'related', ['default' => 0, 'sanitize_callback' => 'stackless_theme_sanitize_related_count']);
-        $wp_customize->add_control($prefix . 'related', [
+        $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, $prefix . 'related', [
             /* translators: %s: post type name */
             'label' => sprintf(__('%s: related items', 'stackless-theme'), $name),
             'description' => __('Shown below each single, sharing a category or term first. 0 hides them.', 'stackless-theme'),
             'section' => 'stackless_theme_cpt',
-            'type' => 'number',
-            'input_attrs' => ['min' => 0, 'max' => STACKLESS_THEME_RELATED_MAX, 'step' => 1],
-        ]);
+            'priority' => $cpt_priority++,
+            'start' => '0',
+            'input_attrs' => ['min' => 0, 'max' => STACKLESS_THEME_RELATED_MAX, 'step' => 1, 'placeholder' => '0'],
+        ]));
     }
 }

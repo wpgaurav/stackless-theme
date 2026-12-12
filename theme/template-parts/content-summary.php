@@ -63,8 +63,34 @@ $stackless_theme_card_image = stackless_theme_option('stackless_archive_image') 
 		</a>
 	<?php stackless_theme_part_end(); endif; ?>
 	<div class="post-card__body">
-		<?php if (get_post_type() === 'post' && stackless_theme_option('stackless_archive_meta') && stackless_theme_part_start('card_meta', $stackless_theme_ctx)) : ?>
-			<div class="entry-meta"><?php stackless_theme_posted_on(); ?></div>
+		<?php
+		if (get_post_type() === 'post' && stackless_theme_option('stackless_archive_category')) {
+			$stackless_theme_cats = get_the_category();
+			if ($stackless_theme_cats) {
+				printf(
+					'<a class="post-card__category" href="%1$s">%2$s</a>',
+					esc_url(get_category_link($stackless_theme_cats[0])),
+					esc_html($stackless_theme_cats[0]->name)
+				);
+			}
+		}
+		?>
+		<?php if (get_post_type() === 'post' && (stackless_theme_option('stackless_archive_meta') || stackless_theme_option('stackless_archive_reading_time')) && stackless_theme_part_start('card_meta', $stackless_theme_ctx)) : ?>
+			<div class="entry-meta">
+				<?php
+				if (stackless_theme_option('stackless_archive_meta')) {
+					stackless_theme_posted_on();
+				}
+				if (stackless_theme_option('stackless_archive_reading_time')) {
+					$stackless_theme_rt = stackless_theme_reading_time();
+					if ($stackless_theme_rt !== '') {
+						echo '<span class="reading-time">';
+						stackless_theme_the_icon('clock', 15);
+						echo ' ' . esc_html($stackless_theme_rt) . '</span>';
+					}
+				}
+				?>
+			</div>
 		<?php stackless_theme_part_end(); endif; ?>
 		<?php
 		if (stackless_theme_part_start('card_title', $stackless_theme_ctx)) {
@@ -76,8 +102,12 @@ $stackless_theme_card_image = stackless_theme_option('stackless_archive_image') 
 			<div class="entry-summary"><?php the_excerpt(); ?></div>
 		<?php stackless_theme_part_end(); endif; ?>
 		<?php if (stackless_theme_option('stackless_archive_read_more') && stackless_theme_part_start('card_more', $stackless_theme_ctx)) : ?>
+			<?php
+			$stackless_theme_more_label = trim((string) stackless_theme_option('stackless_archive_read_more_text'))
+				?: stackless_theme_text('read_more', __('Read more', 'stackless-theme'), $stackless_theme_ctx);
+			?>
 			<a class="more-link" href="<?php the_permalink(); ?>">
-				<?php echo esc_html(stackless_theme_text('read_more', __('Read more', 'stackless-theme'), $stackless_theme_ctx)); ?><span class="screen-reader-text"> <?php the_title(); ?></span>
+				<?php echo esc_html($stackless_theme_more_label); ?><span class="screen-reader-text"> <?php the_title(); ?></span>
 				<?php stackless_theme_the_icon('arrow-right', 16); ?>
 			</a>
 		<?php stackless_theme_part_end(); endif; ?>

@@ -15,7 +15,7 @@
 	Object.keys(data.colors).forEach(function (key) {
 		ids.push('stackless_color_' + key);
 	});
-	ids.push('stackless_type_heading_scale', 'stackless_type_heading_weight', 'stackless_font_mono_custom', 'stackless_type_link_underline');
+	ids.push('stackless_type_heading_scale', 'stackless_type_heading_weight', 'stackless_font_mono_custom', 'stackless_type_link_underline', 'stackless_type_control_height', 'stackless_type_button_case', 'stackless_type_quote_heading_font', 'stackless_logo_width', 'stackless_header_height', 'stackless_header_nav_size', 'stackless_header_nav_case', 'stackless_header_rail_width', 'stackless_archive_image_ratio', 'stackless_single_image_ratio', 'stackless_related_columns', 'stackless_store_card_ratio', 'stackless_store_card_fit');
 	Object.keys(data.weights || {}).forEach(function (key) {
 		ids.push('stackless_type_' + key);
 	});
@@ -25,7 +25,7 @@
 	Object.keys(data.widths || {}).forEach(function (key) {
 		ids.push('stackless_width_' + key);
 	});
-	ids.push('stackless_layout_corners', 'stackless_layout_shadows');
+	ids.push('stackless_layout_corners', 'stackless_layout_shadows', 'stackless_layout_density', 'stackless_layout_borders');
 	Object.keys(data.type || {}).forEach(function (key) {
 		ids.push('stackless_type_' + key);
 	});
@@ -149,8 +149,50 @@
 			out['--st-on-primary-hover'] = contrastColor(hover);
 			out['--st-ring'] = '0 0 0 3px rgba(' + channels.join(', ') + ', .25)';
 		}
+		if (out['--st-link']) {
+			out['--st-link-hover'] = mix(out['--st-link'], '#000000', 0.85);
+		}
+		if (out['--st-border']) {
+			out['--st-border-strong'] = mix(out['--st-border'], '#000000', 0.92);
+		}
 		if (out['--st-surface']) {
 			out['--st-surface-muted'] = mix(out['--st-surface'], '#000000', 0.965);
+		}
+		var headerH = parseInt(value('stackless_header_height'), 10);
+		if (headerH >= 48 && headerH <= 96 && headerH !== 64) {
+			out['--st-header-bar-h'] = headerH + 'px';
+			out['--st-header-height'] = 'calc(' + headerH + 'px + 1px)';
+		}
+		var navSize = parseInt(value('stackless_header_nav_size'), 10);
+		if (navSize >= 13 && navSize <= 18 && navSize !== 15) {
+			out['--st-nav-size'] = navSize + 'px';
+		}
+		if (value('stackless_header_nav_case') === 'uppercase') {
+			out['--st-nav-transform'] = 'uppercase';
+		}
+		var railW = parseInt(value('stackless_header_rail_width'), 10);
+		if (railW >= 240 && railW <= 320 && railW !== 280) {
+			out['--st-rail-width'] = railW + 'px';
+		}
+		var cardRatio = value('stackless_archive_image_ratio');
+		if (['16/9', '4/3', '3/2', '1/1', 'auto'].indexOf(cardRatio) !== -1) {
+			out['--st-card-ratio'] = cardRatio;
+		}
+		var singleRatio = value('stackless_single_image_ratio');
+		if (['16/9', '21/9', '4/3', '3/2'].indexOf(singleRatio) !== -1) {
+			out['--st-single-media-ratio'] = singleRatio;
+		}
+		var relCols = parseInt(value('stackless_related_columns'), 10);
+		if (relCols === 2 || relCols === 4) {
+			out['--st-related-cols'] = String(relCols);
+		}
+		var prodRatio = value('stackless_store_card_ratio');
+		if (['1/1', '4/3', '3/4', '16/10'].indexOf(prodRatio) !== -1) {
+			out['--st-product-card-ratio'] = prodRatio;
+		}
+		var prodFit = value('stackless_store_card_fit');
+		if (prodFit === 'cover' || prodFit === 'contain') {
+			out['--st-product-card-fit'] = prodFit;
 		}
 		var body = stack('body');
 		if (body !== '') {
@@ -230,7 +272,7 @@
 				}
 			}
 		});
-		[['corners', 'stackless_layout_corners'], ['shadows', 'stackless_layout_shadows']].forEach(function (pair) {
+		[['corners', 'stackless_layout_corners'], ['shadows', 'stackless_layout_shadows'], ['densities', 'stackless_layout_density'], ['borders', 'stackless_layout_borders']].forEach(function (pair) {
 			var set = (data[pair[0]] || {})[value(pair[1])];
 			if (set) {
 				Object.keys(set).forEach(function (property) {
@@ -238,6 +280,10 @@
 				});
 			}
 		});
+		var controlH = (data.controlHeights || {})[value('stackless_type_control_height')];
+		if (controlH && value('stackless_type_control_height') !== '') {
+			out['--st-control-h'] = controlH;
+		}
 		var mono = cleanStack(value('stackless_font_mono_custom'));
 		if (mono !== '') {
 			out['--st-font-mono'] = mono;
@@ -298,6 +344,23 @@
 				palette['--wp--preset--color--' + data.palette[property]] = 'var(' + property + ')';
 			});
 			var links = value('stackless_type_link_underline') === 'hover' ? (data.linkUnderline || '') : '';
+			var logoW = parseInt(value('stackless_logo_width'), 10);
+			var logoCss = (logoW >= 40 && logoW <= 400) ? '.custom-logo-link .custom-logo{width:min(' + logoW + 'px,60vw);max-height:none;height:auto}' : '';
+			var extra = '';
+			if (api('stackless_type_quote_heading_font') && api('stackless_type_quote_heading_font').get()) {
+				extra += ':where(.entry-content blockquote, .entry-standfirst){font-family:var(--st-font-heading,inherit)}';
+			}
+			if (value('stackless_type_button_case') === 'uppercase') {
+				extra += ':where(.button, button[type="submit"], .wp-element-button, .wp-block-button__link){text-transform:uppercase;letter-spacing:.04em}';
+			}
+			var pRatio = value('stackless_store_card_ratio');
+			if (['1/1', '4/3', '3/4', '16/10'].indexOf(pRatio) !== -1) {
+				extra += 'body.stackless-theme :is(.fct-product-card-image-wrap, .fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){aspect-ratio:' + pRatio + '}';
+			}
+			var pFit = value('stackless_store_card_fit');
+			if (pFit === 'cover' || pFit === 'contain') {
+				extra += 'body.stackless-theme :is(.fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){object-fit:' + pFit + '}';
+			}
 			/* Layout properties print as :root:root, as stackless_theme_design_split_layout() does. */
 			var all = vars();
 			var general = {};
@@ -305,7 +368,7 @@
 			Object.keys(all).forEach(function (property) {
 				((data.layoutProperties || []).indexOf(property) !== -1 ? layout : general)[property] = all[property];
 			});
-			element().textContent = (faces() + root(general) + root(layout, ':root:root') + root(palette) + links).replace(/[<>]/g, '');
+			element().textContent = (faces() + root(general) + root(layout, ':root:root') + root(palette) + links + logoCss + extra).replace(/[<>]/g, '');
 		});
 	}
 
@@ -324,6 +387,18 @@
 			}
 			document.body.classList.toggle('has-header-on-light', text === 'dark');
 			document.body.classList.toggle('has-header-on-dark', text !== 'dark');
+		});
+	});
+
+	api('stackless_footer_layout', function (setting) {
+		setting.bind(function (val) {
+			document.body.classList.toggle('has-footer-centered', val === 'centered');
+		});
+	});
+
+	api('stackless_footer_tone', function (setting) {
+		setting.bind(function (val) {
+			document.body.classList.toggle('has-footer-dark', val === 'dark');
 		});
 	});
 })(window.wp && window.wp.customize, window.stacklessThemePreview);

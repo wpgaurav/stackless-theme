@@ -180,3 +180,106 @@ class Stackless_Theme_Level_Control extends WP_Customize_Control
     }
 }
 
+/**
+ * One-click preset cards (color palettes or font pairings). Holds no setting of its own; clicking a
+ * preset sets each of its target theme mods in assets/js/customize-controls.js.
+ */
+class Stackless_Theme_Presets_Control extends WP_Customize_Control
+{
+    public $type = 'stackless-presets';
+
+    /** @var string 'colors' or 'fonts'. */
+    public $mode = 'colors';
+
+    /** @var array<string, array<string, mixed>> Presets keyed by slug. */
+    public $presets = [];
+
+    public function render_content(): void
+    {
+        if (!$this->presets) {
+            return;
+        }
+        ?>
+        <div class="stl-presets stl-presets--<?php echo esc_attr($this->mode); ?>" role="group" aria-label="<?php echo esc_attr($this->label); ?>">
+            <?php if ($this->label !== '') : ?>
+                <span class="customize-control-title"><?php echo esc_html($this->label); ?></span>
+            <?php endif; ?>
+            <div class="stl-presets__grid">
+                <?php foreach ($this->presets as $slug => $preset) : ?>
+                    <button type="button" class="stl-preset" data-preset="<?php echo esc_attr((string) $slug); ?>" data-values="<?php echo esc_attr(wp_json_encode($preset['values'] ?? [])); ?>">
+                        <?php if ($this->mode === 'colors' && !empty($preset['swatches'])) : ?>
+                            <span class="stl-preset__swatches" aria-hidden="true">
+                                <?php foreach ((array) $preset['swatches'] as $hex) : ?>
+                                    <span class="stl-preset__dot" style="background:<?php echo esc_attr((string) $hex); ?>"></span>
+                                <?php endforeach; ?>
+                            </span>
+                        <?php elseif ($this->mode === 'fonts' && !empty($preset['sample'])) : ?>
+                            <span class="stl-preset__sample" aria-hidden="true"><?php echo esc_html((string) $preset['sample']); ?></span>
+                        <?php endif; ?>
+                        <span class="stl-preset__name"><?php echo esc_html((string) ($preset['label'] ?? $slug)); ?></span>
+                        <?php if (!empty($preset['meta'])) : ?>
+                            <span class="stl-preset__meta"><?php echo esc_html((string) $preset['meta']); ?></span>
+                        <?php endif; ?>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+            <?php if ($this->description !== '') : ?>
+                <span class="description customize-control-description"><?php echo esc_html($this->description); ?></span>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
+}
+
+/**
+ * Live WCAG contrast readout inside Colors, plus optional section reset button and Tools link.
+ * Holds no setting; assets/js/customize-controls.js updates the contrast ratios and handles reset.
+ */
+class Stackless_Theme_Section_Tools_Control extends WP_Customize_Control
+{
+    public $type = 'stackless-section-tools';
+
+    /** @var string[] Setting IDs cleared when Reset is clicked. */
+    public $reset_ids = [];
+
+    /** @var bool Whether to render the live color contrast readout. */
+    public $show_contrast = false;
+
+    /** @var string Optional link to Appearance > Stackless tools. */
+    public $tools_url = '';
+
+    public function render_content(): void
+    {
+        ?>
+        <div class="stl-section-tools">
+            <?php if ($this->show_contrast) : ?>
+                <div class="stl-contrast" data-stl-contrast aria-live="polite">
+                    <span class="stl-contrast__title"><?php esc_html_e('Contrast check', 'stackless-theme'); ?></span>
+                    <div class="stl-contrast__row" data-stl-pair="body">
+                        <span class="stl-contrast__label"><?php esc_html_e('Text on page background', 'stackless-theme'); ?></span>
+                        <span class="stl-contrast__badge"></span>
+                    </div>
+                    <div class="stl-contrast__row" data-stl-pair="heading">
+                        <span class="stl-contrast__label"><?php esc_html_e('Headings on cards', 'stackless-theme'); ?></span>
+                        <span class="stl-contrast__badge"></span>
+                    </div>
+                </div>
+            <?php endif; ?>
+            <div class="stl-section-tools__actions">
+                <?php if ($this->reset_ids) : ?>
+                    <button type="button" class="button button-secondary stl-section-reset" data-reset-ids="<?php echo esc_attr(wp_json_encode(array_values($this->reset_ids))); ?>">
+                        <?php stackless_theme_the_icon('arrow-back-up', 14); ?>
+                        <span><?php echo esc_html($this->label ?: __('Reset section to defaults', 'stackless-theme')); ?></span>
+                    </button>
+                <?php endif; ?>
+                <?php if ($this->tools_url !== '') : ?>
+                    <a class="stl-tools-link" href="<?php echo esc_url($this->tools_url); ?>" target="_blank" rel="noopener">
+                        <?php esc_html_e('Export, import & backups', 'stackless-theme'); ?> &rarr;
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php
+    }
+}
+

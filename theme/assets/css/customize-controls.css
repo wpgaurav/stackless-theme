@@ -23,6 +23,7 @@
 }
 
 .customize-control-stackless-heading:first-child,
+.customize-control-stackless-heading:first-of-type,
 #customize-control-stackless_group_fonts {
 	margin-top: 4px;
 	padding-top: 0;
@@ -347,4 +348,150 @@
 
 .stl-choice--wrap .stl-choice__item:nth-last-child(-n + 4) {
 	border-bottom: 0;
+}
+
+/* Presets (color palettes and font pairings). */
+.stl-presets__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.stl-preset {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	padding: 8px 10px;
+	border: 1px solid var(--stl-line);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--stl-ink);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color .15s ease, background-color .15s ease;
+}
+
+.stl-preset:hover {
+	border-color: var(--stl-accent);
+	background: var(--stl-accent-soft);
+}
+
+.stl-preset:focus-visible {
+	outline: 2px solid var(--stl-accent);
+	outline-offset: 1px;
+}
+
+.stl-preset__swatches {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.stl-preset__dot {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 1px solid rgba(0, 0, 0, .14);
+}
+
+.stl-preset__sample {
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--stl-ink);
+}
+
+.stl-preset__name {
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.stl-preset__meta {
+	font-size: 11px;
+	color: var(--stl-muted);
+	line-height: 1.3;
+}
+
+/* Section tools: live contrast check, reset button and Stackless tools link. */
+.stl-section-tools {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var(--stl-line);
+}
+
+.stl-contrast {
+	margin-bottom: 12px;
+	padding: 10px 12px;
+	border: 1px solid var(--stl-line);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.stl-contrast__title {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: var(--stl-muted);
+}
+
+.stl-contrast__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--stl-ink);
+}
+
+.stl-contrast__row + .stl-contrast__row {
+	margin-top: 4px;
+}
+
+.stl-contrast__badge {
+	flex: none;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.stl-contrast__badge.is-pass {
+	background: #eaf7ec;
+	color: #1a6a28;
+}
+
+.stl-contrast__badge.is-warn {
+	background: #fbebeb;
+	color: #8f2020;
+}
+
+.stl-section-tools__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.stl-section-reset {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 5px;
+}
+
+.stl-tools-link {
+	font-size: 12px;
+	text-decoration: none;
+}
+
+.stl-tools-link:hover {
+	text-decoration: underline;
 }

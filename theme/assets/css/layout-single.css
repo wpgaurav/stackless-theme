@@ -255,7 +255,7 @@
 
 .related-posts__grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(var(--st-related-cols, 3), minmax(0, 1fr));
 	gap: 1.5rem;
 }
 @media (max-width: 899.98px) {
@@ -292,6 +292,12 @@
 	height: 100%;
 	object-fit: cover;
 	transition: transform .3s ease;
+}
+
+/* Single featured image aspect ratio (Single posts > Featured image ratio). */
+.entry-media img {
+	aspect-ratio: var(--st-single-media-ratio, auto);
+	object-fit: cover;
 }
 
 .related-post__link:hover .related-post__media img {

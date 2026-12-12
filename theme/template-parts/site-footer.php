@@ -29,6 +29,9 @@ defined('ABSPATH') || exit;
 			</p>
 			<?php stackless_theme_part_end(); endif; ?>
 			<?php stackless_theme_currency_switcher('footer'); ?>
+			<?php if (function_exists('stackless_theme_social_links') && has_nav_menu('social') && stackless_theme_part_start('footer_social')) : ?>
+				<?php stackless_theme_social_links(); ?>
+			<?php stackless_theme_part_end(); endif; ?>
 			<?php if (has_nav_menu('footer') && stackless_theme_part_start('footer_menu')) : ?>
 				<nav class="footer-nav" aria-label="<?php echo esc_attr(stackless_theme_text('footer_menu_label', __('Footer', 'stackless-theme'))); ?>">
 					<?php wp_nav_menu((array) apply_filters('stackless_theme_footer_menu_args', ['theme_location' => 'footer', 'container' => false, 'depth' => 1])); ?>

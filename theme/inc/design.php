@@ -13,11 +13,138 @@ defined('ABSPATH') || exit;
 function stackless_theme_design_colors(): array
 {
     return (array) apply_filters('stackless_theme_design_colors', [
-        'primary' => [__('Primary (links and buttons)', 'stackless-theme'), '--st-primary', '#066fd1'],
+        'primary' => [__('Primary (buttons and accents)', 'stackless-theme'), '--st-primary', '#066fd1'],
+        'link' => [__('Links (optional override)', 'stackless-theme'), '--st-link', '#066fd1'],
         'text' => [__('Text', 'stackless-theme'), '--st-text', '#262626'],
         'heading' => [__('Headings', 'stackless-theme'), '--st-heading', '#171717'],
+        'muted' => [__('Muted text', 'stackless-theme'), '--st-muted', '#666666'],
         'bg' => [__('Page background', 'stackless-theme'), '--st-bg', '#fafafa'],
-        'surface' => [__('Cards and header', 'stackless-theme'), '--st-surface', '#ffffff'],
+        'surface' => [__('Cards and surfaces', 'stackless-theme'), '--st-surface', '#ffffff'],
+        'border' => [__('Borders and dividers', 'stackless-theme'), '--st-border', '#e5e5e5'],
+        'header_bg' => [__('Header background', 'stackless-theme'), '--st-header-bg', '#ffffff'],
+        'footer_bg' => [__('Footer background', 'stackless-theme'), '--st-footer-bg', '#ffffff'],
+    ]);
+}
+
+/** Curated one-click color palettes in Colors. Clicking one fills the swatches; each stays editable. */
+function stackless_theme_color_presets(): array
+{
+    $clear = [
+        'stackless_color_primary' => '',
+        'stackless_color_link' => '',
+        'stackless_color_text' => '',
+        'stackless_color_heading' => '',
+        'stackless_color_muted' => '',
+        'stackless_color_bg' => '',
+        'stackless_color_surface' => '',
+        'stackless_color_border' => '',
+        'stackless_color_header_bg' => '',
+        'stackless_color_footer_bg' => '',
+    ];
+    return (array) apply_filters('stackless_theme_color_presets', [
+        'default' => [
+            'label' => __('Stackless Blue', 'stackless-theme'),
+            'swatches' => ['#066fd1', '#171717', '#fafafa', '#ffffff'],
+            'values' => $clear,
+        ],
+        'editorial' => [
+            'label' => __('Editorial Ink', 'stackless-theme'),
+            'swatches' => ['#111827', '#1d4ed8', '#f9f9f7', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#111827',
+                'stackless_color_link' => '#1d4ed8',
+                'stackless_color_text' => '#1f2937',
+                'stackless_color_heading' => '#0f172a',
+                'stackless_color_bg' => '#f9f9f7',
+                'stackless_color_border' => '#e5e4df',
+            ]),
+        ],
+        'paper' => [
+            'label' => __('Warm Paper', 'stackless-theme'),
+            'swatches' => ['#b45309', '#292524', '#faf6f0', '#fffdf9'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#b45309',
+                'stackless_color_text' => '#292524',
+                'stackless_color_heading' => '#1c1917',
+                'stackless_color_muted' => '#78716c',
+                'stackless_color_bg' => '#faf6f0',
+                'stackless_color_surface' => '#fffdf9',
+                'stackless_color_border' => '#e7e0d5',
+            ]),
+        ],
+        'forest' => [
+            'label' => __('Forest', 'stackless-theme'),
+            'swatches' => ['#15803d', '#14532d', '#f6f8f6', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#15803d',
+                'stackless_color_heading' => '#112217',
+                'stackless_color_bg' => '#f6f8f6',
+                'stackless_color_border' => '#dde5de',
+            ]),
+        ],
+        'terracotta' => [
+            'label' => __('Terracotta', 'stackless-theme'),
+            'swatches' => ['#c2410c', '#1f1a17', '#fbf9f7', '#ffffff'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#c2410c',
+                'stackless_color_heading' => '#1f1a17',
+                'stackless_color_bg' => '#fbf9f7',
+                'stackless_color_border' => '#ebe4de',
+            ]),
+        ],
+        'monochrome' => [
+            'label' => __('Monochrome', 'stackless-theme'),
+            'swatches' => ['#171717', '#404040', '#ffffff', '#f5f5f5'],
+            'values' => array_merge($clear, [
+                'stackless_color_primary' => '#171717',
+                'stackless_color_bg' => '#ffffff',
+                'stackless_color_surface' => '#f8f8f8',
+                'stackless_color_border' => '#e2e2e2',
+            ]),
+        ],
+    ]);
+}
+
+/** Curated one-click font pairings using the theme's bundled fonts and system stack. */
+function stackless_theme_font_presets(): array
+{
+    return (array) apply_filters('stackless_theme_font_presets', [
+        'system' => [
+            'label' => __('System Default', 'stackless-theme'),
+            'meta' => __('Zero font requests', 'stackless-theme'),
+            'sample' => 'Aa',
+            'values' => ['stackless_font_body' => '', 'stackless_font_heading' => '', 'stackless_heading_case' => 'none'],
+        ],
+        'editorial' => [
+            'label' => __('Editorial', 'stackless-theme'),
+            'meta' => __('Newsreader + Inter', 'stackless-theme'),
+            'sample' => 'Aa',
+            'values' => ['stackless_font_body' => 'font-inter', 'stackless_font_heading' => 'font-newsreader', 'stackless_heading_case' => 'none'],
+        ],
+        'tech' => [
+            'label' => __('Clean Tech', 'stackless-theme'),
+            'meta' => __('Geist + Geist', 'stackless-theme'),
+            'sample' => 'Aa',
+            'values' => ['stackless_font_body' => 'font-geist', 'stackless_font_heading' => 'font-geist', 'stackless_heading_case' => 'none'],
+        ],
+        'studio' => [
+            'label' => __('Studio Sans', 'stackless-theme'),
+            'meta' => __('Gatilab Sans', 'stackless-theme'),
+            'sample' => 'Aa',
+            'values' => ['stackless_font_body' => 'font-gatilab-sans', 'stackless_font_heading' => 'font-gatilab-sans', 'stackless_heading_case' => 'none'],
+        ],
+        'display' => [
+            'label' => __('Bold Display', 'stackless-theme'),
+            'meta' => __('Oswald + Inter', 'stackless-theme'),
+            'sample' => 'AA',
+            'values' => ['stackless_font_body' => 'font-inter', 'stackless_font_heading' => 'font-oswald', 'stackless_heading_case' => 'uppercase'],
+        ],
+        'classic' => [
+            'label' => __('Classic Journal', 'stackless-theme'),
+            'meta' => __('Geist Serif + Intern', 'stackless-theme'),
+            'sample' => 'Aa',
+            'values' => ['stackless_font_body' => 'font-intern', 'stackless_font_heading' => 'font-geist-serif', 'stackless_heading_case' => 'none'],
+        ],
     ]);
 }
 
@@ -285,6 +412,49 @@ function stackless_theme_sanitize_link_underline($value): string
     return $value === 'hover' ? 'hover' : 'always';
 }
 
+/** Button and form control height: '' (default 44px), 'compact' (40px) or 'tall' (48px). */
+function stackless_theme_control_heights(): array
+{
+    return [
+        'compact' => [__('Compact', 'stackless-theme'), '2.5rem'],
+        '' => [__('Default', 'stackless-theme'), '2.75rem'],
+        'tall' => [__('Tall', 'stackless-theme'), '3rem'],
+    ];
+}
+
+function stackless_theme_sanitize_control_height($value): string
+{
+    return in_array((string) $value, ['compact', 'tall'], true) ? (string) $value : '';
+}
+
+/** Spacing density for utility classes and grids: 'compact', '' (default) or 'roomy'. */
+function stackless_theme_layout_densities(): array
+{
+    return (array) apply_filters('stackless_theme_layout_densities', [
+        'compact' => [__('Compact', 'stackless-theme'), ['--st-space-single' => '1.375rem', '--st-grid-gap' => '1.25rem']],
+        'roomy' => [__('Roomy', 'stackless-theme'), ['--st-space-single' => '2.25rem', '--st-grid-gap' => '2rem']],
+    ]);
+}
+
+function stackless_theme_sanitize_layout_density($value): string
+{
+    return isset(stackless_theme_layout_densities()[(string) $value]) ? (string) $value : '';
+}
+
+/** Border styles under Shape: 'none' (borderless), '' (default hairline) or 'strong' (defined). */
+function stackless_theme_layout_borders(): array
+{
+    return (array) apply_filters('stackless_theme_layout_borders', [
+        'none' => [__('Borderless', 'stackless-theme'), ['--st-border' => 'transparent']],
+        'strong' => [__('Defined', 'stackless-theme'), ['--st-border' => 'var(--st-border-strong)']],
+    ]);
+}
+
+function stackless_theme_sanitize_layout_borders($value): string
+{
+    return isset(stackless_theme_layout_borders()[(string) $value]) ? (string) $value : '';
+}
+
 /** Heading size scales: slug => [label, ratio between heading levels]. */
 function stackless_theme_type_scales(): array
 {
@@ -382,6 +552,13 @@ function stackless_theme_type_vars(): array
     $weight = stackless_theme_sanitize_heading_weight(get_theme_mod('stackless_type_heading_weight', ''));
     if ($weight !== '') {
         $vars['--st-heading-weight'] = $weight;
+    }
+    $control_h = stackless_theme_sanitize_control_height(get_theme_mod('stackless_type_control_height', ''));
+    if ($control_h !== '' && isset(stackless_theme_control_heights()[$control_h][1])) {
+        $vars['--st-control-h'] = stackless_theme_control_heights()[$control_h][1];
+    }
+    if (stackless_theme_sanitize_heading_case(get_theme_mod('stackless_type_button_case', 'none')) === 'uppercase') {
+        $vars['--st-button-transform'] = 'uppercase';
     }
     return $vars + stackless_theme_type_scale_vars(stackless_theme_sanitize_type_scale(get_theme_mod('stackless_type_heading_scale', '')));
 }
@@ -521,6 +698,14 @@ function stackless_theme_layout_vars(): array
     $shadows = stackless_theme_sanitize_layout_shadows(get_theme_mod('stackless_layout_shadows', ''));
     if ($shadows !== '') {
         $vars += stackless_theme_layout_shadows()[$shadows][1];
+    }
+    $density = stackless_theme_sanitize_layout_density(get_theme_mod('stackless_layout_density', ''));
+    if ($density !== '') {
+        $vars += stackless_theme_layout_densities()[$density][1];
+    }
+    $borders = stackless_theme_sanitize_layout_borders(get_theme_mod('stackless_layout_borders', ''));
+    if ($borders !== '') {
+        $vars += stackless_theme_layout_borders()[$borders][1];
     }
     return $vars;
 }
@@ -662,8 +847,50 @@ function stackless_theme_design_vars(): array
         [$r, $g, $b] = stackless_theme_hex_to_rgb($primary);
         $vars['--st-ring'] = sprintf('0 0 0 3px rgba(%d, %d, %d, .25)', $r, $g, $b);
     }
+    if (isset($vars['--st-link'])) {
+        $vars['--st-link-hover'] = stackless_theme_mix_hex($vars['--st-link'], '#000000', .85);
+    }
+    if (isset($vars['--st-border'])) {
+        $vars['--st-border-strong'] = stackless_theme_mix_hex($vars['--st-border'], '#000000', .92);
+    }
     if (isset($vars['--st-surface'])) {
         $vars['--st-surface-muted'] = stackless_theme_mix_hex($vars['--st-surface'], '#000000', .965);
+    }
+    $header_h = absint(get_theme_mod('stackless_header_height', 0));
+    if ($header_h >= 48 && $header_h <= 96 && $header_h !== 64) {
+        $vars['--st-header-bar-h'] = $header_h . 'px';
+        $vars['--st-header-height'] = 'calc(' . $header_h . 'px + 1px)';
+    }
+    $nav_size = absint(get_theme_mod('stackless_header_nav_size', 0));
+    if ($nav_size >= 13 && $nav_size <= 18 && $nav_size !== 15) {
+        $vars['--st-nav-size'] = $nav_size . 'px';
+    }
+    if (stackless_theme_sanitize_heading_case(get_theme_mod('stackless_header_nav_case', 'none')) === 'uppercase') {
+        $vars['--st-nav-transform'] = 'uppercase';
+    }
+    $rail_w = absint(get_theme_mod('stackless_header_rail_width', 0));
+    if ($rail_w >= 240 && $rail_w <= 320 && $rail_w !== 280) {
+        $vars['--st-rail-width'] = $rail_w . 'px';
+    }
+    $card_ratio = (string) get_theme_mod('stackless_archive_image_ratio', '');
+    if (in_array($card_ratio, ['16/9', '4/3', '3/2', '1/1', 'auto'], true)) {
+        $vars['--st-card-ratio'] = $card_ratio;
+    }
+    $single_ratio = (string) get_theme_mod('stackless_single_image_ratio', '');
+    if (in_array($single_ratio, ['16/9', '21/9', '4/3', '3/2'], true)) {
+        $vars['--st-single-media-ratio'] = $single_ratio;
+    }
+    $related_cols = absint(get_theme_mod('stackless_related_columns', 0));
+    if (in_array($related_cols, [2, 4], true)) {
+        $vars['--st-related-cols'] = (string) $related_cols;
+    }
+    $prod_ratio = (string) get_theme_mod('stackless_store_card_ratio', '');
+    if (in_array($prod_ratio, ['1/1', '4/3', '3/4', '16/10'], true)) {
+        $vars['--st-product-card-ratio'] = $prod_ratio;
+    }
+    $prod_fit = (string) get_theme_mod('stackless_store_card_fit', '');
+    if (in_array($prod_fit, ['cover', 'contain'], true)) {
+        $vars['--st-product-card-fit'] = $prod_fit;
     }
     foreach (stackless_theme_design_widths() as $key => [, , $default]) {
         $width = absint(get_theme_mod('stackless_width_' . $key, 0));
@@ -701,14 +928,14 @@ function stackless_theme_design_vars(): array
  */
 function stackless_theme_design_live_properties(): array
 {
-    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-h5', '--st-h6', '--st-post-title', '--st-font-mono'];
+    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-link-hover', '--st-border-strong', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-control-h', '--st-button-transform', '--st-header-bar-h', '--st-header-height', '--st-nav-size', '--st-nav-transform', '--st-rail-width', '--st-card-ratio', '--st-single-media-ratio', '--st-related-cols', '--st-product-card-ratio', '--st-product-card-fit', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-h5', '--st-h6', '--st-post-title', '--st-font-mono'];
     foreach (stackless_theme_type_weights() as [$property]) {
         $properties[] = $property;
     }
     foreach (stackless_theme_layout_settings() as [$property]) {
         $properties[] = $property;
     }
-    foreach (array_merge(stackless_theme_layout_corners(), stackless_theme_layout_shadows()) as [, $set]) {
+    foreach (array_merge(stackless_theme_layout_corners(), stackless_theme_layout_shadows(), stackless_theme_layout_densities(), stackless_theme_layout_borders()) as [, $set]) {
         $properties = array_merge($properties, array_keys($set));
     }
     $properties[] = '--st-content';
@@ -747,7 +974,7 @@ function stackless_theme_design_split_layout(array $vars): array
     foreach (stackless_theme_layout_settings() as [$property]) {
         $keys[$property] = true;
     }
-    foreach (array_merge(stackless_theme_layout_corners(), stackless_theme_layout_shadows()) as [, $set]) {
+    foreach (array_merge(stackless_theme_layout_corners(), stackless_theme_layout_shadows(), stackless_theme_layout_densities(), stackless_theme_layout_borders()) as [, $set]) {
         $keys += array_fill_keys(array_keys($set), true);
     }
     return [array_diff_key($vars, $keys), array_intersect_key($vars, $keys)];
@@ -765,14 +992,15 @@ function stackless_theme_design_css(): string
         $css = stackless_theme_font_face_css() . stackless_theme_design_root_css($vars) . stackless_theme_design_root_css($layout, ':root:root');
     }
     $logo = stackless_theme_sanitize_logo_width(get_theme_mod('stackless_logo_width', 0));
-    if ($logo > 0) {
+    if ($logo > 0 && !is_customize_preview()) {
         // Two classes, so the rule beats layout.css's `.custom-logo{width:auto}`, which prints after
         // this inline CSS. Without it an SVG logo that has only a viewBox collapses to 0px.
         $css .= '.custom-logo-link .custom-logo{width:min(' . $logo . 'px,60vw);max-height:none;height:auto}';
     }
     if (!is_customize_preview()) {
-        // In the preview it prints with the live properties, which customize-preview.js redraws.
+        // In the preview these print with the live properties, which customize-preview.js redraws.
         $css .= stackless_theme_link_underline_css(stackless_theme_sanitize_link_underline(get_theme_mod('stackless_type_link_underline', 'always')));
+        $css .= stackless_theme_extra_design_rules();
     }
     $css = (string) apply_filters('stackless_theme_design_css', $css);
     // Strip anything that could close the style element; values are sanitized above.
@@ -804,6 +1032,27 @@ function stackless_theme_design_inline_css(): void
     }
 }
 
+/** Extra CSS rules driven by Typography / Colors / Button toggles, printed only when enabled. */
+function stackless_theme_extra_design_rules(): string
+{
+    $css = '';
+    if (get_theme_mod('stackless_type_quote_heading_font', false)) {
+        $css .= ':where(.entry-content blockquote, .entry-standfirst){font-family:var(--st-font-heading,inherit)}';
+    }
+    if (stackless_theme_sanitize_heading_case(get_theme_mod('stackless_type_button_case', 'none')) === 'uppercase') {
+        $css .= ':where(.button, button[type="submit"], .wp-element-button, .wp-block-button__link){text-transform:uppercase;letter-spacing:.04em}';
+    }
+    $prod_ratio = (string) get_theme_mod('stackless_store_card_ratio', '');
+    if (in_array($prod_ratio, ['1/1', '4/3', '3/4', '16/10'], true)) {
+        $css .= 'body.stackless-theme :is(.fct-product-card-image-wrap, .fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){aspect-ratio:' . $prod_ratio . '}';
+    }
+    $prod_fit = (string) get_theme_mod('stackless_store_card_fit', '');
+    if (in_array($prod_fit, ['cover', 'contain'], true)) {
+        $css .= 'body.stackless-theme :is(.fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){object-fit:' . $prod_fit . '}';
+    }
+    return $css;
+}
+
 /**
  * The live part of the design CSS in the Customizer preview: the font faces in use, the live
  * properties, and the block palette pointed at them so palette colors follow along.
@@ -816,7 +1065,9 @@ function stackless_theme_design_live_css(): string
         $palette['--wp--preset--color--' . $slug] = 'var(' . $property . ')';
     }
     $links = stackless_theme_link_underline_css(stackless_theme_sanitize_link_underline(get_theme_mod('stackless_type_link_underline', 'always')));
-    return str_replace(['<', '>'], '', stackless_theme_font_face_css() . stackless_theme_design_root_css($vars) . stackless_theme_design_root_css($layout, ':root:root') . stackless_theme_design_root_css($palette) . $links);
+    $logo = stackless_theme_sanitize_logo_width(get_theme_mod('stackless_logo_width', 0));
+    $logo_css = $logo > 0 ? '.custom-logo-link .custom-logo{width:min(' . $logo . 'px,60vw);max-height:none;height:auto}' : '';
+    return str_replace(['<', '>'], '', stackless_theme_font_face_css() . stackless_theme_design_root_css($vars) . stackless_theme_design_root_css($layout, ':root:root') . stackless_theme_design_root_css($palette) . $links . $logo_css . stackless_theme_extra_design_rules());
 }
 
 /** Design properties that set a theme.json palette color: property => palette slug. */
@@ -876,6 +1127,15 @@ function stackless_theme_design_preview_script(): void
         'shadows' => (object) array_map(static function (array $shadow): array {
             return $shadow[1];
         }, stackless_theme_layout_shadows()),
+        'densities' => (object) array_map(static function (array $density): array {
+            return $density[1];
+        }, stackless_theme_layout_densities()),
+        'borders' => (object) array_map(static function (array $border): array {
+            return $border[1];
+        }, stackless_theme_layout_borders()),
+        'controlHeights' => (object) array_map(static function (array $h): string {
+            return $h[1];
+        }, stackless_theme_control_heights()),
         'scales' => (object) array_map('stackless_theme_type_scale_vars', array_combine(array_keys(stackless_theme_type_scales()), array_keys(stackless_theme_type_scales()))),
     ];
     wp_add_inline_script('stackless-theme-customize-preview', 'window.stacklessThemePreview = ' . wp_json_encode($data) . ';', 'before');
@@ -1038,19 +1298,70 @@ function stackless_theme_print_footer_code(): void
 add_action('customize_register', 'stackless_theme_design_customize_register', 15);
 function stackless_theme_design_customize_register(WP_Customize_Manager $wp_customize): void
 {
+    require_once STACKLESS_THEME_DIR . '/inc/customizer-controls.php';
+    $tools_url = function_exists('stackless_theme_tools_url') ? stackless_theme_tools_url() : '';
+
+    /* Colors, grouped with one-click palettes and live WCAG contrast check. */
+    $colors_section = 'stackless_theme_colors';
+    $color_group = static function (string $id, int $priority, string $icon, string $label, string $help) use ($wp_customize, $colors_section): void {
+        $wp_customize->add_control(new Stackless_Theme_Heading_Control($wp_customize, 'stackless_group_color_' . $id, [
+            'label' => $label,
+            'description' => $help,
+            'icon' => $icon,
+            'section' => $colors_section,
+            'settings' => [],
+            'priority' => $priority,
+        ]));
+    };
+    $color_group('presets', 5, 'sparkles', __('Color palettes', 'stackless-theme'), __('One-click starting points. Every swatch below stays editable.', 'stackless-theme'));
+    $wp_customize->add_control(new Stackless_Theme_Presets_Control($wp_customize, 'stackless_color_presets', [
+        'label' => __('Quick palettes', 'stackless-theme'),
+        'mode' => 'colors',
+        'presets' => stackless_theme_color_presets(),
+        'section' => $colors_section,
+        'settings' => [],
+        'priority' => 6,
+    ]));
+    $color_group('brand', 10, 'palette', __('Brand and text', 'stackless-theme'), __('Primary accents, prose links and body ink.', 'stackless-theme'));
+    $color_group('surfaces', 30, 'contrast', __('Surfaces and borders', 'stackless-theme'), __('Page canvas, cards and hairline dividers.', 'stackless-theme'));
+    $color_group('chrome', 50, 'layout-navbar', __('Header and footer', 'stackless-theme'), __('Optional surface overrides independent of cards.', 'stackless-theme'));
+
+    $color_order = [
+        'primary' => 11,
+        'link' => 12,
+        'text' => 13,
+        'heading' => 14,
+        'muted' => 15,
+        'bg' => 31,
+        'surface' => 32,
+        'border' => 33,
+        'header_bg' => 51,
+        'footer_bg' => 52,
+    ];
+    $color_reset_ids = [];
     foreach (stackless_theme_design_colors() as $key => [$label, , $default]) {
         $id = 'stackless_color_' . $key;
+        $color_reset_ids[] = $id;
         $wp_customize->add_setting($id, ['default' => '', 'sanitize_callback' => 'sanitize_hex_color', 'transport' => 'postMessage']);
         $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, $id, [
             'label' => $label,
             /* translators: %s: default hex color */
             'description' => sprintf(__('Default %s', 'stackless-theme'), $default),
-            'section' => 'stackless_theme_colors',
+            'section' => $colors_section,
+            'priority' => $color_order[$key] ?? 60,
         ]));
     }
+    $wp_customize->add_control(new Stackless_Theme_Section_Tools_Control($wp_customize, 'stackless_colors_tools', [
+        'label' => __('Reset colors', 'stackless-theme'),
+        'section' => $colors_section,
+        'settings' => [],
+        'priority' => 90,
+        'show_contrast' => true,
+        'reset_ids' => $color_reset_ids,
+        'tools_url' => $tools_url,
+    ]));
 
     // Layout, in groups like Typography.
-    require_once STACKLESS_THEME_DIR . '/inc/customizer-controls.php';
     $layout = 'stackless_theme_layout';
     $layout_group = static function (string $id, int $priority, string $icon, string $label, string $help) use ($wp_customize, $layout): void {
         $wp_customize->add_control(new Stackless_Theme_Heading_Control($wp_customize, 'stackless_group_' . $id, [
@@ -1068,8 +1379,10 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         'wide' => [__('Wide width', 'stackless-theme'), __('Header, footer, grids and wide blocks. Default 1200 px.', 'stackless-theme'), 'layout'],
     ];
     $priority = 11;
+    $layout_reset_ids = ['stackless_layout_corners', 'stackless_layout_shadows', 'stackless_layout_borders', 'stackless_layout_density'];
     foreach (stackless_theme_design_widths() as $key => [$min, $max, $default]) {
         $id = 'stackless_width_' . $key;
+        $layout_reset_ids[] = $id;
         $wp_customize->add_setting($id, ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_width_setting', 'transport' => 'postMessage']);
         $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, $id, [
             'label' => $labels[$key][0] ?? $key,
@@ -1084,12 +1397,13 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         ]));
     }
 
-    $layout_group('spacing', 20, 'spacing-vertical', __('Spacing', 'stackless-theme'), __('Room around the page content.', 'stackless-theme'));
-    $layout_group('sidebars', 30, 'layout-sidebar-right', __('Sidebars', 'stackless-theme'), __('The blog sidebar and the sidebar beside posts.', 'stackless-theme'));
+    $layout_group('spacing', 20, 'spacing-vertical', __('Spacing', 'stackless-theme'), __('Room around the page content and inside grids.', 'stackless-theme'));
+    $layout_group('sidebars', 30, 'layout-sidebar-right', __('Sidebars and pages', 'stackless-theme'), __('The blog sidebar, post sidebar and default static page layout.', 'stackless-theme'));
     $layout_order = ['gutter' => 21, 'main_space' => 22, 'sidebar_width' => 31, 'sidebar_space' => 32];
     foreach (stackless_theme_layout_settings() as $key => $setting) {
         [, $min, $max, $step, $default, $unit, $label, $description] = $setting;
         $id = 'stackless_layout_' . $key;
+        $layout_reset_ids[] = $id;
         $wp_customize->add_setting($id, ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_layout_value', 'transport' => 'postMessage']);
         $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, $id, [
             'label' => $label,
@@ -1102,8 +1416,28 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
             'input_attrs' => ['min' => $min, 'max' => $max, 'step' => $step, 'placeholder' => $default === null ? __('Default', 'stackless-theme') : stackless_theme_css_number((float) $default)],
         ]));
     }
+    $wp_customize->add_setting('stackless_layout_density', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_layout_density', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_layout_density', [
+        'label' => __('Grid and utility spacing', 'stackless-theme'),
+        'description' => __('Scales spacing and grid gaps across utility classes and Stackless Blocks.', 'stackless-theme'),
+        'section' => $layout,
+        'priority' => 23,
+        'choices' => ['compact' => __('Compact', 'stackless-theme'), '' => __('Default', 'stackless-theme'), 'roomy' => __('Roomy', 'stackless-theme')],
+    ]));
+    $wp_customize->add_setting('stackless_page_layout', ['default' => 'centered', 'sanitize_callback' => 'stackless_theme_sanitize_single_layout']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_page_layout', [
+        'label' => __('Default static page layout', 'stackless-theme'),
+        'description' => __('Pages using the default template. Individual pages can still override this in their Layout panel.', 'stackless-theme'),
+        'section' => $layout,
+        'priority' => 33,
+        'choices' => [
+            'centered' => __('Centered', 'stackless-theme'),
+            'sidebar-right' => __('Sidebar right', 'stackless-theme'),
+            'sidebar-left' => __('Sidebar left', 'stackless-theme'),
+        ],
+    ]));
 
-    $layout_group('shape', 40, 'border-radius', __('Shape', 'stackless-theme'), __('Corners and shadows of cards, buttons, fields and images.', 'stackless-theme'));
+    $layout_group('shape', 40, 'border-radius', __('Shape', 'stackless-theme'), __('Corners, shadows and borders of cards, buttons, fields and images.', 'stackless-theme'));
     $wp_customize->add_setting('stackless_layout_corners', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_layout_corners', 'transport' => 'postMessage']);
     $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_layout_corners', [
         'label' => __('Corners', 'stackless-theme'),
@@ -1122,11 +1456,26 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         'priority' => 42,
         'choices' => ['none' => __('None', 'stackless-theme'), '' => __('Default', 'stackless-theme'), 'strong' => __('Deeper', 'stackless-theme')],
     ]));
+    $wp_customize->add_setting('stackless_layout_borders', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_layout_borders', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_layout_borders', [
+        'label' => __('Borders', 'stackless-theme'),
+        'description' => __('Hairline borders on cards, dividers and panels.', 'stackless-theme'),
+        'section' => $layout,
+        'priority' => 43,
+        'choices' => ['none' => __('Borderless', 'stackless-theme'), '' => __('Hairline', 'stackless-theme'), 'strong' => __('Defined', 'stackless-theme')],
+    ]));
 
     $layout_group('motion', 50, 'transition-right', __('Motion', 'stackless-theme'), __('Movement between pages.', 'stackless-theme'));
+    $wp_customize->add_control(new Stackless_Theme_Section_Tools_Control($wp_customize, 'stackless_layout_tools', [
+        'label' => __('Reset layout', 'stackless-theme'),
+        'section' => $layout,
+        'settings' => [],
+        'priority' => 90,
+        'reset_ids' => $layout_reset_ids,
+        'tools_url' => $tools_url,
+    ]));
 
-    // Typography, in four groups. Each control has a priority so the groups keep their order.
-    require_once STACKLESS_THEME_DIR . '/inc/customizer-controls.php';
+    // Typography, in five groups. Each control has a priority so the groups keep their order.
     $typography = 'stackless_theme_typography';
     $group = static function (string $id, int $priority, string $icon, string $label, string $help) use ($wp_customize, $typography): void {
         $wp_customize->add_control(new Stackless_Theme_Heading_Control($wp_customize, 'stackless_group_' . $id, [
@@ -1138,13 +1487,19 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
             'priority' => $priority,
         ]));
     };
-    $range = static function (string $key, int $priority) use ($wp_customize, $typography): void {
+    $type_reset_ids = [
+        'stackless_font_body', 'stackless_font_body_custom', 'stackless_font_heading', 'stackless_font_heading_custom',
+        'stackless_font_mono_custom', 'stackless_type_heading_scale', 'stackless_type_heading_weight',
+        'stackless_type_body_weight_custom', 'stackless_type_control_height',
+    ];
+    $range = static function (string $key, int $priority) use ($wp_customize, $typography, &$type_reset_ids): void {
         $setting = stackless_theme_type_settings()[$key] ?? null;
         if ($setting === null) {
             return;
         }
         [, $min, $max, $step, $default, $unit, $label, $description] = $setting;
         $id = 'stackless_type_' . $key;
+        $type_reset_ids[] = $id;
         $wp_customize->add_setting($id, ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_type_value', 'transport' => 'postMessage']);
         $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, $id, [
             'label' => $label,
@@ -1157,6 +1512,17 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
             'input_attrs' => ['min' => $min, 'max' => $max, 'step' => $step, 'placeholder' => $default === null ? (($setting[10] ?? '') === 'levels' ? __('All', 'stackless-theme') : __('Font default', 'stackless-theme')) : stackless_theme_css_number((float) $default)],
         ]));
     };
+
+    /* Font pairings */
+    $group('font_presets', 5, 'sparkles', __('Font pairings', 'stackless-theme'), __('Quick combinations from the bundled fonts.', 'stackless-theme'));
+    $wp_customize->add_control(new Stackless_Theme_Presets_Control($wp_customize, 'stackless_font_presets', [
+        'label' => __('Quick pairings', 'stackless-theme'),
+        'mode' => 'fonts',
+        'presets' => stackless_theme_font_presets(),
+        'section' => $typography,
+        'settings' => [],
+        'priority' => 6,
+    ]));
 
     /* Fonts */
     $group('fonts', 10, 'typography', __('Fonts', 'stackless-theme'), __('System fonts load nothing extra.', 'stackless-theme'));
@@ -1209,17 +1575,16 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
     ]);
 
     $wp_customize->add_setting('stackless_font_charsets', ['default' => 'latin', 'sanitize_callback' => 'stackless_theme_sanitize_font_charsets']);
-    $wp_customize->add_control('stackless_font_charsets', [
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_font_charsets', [
         'label' => __('Font character sets', 'stackless-theme'),
-        'description' => __('For the included fonts. Latin covers English and most Western European text. Latin Extended adds Central European and Vietnamese letters, more currency signs and symbols; a browser downloads it only on a page that uses those characters.', 'stackless-theme'),
+        'description' => __('For included fonts. Latin Extended downloads only on pages that use those characters.', 'stackless-theme'),
         'section' => $typography,
         'priority' => $priority++,
-        'type' => 'radio',
         'choices' => [
-            'latin' => __('Latin only (smallest)', 'stackless-theme'),
-            'extended' => __('Latin and Latin Extended, loaded when needed', 'stackless-theme'),
+            'latin' => __('Latin only', 'stackless-theme'),
+            'extended' => __('Latin Extended', 'stackless-theme'),
         ],
-    ]);
+    ]));
 
     /* Headings */
     $group('headings', 30, 'heading', __('Headings', 'stackless-theme'), __('Settings for all headings first, then any single level.', 'stackless-theme'));
@@ -1270,9 +1635,17 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         'body_weight' => [__('Text weight', 'stackless-theme'), __('Fonts without that weight show the nearest one they have.', 'stackless-theme'), ['' => __('Default', 'stackless-theme'), '300' => __('Light', 'stackless-theme'), '500' => __('Medium', 'stackless-theme')]],
         'bold_weight' => [__('Bold weight', 'stackless-theme'), __('How heavy bold and strong text is. Default 600.', 'stackless-theme'), ['' => '600', '500' => '500', '700' => '700', '800' => '800']],
     ];
+    $wp_customize->add_setting('stackless_type_quote_heading_font', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean', 'transport' => 'postMessage']);
+    $wp_customize->add_control('stackless_type_quote_heading_font', [
+        'label' => __('Use heading font for blockquotes and standfirsts', 'stackless-theme'),
+        'description' => __('Pairs well when your heading font is a serif such as Newsreader or Geist Serif.', 'stackless-theme'),
+        'section' => $typography,
+        'priority' => 79,
+        'type' => 'checkbox',
+    ]);
 
-    /* Links */
-    $group('links', 90, 'link', __('Links', 'stackless-theme'), __('Links inside post and page text.', 'stackless-theme'));
+    /* Links and buttons */
+    $group('links', 90, 'link', __('Links and buttons', 'stackless-theme'), __('Links in prose and button/form control sizing.', 'stackless-theme'));
     $wp_customize->add_setting('stackless_type_link_underline', ['default' => 'always', 'sanitize_callback' => 'stackless_theme_sanitize_link_underline', 'transport' => 'postMessage']);
     $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_type_link_underline', [
         'label' => __('Link underline', 'stackless-theme'),
@@ -1284,11 +1657,29 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
             'hover' => [__('On hover', 'stackless-theme'), 'cursor-text'],
         ],
     ]));
+    $wp_customize->add_setting('stackless_type_control_height', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_control_height', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_type_control_height', [
+        'label' => __('Button and input height', 'stackless-theme'),
+        'description' => __('Default 44 px meets touch-target guidelines.', 'stackless-theme'),
+        'section' => $typography,
+        'priority' => 92,
+        'choices' => ['compact' => __('Compact (40 px)', 'stackless-theme'), '' => __('Default (44 px)', 'stackless-theme'), 'tall' => __('Tall (48 px)', 'stackless-theme')],
+    ]));
+    $wp_customize->add_setting('stackless_type_button_case', ['default' => 'none', 'sanitize_callback' => 'stackless_theme_sanitize_heading_case', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_type_button_case', [
+        'label' => __('Button letter case', 'stackless-theme'),
+        'section' => $typography,
+        'priority' => 93,
+        'choices' => [
+            'none' => [__('As written', 'stackless-theme'), 'letter-case'],
+            'uppercase' => [__('Capitals', 'stackless-theme'), 'letter-case-upper'],
+        ],
+    ]));
 
     // All headings (34-35), then one heading level at a time (40-64: picker, then size, weight, line
     // height and letter spacing per level), the post title (66), body text (71-76). Settings a filter
     // adds keep their list order at the end of their group.
-    $order = ['heading_leading' => 34, 'heading_tracking' => 35, 'post_title_size' => 66, 'body_size' => 71, 'body_leading' => 72, 'body_tracking' => 73, 'paragraph_spacing' => 74, 'body_weight' => 75, 'bold_weight' => 76];
+    $order = ['heading_leading' => 34, 'heading_tracking' => 35, 'post_title_size' => 66, 'body_size' => 71, 'body_leading' => 72, 'body_tracking' => 73, 'paragraph_spacing' => 74, 'body_weight' => 75, 'bold_weight' => 77];
     foreach (range(1, 6) as $n) {
         $base = 41 + ($n - 1) * 4;
         $order += ['h' . $n . '_size' => $base, 'h' . $n . '_weight' => $base + 1, 'h' . $n . '_leading' => $base + 2, 'h' . $n . '_tracking' => $base + 3];
@@ -1300,26 +1691,27 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         'settings' => [],
         'priority' => 40,
     ]));
-    $extra = ['headings' => 67, 'levels' => 65, 'body' => 77];
+    $extra = ['headings' => 67, 'levels' => 65, 'body' => 78];
     foreach (stackless_theme_type_settings() as $key => $setting) {
         $where = (string) ($setting[10] ?? 'body');
         $range($key, $order[$key] ?? $extra[$where] ?? 78);
     }
     $wp_customize->add_setting('stackless_type_body_weight_custom', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_custom_weight', 'transport' => 'postMessage']);
-    $wp_customize->add_control('stackless_type_body_weight_custom', [
+    $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, 'stackless_type_body_weight_custom', [
         'label' => __('Custom text weight', 'stackless-theme'),
-        'description' => __('Any weight from 100 to 900, such as 380 or 420, for variable fonts like Gatilab Sans and Inter. Overrides Text weight; empty uses it.', 'stackless-theme'),
+        'description' => __('Any weight from 100 to 900, such as 380 or 420, for variable fonts like Gatilab Sans and Inter. Overrides Text weight.', 'stackless-theme'),
         'section' => $typography,
-        'priority' => 75,
-        'type' => 'number',
+        'priority' => 76,
+        'start' => '400',
         'input_attrs' => ['min' => 100, 'max' => 900, 'step' => 10, 'placeholder' => '400'],
-    ]);
+    ]));
     $level_weights = ['' => __('All', 'stackless-theme'), '300' => '300', '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800', '900' => '900'];
     foreach (range(1, 6) as $n) {
         $weights['h' . $n . '_weight'] = [__('Weight', 'stackless-theme'), '', $level_weights];
     }
     foreach ($weights as $key => [$label, $description, $choices]) {
         $id = 'stackless_type_' . $key;
+        $type_reset_ids[] = $id;
         $wp_customize->add_setting($id, ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_type_weight', 'transport' => 'postMessage']);
         $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, $id, [
             'label' => $label,
@@ -1329,16 +1721,27 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
             'choices' => $choices,
         ]));
     }
+    $wp_customize->add_control(new Stackless_Theme_Section_Tools_Control($wp_customize, 'stackless_typography_tools', [
+        'label' => __('Reset typography', 'stackless-theme'),
+        'section' => $typography,
+        'settings' => [],
+        'priority' => 100,
+        'reset_ids' => $type_reset_ids,
+        'tools_url' => $tools_url,
+    ]));
 
-    $wp_customize->add_setting('stackless_logo_width', ['default' => 0, 'sanitize_callback' => 'stackless_theme_sanitize_logo_width']);
-    $wp_customize->add_control('stackless_logo_width', [
-        'label' => __('Logo width (px)', 'stackless-theme'),
+    /* Site identity: live-preview logo width slider. */
+    $wp_customize->add_setting('stackless_logo_width', ['default' => 0, 'sanitize_callback' => 'stackless_theme_sanitize_logo_width', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Range_Control($wp_customize, 'stackless_logo_width', [
+        'label' => __('Logo width', 'stackless-theme'),
         'description' => __('Empty fits the logo to the header height.', 'stackless-theme'),
         'section' => 'title_tagline',
-        'type' => 'number',
         'priority' => 9,
-        'input_attrs' => ['min' => 0, 'max' => 400, 'step' => 1],
-    ]);
+        'unit' => 'px',
+        'start' => '140',
+        'empty_zero' => true,
+        'input_attrs' => ['min' => 40, 'max' => 400, 'step' => 2, 'placeholder' => __('Auto', 'stackless-theme')],
+    ]));
 
     $wp_customize->add_setting('stackless_logo_title', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
     $wp_customize->add_control('stackless_logo_title', [
@@ -1358,23 +1761,56 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
         'type' => 'checkbox',
     ]);
 
-    $wp_customize->add_setting('stackless_footer_text', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_footer_text']);
+    /* Footer */
+    $footer = 'stackless_theme_footer';
+    $wp_customize->add_setting('stackless_footer_layout', ['default' => 'split', 'sanitize_callback' => 'stackless_theme_sanitize_footer_layout', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_footer_layout', [
+        'label' => __('Footer bar alignment', 'stackless-theme'),
+        'section' => $footer,
+        'priority' => 10,
+        'choices' => [
+            'split' => __('Split', 'stackless-theme'),
+            'centered' => __('Centered', 'stackless-theme'),
+        ],
+    ]));
+    $wp_customize->add_setting('stackless_footer_tone', ['default' => 'surface', 'sanitize_callback' => 'stackless_theme_sanitize_footer_tone', 'transport' => 'postMessage']);
+    $wp_customize->add_control(new Stackless_Theme_Choice_Control($wp_customize, 'stackless_footer_tone', [
+        'label' => __('Footer style', 'stackless-theme'),
+        'description' => __('Dark uses an inverted dark footer surface on light sites.', 'stackless-theme'),
+        'section' => $footer,
+        'priority' => 11,
+        'choices' => [
+            'surface' => [__('Surface', 'stackless-theme'), 'sun'],
+            'dark' => [__('Dark', 'stackless-theme'), 'moon'],
+        ],
+    ]));
+    $wp_customize->add_setting('stackless_footer_text', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_footer_text', 'transport' => 'postMessage']);
     $wp_customize->add_control('stackless_footer_text', [
         'label' => __('Footer text', 'stackless-theme'),
         'description' => __('Replaces the default "© year Site name · Built with Stackless" line. {year} and {site} are filled in; links, bold and italics are allowed.', 'stackless-theme'),
-        'section' => 'stackless_theme_footer',
+        'section' => $footer,
+        'priority' => 20,
         'type' => 'textarea',
     ]);
-    $wp_customize->add_setting('stackless_footer_credit', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp_customize->add_setting('stackless_footer_credit', ['default' => true, 'sanitize_callback' => 'rest_sanitize_boolean', 'transport' => 'postMessage']);
     $wp_customize->add_control('stackless_footer_credit', [
         'label' => __('Theme credit', 'stackless-theme'),
         'description' => __('"Built with Stackless" after the copyright. Only shown with the default footer line.', 'stackless-theme'),
-        'section' => 'stackless_theme_footer',
+        'section' => $footer,
+        'priority' => 21,
         'type' => 'checkbox',
         'active_callback' => static function (): bool {
             return trim((string) get_theme_mod('stackless_footer_text', '')) === '';
         },
     ]);
+    if (isset($wp_customize->selective_refresh)) {
+        $wp_customize->selective_refresh->add_partial('stackless_footer_info', [
+            'selector' => '.site-info',
+            'settings' => ['stackless_footer_text', 'stackless_footer_credit'],
+            'render_callback' => 'stackless_theme_footer_text',
+            'fallback_refresh' => true,
+        ]);
+    }
     foreach (['header' => __('Code in the page head', 'stackless-theme'), 'footer' => __('Code at the end of the page', 'stackless-theme')] as $where => $label) {
         $id = 'stackless_' . $where . '_code';
         $wp_customize->add_setting($id, ['default' => '', 'capability' => 'unfiltered_html', 'sanitize_callback' => 'stackless_theme_sanitize_code']);
@@ -1385,4 +1821,14 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
             'input_attrs' => ['class' => 'code', 'spellcheck' => 'false'],
         ]);
     }
+}
+
+function stackless_theme_sanitize_footer_layout($value): string
+{
+    return $value === 'centered' ? 'centered' : 'split';
+}
+
+function stackless_theme_sanitize_footer_tone($value): string
+{
+    return $value === 'dark' ? 'dark' : 'surface';
 }

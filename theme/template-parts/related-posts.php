@@ -54,7 +54,9 @@ if (!$stackless_theme_related->have_posts()) {
 						}
 						?>
 					</span>
+					<?php if (stackless_theme_option('stackless_related_date')) : ?>
 					<span class="related-post__date"><?php echo esc_html(get_the_date()); ?></span>
+					<?php endif; ?>
 					<span class="related-post__title"><?php the_title(); ?></span>
 				</a>
 			</article>
