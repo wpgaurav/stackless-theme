@@ -189,10 +189,9 @@ function stackless_theme_blocks(): array
         ],
         'section' => [
             'title' => __('Section', 'stackless-theme'),
-            'description' => __('A flexible container with semantic HTML tags, custom attributes, and CSS.', 'stackless-theme'),
+            'description' => __('A flexible container with semantic HTML tags, layout controls, custom attributes, and CSS.', 'stackless-theme'),
             'icon' => 'editor-insertmore',
             'callback' => 'stackless_theme_blocks_render_section',
-            'style' => false,
             'attributes' => [
                 'htmlTag' => ['type' => 'string', 'default' => 'div'],
                 'customTag' => ['type' => 'string', 'default' => ''],
@@ -585,7 +584,50 @@ function stackless_theme_blocks_supports(string $slug, array $block = []): array
         'pull-quote' => ['align' => ['wide', 'full']],
         'quote' => ['align' => ['wide', 'full']],
         'query-loop' => ['align' => ['wide', 'full']],
-        'section' => ['align' => ['wide', 'full'], 'anchor' => true, 'html' => false, 'className' => true],
+        'section' => [
+            'align' => ['wide', 'full'],
+            'anchor' => true,
+            'html' => false,
+            'className' => true,
+            'layout' => [
+                'allowSwitching' => true,
+                'allowInheriting' => true,
+                'allowEditing' => true,
+                'allowSizingOnChildren' => true,
+                'default' => ['type' => 'default'],
+            ],
+            'spacing' => [
+                'margin' => ['top', 'bottom'],
+                'padding' => true,
+                'blockGap' => true,
+            ],
+            'color' => [
+                'text' => true,
+                'background' => true,
+                'gradients' => true,
+                'link' => true,
+                'heading' => true,
+            ],
+            'background' => [
+                'backgroundImage' => true,
+                'backgroundSize' => true,
+            ],
+            'border' => [
+                'color' => true,
+                'radius' => true,
+                'style' => true,
+                'width' => true,
+            ],
+            'shadow' => true,
+            'dimensions' => [
+                'minHeight' => true,
+                'minWidth' => true,
+                'aspectRatio' => true,
+            ],
+            'position' => [
+                'sticky' => true,
+            ],
+        ],
         'faq' => ['html' => false],
         'faq-item' => ['html' => false],
         'steps' => ['html' => false],

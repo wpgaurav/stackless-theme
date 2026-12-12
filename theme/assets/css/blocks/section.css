@@ -1,0 +1,34 @@
+/*
+ * Stackless blocks: Section layout enhancements.
+ * Loaded on demand when a page renders stackless/section.
+ */
+:where(.wp-block-stackless-section) {
+	box-sizing: border-box;
+}
+
+/* Prevent long strings, code blocks or media from overflowing grid and flex tracks. */
+:where(.wp-block-stackless-section.is-layout-grid, .wp-block-stackless-section.is-layout-flex) > * {
+	min-width: 0;
+}
+
+/* Comfortable default inset when an author paints a background without setting custom padding. */
+:where(.wp-block-stackless-section.has-background) {
+	padding: var(--space-single, 1.5rem);
+}
+
+/* Sticky sections clear the site header and WordPress admin bar instead of sliding under them. */
+.wp-block-stackless-section.is-position-sticky {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--st-header-height, 4rem) + 1rem);
+	align-self: start;
+}
+
+/* Fixed-column CSS Grids stack cleanly on narrow screens; explicit Bento spans collapse to full width. */
+@media (max-width: 640px) {
+	.wp-block-stackless-section.is-layout-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wp-block-stackless-section.is-layout-grid > * {
+		grid-column: 1 / -1;
+	}
+}

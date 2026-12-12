@@ -846,3 +846,325 @@ body.stackless-theme .fct-thank-you-page-header {
 body.stackless-theme .fct-thank-you-page-header-title {
 	color: var(--st-heading) !important;
 }
+
+/*
+ * Sticky cart bar: third-party extensions hooked into FluentCart's price block (such as Quick Download)
+ * print an action link inside .st-download__price. Keep only the price text in the sticky bar so it
+ * never shows a second button beside the bar's own CTA.
+ */
+body.stackless-theme .stackless-pro-sticky-cart__price :is(.gtfc-quick-download-button, a.button, button) {
+	display: none;
+}
+
+/* ------------------------------------------------------------------ FluentCart Blocks */
+
+/* Pricing Table block: theme surfaces, hairline borders, tabular prices and dark mode support. */
+body.stackless-theme .fluent-cart-pricing-table {
+	--fluent-cart-pricing-table-primary-color: var(--st-primary);
+	--fluent-cart-pricing-table-border-color: var(--st-border);
+	--fluent-cart-pricing-table-divider-color: var(--st-border);
+	--fluent-cart-border-divider: var(--st-border);
+	--fluent-cart-border-outline: var(--st-border-strong);
+	--fluent-cart-pricing-table-card-bg: var(--st-surface);
+	--fluent-cart-pricing-table-card-active-bg: var(--st-surface);
+	--fluent-cart-pricing-active-card-bg: var(--st-surface);
+	--fluent-cart-pricing-table-card-border-color: var(--st-border);
+	--fluent-cart-pricing-table-card-divider: var(--st-border);
+	--fluent-cart-pricing-table-card-title-color: var(--st-heading);
+	--fluent-cart-pricing-table-card-sub-title-color: var(--st-muted);
+	--fluent-cart-pricing-table-card-price-color: var(--st-heading);
+	--fluent-cart-pricing-table-card-compare-price-color: var(--st-muted);
+	--fluent-cart-pricing-table-card-payment-type-color: var(--st-muted);
+	--fluent-cart-pricing-table-card-repeat-interval-color: var(--st-muted);
+	--fluent-cart-pricing-table-card-feature-color: var(--st-text);
+	--fluent-cart-pricing-table-card-feature-icon-color: var(--st-success);
+	--fluent-cart-pricing-table-badge-bg: var(--st-primary-light);
+	--fluent-cart-pricing-table-badge-color: var(--st-primary-text);
+	--fluent-cart-pricing-table-button-bg: var(--st-surface);
+	--fluent-cart-pricing-table-button-color: var(--st-heading);
+	--fluent-cart-pricing-table-button-border-color: var(--st-border-strong);
+}
+
+body.stackless-theme .fluent-cart-pricing-table-variant {
+	border: 1px solid var(--fluent-cart-pricing-table-card-border-color, var(--st-border));
+	border-radius: var(--st-radius);
+	background: var(--fluent-cart-pricing-table-card-bg, var(--st-surface));
+	box-shadow: var(--st-shadow-sm);
+	transition: border-color var(--st-ease), box-shadow var(--st-ease);
+}
+
+body.stackless-theme .fluent-cart-pricing-table-variant.active {
+	border-color: var(--st-primary);
+	box-shadow: var(--st-shadow);
+}
+
+body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-pricing-table-variant-badge {
+	border-radius: var(--st-radius-sm);
+	font-size: var(--st-text-xs);
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+body.stackless-theme .fluent-cart-pricing-table-variant :is(.fluent-cart-pricing-table-variant-price, .fluent-cart-pricing-table-variant-compare-price) {
+	font-variant-numeric: tabular-nums;
+}
+
+body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-pricing-table-variant-title {
+	font-family: var(--st-font-heading, inherit);
+	letter-spacing: var(--st-heading-tracking, normal);
+}
+
+/* Product Carousel & Media Carousel blocks: crisp corners, flat arrows, no glowing dot rings. */
+body.stackless-theme .fct-product-carousel .fct-product-card {
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+	background: var(--fct-card-bg-color, var(--st-surface));
+	box-shadow: none;
+}
+
+body.stackless-theme .fct-product-carousel .fct-product-card:has(> .fct-card-layout) {
+	border: 0;
+	background: none;
+}
+
+body.stackless-theme .fct-product-carousel :is(.swiper-button-prev, .swiper-button-next) {
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+	background: var(--st-surface);
+	color: var(--st-heading);
+	box-shadow: var(--st-shadow-sm);
+}
+
+body.stackless-theme .fct-product-carousel :is(.swiper-button-prev, .swiper-button-next):hover {
+	border-color: var(--st-primary);
+	background: var(--st-primary);
+	color: var(--st-on-primary);
+}
+
+body.stackless-theme .fct-product-carousel :is(.swiper-button-prev, .swiper-button-next):focus-visible {
+	outline: 2px solid var(--st-primary);
+	outline-offset: 2px;
+}
+
+body.stackless-theme .fct-product-carousel .swiper-pagination-bullet-active {
+	background: var(--st-primary);
+	box-shadow: none;
+}
+
+/* Product Categories List block: theme form controls, muted tabular counts, dark mode safe. */
+body.stackless-theme .fct-product-categories-list .fct-categories-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-list .fct-category-item {
+	padding-block: .45rem;
+	border-bottom: 1px solid var(--st-border);
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-list .fct-category-item:last-child {
+	border-bottom: 0;
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-list .fct-category-item a {
+	color: var(--st-text);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-list .fct-category-item a:hover {
+	color: var(--st-link, var(--st-primary));
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-list .fct-category-item .fct-category-count {
+	color: var(--st-muted);
+	font-size: var(--st-text-sm);
+	font-variant-numeric: tabular-nums;
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-dropdown-wrap .fct-categories-dropdown {
+	min-height: var(--st-control-h);
+	border: 1px solid var(--st-border-strong);
+	border-start-start-radius: var(--st-radius);
+	border-end-start-radius: var(--st-radius);
+	background: var(--st-surface);
+	color: var(--st-text);
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-dropdown-wrap .fct-categories-go-btn {
+	min-width: var(--st-control-h);
+	min-height: var(--st-control-h);
+	border: 1px solid var(--st-border-strong);
+	border-inline-start: 0;
+	border-start-end-radius: var(--st-radius);
+	border-end-end-radius: var(--st-radius);
+	background-color: var(--st-surface-muted);
+	color: var(--st-heading);
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-dropdown-wrap .fct-categories-go-btn:hover {
+	border-color: var(--st-primary);
+	background-color: var(--st-primary);
+	color: var(--st-on-primary);
+}
+
+body.stackless-theme .fct-product-categories-list .fct-categories-dropdown-wrap .fct-categories-go-btn:focus-visible {
+	outline: 2px solid var(--st-primary);
+	outline-offset: 2px;
+}
+
+body.stackless-theme .fct-product-categories-list--empty p {
+	color: var(--st-muted);
+}
+
+/* Mini Cart block: theme primary badge, hover surface and focus outline. */
+body.stackless-theme .fct-mini-cart-button {
+	min-height: var(--st-control-h);
+	padding: .45rem .65rem;
+	border-radius: var(--st-radius);
+	color: var(--st-heading);
+	transition: background-color var(--st-ease), color var(--st-ease);
+}
+
+body.stackless-theme .fct-mini-cart-button:hover {
+	background-color: var(--st-surface-muted);
+}
+
+body.stackless-theme .fct-mini-cart-button:focus-visible {
+	outline: 2px solid var(--st-primary);
+	outline-offset: 2px;
+}
+
+body.stackless-theme .fct-mini-cart-button .fct-mini-cart-badge {
+	background-color: var(--st-primary);
+	color: var(--st-on-primary);
+	font-variant-numeric: tabular-nums;
+}
+
+body.stackless-theme .fct-mini-cart-button .fct-mini-cart-amount {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Customer Dashboard Button block. */
+body.stackless-theme .fct-customer-dashboard-btn {
+	min-height: var(--st-control-h);
+	padding: .5625rem 1rem;
+	border-radius: var(--st-radius);
+	font-size: .9375rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+}
+
+body.stackless-theme :is(.fct-customer-dashboard-btn, .fct-customer-dashboard-link):focus-visible {
+	outline: 2px solid var(--st-primary);
+	outline-offset: 2px;
+}
+
+/* Product Search Bar block: theme-native 44px input, hairline border and dropdown results. */
+body.stackless-theme .fluent-cart-search-bar-app-wrapper-header-wrap {
+	border: 1px solid var(--st-border-strong);
+	border-radius: var(--st-radius);
+	background: var(--st-surface);
+}
+
+body.stackless-theme .fluent-cart-search-bar-app-wrapper-header-wrap:focus-within {
+	border-color: var(--st-primary);
+	box-shadow: var(--st-ring);
+}
+
+body.stackless-theme .fluent-cart-search-bar-app-input {
+	min-height: var(--st-control-h);
+	background: transparent;
+	color: var(--st-text);
+}
+
+body.stackless-theme .fluent-cart-search-bar-app-input::placeholder {
+	color: var(--st-gray-500);
+}
+
+body.stackless-theme .fluent-cart-search-bar-app-wrapper-result-wrap {
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+	background: var(--st-surface);
+	box-shadow: var(--st-shadow-lg);
+}
+
+body.stackless-theme .fct-search-result-title {
+	color: var(--st-heading);
+	font-weight: 500;
+}
+
+body.stackless-theme .fct-search-result-price {
+	color: var(--st-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Sale Badge, Sold Out Badge, Stock and SKU blocks: crisp 2px corners and theme typography. */
+body.stackless-theme :is(.fct-sale-badge, .fct-sold-out-badge, .fluent-cart-sale-badge, .fluent-cart-sold-out-badge) {
+	border-radius: var(--st-radius-sm);
+	font-size: var(--st-text-xs);
+	font-weight: 600;
+	letter-spacing: .03em;
+}
+
+body.stackless-theme .fct-product-stock {
+	font-size: var(--st-text-sm);
+	font-weight: 500;
+}
+
+/* Product Rating & Order Review blocks: theme stars and dark-mode-safe cards. */
+body.stackless-theme .fct-product-rating-block-editor .fct-star {
+	color: var(--st-border-strong);
+}
+
+body.stackless-theme .fct-product-rating-block-editor :is(.fct-star-filled, .fct-star-half) {
+	color: var(--st-warning);
+}
+
+body.stackless-theme .fct-product-rating-block-editor .fct-product-card-review-count {
+	color: var(--st-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+body.stackless-theme .fct-order-review-page {
+	padding-inline: 0;
+}
+
+body.stackless-theme .fct-order-review-title {
+	color: var(--st-heading);
+}
+
+body.stackless-theme :is(.fct-order-review-subtitle, .fct-order-review-order-no, .fct-order-review-item-variant, .fct-order-review-item-note, .fct-order-review-empty) {
+	color: var(--st-muted);
+}
+
+body.stackless-theme .fct-order-review-item {
+	border-color: var(--st-border);
+	border-radius: var(--st-radius);
+	background: var(--st-surface);
+}
+
+body.stackless-theme .fct-order-review-item-media img {
+	border-radius: var(--st-radius-sm);
+}
+
+body.stackless-theme .fct-order-review-item-title a {
+	color: var(--st-heading);
+}
+
+body.stackless-theme .fct-order-review-item-title a:hover {
+	color: var(--st-link, var(--st-primary));
+}
+
+/* Quick View button: flat surface with hairline border. */
+body.stackless-theme .fct-card-quick-view-button {
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius);
+}
+
+body.stackless-theme .fct-card-quick-view-button:focus-visible {
+	outline: 2px solid var(--st-primary);
+	outline-offset: 2px;
+}

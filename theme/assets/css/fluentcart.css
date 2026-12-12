@@ -24,6 +24,10 @@
 	--fct-btn-text-color: var(--st-on-primary);
 	--fct-btn-hover-bg-color: var(--st-primary-hover);
 	--fct-btn-hover-text-color: var(--st-on-primary-hover, var(--st-on-primary));
+	--fct-direct-btn-bg-color: var(--st-primary);
+	--fct-direct-btn-text-color: var(--st-on-primary);
+	--fct-sale-badge: var(--st-danger);
+	--fct-star-color: var(--st-warning);
 	--fct-secondary-btn-bg-color: var(--st-surface);
 	--fct-secondary-btn-text-color: var(--st-heading);
 	--fct-secondary-btn-border-color: var(--st-border-strong);
@@ -45,6 +49,105 @@
 	--fct-pv-btn-radius: var(--st-radius);
 	--fct-pv-card-radius: var(--st-radius);
 	--fct-pv-input-radius: var(--st-radius);
+
+	/* Carousel blocks: follow the theme's neutral surfaces, hairline borders and subtle shadows. */
+	--fct-carousel-primary: var(--st-primary);
+	--fct-carousel-primary-light: var(--st-primary-hover);
+	--fct-carousel-text: var(--st-heading);
+	--fct-carousel-secondary: var(--st-muted);
+	--fct-carousel-border: var(--st-border);
+	--fct-carousel-border-subtle: var(--st-border);
+	--fct-carousel-border-emphasis: var(--st-border-strong);
+	--fct-carousel-bg: var(--st-surface);
+	--fct-carousel-bg-gradient-start: var(--st-surface);
+	--fct-carousel-bg-gradient-end: var(--st-surface);
+	--fct-carousel-active-color: var(--st-primary);
+	--fct-carousel-hover-border: var(--st-border-strong);
+	--fct-carousel-dot-inactive: var(--st-border-strong);
+	--fct-carousel-dot-hover: var(--st-muted);
+	--fct-carousel-dot-active: var(--st-primary);
+	--fct-carousel-pagination-bg: var(--st-surface);
+	--fct-carousel-pagination-border: var(--st-border);
+	--fct-carousel-arrow-bg-start: var(--st-surface);
+	--fct-carousel-arrow-bg-end: var(--st-surface);
+	--fct-carousel-arrow-border: var(--st-border);
+	--fct-carousel-arrow-color: var(--st-heading);
+	--fct-carousel-arrow-hover-bg-start: var(--st-primary);
+	--fct-carousel-arrow-hover-bg-end: var(--st-primary);
+	--fct-carousel-arrow-hover-color: var(--st-on-primary);
+	--fct-carousel-shadow-sm: var(--st-shadow-sm);
+	--fct-carousel-shadow-md: var(--st-shadow);
+	--fct-carousel-shadow-lg: var(--st-shadow-lg);
+	--fct-carousel-arrow-shadow: var(--st-shadow-sm);
+	--fct-carousel-border-radius: var(--st-radius);
+	--fct-carousel-border-radius-sm: var(--st-radius-sm);
+
+	/* Review blocks: surfaces, text, controls and stars in the theme's tokens. */
+	--fct-review-accent-color: var(--st-primary);
+	--fct-review-heading-color: var(--st-heading);
+	--fct-review-strong-text-color: var(--st-heading);
+	--fct-review-text-color: var(--st-text);
+	--fct-review-body-text-color: var(--st-text);
+	--fct-review-secondary-text-color: var(--st-muted);
+	--fct-review-muted-text-color: var(--st-muted);
+	--fct-review-meta-text-color: var(--st-muted);
+	--fct-review-caption-color: var(--st-muted);
+	--fct-review-note-text-color: var(--st-muted);
+	--fct-review-subtle-text-color: var(--st-muted);
+	--fct-review-faint-text-color: var(--st-gray-500);
+	--fct-review-label-color: var(--st-heading);
+	--fct-review-card-bg: var(--st-surface);
+	--fct-review-card-border-color: var(--st-border);
+	--fct-review-panel-border-color: var(--st-border);
+	--fct-review-divider-color: var(--st-border);
+	--fct-review-soft-divider-color: var(--st-border);
+	--fct-review-separator-color: var(--st-border);
+	--fct-review-surface-alt: var(--st-surface-muted);
+	--fct-review-tile-bg: var(--st-surface-muted);
+	--fct-review-tile-hover-bg: var(--st-gray-100);
+	--fct-review-avatar-bg: var(--st-surface-muted);
+	--fct-review-avatar-icon: var(--st-muted);
+	--fct-review-bar-track: var(--st-surface-muted);
+	--fct-review-control-bg: var(--st-surface);
+	--fct-review-control-border-color: var(--st-border-strong);
+	--fct-review-control-hover-bg: var(--st-surface-muted);
+	--fct-review-input-bg: var(--st-surface);
+	--fct-review-input-border: var(--st-border-strong);
+	--fct-review-input-focus-border: var(--st-primary);
+	--fct-review-input-placeholder: var(--st-gray-500);
+	--fct-review-input-text: var(--st-text);
+	--fct-review-select-text: var(--st-text);
+	--fct-review-select-focus-border: var(--st-primary);
+	--fct-review-focus-ring: var(--st-ring);
+	--fct-review-btn-bg: var(--st-primary);
+	--fct-review-btn-text: var(--st-on-primary);
+	--fct-review-btn-hover-bg: var(--st-primary-hover);
+	--fct-review-btn-hover-text: var(--st-on-primary-hover, var(--st-on-primary));
+	--fct-review-cta-bg: var(--st-primary);
+	--fct-review-cta-border: var(--st-primary);
+	--fct-review-cta-text: var(--st-on-primary);
+	--fct-review-cta-hover-bg: var(--st-primary-hover);
+	--fct-review-cta-hover-text: var(--st-on-primary-hover, var(--st-on-primary));
+	--fct-review-cta-bar-bg: var(--st-surface-muted);
+	--fct-review-secondary-btn-bg: var(--st-surface);
+	--fct-review-secondary-btn-border: var(--st-border-strong);
+	--fct-review-secondary-btn-text: var(--st-heading);
+	--fct-review-secondary-btn-hover-bg: var(--st-surface-muted);
+	--fct-review-secondary-btn-hover-border: var(--st-border-strong);
+	--fct-review-chip-bg: var(--st-surface);
+	--fct-review-chip-border: var(--st-border);
+	--fct-review-chip-text: var(--st-text);
+	--fct-review-chip-hover-bg: var(--st-surface-muted);
+	--fct-review-chip-active-bg: var(--st-primary-light);
+	--fct-review-chip-active-border: var(--st-primary);
+	--fct-review-chip-active-text: var(--st-primary-text);
+	--fct-review-pill-bg: var(--st-surface-muted);
+	--fct-review-pill-border-color: var(--st-border);
+	--fct-review-badge-bg: var(--st-success-light);
+	--fct-review-badge-text: var(--st-success-text);
+	--fct-review-star-color: var(--st-warning);
+	--fct-review-star-empty-color: var(--st-border-strong);
+	--fct-review-star-picker-color: var(--st-warning);
 }
 
 /*
@@ -72,6 +175,23 @@ html[data-theme="dark"] {
 	--fct-input-placeholder-text-color: var(--st-gray-500);
 	--fct-input-disabled-bg-color: var(--st-surface-muted);
 	--fct-input-disabled-bg: var(--st-surface-muted);
+	--fct-carousel-border-subtle: var(--st-border);
+	--fct-carousel-bg-gradient-start: var(--st-surface);
+	--fct-carousel-bg-gradient-end: var(--st-surface);
+	--fct-carousel-pagination-bg: var(--st-surface);
+	--fct-carousel-pagination-border: var(--st-border);
+	--fct-carousel-arrow-bg-start: var(--st-surface);
+	--fct-carousel-arrow-bg-end: var(--st-surface);
+	--fct-carousel-arrow-border: var(--st-border);
+	--fct-carousel-arrow-color: var(--st-heading);
+	--fct-review-card-bg: var(--st-surface);
+	--fct-review-surface-alt: var(--st-surface-muted);
+	--fct-review-tile-bg: var(--st-surface-muted);
+	--fct-review-control-bg: var(--st-surface);
+	--fct-review-input-bg: var(--st-surface);
+	--fct-review-chip-bg: var(--st-surface);
+	--fct-review-pill-bg: var(--st-surface-muted);
+	--fct-review-cta-bar-bg: var(--st-surface-muted);
 }
 
 /* ------------------------------------------------------------------ Buttons */
@@ -202,6 +322,44 @@ body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-direct-chec
 
 body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-pricing-table-variant-direct-checkout-button {
 	background: var(--fluent-cart-pricing-table-checkout-button-bg, var(--fct-btn-bg-color)) !important;
+}
+
+/* Quick Download button (gt-extensions-fluentcart): match the theme's flat 44px store buttons. */
+body.stackless-theme .gtfc-quick-download-button {
+	min-height: var(--st-control-h);
+	padding: .5625rem 1.25rem;
+	border: 1px solid transparent;
+	border-radius: var(--st-radius);
+	font-size: .9375rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+	box-shadow: var(--st-shadow-input);
+	transition: background-color var(--st-ease), color var(--st-ease), border-color var(--st-ease);
+}
+
+body.stackless-theme:not(.fluent-cart-no-colors) .gtfc-quick-download-button {
+	background: var(--gtfc-qd-accent, var(--fct-btn-bg-color));
+	color: var(--gtfc-qd-accent-text, var(--fct-btn-text-color)) !important;
+}
+
+body.stackless-theme:not(.fluent-cart-no-colors) .gtfc-quick-download-button:hover {
+	filter: none;
+	background: var(--fct-btn-hover-bg-color);
+	color: var(--fct-btn-hover-text-color) !important;
+}
+
+body.stackless-theme .gtfc-quick-download-button:focus-visible {
+	outline: 2px solid var(--st-primary);
+	outline-offset: 2px;
+}
+
+/* Quick Download dialog and standalone sheet in dark mode. */
+html.stackless-dark :is(.gtfc-qd-dialog, .gtfc-qd-sheet),
+html[data-theme="dark"] :is(.gtfc-qd-dialog, .gtfc-qd-sheet) {
+	--gtfc-qd-bg: var(--st-surface);
+	--gtfc-qd-text: var(--st-text);
+	--gtfc-qd-radius: var(--st-radius);
+	border: 1px solid var(--st-border);
 }
 
 

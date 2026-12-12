@@ -12,6 +12,7 @@
 		InnerBlocks = wp.blockEditor.InnerBlocks,
 		InspectorControls = wp.blockEditor.InspectorControls,
 		useBlockProps = wp.blockEditor.useBlockProps,
+		useInnerBlocksProps = wp.blockEditor.useInnerBlocksProps,
 		PanelBody = wp.components.PanelBody,
 		SelectControl = wp.components.SelectControl,
 		TextControl = wp.components.TextControl,
@@ -103,6 +104,57 @@
 		description: __( 'A flexible container with semantic HTML tags, custom attributes, and CSS.', 'stackless-theme' ),
 		icon: 'editor-insertmore',
 		category: 'stackless',
+		variations: [
+			{
+				name: 'section',
+				title: __( 'Section', 'stackless-theme' ),
+				description: __( 'A flexible container with semantic HTML tags, layout controls, custom attributes, and CSS.', 'stackless-theme' ),
+				icon: 'editor-insertmore',
+				isDefault: true,
+				attributes: { htmlTag: 'div' },
+				scope: [ 'inserter', 'transform' ]
+			},
+			{
+				name: 'section-band',
+				title: __( 'Section Band', 'stackless-theme' ),
+				description: __( 'A full-width semantic section with constrained inner content.', 'stackless-theme' ),
+				icon: 'align-full-width',
+				attributes: { htmlTag: 'section', align: 'full', layout: { type: 'constrained' } },
+				scope: [ 'inserter', 'transform' ]
+			},
+			{
+				name: 'section-grid',
+				title: __( 'Section Grid', 'stackless-theme' ),
+				description: __( 'Arrange blocks in a responsive CSS Grid or Bento layout.', 'stackless-theme' ),
+				icon: 'grid-view',
+				attributes: { htmlTag: 'div', layout: { type: 'grid', columnCount: 3 } },
+				scope: [ 'inserter', 'transform' ]
+			},
+			{
+				name: 'section-split',
+				title: __( 'Section Split', 'stackless-theme' ),
+				description: __( 'Two-column split layout for hero, feature or sticky panels.', 'stackless-theme' ),
+				icon: 'columns',
+				attributes: { htmlTag: 'div', layout: { type: 'grid', columnCount: 2 } },
+				scope: [ 'inserter', 'transform' ]
+			},
+			{
+				name: 'section-row',
+				title: __( 'Section Row', 'stackless-theme' ),
+				description: __( 'Arrange blocks horizontally in a wrapping flex row.', 'stackless-theme' ),
+				icon: 'leftright',
+				attributes: { htmlTag: 'div', layout: { type: 'flex', flexWrap: 'wrap' } },
+				scope: [ 'inserter', 'transform' ]
+			},
+			{
+				name: 'section-stack',
+				title: __( 'Section Stack', 'stackless-theme' ),
+				description: __( 'Arrange blocks vertically in a flex column.', 'stackless-theme' ),
+				icon: 'menu-alt',
+				attributes: { htmlTag: 'div', layout: { type: 'flex', orientation: 'vertical' } },
+				scope: [ 'inserter', 'transform' ]
+			}
+		],
 		attributes: {
 			htmlTag:        { type: 'string',  default: 'div' },
 			customTag:      { type: 'string',  default: '' },
@@ -164,6 +216,9 @@
 			}
 
 			var blockProps = useBlockProps( extraProps );
+			var innerBlocksProps = useInnerBlocksProps
+				? useInnerBlocksProps( blockProps, { templateLock: false } )
+				: null;
 
 			var attrState = useState( function () { return parseAttributes( a.htmlAttributes ); } );
 			var rows = attrState[0];
@@ -290,9 +345,9 @@
 					)
 				),
 				a.sectionCSS ? el( 'style', null, a.sectionCSS ) : null,
-				el( tag, blockProps,
-					el( InnerBlocks, { templateLock: false } )
-				)
+				innerBlocksProps
+					? el( tag, innerBlocksProps )
+					: el( tag, blockProps, el( InnerBlocks, { templateLock: false } ) )
 			);
 		},
 		save: function () {

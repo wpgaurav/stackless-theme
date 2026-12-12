@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,13 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.2.8 =
+* New: Stackless Section block gains full WordPress layout controls (Constrained, Flex Row, Flex Stack and CSS Grid with child column/row spans for Bento layouts), blockGap, border, shadow, min-height, aspect-ratio and sticky positioning, plus one-click Band, Grid, Split, Row and Stack inserter variations and responsive mobile collapse.
+* New: Utility classes for spacing (block-*, mt-*, mb-*, mr/ml-*), responsive grids (grid-2 to grid-6, grid-n, asymmetric splits, spans), gaps, widths and visibility.
+* Improved: FluentCart blocks (Pricing Table, Product & Media Carousels, Categories List, Mini Cart, Customer Dashboard Button, Search Bar, Badges, Stock, Rating, Reviews, Order Review and Quick View) now inherit the theme's neutral surfaces, hairline borders, 4px corners, 44px controls and dark mode tokens.
+* Improved: Latin-first font subsetting, custom text weight, global styles file, leaner menus and account options.
+* Fixed: Quick Download button now matches the theme's flat 44px store buttons without glossy sheen, and no longer prints a duplicate button inside the sticky add-to-cart bar's price slot.
 
 = 2.2.7 =
 * New: Customizer > Stackless Theme > Typography sets each heading level's size, weight, line height and letter spacing (pick H1 to H6, a dot marks levels you changed), plus paragraph spacing, body text weight, bold weight, a code font and links in post text underlined always or on hover. Everything previews as you change it.
