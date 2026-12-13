@@ -146,6 +146,49 @@ function stackless_theme_fluentcart_assets(): void
     ]);
 }
 
+/**
+ * Whether the theme draws FluentCart's product cards (fluentcart-store.css, "Product cards") in
+ * place of FluentCart's product-card.css. Filter to false to keep FluentCart's sheet.
+ */
+function stackless_theme_fluentcart_owns_cards(): bool
+{
+    return (bool) apply_filters('stackless_theme_fluentcart_own_cards', true);
+}
+
+/**
+ * FluentCart's product-card.css prints wherever a card renders, in the head or, for a card drawn
+ * late, the footer. It is left out only where the theme's store part has been queued too, so a
+ * card never goes unstyled.
+ */
+add_filter('style_loader_tag', 'stackless_theme_fluentcart_card_stylesheet', 10, 2);
+function stackless_theme_fluentcart_card_stylesheet($tag, $handle)
+{
+    if ($handle !== 'fluentcart-product-card-page-css' || is_admin() || !stackless_theme_fluentcart_owns_cards()) {
+        return $tag;
+    }
+    $store = 'stackless-theme-fluentcart-store';
+    return wp_style_is($store, 'enqueued') || wp_style_is($store, 'done') ? '' : $tag;
+}
+
+/**
+ * The Product Rating block shows once the product has a review: five grey stars and "(0)" on every
+ * new product said nothing. A higher minimum set on the block still decides. The block's default of
+ * 0 cannot be told from a 0 chosen on purpose, so showing empty ratings takes the filter.
+ */
+add_filter('fluent_cart/review/min_review_count', 'stackless_theme_fluentcart_min_review_count', 5);
+function stackless_theme_fluentcart_min_review_count($minimum)
+{
+    /**
+     * Filters whether a Product Rating block with no reviews behind it is left out.
+     *
+     * @param bool $hide Default true.
+     */
+    if (!apply_filters('stackless_theme_fluentcart_hide_empty_ratings', true)) {
+        return $minimum;
+    }
+    return max(1, (int) $minimum);
+}
+
 /** Late FluentCart blocks or shortcodes (in widgets or Page Blocks) still pull in the store part. */
 add_filter('render_block', 'stackless_theme_fluentcart_late_block_style', 10, 2);
 function stackless_theme_fluentcart_late_block_style($content, array $block)
@@ -386,6 +429,58 @@ function stackless_theme_fluentcart_card_sale_badge($payload): void
     }
     stackless_theme_fluentcart_model_on_sale($product);
     stackless_theme_sale_badge(['store' => 'fluentcart', 'post_id' => (int) $product->ID, 'placement' => 'card']);
+}
+
+/**
+ * Stackless for FluentCart's external products (a book sold on Amazon, say) link out from the card.
+ * FluentCart still printed its own action under that link: for a product it holds no stock of, a
+ * disabled "Not Available" button. On cards the theme closes FluentCart's action row for those
+ * products (FluentCart 2.3.5's render gate) and marks the card, so the plugin's own card rules
+ * apply before its script runs. fluentcart-store.css hides the button on older FluentCart.
+ */
+/** Stackless for FluentCart's external-product settings for a product, or [] when it sells on site. */
+function stackless_theme_fluentcart_external_product(int $product_id): array
+{
+    static $repository = null;
+    if ($product_id < 1 || !function_exists('gt_extensions_fluentcart')) {
+        return [];
+    }
+    if ($repository === null) {
+        $class = '\GTExtensionsFluentCart\Modules\ExternalProduct\Repository';
+        $loaded = method_exists(gt_extensions_fluentcart(), 'getModule') && gt_extensions_fluentcart()->getModule('external_product');
+        $repository = $loaded && class_exists($class) ? new $class() : false;
+    }
+    $settings = $repository ? $repository->get($product_id) : false;
+    return is_array($settings) ? $settings : [];
+}
+
+/** The product ID in a FluentCart render context, or 0. */
+function stackless_theme_fluentcart_context_product_id($context): int
+{
+    $product = is_array($context) ? ($context['product'] ?? null) : null;
+    return is_object($product) && !empty($product->ID) ? (int) $product->ID : 0;
+}
+
+add_filter('fluent_cart/product/show_actions', 'stackless_theme_fluentcart_external_card_actions', 20, 2);
+function stackless_theme_fluentcart_external_card_actions($show, $context)
+{
+    if (!$show || !is_array($context) || ($context['scope'] ?? '') !== 'product_card') {
+        return $show;
+    }
+    return stackless_theme_fluentcart_external_product(stackless_theme_fluentcart_context_product_id($context)) ? false : $show;
+}
+
+add_filter('fluent_cart/product/card_classes', 'stackless_theme_fluentcart_external_card_class', 20, 2);
+function stackless_theme_fluentcart_external_card_class($classes, $context)
+{
+    $external = is_array($classes) ? stackless_theme_fluentcart_external_product(stackless_theme_fluentcart_context_product_id($context)) : [];
+    if ($external) {
+        $classes[] = 'gtfc-is-external-product';
+        if (($external['hide_price'] ?? '') === 'yes') {
+            $classes[] = 'gtfc-external-hide-price';
+        }
+    }
+    return $classes;
 }
 
 /** The shop page, for the empty search state and other "browse all" links. */

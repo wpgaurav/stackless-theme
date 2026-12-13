@@ -1,4 +1,393 @@
 /* Stackless theme: FluentCart storefront, product, checkout and account styles. */
+/* ------------------------------------------------------------------ Product cards
+ * The theme draws FluentCart's product cards: shop grids (the classic shop card and the Product
+ * Card block's template), related products, carousels and product lists. FluentCart's own
+ * product-card.css is left out wherever this file loads (inc/fluentcart.php).
+ * These base rules carry FluentCart's selector weight (:where() adds none), so its optional card
+ * layouts, which print later, still restyle a card as they did. The theme's own choices follow
+ * under "Shop" at full weight.
+ */
+:root {
+	--fct-card-btn-bg-color: var(--fct-btn-bg-color);
+	--fct-card-btn-text-color: var(--fct-btn-text-color);
+	--fct-card-btn-hover-bg-color: var(--fct-btn-hover-bg-color, var(--fct-card-btn-bg-color));
+	--fct-card-btn-hover-text-color: var(--fct-btn-hover-text-color, var(--fct-card-btn-text-color));
+	--fct-card-border-color: var(--fct-border-color, var(--st-border));
+	--fct-card-primary-text-color: var(--fct-primary-text-color, var(--st-heading));
+	--fct-card-text-color: var(--fct-secondary-text-color, var(--st-muted));
+	--fct-card-rating-count-color: var(--fct-secondary-text-color, var(--st-muted));
+	--fct-review-star-color: var(--fct-star-color, var(--st-warning));
+	--fct-review-star-empty-color: var(--st-border-strong);
+}
+
+:where(.stackless-theme) .fct-product-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 4px;
+	border: 1px solid var(--fct-card-border-color);
+	border-radius: var(--fct-card-radius, var(--st-radius));
+	transition: border-color var(--st-ease, .2s ease), box-shadow var(--st-ease, .2s ease);
+}
+
+:where(.stackless-theme) .fct-product-card * {
+	box-sizing: border-box;
+}
+
+:where(.stackless-theme) .fct-product-card del {
+	opacity: .5;
+}
+
+:where(.stackless-theme) .fct-product-card :is(h1, h2, h3, h4, h5, h6) {
+	margin: 0 0 4px;
+	padding: 12px var(--fct-card-padding, 12px) 0;
+	color: var(--fct-card-primary-text-color);
+	font-size: 16px;
+	font-weight: 500;
+}
+
+:where(.stackless-theme) .fct-product-card :is(h1, h2, h3, h4, h5, h6) a {
+	color: var(--fct-card-primary-text-color);
+	text-decoration: none;
+}
+
+:where(.stackless-theme) .fct-product-card :is(h1, h2, h3, h4, h5, h6) a:focus-visible {
+	text-decoration: underline;
+}
+
+@media (hover: hover) {
+	:where(.stackless-theme) .fct-product-card :is(h1, h2, h3, h4, h5, h6) a:hover {
+		text-decoration: underline;
+	}
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-title {
+	overflow-wrap: anywhere;
+}
+
+/* The image runs to the card's edges. In the Product Card block the image block holds the link and the badges laid over it. */
+:where(.stackless-theme) .fct-product-card :is(.fct-product-card-image-wrap, .fct-dynamic-product-image, .fct-product-image-block) {
+	position: relative;
+	margin-inline: -4px;
+	margin-top: -4px;
+}
+
+:where(.stackless-theme) .fct-product-card :is(.fct-product-card-image-wrap, .fct-dynamic-product-image) {
+	aspect-ratio: 1;
+}
+
+:where(.stackless-theme) .fct-product-card :is(.fct-dynamic-product-image, .fct-product-image-block) .fct-product-card-image-wrap {
+	margin: 0;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-image-wrap.is-placeholder {
+	border-bottom: 1px solid var(--fct-card-border-color);
+}
+
+:where(.stackless-theme) .fct-product-card img {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 1;
+	border-top-left-radius: calc(var(--fct-card-radius, var(--st-radius)) - 1px);
+	border-top-right-radius: calc(var(--fct-card-radius, var(--st-radius)) - 1px);
+	object-fit: cover;
+	anchor-name: --product-image;
+}
+
+:where(.stackless-theme) .fct-product-card img:hover {
+	opacity: .9;
+}
+
+:where(.stackless-theme) .fct-product-card :is(h5.dynamic, .fct-dynamic-product-title) {
+	margin: 0 !important;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-sku {
+	padding: 0 var(--fct-card-padding, 12px) 4px;
+	font-size: 14px;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-sku__label {
+	color: var(--fct-sku-label-color, var(--fct-card-primary-text-color));
+	font-size: var(--fct-sku-label-size, inherit);
+	font-weight: 600;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-sku__value {
+	color: var(--fct-sku-value-color, var(--fct-card-text-color));
+	font-size: var(--fct-sku-value-size, inherit);
+	font-weight: 400;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-sku [style*="font-weight:"] :is(.fct-product-sku__label, .fct-product-sku__value) {
+	font-weight: inherit;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-sku .has-text-color :is(.fct-product-sku__label, .fct-product-sku__value) {
+	color: inherit;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-prices {
+	padding: 0 var(--fct-card-padding, 12px) 12px;
+	color: var(--fct-card-primary-text-color);
+	font-size: 16px;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-prices + p {
+	margin-top: auto !important;
+}
+
+[dir="rtl"] :where(.stackless-theme) .fct-product-card .fct-product-card-prices :is(.fct-compare-price, .fct-item-price),
+[dir="rtl"] :where(.stackless-theme) .fct-product-card .fct-product-card-review-count {
+	unicode-bidi: isolate;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-content {
+	display: grid;
+}
+
+:where(.stackless-theme) .fct-product-card p:not(.fct-product-card-excerpt) {
+	margin: 0;
+}
+
+:where(.stackless-theme) .fct-product-card :is(.fct-product-card-excerpt, p.dynamic) {
+	display: none;
+	margin-bottom: 8px;
+	padding-inline: var(--fct-card-padding, 12px);
+	font-size: 14px;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-rating {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding-inline: var(--fct-card-padding, 12px);
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars {
+	display: flex;
+	align-items: center;
+	line-height: 1;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars .fct-star {
+	display: inline-flex;
+	color: var(--fct-review-star-empty-color);
+	font-size: 14px;
+	line-height: 1;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars :is(.fct-star-svg, .fct-star-half-empty) {
+	display: block;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars .fct-star-filled {
+	color: var(--fct-review-star-color);
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars .fct-star-half {
+	position: relative;
+	display: inline-block;
+	line-height: 1;
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars .fct-star-half-empty {
+	color: var(--fct-review-star-empty-color);
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-stars .fct-star-half-fill {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	width: 50%;
+	overflow: hidden;
+	color: var(--fct-review-star-color);
+}
+
+:where(.stackless-theme) .fct-product-card .fct-product-card-review-count {
+	color: var(--fct-card-rating-count-color);
+	font-size: 12px;
+}
+
+/* Buttons sit at the card's foot, so a row of cards lines its buttons up. */
+:where(.stackless-theme) .fct-product-card button,
+:where(.stackless-theme) .fct-product-view-button {
+	min-height: 40px;
+	margin-top: auto;
+	padding: var(--fct-btn-padding-y, 12px) var(--fct-btn-padding-x, 12px);
+	border: 0;
+	border-radius: var(--fct-btn-radius, var(--st-radius));
+	cursor: pointer;
+	font-size: 14px;
+	line-height: 1;
+	text-align: center;
+}
+
+:where(.stackless-theme) .fct-product-card button {
+	width: 100%;
+}
+
+:where(.stackless-theme) .fct-product-view-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* FluentCart's add-to-cart sheet prints after this one at the same weight; in a card its button keeps the card's shape. */
+:where(.stackless-theme) .fct-product-card button.fluent-cart-add-to-cart-button {
+	padding: var(--fct-btn-padding-y, 12px) var(--fct-btn-padding-x, 12px);
+	border-width: 0;
+}
+
+/* Colors at FluentCart's own weight, which its add-to-cart, quick view and swatch styles are written against. */
+body:not(.fluent-cart-no-colors) .fct-product-card button,
+body:not(.fluent-cart-no-colors) .fct-product-view-button {
+	background: var(--fct-card-btn-bg-color);
+	color: var(--fct-card-btn-text-color);
+}
+
+@media (hover: hover) {
+	body:not(.fluent-cart-no-colors) .fct-product-card button:hover,
+	body:not(.fluent-cart-no-colors) .fct-product-view-button:hover {
+		background-color: var(--fct-card-btn-hover-bg-color);
+		color: var(--fct-card-btn-hover-text-color);
+	}
+}
+
+body:not(.fluent-cart-no-colors) .fct-product-card button:focus {
+	color: var(--fct-card-btn-text-color);
+}
+
+body .fct-product-card button.out-of-stock,
+body .fct-product-view-button.out-of-stock {
+	border: 1px solid var(--fct-card-border-color);
+	background: var(--st-surface);
+	box-shadow: none;
+	color: var(--st-muted);
+	cursor: not-allowed;
+	font-weight: 500;
+}
+
+:where(.stackless-theme) .fct-product-card button.fct-card-buy-button {
+	position: relative;
+}
+
+/* The spinner FluentCart shows over Add to cart while the cart updates. */
+:where(.stackless-theme) .fct-product-card button .fluent-cart-loader {
+	position: absolute;
+	inset: 0;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	border-radius: var(--fct-btn-radius, var(--st-radius));
+	background: var(--fct-card-btn-bg-color);
+	pointer-events: none;
+}
+
+:where(.stackless-theme) .fct-product-card button.fct-card-buy-button.fct-loading .fluent-cart-loader,
+:where(.stackless-theme) .fct-product-view-button.group.loading .fluent-cart-loader {
+	display: flex;
+	opacity: 1;
+}
+
+:where(.stackless-theme) .fct-product-card button .fluent-cart-loader svg {
+	width: 20px;
+	height: 20px;
+	margin-inline-end: 8px;
+	color: var(--st-border);
+	fill: currentColor;
+	animation: st-fct-spin 1s linear infinite;
+}
+
+@keyframes st-fct-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:where(.stackless-theme) .fct-product-card button .fluent-cart-loader svg {
+		animation-duration: 2.5s;
+	}
+}
+
+:where(.stackless-theme) :is(.fct-product-card, .fct-product-card-template) > :is(.fluent-cart-add-to-cart-button, .fct-product-view-button, .fct-card-buy-row, .fct-dynamic-product-button) {
+	margin-top: auto;
+}
+
+/* Product lists (FluentCart's related products and product shortcodes): four columns, fewer as the screen narrows. */
+:where(.stackless-theme) .fct-product-list {
+	--fct-product-list-columns: 4;
+	display: grid;
+	grid-template-columns: repeat(var(--fct-product-list-columns), minmax(0, 1fr));
+	gap: var(--fct-grid-gap, 24px);
+}
+
+:where(.stackless-theme) .fct-product-list .fct-product-card a {
+	text-decoration: none;
+}
+
+:where(.stackless-theme) .fct-product-list-container .fct-product-list-heading {
+	margin: 0 0 30px;
+	color: var(--fct-heading-color, var(--st-heading));
+	font-size: 26px;
+	font-weight: 700;
+}
+
+@media (max-width: 990px) {
+	:where(.stackless-theme) .fct-product-list {
+		--fct-product-list-columns: 3 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	:where(.stackless-theme) .fct-product-list {
+		--fct-product-list-columns: 2 !important;
+	}
+}
+
+@media (max-width: 575px) {
+	:where(.stackless-theme) .fct-product-list {
+		--fct-product-list-columns: 1 !important;
+	}
+}
+
+/* The product shortcodes' list view: image beside the details once the list is wide enough. */
+@container product-grid (min-width: 390px) {
+	:where(.stackless-theme) .group.list .fct-product-card img {
+		display: block;
+		height: 100%;
+		aspect-ratio: 1;
+	}
+
+	:where(.stackless-theme) .group.list :is(.fct-product-card button, .fct-product-view-button) {
+		max-width: 178px;
+	}
+}
+
+@container product-grid (min-width: 540px) {
+	:where(.stackless-theme) .group.list .fct-product-card {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	:where(.stackless-theme) .group.list .fct-single-product-card {
+		grid-template-areas: "head body" "head footer";
+	}
+}
+
+/*
+ * Stackless for FluentCart's external products link out from the card. The theme closes
+ * FluentCart's action row for them (inc/fluentcart.php); FluentCart before 2.3.5 has no such
+ * gate, so its sold-out placeholder is hidden here instead of sitting under the link.
+ */
+body.stackless-theme .fct-product-card:is(.gtfc-is-external-product, :has(.gtfc-external-product-button)) :is(.fct-product-view-button, .fluent-cart-add-to-cart-button).out-of-stock:not(.gtfc-external-product-button) {
+	display: none;
+}
+
 /* ------------------------------------------------------------------ Shop */
 body.stackless-theme .fct-shop-view-switcher button,
 body.stackless-theme .fct-card-layout.fct-card-layout.fct-card-layout .fct-card-layout-footer :is(.fct-product-view-button, .fluent-cart-add-to-cart-button) {
