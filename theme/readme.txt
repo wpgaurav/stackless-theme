@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.3.3 =
+* Fix: the columns-2 to columns-6 utility classes no longer turn GT ACF Blocks wrappers into a grid. The Feature Grid block, which uses columns-N to size the grid inside it, shows its heading above its items again.
 
 = 2.3.2 =
 * New: The theme draws FluentCart's product cards itself (shop grids in either card template, related products, carousels and product lists) with the same layout FluentCart uses, in place of FluentCart's product-card.css. Cards follow the theme's colors, corners and dark mode. Add a filter to stackless_theme_fluentcart_own_cards returning false to keep FluentCart's stylesheet.
