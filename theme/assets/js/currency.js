@@ -46,6 +46,28 @@
 		})
 		.catch(function () {});
 
+	function resetBusy(revert) {
+		busy = false;
+		each(function (field) {
+			field.disabled = false;
+			if (revert) {
+				field.value = current;
+			}
+		});
+		each(function (field) {
+			var box = field.closest('[data-st-currency]');
+			if (box) {
+				box.classList.remove('is-busy');
+			}
+		});
+	}
+
+	window.addEventListener('pageshow', function () {
+		if (busy) {
+			resetBusy(false);
+		}
+	});
+
 	document.addEventListener('change', function (event) {
 		var select = event.target;
 		if (!select || !select.matches || !select.matches('[data-st-currency-select]') || busy) {
@@ -58,21 +80,32 @@
 		if (cartHash()) {
 			body.cart_hash = cartHash();
 		}
-		fetch(config.endpoint, {
+		var controller = typeof AbortController === 'function' ? new AbortController() : null;
+		var timer = controller ? window.setTimeout(function () { controller.abort(); }, 10000) : null;
+		var opts = {
 			method: 'POST',
 			credentials: 'same-origin',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(body)
-		})
+		};
+		if (controller) {
+			opts.signal = controller.signal;
+		}
+		fetch(config.endpoint, opts)
 			.then(function (response) {
+				if (timer) {
+					window.clearTimeout(timer);
+				}
 				if (!response.ok) {
 					throw new Error('switch failed');
 				}
 				window.location.reload();
 			})
 			.catch(function () {
-				busy = false;
-				each(function (field) { field.disabled = false; field.value = current; });
+				if (timer) {
+					window.clearTimeout(timer);
+				}
+				resetBusy(true);
 				status(select, config.error || '');
 			});
 	});
