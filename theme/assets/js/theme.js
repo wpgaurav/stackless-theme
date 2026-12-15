@@ -313,8 +313,31 @@
 				continue;
 			}
 			var list = nav.querySelector(':scope > ul, :scope > div > ul');
-			if (list) {
-				over = Math.max(over, list.scrollWidth - nav.clientWidth);
+			if (!list) {
+				continue;
+			}
+			over = Math.max(over, list.scrollWidth - nav.clientWidth);
+			var items = list.children;
+			var firstTop = null;
+			for (var j = 0; j < items.length; j++) {
+				var item = items[j];
+				if (item.offsetParent === null) {
+					continue;
+				}
+				if (firstTop === null) {
+					firstTop = item.offsetTop;
+				} else if (Math.abs(item.offsetTop - firstTop) > 4) {
+					over = Math.max(over, 24);
+				}
+				var link = item.querySelector(':scope > a');
+				if (link) {
+					var cs = getComputedStyle(link);
+					var lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 15) * 1.5;
+					var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+					if (link.getBoundingClientRect().height > pad + lh * 1.65) {
+						over = Math.max(over, 24);
+					}
+				}
 			}
 		}
 		return over;
