@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.3
+Stable tag: 2.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.3.4 =
+* Fix: RSS and Atom feeds get plain content. The Table of Contents block, the Section block's custom CSS and inline icons stay out of feeds, and each FAQ item prints its question as a heading with the answer below it instead of an accordion button with a hidden answer. Pages are unchanged.
 
 = 2.3.3 =
 * Fix: the columns-2 to columns-6 utility classes no longer turn GT ACF Blocks wrappers into a grid. The Feature Grid block, which uses columns-N to size the grid inside it, shows its heading above its items again.
