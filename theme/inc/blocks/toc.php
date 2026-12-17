@@ -37,6 +37,11 @@ function stackless_theme_blocks_toc_levels($raw): array
 
 function stackless_theme_blocks_render_table_of_contents(array $attributes, string $content = ''): string
 {
+    // Feed readers get no script to fill or toggle the list, and its anchors point nowhere there.
+    if (is_feed()) {
+        return '';
+    }
+
     $defaults = stackless_theme_blocks_toc_defaults();
     $args = [
         'title' => !empty($attributes['title']) ? (string) $attributes['title'] : (string) $defaults['title'],
