@@ -21,6 +21,10 @@ function stackless_theme_icon(string $name, int $size = 20, string $label = ''):
     if ($cache[$name] === '') {
         return '';
     }
+    // Feed readers render inline SVG unstyled; keep only a meaningful label.
+    if (is_feed()) {
+        return $label !== '' ? esc_html($label) : '';
+    }
     $a11y = $label !== ''
         ? 'role="img" aria-label="' . esc_attr($label) . '"'
         : 'aria-hidden="true" focusable="false"';

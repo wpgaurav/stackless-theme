@@ -334,6 +334,11 @@ function stackless_theme_blocks_render_faq_item(array $attributes, string $conte
         stackless_theme_blocks_faq_schema_collect($question, $has_blocks ? $blocks : $answer, $has_blocks);
     }
 
+    // Feeds have no accordion script: print the question and its answer as plain content.
+    if (is_feed()) {
+        return '<h3>' . stackless_theme_blocks_text($question) . '</h3>' . ($has_blocks ? $blocks : wp_kses_post(wpautop($answer))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks.
+    }
+
     /*
      * The APG accordion pattern: a real <button> inside an element with heading semantics.
      * role="heading" rather than an <h3>, so questions do not land in the table of contents or
@@ -1226,7 +1231,8 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
     $output = '';
 
     // Raw CSS prints only when trusted (see section-trust.php); otherwise it is left out.
-    if ( $css && stackless_theme_blocks_section_trusted( 'css', $css ) ) {
+    // Feeds skip it: readers drop <style> or show the rules as text.
+    if ( $css && ! is_feed() && stackless_theme_blocks_section_trusted( 'css', $css ) ) {
         $safe_css = preg_replace( '#</\s*style\b[^>]*>#i', '', wp_strip_all_tags( $css ) );
         $output .= '<style>' . $safe_css . '</style>';
     }
