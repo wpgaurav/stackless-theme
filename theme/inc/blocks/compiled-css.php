@@ -16,6 +16,8 @@
  * last saved. A file that no longer matches the theme's block stylesheets (after a theme update)
  * or has gone missing is rebuilt on the next visit, which also covers items saved before the
  * option was ticked. The Customizer preview and post previews keep the separate stylesheets.
+ * A file no page has used for stackless_theme_css_cache_ttl() (30 days) is removed by a daily prune,
+ * never sooner, since cached copies of a page keep linking the file they were built with.
  *
  * Filters: stackless_theme_block_css_handles (the handles one item's file holds, in order).
  *
@@ -191,7 +193,9 @@ function stackless_theme_block_css_signature(array $handles): string
     $parts = [STACKLESS_THEME_BLOCK_CSS_FORMAT, STACKLESS_THEME_VERSION];
     foreach ($handles as $handle) {
         $style = $styles->registered[$handle] ?? null;
-        $parts[] = $handle . '@' . ($style ? (string) $style->src . '#' . (string) $style->ver : '-');
+        // Path and version only: the scheme of src follows is_ssl(), which can differ between requests.
+        $src = $style ? (string) preg_replace('#^(?:https?:)?//[^/]+#', '', (string) $style->src) : '';
+        $parts[] = $handle . '@' . ($style ? $src . '#' . (string) $style->ver : '-');
     }
     return md5(implode('|', $parts));
 }
@@ -229,16 +233,27 @@ function stackless_theme_block_css_compile(int $post_id): array
         if ($chunk === false || trim($chunk) === '') {
             continue;
         }
+        // The file is served from uploads, so relative url() references must point back at the theme.
+        if (function_exists('_wp_normalize_relative_css_links')) {
+            $chunk = _wp_normalize_relative_css_links($chunk, (string) strtok((string) wp_styles()->registered[$handle]->src, '?'));
+        }
         $css .= trim($chunk) . "\n";
         $kept[] = $handle;
     }
 
     if (!$kept) {
-        delete_post_meta($post_id, STACKLESS_THEME_BLOCK_CSS_META);
-        stackless_theme_block_css_clear($post_id);
+        // Nothing to compile: remember that for this revision of the content, so uncached views of a
+        // page without Stackless blocks do not parse it again. Older files stay until the daily prune.
+        update_post_meta($post_id, STACKLESS_THEME_BLOCK_CSS_META, [
+            'v' => STACKLESS_THEME_BLOCK_CSS_FORMAT,
+            'none' => (string) $post->post_modified_gmt,
+        ]);
         return [];
     }
 
+    if (!function_exists('stackless_theme_css_cache_usable') || !stackless_theme_css_cache_usable()) {
+        return [];
+    }
     [$dir] = stackless_theme_block_css_location();
     $name = 'post-' . $post_id . '-' . substr(md5($css), 0, 12) . '.css';
     $path = $dir . '/' . $name;
@@ -253,7 +268,8 @@ function stackless_theme_block_css_compile(int $post_id): array
             return [];
         }
     }
-    stackless_theme_block_css_clear($post_id, $name);
+    // The previous file stays: a CDN or page cache may still serve the page linking it. Files no
+    // page has used for stackless_theme_css_cache_ttl() go in the daily prune.
 
     $meta = [
         'v' => STACKLESS_THEME_BLOCK_CSS_FORMAT,
@@ -297,22 +313,14 @@ add_action('before_delete_post', static function (int $post_id): void {
     stackless_theme_block_css_clear($post_id);
 });
 
-/** Turning the option off removes the files; turning it back on rebuilds each one on its next visit. */
-add_action('customize_save_after', static function (): void {
-    if (stackless_theme_block_css_on()) {
-        return;
-    }
-    [$dir] = stackless_theme_block_css_location();
-    foreach ((array) glob($dir . '/post-*.css') as $file) {
-        wp_delete_file((string) $file);
-    }
-});
 
 /* ------------------------------------------------------------------ Front end */
 
 /**
- * Links the item's compiled file where the block styles printed: ahead of WordPress' global styles
- * (queued at priority 10) and the theme's stylesheets (20). Marks the handles it holds as printed.
+ * Marks the handles the item's compiled file holds as printed, early (before any block renders and
+ * queues its own stylesheet), and remembers the file. The file itself is queued once the post's
+ * content has rendered (stackless_theme_block_css_queue), which is where the block stylesheets it
+ * replaces used to print: after WordPress' core block styles, before global styles.
  */
 add_action('wp_enqueue_scripts', 'stackless_theme_block_css_enqueue', 9);
 function stackless_theme_block_css_enqueue(): void
@@ -324,22 +332,33 @@ function stackless_theme_block_css_enqueue(): void
     if ($post_id <= 0 || post_password_required($post_id)) {
         return;
     }
+    $post = get_post($post_id);
+    if (!$post instanceof WP_Post) {
+        return;
+    }
 
     $meta = get_post_meta($post_id, STACKLESS_THEME_BLOCK_CSS_META, true);
+    // Content known to need no file, unchanged since: nothing to do.
+    if (is_array($meta) && (int) ($meta['v'] ?? 0) === STACKLESS_THEME_BLOCK_CSS_FORMAT && isset($meta['none']) && $meta['none'] === (string) $post->post_modified_gmt) {
+        return;
+    }
     if (!stackless_theme_block_css_current($meta)) {
-        $post = get_post($post_id);
-        if (!$post instanceof WP_Post || !in_array($post->post_status, ['publish', 'private'], true)) {
+        if (!in_array($post->post_status, ['publish', 'private'], true)) {
             return;
         }
         $meta = stackless_theme_block_css_compile($post_id);
-        if (!$meta) {
+        if (empty($meta['file'])) {
             return;
         }
     }
 
-    [, $url] = stackless_theme_block_css_location();
+    [$dir, $url] = stackless_theme_block_css_location();
+    stackless_theme_css_cache_touch($dir . '/' . $meta['file']);
+    stackless_theme_css_cache_prune($dir);
     // The file name carries its content hash, so no version query is needed.
-    wp_enqueue_style('stackless-blocks-compiled', $url . '/' . $meta['file'], [], null);
+    wp_register_style('stackless-blocks-compiled', $url . '/' . $meta['file'], [], null);
+    $GLOBALS['stackless_theme_block_css_post'] = $post_id;
+    stackless_theme_block_css_claim_slot();
 
     $styles = wp_styles();
     foreach ($meta['handles'] as $handle) {
@@ -348,3 +367,40 @@ function stackless_theme_block_css_enqueue(): void
         }
     }
 }
+
+/**
+ * WordPress prints a late block stylesheet where block styles belong (its block styles placeholder,
+ * before global styles and the theme's own sheets) only when some block type lists the handle in
+ * its style_handles; any other late sheet goes to the end of the head. List the compiled file on
+ * one Stackless block type so it lands where the stylesheets it replaces would have.
+ */
+function stackless_theme_block_css_claim_slot(): void
+{
+    foreach (WP_Block_Type_Registry::get_instance()->get_all_registered() as $block_type) {
+        if (!str_starts_with($block_type->name, 'stackless/')) {
+            continue;
+        }
+        if (!in_array('stackless-blocks-compiled', $block_type->style_handles, true)) {
+            $block_type->style_handles[] = 'stackless-blocks-compiled';
+        }
+        return;
+    }
+}
+
+/** Queues the compiled file once the queried post's own content has rendered. */
+add_filter('the_content', 'stackless_theme_block_css_queue', PHP_INT_MAX);
+function stackless_theme_block_css_queue($content)
+{
+    $post_id = (int) ($GLOBALS['stackless_theme_block_css_post'] ?? 0);
+    if ($post_id > 0 && (int) get_the_ID() === $post_id && wp_style_is('stackless-blocks-compiled', 'registered') && !wp_style_is('stackless-blocks-compiled')) {
+        wp_enqueue_style('stackless-blocks-compiled');
+    }
+    return $content;
+}
+
+/** The content rendered some other way (a builder, a template block): queue the file before late styles print. */
+add_action('wp_footer', static function (): void {
+    if ((int) ($GLOBALS['stackless_theme_block_css_post'] ?? 0) > 0 && wp_style_is('stackless-blocks-compiled', 'registered') && !wp_style_is('stackless-blocks-compiled')) {
+        wp_enqueue_style('stackless-blocks-compiled');
+    }
+}, 0);

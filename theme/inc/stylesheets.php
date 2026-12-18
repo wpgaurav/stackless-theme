@@ -15,6 +15,7 @@
  * Stackless block stylesheets stay out, since they differ from page to page (see
  * inc/blocks/compiled-css.php). Files live in uploads/stackless/css, named by a hash of what went
  * into them, so an edited stylesheet or a changed setting gets a new file and old pages keep theirs.
+ * A file no page has used for stackless_theme_css_cache_ttl() (30 days) goes in a daily prune.
  *
  * Front end only; the Customizer preview keeps the separate stylesheets so its live changes show.
  *
@@ -24,9 +25,6 @@
  */
 
 defined('ABSPATH') || exit;
-
-/** Keep at most this many cached files; the oldest go first. */
-const STACKLESS_THEME_STYLESHEETS_KEEP = 300;
 
 /** 'default', 'files' or 'bundle'. */
 function stackless_theme_sanitize_stylesheets($value): string
@@ -38,6 +36,9 @@ function stackless_theme_sanitize_stylesheets($value): string
 function stackless_theme_stylesheets_mode(): string
 {
     if (is_admin() || is_customize_preview() || is_rtl() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return 'default';
+    }
+    if (!function_exists('stackless_theme_css_cache_usable') || !stackless_theme_css_cache_usable()) {
         return 'default';
     }
     $mode = function_exists('stackless_theme_option') ? stackless_theme_option('stackless_perf_stylesheets') : 'default';
@@ -154,7 +155,9 @@ function stackless_theme_stylesheets_write(string $key, callable $build): string
     [$dir, $url] = stackless_theme_stylesheets_location();
     $name = $key . '.css';
     $path = $dir . '/' . $name;
-    if (!is_file($path)) {
+    if (is_file($path)) {
+        stackless_theme_css_cache_touch($path);
+    } else {
         $css = (string) $build();
         if ($css === '' || !wp_mkdir_p($dir) || !is_writable($dir)) {
             return '';
@@ -165,26 +168,9 @@ function stackless_theme_stylesheets_write(string $key, callable $build): string
             wp_delete_file($temp);
             return '';
         }
-        stackless_theme_stylesheets_prune($dir, $name);
     }
+    stackless_theme_css_cache_prune($dir);
     return $url . '/' . $name;
-}
-
-/** Keeps the folder to STACKLESS_THEME_STYLESHEETS_KEEP files, oldest out first. */
-function stackless_theme_stylesheets_prune(string $dir, string $keep): void
-{
-    $files = (array) glob($dir . '/*.css');
-    if (count($files) <= STACKLESS_THEME_STYLESHEETS_KEEP) {
-        return;
-    }
-    usort($files, static function ($a, $b): int {
-        return (int) @filemtime((string) $a) <=> (int) @filemtime((string) $b);
-    });
-    foreach (array_slice($files, 0, count($files) - STACKLESS_THEME_STYLESHEETS_KEEP) as $file) {
-        if (basename((string) $file) !== $keep) {
-            wp_delete_file((string) $file);
-        }
-    }
 }
 
 /**
@@ -323,13 +309,3 @@ function stackless_theme_stylesheets_rewrite(): void
     }
 }
 
-/** Turning the setting back to default removes the cached files. */
-add_action('customize_save_after', static function (): void {
-    if (stackless_theme_sanitize_stylesheets(function_exists('stackless_theme_option') ? stackless_theme_option('stackless_perf_stylesheets') : 'default') !== 'default') {
-        return;
-    }
-    [$dir] = stackless_theme_stylesheets_location();
-    foreach ((array) glob($dir . '/*.css') as $file) {
-        wp_delete_file((string) $file);
-    }
-});
