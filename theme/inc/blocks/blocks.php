@@ -90,6 +90,12 @@ function stackless_theme_blocks(): array
             'callback' => 'stackless_theme_blocks_render_faq_item',
             'style' => false,
             'editor' => false,
+            // Declared here as well as in the editor script, so writers that keep only
+            // server-registered attributes (Unblock, REST block parsers) keep the question.
+            'attributes' => [
+                'question' => ['type' => 'string'],
+                'answer' => ['type' => 'string'],
+            ],
         ],
         'github-card' => [
             'title' => __('GitHub Card', 'stackless-theme'),
@@ -324,6 +330,11 @@ function stackless_theme_blocks(): array
             'callback' => 'stackless_theme_blocks_render_step',
             'style' => false,
             'editor' => false,
+            'attributes' => [
+                'number' => ['type' => 'string'],
+                'title' => ['type' => 'string'],
+                'text' => ['type' => 'string'],
+            ],
         ],
         'steps' => [
             'title' => __('Steps', 'stackless-theme'),
