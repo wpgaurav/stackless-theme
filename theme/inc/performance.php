@@ -28,6 +28,8 @@ function stackless_theme_performance_defaults(): array
         'stackless_perf_jquery_migrate' => false,
         'stackless_perf_global_styles' => 'inline',
         'stackless_perf_block_css' => false,
+        'stackless_perf_stylesheets' => 'default',
+        'stackless_perf_search_on_demand' => false,
     ];
 }
 
@@ -120,6 +122,29 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
         'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
         'type' => 'checkbox',
         'priority' => $priority + 10,
+    ]);
+
+    $wp_customize->add_setting('stackless_perf_stylesheets', ['default' => 'default', 'sanitize_callback' => 'stackless_theme_sanitize_stylesheets']);
+    $wp_customize->add_control('stackless_perf_stylesheets', [
+        'label' => __('Theme stylesheets', 'stackless-theme'),
+        'description' => __('How the theme\'s and Stackless Theme Pro\'s CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins\' styles print where they always did, so nothing changes order.', 'stackless-theme'),
+        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
+        'type' => 'radio',
+        'priority' => $priority + 20,
+        'choices' => [
+            'default' => __('Separate files, small ones inline (WordPress default)', 'stackless-theme'),
+            'files' => __('Inline styles moved into cached files', 'stackless-theme'),
+            'bundle' => __('One cached stylesheet for the theme', 'stackless-theme'),
+        ],
+    ]);
+
+    $wp_customize->add_setting('stackless_perf_search_on_demand', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp_customize->add_control('stackless_perf_search_on_demand', [
+        'label' => __('Load search when a visitor reaches for it', 'stackless-theme'),
+        'description' => __('The search overlay\'s styles and script load when the search button is hovered, focused or tapped (or Cmd/Ctrl+K pressed), instead of on every page. The first open waits a moment for them. Not used with the sidebar header, whose search field shows all the time.', 'stackless-theme'),
+        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
+        'type' => 'checkbox',
+        'priority' => $priority + 30,
     ]);
 }
 

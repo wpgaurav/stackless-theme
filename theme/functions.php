@@ -28,6 +28,7 @@ require STACKLESS_THEME_DIR . '/inc/page-blocks.php';
 require STACKLESS_THEME_DIR . '/inc/blocks/blocks.php';
 require STACKLESS_THEME_DIR . '/inc/performance.php';
 require STACKLESS_THEME_DIR . '/inc/blocks/compiled-css.php';
+require STACKLESS_THEME_DIR . '/inc/stylesheets.php';
 
 if (class_exists('WooCommerce')) {
     require STACKLESS_THEME_DIR . '/inc/woocommerce.php';
