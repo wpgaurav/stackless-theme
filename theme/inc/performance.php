@@ -27,6 +27,7 @@ function stackless_theme_performance_defaults(): array
         'stackless_perf_dashicons' => false,
         'stackless_perf_jquery_migrate' => false,
         'stackless_perf_global_styles' => 'inline',
+        'stackless_perf_block_css' => false,
     ];
 }
 
@@ -110,6 +111,15 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
             'file' => __('A cached file', 'stackless-theme'),
             'preload' => __('A cached file, preloaded', 'stackless-theme'),
         ],
+    ]);
+
+    $wp_customize->add_setting('stackless_perf_block_css', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
+    $wp_customize->add_control('stackless_perf_block_css', [
+        'label' => __('One stylesheet for each page\'s blocks', 'stackless-theme'),
+        'description' => __('Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles.', 'stackless-theme'),
+        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
+        'type' => 'checkbox',
+        'priority' => $priority + 10,
     ]);
 }
 
