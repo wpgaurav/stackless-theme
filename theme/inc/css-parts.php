@@ -103,7 +103,7 @@ function stackless_theme_layout_parts(): array
         if (stackless_theme_store_setup() || defined('STACKLESS_VERSION')) {
             $parts[] = 'store';
         }
-        if ($toolbar || stackless_theme_option('stackless_header_search')) {
+        if ($toolbar || (stackless_theme_option('stackless_header_search') && !stackless_theme_search_on_demand())) {
             $parts[] = 'search';
         }
         if ($toolbar) {
@@ -173,4 +173,51 @@ function stackless_theme_style_parts_inline(): void
         $styles->add_data($last, 'after', array_merge((array) ($styles->get_data($last, 'after') ?: []), (array) $after));
         $styles->add_data($core_handle, 'after', []);
     }
+}
+
+/**
+ * Whether the search overlay's stylesheet waits until a visitor reaches for search (Performance >
+ * Load search when a visitor reaches for it). Not with the store toolbar or the sidebar header,
+ * which show a search field on load, nor in the Customizer preview.
+ */
+function stackless_theme_search_on_demand(): bool
+{
+    static $on = null;
+    if ($on !== null) {
+        return $on;
+    }
+    $on = !is_admin() && !is_customize_preview()
+        && (bool) stackless_theme_option('stackless_perf_search_on_demand')
+        && (bool) stackless_theme_option('stackless_header_search')
+        && stackless_theme_option('stackless_header_layout') !== 'sidebar'
+        && !stackless_theme_store_toolbar_shows();
+    $on = (bool) apply_filters('stackless_theme_search_on_demand', $on);
+    return $on;
+}
+
+/**
+ * The on-demand loader: hovering, focusing or touching the search button fetches the stylesheet; a
+ * click that arrives first waits for it and is then replayed, so the overlay never opens unstyled.
+ * When Stackless Theme Pro's search takes over the button (window.stacklessProSearchHijack), the
+ * theme's overlay never opens, so its stylesheet is not fetched at all.
+ */
+add_action('wp_footer', 'stackless_theme_search_loader', 21);
+function stackless_theme_search_loader(): void
+{
+    if (!stackless_theme_search_on_demand() || !stackless_theme_split_css() || in_array('search', stackless_theme_layout_parts(), true)) {
+        return;
+    }
+    $path = stackless_theme_asset('assets/css/layout-search.css');
+    if (!is_readable(STACKLESS_THEME_DIR . '/' . $path)) {
+        return;
+    }
+    $href = add_query_arg('ver', stackless_theme_asset_version($path), STACKLESS_THEME_URI . '/' . $path);
+    $js = '(function(){var h=' . wp_json_encode(esc_url_raw($href)) . ',id="stackless-theme-layout-search-css",p=null,ready=false,s=\'[data-st-toggle="search"]\';'
+        . 'function hijack(){return !!window.stacklessProSearchHijack;}'
+        . 'function load(){if(p)return p;p=new Promise(function(r){if(document.getElementById(id)){ready=true;return r();}var l=document.createElement("link");l.rel="stylesheet";l.id=id;l.href=h;l.onload=l.onerror=function(){ready=true;r();};document.head.appendChild(l);});return p;}'
+        . 'function hit(e){return e.target&&e.target.closest?e.target.closest(s):null;}'
+        . '["pointerover","focusin","touchstart"].forEach(function(t){document.addEventListener(t,function(e){if(!hijack()&&hit(e))load();},{passive:true,capture:true});});'
+        . 'document.addEventListener("click",function(e){if(ready||hijack())return;var b=hit(e);if(!b)return;e.preventDefault();e.stopImmediatePropagation();load().then(function(){b.click();});},true);'
+        . '})();';
+    wp_print_inline_script_tag($js, ['id' => 'stackless-theme-search-loader']);
 }
