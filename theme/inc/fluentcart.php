@@ -333,6 +333,14 @@ function stackless_theme_fluentcart_disable_auto_single($disabled)
         && stackless_theme_uses_page_blocks_template()) {
         return true;
     }
+    // The theme's Full width and Canvas templates hold a whole product page built in the editor too.
+    if (is_singular('fluent-products') && in_array(
+        (string) get_page_template_slug((int) get_queried_object_id()),
+        ['page-templates/full-width.php', 'page-templates/canvas.php'],
+        true
+    )) {
+        return true;
+    }
     return $disabled;
 }
 

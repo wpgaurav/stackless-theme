@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Full width (no title)
- * Template Post Type: post, page
+ * Template Post Type: post, page, fluent-products
  *
  * Header and footer with the content edge to edge: groups, covers and sections run full width,
  * text blocks keep the reading width, wide blocks the wide width.

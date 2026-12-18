@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Canvas (no header or footer)
- * Template Post Type: post, page
+ * Template Post Type: post, page, fluent-products
  *
  * Only the content, edge to edge, for landing pages that bring their own header and footer.
  * Scripts and styles still load through wp_head() and wp_footer().
