@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.3.5 =
+* New: Customize > Stackless Theme > Performance > "One stylesheet for each page's blocks" joins the Stackless block styles a page uses into one cached file, rebuilt when the page is saved. Pages without Stackless blocks skip the work, and unused files are cleaned up after 90 days.
+* New: "Theme stylesheets" in the same section loads the theme's own styles as cached files, or as one bundle per type of page, instead of inline style tags.
+* New: "Load search when a visitor reaches for it" loads the search styles, and Stackless Theme Pro's search, only when a visitor hovers, taps or presses Cmd/Ctrl+K. The first tap opens search as soon as it loads and keeps the phone keyboard open.
+* Fix: tools that save blocks on the server, such as Unblock, no longer drop FAQ questions, step titles and other Stackless block settings. Every block attribute is now registered in PHP.
 
 = 2.3.4 =
 * Fix: RSS and Atom feeds get plain content. The Table of Contents block, the Section block's custom CSS and inline icons stay out of feeds, and each FAQ item prints its question as a heading with the answer below it instead of an accordion button with a hidden answer. Pages are unchanged.
