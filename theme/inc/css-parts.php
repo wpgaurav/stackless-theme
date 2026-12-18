@@ -212,12 +212,17 @@ function stackless_theme_search_loader(): void
         return;
     }
     $href = add_query_arg('ver', stackless_theme_asset_version($path), STACKLESS_THEME_URI . '/' . $path);
-    $js = '(function(){var h=' . wp_json_encode(esc_url_raw($href)) . ',id="stackless-theme-layout-search-css",p=null,ready=false,s=\'[data-st-toggle="search"]\';'
+    // One held click at a time (a second tap while loading is swallowed, so the overlay does not open
+    // and close again). A stand-in field takes focus inside the tap, so phones keep the keyboard up
+    // for the real field once the replayed click opens the overlay. The stylesheet goes in before
+    // Additional CSS (#wp-custom-css), so the site's own overrides still win.
+    $js = '(function(){var h=' . wp_json_encode(esc_url_raw($href)) . ',id="stackless-theme-layout-search-css",p=null,ready=false,held=false,s=\'[data-st-toggle="search"]\';'
         . 'function hijack(){return !!window.stacklessProSearchHijack;}'
-        . 'function load(){if(p)return p;p=new Promise(function(r){if(document.getElementById(id)){ready=true;return r();}var l=document.createElement("link");l.rel="stylesheet";l.id=id;l.href=h;l.onload=l.onerror=function(){ready=true;r();};document.head.appendChild(l);});return p;}'
+        . 'function load(){if(p)return p;p=new Promise(function(r){if(document.getElementById(id)){ready=true;return r();}var l=document.createElement("link");l.rel="stylesheet";l.id=id;l.href=h;l.onload=l.onerror=function(){ready=true;r();};var c=document.getElementById("wp-custom-css");if(c&&c.parentNode){c.parentNode.insertBefore(l,c);}else{document.head.appendChild(l);}});return p;}'
+        . 'function stand(){var i=document.createElement("input");i.type="text";i.setAttribute("aria-label","Search");i.tabIndex=-1;i.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0";document.body.appendChild(i);try{i.focus({preventScroll:true});}catch(x){}var done=function(){if(i.parentNode)i.parentNode.removeChild(i);};i.addEventListener("blur",done);setTimeout(done,4000);return function(){setTimeout(function(){if(document.activeElement!==i)done();},800);};}'
         . 'function hit(e){return e.target&&e.target.closest?e.target.closest(s):null;}'
         . '["pointerover","focusin","touchstart"].forEach(function(t){document.addEventListener(t,function(e){if(!hijack()&&hit(e))load();},{passive:true,capture:true});});'
-        . 'document.addEventListener("click",function(e){if(ready||hijack())return;var b=hit(e);if(!b)return;e.preventDefault();e.stopImmediatePropagation();load().then(function(){b.click();});},true);'
+        . 'document.addEventListener("click",function(e){if(ready||hijack())return;var b=hit(e);if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(held)return;held=true;var tidy=stand();load().then(function(){held=false;b.click();tidy();});},true);'
         . '})();';
     wp_print_inline_script_tag($js, ['id' => 'stackless-theme-search-loader']);
 }

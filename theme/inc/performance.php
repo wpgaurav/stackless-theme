@@ -148,6 +148,62 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
     ]);
 }
 
+/* ------------------------------------------------------------------ Cached CSS files */
+
+/**
+ * How long a cached CSS file (uploads/stackless) stays after its last use. Pages a CDN or page
+ * cache still serves keep linking the file names they were built with, so a file must outlive
+ * any cached copy of a page that links it. Filter stackless_theme_css_cache_ttl (seconds).
+ */
+function stackless_theme_css_cache_ttl(): int
+{
+    return max(DAY_IN_SECONDS, (int) apply_filters('stackless_theme_css_cache_ttl', 90 * DAY_IN_SECONDS));
+}
+
+/**
+ * Whether cached CSS files can be served from uploads: the folder's URL is on this site's own host.
+ * An uploads URL on another host (offloaded media, a push CDN) may not serve files written here, so
+ * the cached-file options then stand down and stylesheets load as usual. A pull CDN that mirrors
+ * the site can opt in with the stackless_theme_css_cache_usable filter.
+ */
+function stackless_theme_css_cache_usable(): bool
+{
+    static $usable = null;
+    if ($usable === null) {
+        $uploads = (string) wp_parse_url((string) wp_upload_dir(null, false)['baseurl'], PHP_URL_HOST);
+        $hosts = array_filter([(string) wp_parse_url(home_url(), PHP_URL_HOST), (string) wp_parse_url(site_url(), PHP_URL_HOST)]);
+        $usable = (bool) apply_filters('stackless_theme_css_cache_usable', $uploads !== '' && in_array(strtolower($uploads), array_map('strtolower', $hosts), true));
+    }
+    return $usable;
+}
+
+/** Marks a cached file as in use: its modified time moves to now, at most once a day. */
+function stackless_theme_css_cache_touch(string $path): void
+{
+    $modified = @filemtime($path);
+    if ($modified !== false && $modified < time() - DAY_IN_SECONDS) {
+        @touch($path); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- best effort.
+    }
+}
+
+/** At most once a day, removes the cached files in $dir that no page has used for the TTL. */
+function stackless_theme_css_cache_prune(string $dir): void
+{
+    $key = 'stackless_theme_css_pruned_' . substr(md5($dir), 0, 8);
+    if ((int) get_option($key, 0) > time() - DAY_IN_SECONDS || !is_dir($dir)) {
+        return;
+    }
+    // Autoloaded: it is read on every front-end view that links a cached file.
+    update_option($key, time(), true);
+    $cutoff = time() - stackless_theme_css_cache_ttl();
+    foreach ((array) glob(trailingslashit($dir) . '*.css') as $file) {
+        $modified = @filemtime((string) $file);
+        if ($modified !== false && $modified < $cutoff) {
+            wp_delete_file((string) $file);
+        }
+    }
+}
+
 /* ------------------------------------------------------------------ Front end */
 
 /**

@@ -676,6 +676,27 @@ function stackless_theme_blocks_asset(string $type, string $name): string
     return is_readable(STACKLESS_THEME_DIR . '/' . $path) ? stackless_theme_asset($path) : '';
 }
 
+/**
+ * WordPress drops a declared attribute whose stored value fails its type before the block renders.
+ * Attributes declared without a default (the ones the editor scripts also declare, registered here
+ * so writers that keep only server-registered attributes keep them) accept any scalar, so a value
+ * a script or AI writer stored as 1 instead of "1" still reaches the render callback, as it did
+ * before they were declared. The callbacks already read these values loosely.
+ */
+function stackless_theme_blocks_loose_attributes(array $attributes): array
+{
+    foreach ($attributes as $name => $schema) {
+        if (!is_array($schema) || array_key_exists('default', $schema) || isset($schema['enum'])) {
+            continue;
+        }
+        $type = $schema['type'] ?? null;
+        if (in_array($type, ['string', 'number', 'integer', 'boolean'], true)) {
+            $attributes[$name]['type'] = ['string', 'number', 'boolean'];
+        }
+    }
+    return $attributes;
+}
+
 add_action('init', 'stackless_theme_blocks_register');
 function stackless_theme_blocks_register(): void
 {
@@ -714,6 +735,9 @@ function stackless_theme_blocks_register(): void
             if (isset($block[$key])) {
                 $args[$key] = $block[$key];
             }
+        }
+        if (!empty($args['attributes'])) {
+            $args['attributes'] = stackless_theme_blocks_loose_attributes((array) $args['attributes']);
         }
         if (!empty($block['callback']) && is_callable($block['callback'])) {
             $args['render_callback'] = stackless_theme_blocks_render((string) $slug, $block['callback']);
