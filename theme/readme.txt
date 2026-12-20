@@ -51,6 +51,15 @@ Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.
 
 == Changelog ==
 
+= 2.3.6 =
+* New: Customize > Stackless Theme > Performance is grouped under Leave out, Stylesheets, Loading, and Images, fonts and icons.
+* New: "Unused CSS" gives each page only the theme rules it can use, as trimmed cached files or inline in the page (critical CSS, no render-blocking theme requests). The full stylesheets follow in the background, so anything a script adds later is styled. "Always keep these classes" and "Leave these pages whole" fine-tune it; cart, checkout and account pages of WooCommerce, Easy Digital Downloads and FluentCart are always left whole.
+* New: "Third-party scripts" delays known trackers, pixels and chat widgets, or every script from another site, until the first interaction or a few seconds after load. Consent, payment and captcha scripts never wait.
+* New: comments that load when a visitor reaches them, off-screen drawing for the footer and comments, preload headers (103 Early Hints on Cloudflare), image sizes from the layout, fallback font metrics for the included fonts, and one SVG sprite for icons.
+* New: shorter post class lists, and comment feed and next/previous post links can be left out. Shorter class lists keep any class your Additional CSS or header and footer code uses.
+* New: Appearance > Stackless > Measure performance compares a few pages with every option off and as set now.
+* New: with GT Performance active, each asset is optimized once: GT Performance leaves the theme's CSS and scripts to the theme's own options when they are on.
+
 = 2.3.5 =
 * New: Customize > Stackless Theme > Performance > "One stylesheet for each page's blocks" joins the Stackless block styles a page uses into one cached file, rebuilt when the page is saved. Pages without Stackless blocks skip the work, and unused files are cleaned up after 90 days.
 * New: "Theme stylesheets" in the same section loads the theme's own styles as cached files, or as one bundle per type of page, instead of inline style tags.
