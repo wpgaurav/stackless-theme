@@ -62,7 +62,7 @@ function stackless_theme_unused_css_skipped(): bool
 {
     $skip = (function_exists('is_cart') && (is_cart() || is_checkout() || is_account_page()))
         || (function_exists('edd_is_checkout') && (edd_is_checkout() || (function_exists('edd_is_purchase_history_page') && edd_is_purchase_history_page())))
-        || (is_singular() && has_shortcode((string) get_post_field('post_content', (int) get_queried_object_id()), 'fluent_cart_checkout'));
+        || stackless_theme_unused_css_fluentcart_page();
     if (!$skip) {
         $path = '/' . ltrim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/', PHP_URL_PATH), '/'); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- compared only.
         $home = rtrim((string) wp_parse_url(home_url(), PHP_URL_PATH), '/');
@@ -78,6 +78,34 @@ function stackless_theme_unused_css_skipped(): bool
         }
     }
     return (bool) apply_filters('stackless_theme_unused_css_skip', $skip);
+}
+
+/**
+ * Whether this is one of FluentCart's cart, checkout, account or receipt pages: one its store
+ * settings name, or any page that prints its cart, checkout, receipt or customer profile.
+ */
+function stackless_theme_unused_css_fluentcart_page(): bool
+{
+    if (!defined('FLUENTCART_VERSION') || !is_singular()) {
+        return false;
+    }
+    $id = (int) get_queried_object_id();
+    $settings = get_option('fluent_cart_store_settings');
+    if (is_string($settings)) {
+        $settings = json_decode($settings, true);
+    }
+    foreach (['checkout_page_id', 'cart_page_id', 'customer_profile_page_id', 'receipt_page_id'] as $key) {
+        if (is_array($settings) && (int) ($settings[$key] ?? 0) === $id) {
+            return true;
+        }
+    }
+    $content = (string) get_post_field('post_content', $id);
+    foreach (['fluent_cart_checkout', 'fluent_cart_cart', 'fluent_cart_receipt', 'fluent_cart_customer_profile'] as $shortcode) {
+        if (has_shortcode($content, $shortcode)) {
+            return true;
+        }
+    }
+    return (bool) preg_match('/<!-- wp:fluent-cart\/(checkout|cart|customer-profile|receipt)\b/', $content);
 }
 
 /** Whether the full stylesheets follow the trimmed ones, loading after the page has shown. */
