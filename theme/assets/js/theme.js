@@ -291,9 +291,116 @@
 			wide.addListener(handler);
 		}
 	}
+
+	// Single-row desktop header guard: if a top-bar menu overflows its single row at any desktop
+	// width (many links, zoomed text, wide logo or CTA), collapse cleanly to the menu button instead
+	// of dropping onto two rows, and expand back once there is comfortable room.
+	var topHeader = !document.getElementById('site-rail') && document.querySelector('.site-header');
+	var headerInner = topHeader && topHeader.querySelector('.site-header__inner');
+	var navToggleBtn = topHeader && topHeader.querySelector('[data-st-toggle="nav"]');
+	var headerNavs = topHeader ? Array.prototype.slice.call(topHeader.querySelectorAll('.site-nav')) : [];
+	var collapseUntil = 0;
+	var navMeasureQueued = false;
+
+	function navOverflowPx() {
+		if (!headerInner) {
+			return 0;
+		}
+		var over = Math.max(0, headerInner.scrollWidth - headerInner.clientWidth);
+		for (var i = 0; i < headerNavs.length; i++) {
+			var nav = headerNavs[i];
+			if (!nav.offsetParent) {
+				continue;
+			}
+			var list = nav.querySelector(':scope > ul, :scope > div > ul');
+			if (!list) {
+				continue;
+			}
+			over = Math.max(over, list.scrollWidth - nav.clientWidth);
+			var items = list.children;
+			var firstTop = null;
+			for (var j = 0; j < items.length; j++) {
+				var item = items[j];
+				if (item.offsetParent === null) {
+					continue;
+				}
+				if (firstTop === null) {
+					firstTop = item.offsetTop;
+				} else if (Math.abs(item.offsetTop - firstTop) > 4) {
+					over = Math.max(over, 24);
+				}
+				var link = item.querySelector(':scope > a');
+				if (link) {
+					var cs = getComputedStyle(link);
+					var lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 15) * 1.5;
+					var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+					if (link.getBoundingClientRect().height > pad + lh * 1.65) {
+						over = Math.max(over, 24);
+					}
+				}
+			}
+		}
+		return over;
+	}
+
+	function syncNavCollapse() {
+		navMeasureQueued = false;
+		if (!headerInner || !navToggleBtn || !headerNavs.length) {
+			return;
+		}
+		if (!wide.matches) {
+			collapseUntil = 0;
+			html.classList.remove('is-nav-collapsed');
+			return;
+		}
+		var innerWidth = headerInner.clientWidth;
+		if (html.classList.contains('is-nav-collapsed')) {
+			if (collapseUntil && innerWidth < collapseUntil) {
+				return;
+			}
+			html.classList.remove('is-nav-collapsed');
+			var stillOver = navOverflowPx();
+			if (stillOver > 2) {
+				collapseUntil = innerWidth + stillOver + 24;
+				html.classList.add('is-nav-collapsed');
+				return;
+			}
+			collapseUntil = 0;
+			if (html.classList.contains('nav-open')) {
+				setOpen(navToggleBtn, false);
+			}
+			return;
+		}
+		var over = navOverflowPx();
+		if (over > 2) {
+			collapseUntil = innerWidth + over + 24;
+			html.classList.add('is-nav-collapsed');
+		}
+	}
+
+	function queueNavCollapse() {
+		if (!navMeasureQueued) {
+			navMeasureQueued = true;
+			window.requestAnimationFrame(syncNavCollapse);
+		}
+	}
+
+	if (headerInner && navToggleBtn && headerNavs.length) {
+		syncNavCollapse();
+		window.addEventListener('resize', queueNavCollapse, { passive: true });
+		window.addEventListener('load', queueNavCollapse);
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(queueNavCollapse);
+		}
+		if (window.ResizeObserver) {
+			new window.ResizeObserver(queueNavCollapse).observe(headerInner);
+		}
+	}
+
 	onWideChange(function (query) {
+		syncNavCollapse();
 		var toggle = document.querySelector('[data-st-toggle="nav"]');
-		if (query.matches && toggle) {
+		if (query.matches && toggle && !html.classList.contains('is-nav-collapsed')) {
 			setOpen(toggle, false);
 		}
 	});

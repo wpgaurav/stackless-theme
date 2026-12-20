@@ -344,6 +344,8 @@ function stackless_theme_tools_notice(): void
         'imported' => ['success', sprintf(__('Imported %1$d settings (%2$d skipped). The previous settings are saved as a backup below.', 'stackless-theme'), $count, $dropped)],
         'restored' => ['success', __('Backup restored.', 'stackless-theme')],
         'no-backup' => ['error', __('That backup no longer exists.', 'stackless-theme')],
+        'measured' => ['success', __('Performance measured. The report is below.', 'stackless-theme')],
+        'measure-failed' => ['error', __('The site could not fetch its own pages. A firewall or a login wall may be blocking requests from the server to itself.', 'stackless-theme')],
     ];
     if (isset($messages[$notice])) {
         stackless_theme_admin_notice($messages[$notice][0], $messages[$notice][1]);
@@ -358,12 +360,28 @@ function stackless_theme_tools_performance_summary(): array
         'head_links' => __('Extra head links', 'stackless-theme'),
         'embeds' => __('Embed cards', 'stackless-theme'),
         'body_classes' => __('Body classes', 'stackless-theme'),
+        'post_classes' => __('Post classes', 'stackless-theme'),
+        'feed_links' => __('Comment feed and next/previous links', 'stackless-theme'),
         'dashicons' => __('Dashicons', 'stackless-theme'),
         'jquery_migrate' => __('jQuery Migrate', 'stackless-theme'),
+        'global_styles' => __('Global styles as a file', 'stackless-theme'),
+        'block_css' => __('One block stylesheet per page', 'stackless-theme'),
+        'stylesheets' => __('Cached theme stylesheets', 'stackless-theme'),
+        'unused_css' => __('Unused CSS', 'stackless-theme'),
+        'search_on_demand' => __('Search on demand', 'stackless-theme'),
+        'comments_on_demand' => __('Comments on demand', 'stackless-theme'),
+        'content_visibility' => __('Off-screen drawing', 'stackless-theme'),
+        'early_hints' => __('Preload headers', 'stackless-theme'),
+        'delay_js' => __('Delayed third-party scripts', 'stackless-theme'),
+        'image_sizes' => __('Image sizes', 'stackless-theme'),
+        'font_fallbacks' => __('Fallback font metrics', 'stackless-theme'),
+        'svg_sprite' => __('SVG icon sprite', 'stackless-theme'),
     ];
     $on = [];
+    $defaults = function_exists('stackless_theme_performance_defaults') ? stackless_theme_performance_defaults() : [];
     foreach ($labels as $key => $label) {
-        if (function_exists('stackless_theme_performance') && stackless_theme_performance($key)) {
+        $id = 'stackless_perf_' . $key;
+        if (array_key_exists($id, $defaults) && stackless_theme_option($id) != $defaults[$id]) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- booleans stored as 1/''.
             $on[] = $label;
         }
     }
@@ -471,12 +489,22 @@ function stackless_theme_tools_render(): void
                         <p class="stackless-help">
                             <?php
                             echo esc_html($perf_on
-                                /* translators: %s: list of options, e.g. "Emoji script, Dashicons" */
-                                ? sprintf(__('Left out of every page: %s.', 'stackless-theme'), implode(', ', $perf_on))
+                                /* translators: %s: list of options that are on, e.g. "Emoji script, Dashicons" */
+                                ? sprintf(__('On: %s.', 'stackless-theme'), implode(', ', $perf_on))
                                 : __('WordPress adds an emoji script, head links, embed discovery and more to every page. Choose what this site can do without.', 'stackless-theme'));
                             ?>
                         </p>
-                        <p><a class="button" href="<?php echo esc_url(add_query_arg(['autofocus[section]' => 'stackless_theme_performance', 'return' => rawurlencode(stackless_theme_tools_url())], admin_url('customize.php'))); ?>"><?php esc_html_e('Open Performance in the Customizer', 'stackless-theme'); ?></a></p>
+                        <?php if (function_exists('stackless_theme_perf_report_render')) { stackless_theme_perf_report_render(); } ?>
+                    </div>
+                    <div class="stackless-card__footer">
+                        <a class="button" href="<?php echo esc_url(add_query_arg(['autofocus[section]' => 'stackless_theme_performance', 'return' => rawurlencode(stackless_theme_tools_url())], admin_url('customize.php'))); ?>"><?php esc_html_e('Open Performance in the Customizer', 'stackless-theme'); ?></a>
+                        <?php if (current_user_can('manage_options')) : ?>
+                            <form method="post" action="<?php echo esc_url($post_url); ?>">
+                                <input type="hidden" name="action" value="stackless_perf_report">
+                                <?php wp_nonce_field('stackless_perf_report'); ?>
+                                <?php submit_button(__('Measure performance', 'stackless-theme'), 'primary', 'submit', false); ?>
+                            </form>
+                        <?php endif; ?>
                     </div>
                 </section>
             <?php endif; ?>

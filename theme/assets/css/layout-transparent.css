@@ -17,7 +17,7 @@
 	background: transparent;
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
-	transition: background-color var(--st-ease), border-color var(--st-ease);
+	transition: background-color .1s ease, border-color .1s ease;
 }
 
 /* The admin bar rule above is less specific than the clear header's top, so it is repeated with the offset. */

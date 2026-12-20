@@ -428,7 +428,7 @@ function stackless_theme_font_face_css(): string
             }
         }
     }
-    return $css;
+    return (string) apply_filters('stackless_theme_font_face_css', $css);
 }
 
 /** The face a role reads first, to preload: the upright face that covers the weight it is set in. */

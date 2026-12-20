@@ -83,7 +83,7 @@ if (!$stackless_theme_has_popular_products) {
 
 		<section id="search-overlay-results" class="search-results" aria-live="polite" hidden>
 			<div class="search-results__head">
-				<h2 class="search-overlay__heading" data-st-results-title><?php $stackless_theme_downloads ? esc_html_e('Downloads', 'stackless-theme') : esc_html_e('Products', 'stackless-theme'); ?></h2>
+				<p class="search-overlay__heading" data-st-results-title><?php $stackless_theme_downloads ? esc_html_e('Downloads', 'stackless-theme') : esc_html_e('Products', 'stackless-theme'); ?></p>
 				<a class="search-results__all" href="#" data-st-results-all><?php esc_html_e('View all results', 'stackless-theme'); ?> <?php stackless_theme_the_icon('arrow-right', 16); ?></a>
 			</div>
 			<ul class="search-results__list" data-st-results-list></ul>
@@ -93,7 +93,7 @@ if (!$stackless_theme_has_popular_products) {
 			<?php if (!is_wp_error($stackless_theme_terms) && $stackless_theme_terms) : ?>
 				<?php if (stackless_theme_part_start('search_categories')) : ?>
 				<section class="search-overlay__section">
-					<h2 class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('popular_categories', __('Popular categories', 'stackless-theme'))); ?></h2>
+					<p class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('popular_categories', __('Popular categories', 'stackless-theme'))); ?></p>
 					<div class="search-overlay__chips">
 						<?php foreach ($stackless_theme_terms as $stackless_theme_term) : ?>
 							<?php $stackless_theme_term_url = get_term_link($stackless_theme_term); ?>
@@ -109,7 +109,7 @@ if (!$stackless_theme_has_popular_products) {
 			<?php if ($stackless_theme_popular) : ?>
 				<?php if (stackless_theme_part_start('search_best_sellers')) : ?>
 <section class="search-overlay__section">
-					<h2 class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('best_sellers', __('Best sellers', 'stackless-theme'))); ?></h2>
+					<p class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('best_sellers', __('Best sellers', 'stackless-theme'))); ?></p>
 					<ul class="search-results__list search-results__list--grid">
 						<?php foreach ($stackless_theme_popular as $stackless_theme_product) : ?>
 							<li>
@@ -130,7 +130,7 @@ if (!$stackless_theme_has_popular_products) {
 			<?php if ($stackless_theme_downloads && !empty($stackless_theme_discover['popular'])) : ?>
 				<?php if (stackless_theme_part_start('search_best_sellers')) : ?>
 <section class="search-overlay__section">
-					<h2 class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('best_sellers', __('Best sellers', 'stackless-theme'))); ?></h2>
+					<p class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('best_sellers', __('Best sellers', 'stackless-theme'))); ?></p>
 					<ul class="search-results__list search-results__list--grid">
 						<?php foreach ($stackless_theme_discover['popular'] as $stackless_theme_download) : ?>
 							<li>
@@ -153,7 +153,7 @@ if (!$stackless_theme_has_popular_products) {
 			<?php if (!$stackless_theme_has_popular_products && $stackless_theme_latest_posts) : ?>
 				<?php if (stackless_theme_part_start('search_latest_posts')) : ?>
 				<section class="search-overlay__section">
-					<h2 class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('latest_posts', __('Latest posts', 'stackless-theme'))); ?></h2>
+					<p class="search-overlay__heading"><?php echo esc_html(stackless_theme_text('latest_posts', __('Latest posts', 'stackless-theme'))); ?></p>
 					<ul class="search-results__list search-results__list--grid">
 						<?php foreach ($stackless_theme_latest_posts as $stackless_theme_item) : ?>
 							<?php

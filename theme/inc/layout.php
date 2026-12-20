@@ -410,3 +410,24 @@ function stackless_theme_layout_meta_box_save(int $post_id, WP_Post $post): void
         }
     }
 }
+
+/**
+ * Block editor: full-width templates drop the content-width cap on top-level
+ * blocks, so the canvas matches the front end. Covers the post editor and
+ * editors that embed it (FluentCart's product Visual Builder).
+ */
+add_filter('block_editor_settings_all', 'stackless_theme_full_template_editor_css', 20, 2);
+function stackless_theme_full_template_editor_css(array $settings, $context): array
+{
+    $post = $context->post ?? null;
+    if (!$post instanceof WP_Post) {
+        return $settings;
+    }
+    if (!in_array(get_page_template_slug($post), stackless_theme_layout_owning_templates(), true)) {
+        return $settings;
+    }
+    $settings['styles'][] = [
+        'css' => ':root .block-editor-block-list__layout.is-root-container > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:none;margin-left:0;margin-right:0;}',
+    ];
+    return $settings;
+}

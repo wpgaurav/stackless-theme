@@ -1,7 +1,8 @@
 <?php
 /**
- * Menu item icons: an "Icon" field on every menu item in Appearance > Menus, picked from the
- * theme's bundled Tabler icons (assets/icons). The icon prints before the item's label in any
+ * Menu item icons: an "Icon" field on every menu item in Appearance > Menus, picked in a searchable
+ * modal with a live preview from the theme's bundled Tabler icons (assets/icons; scripts/add-icons.py
+ * adds more). The icon prints before the item's label in any
  * menu; such items get the menu-item-has-icon class and their label a menu-item-label span.
  *
  * In the sidebar layout's rail every label is wrapped, so the rail can hide labels when it
@@ -46,20 +47,59 @@ add_action('wp_nav_menu_item_custom_fields', 'stackless_theme_menu_icon_field', 
 function stackless_theme_menu_icon_field($item_id, $item): void
 {
     $current = stackless_theme_menu_item_icon($item);
-    $id = 'edit-menu-item-stackless-icon-' . (int) $item_id;
+    $item_id = (int) $item_id;
     ?>
-	<p class="field-stackless-icon description description-wide">
-		<label for="<?php echo esc_attr($id); ?>">
-			<?php esc_html_e('Icon', 'stackless-theme'); ?><br>
-			<select id="<?php echo esc_attr($id); ?>" class="widefat" name="menu-item-stackless-icon[<?php echo (int) $item_id; ?>]">
-				<option value=""><?php esc_html_e('None', 'stackless-theme'); ?></option>
-				<?php foreach (stackless_theme_menu_icons() as $icon) : ?>
-				<option value="<?php echo esc_attr($icon); ?>"<?php selected($current, $icon); ?>><?php echo esc_html($icon); ?></option>
-				<?php endforeach; ?>
-			</select>
-		</label>
-	</p>
+	<div class="field-stackless-icon description description-wide" data-st-icon-field>
+		<span class="field-stackless-icon__title" id="edit-menu-item-stackless-icon-label-<?php echo $item_id; ?>"><?php esc_html_e('Icon', 'stackless-theme'); ?></span>
+		<input type="hidden" name="menu-item-stackless-icon[<?php echo $item_id; ?>]" value="<?php echo esc_attr($current); ?>" data-st-icon-input>
+		<span class="field-stackless-icon__row">
+			<span class="field-stackless-icon__preview" data-st-icon-preview><?php echo $current !== '' ? stackless_theme_icon($current, 20) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?></span>
+			<span class="field-stackless-icon__name" data-st-icon-name><?php echo $current !== '' ? esc_html($current) : esc_html__('None', 'stackless-theme'); ?></span>
+			<button type="button" class="button" data-st-icon-open aria-haspopup="dialog" aria-describedby="edit-menu-item-stackless-icon-label-<?php echo $item_id; ?>"><?php echo $current !== '' ? esc_html__('Change icon', 'stackless-theme') : esc_html__('Choose icon', 'stackless-theme'); ?></button>
+			<button type="button" class="button-link button-link-delete" data-st-icon-clear<?php echo $current === '' ? ' hidden' : ''; ?>><?php esc_html_e('Remove', 'stackless-theme'); ?></button>
+		</span>
+	</div>
 	<?php
+}
+
+/** The picker's script, styles and icons, on Appearance > Menus only. */
+add_action('admin_enqueue_scripts', 'stackless_theme_menu_icon_assets');
+function stackless_theme_menu_icon_assets(string $hook): void
+{
+    if ($hook !== 'nav-menus.php') {
+        return;
+    }
+    $css = stackless_theme_asset('assets/css/menu-icons.css');
+    $js = stackless_theme_asset('assets/js/menu-icons.js');
+    wp_enqueue_style('stackless-theme-menu-icons', STACKLESS_THEME_URI . '/' . $css, [], stackless_theme_asset_version($css));
+    wp_enqueue_script('stackless-theme-menu-icons', STACKLESS_THEME_URI . '/' . $js, [], stackless_theme_asset_version($js), true);
+    $icons = [];
+    foreach (stackless_theme_menu_icons() as $name) {
+        $svg = stackless_theme_icon($name, 24);
+        if ($svg !== '' && preg_match('#<svg[^>]*>(.*)</svg>#s', $svg, $m)) {
+            $icons[$name] = trim($m[1]);
+        }
+    }
+    wp_add_inline_script('stackless-theme-menu-icons', 'window.stacklessMenuIcons=' . wp_json_encode([
+        'icons' => (object) $icons,
+        'i18n' => [
+            'title' => __('Choose an icon', 'stackless-theme'),
+            'search' => __('Search icons', 'stackless-theme'),
+            'none' => __('No icon', 'stackless-theme'),
+            'noneName' => __('None', 'stackless-theme'),
+            'preview' => __('Preview in the menu', 'stackless-theme'),
+            'item' => __('Menu item', 'stackless-theme'),
+            'use' => __('Use this icon', 'stackless-theme'),
+            'remove' => __('Use no icon', 'stackless-theme'),
+            'cancel' => __('Cancel', 'stackless-theme'),
+            'close' => __('Close', 'stackless-theme'),
+            'choose' => __('Choose icon', 'stackless-theme'),
+            'change' => __('Change icon', 'stackless-theme'),
+            /* translators: %d: number of icons shown. */
+            'count' => __('%d icons', 'stackless-theme'),
+            'empty' => __('No icons match.', 'stackless-theme'),
+        ],
+    ]) . ';', 'before');
 }
 
 /** Saved with the menu; core has checked the nonce and the edit_theme_options capability by now. */
