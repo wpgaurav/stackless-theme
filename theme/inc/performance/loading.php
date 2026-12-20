@@ -4,7 +4,7 @@
  *
  *   Comments when a visitor reaches them   comment-reply.js loads on the first touch of the comment
  *                                          section; its stylesheet stops blocking the first paint.
- *   Skip rendering what is off screen      content-visibility: auto on the footer and comments.
+ *   Skip drawing what is far off screen    content-visibility: auto on the footer and comments.
  *   Image sizes from the layout            sizes attributes that match the column an image sits in.
  *   Fallback font metrics                  a system font sized like the web font while it loads.
  *   One SVG sprite for icons               each theme icon's drawing prints once and is reused.
@@ -58,7 +58,12 @@ function stackless_theme_comments_style_tag(string $tag, string $handle, string 
     if ($handle !== 'stackless-theme-layout-comments' || is_admin() || !stackless_theme_performance('comments_on_demand') || !in_array($media, ['', 'all'], true)) {
         return $tag;
     }
-    return stackless_theme_async_style_tag($tag);
+    $async = stackless_theme_async_style_tag($tag);
+    // Arriving at a comment link: the comments are on screen at once, so their styles apply straight away.
+    $show = '<script>(function(l){if(l&&/^#(comments|respond|comment-\\d+)$/.test(location.hash))l.media="all";})(document.currentScript.previousElementSibling);</script>';
+    return (string) preg_replace_callback('/<link\b[^>]*>/i', static function (array $m) use ($show): string {
+        return $m[0] . $show;
+    }, $async, 1);
 }
 
 /** A stylesheet link that loads without blocking the page: media="print" until it has arrived. */
@@ -75,31 +80,44 @@ function stackless_theme_async_style_tag(string $tag): string
 /* ------------------------------------------------------------------ content-visibility */
 
 /**
- * The browser skips laying out and painting the footer and the comment section until they come
- * near the screen. Each keeps a placeholder height (remembered once it has been drawn) so the
- * scrollbar does not jump. Paint containment clips anything that overflows these boxes, such as a
- * menu that opens upward from the footer: add its selector to stackless_theme_content_visibility_skip
- * or untick the option. Filter stackless_theme_content_visibility for the selectors and heights.
+ * The browser skips laying out and painting the footer and the comment section while they are far
+ * below the screen. Each keeps a placeholder height (remembered once drawn) so the scrollbar does
+ * not jump. A small observer switches the section to normal drawing a screen before it comes into
+ * view, so nothing inside it is ever clipped (content-visibility clips overflow, like a menu that
+ * opens upward from the footer, while it applies). Without scripts nothing changes. Arriving at
+ * #comments or a comment draws the section at once. Filter stackless_theme_content_visibility for
+ * the selectors and placeholder heights.
  */
-add_action('wp_enqueue_scripts', 'stackless_theme_content_visibility', 30);
-function stackless_theme_content_visibility(): void
+function stackless_theme_content_visibility_rules(): array
 {
-    if (!stackless_theme_performance('content_visibility')) {
-        return;
-    }
-    $rules = (array) apply_filters('stackless_theme_content_visibility', [
+    return (array) apply_filters('stackless_theme_content_visibility', [
         '.site-footer' => 480,
         '.comments-area' => 800,
     ]);
+}
+
+add_action('wp_enqueue_scripts', 'stackless_theme_content_visibility', 30);
+function stackless_theme_content_visibility(): void
+{
+    if (!stackless_theme_performance('content_visibility') || is_customize_preview()) {
+        return;
+    }
     $css = '';
-    foreach ($rules as $selector => $height) {
-        $css .= $selector . '{content-visibility:auto;contain-intrinsic-size:auto ' . max(1, (int) $height) . 'px}';
+    foreach (stackless_theme_content_visibility_rules() as $selector => $height) {
+        $css .= '.js ' . $selector . ':not(.st-cv-shown):not(:target):not(:has(:target)){content-visibility:auto;contain-intrinsic-size:auto ' . max(1, (int) $height) . 'px}';
     }
-    // Jumping to #comments or a comment anchor needs the section drawn first.
-    $css .= '.comments-area:target,.comments-area:has(:target){content-visibility:visible}';
-    if ($css !== '') {
-        wp_add_inline_style(wp_style_is('stackless-theme-layout', 'enqueued') ? 'stackless-theme-layout' : 'stackless-theme-base', $css);
+    if ($css === '') {
+        return;
     }
+    wp_add_inline_style(wp_style_is('stackless-theme-layout', 'enqueued') ? 'stackless-theme-layout' : 'stackless-theme-base', $css);
+    $selectors = implode(',', array_keys(stackless_theme_content_visibility_rules()));
+    $js = '(function(){var s=' . wp_json_encode($selectors) . ';function show(e){e.classList.add("st-cv-shown");}'
+        . 'function run(){var els=[].slice.call(document.querySelectorAll(s));if(!("IntersectionObserver" in window)){els.forEach(show);return;}'
+        . 'var o=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting){show(x.target);o.unobserve(x.target);}});},{rootMargin:"100% 0px"});'
+        . 'els.forEach(function(e){o.observe(e);});'
+        . 'addEventListener("beforeprint",function(){els.forEach(show);});}'
+        . 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",run);}else{run();}})();';
+    wp_add_inline_script('stackless-theme', $js);
 }
 
 /* ------------------------------------------------------------------ Image sizes */
@@ -263,8 +281,13 @@ function stackless_theme_font_fallback_faces(string $css): string
             continue;
         }
         [$local, $size, $ascent, $descent, $gap] = $metrics[$slug];
+        // Arial's metric twins on systems without it (Linux, Android, ChromeOS), likewise for Times.
+        $twins = $local === 'Times New Roman' ? ['Times New Roman', 'Times', 'Liberation Serif', 'Tinos'] : ['Arial', 'Helvetica', 'Liberation Sans', 'Arimo'];
+        $local = implode(',', array_map(static function (string $font): string {
+            return 'local("' . $font . '")';
+        }, $twins));
         $css .= sprintf(
-            '@font-face{font-family:"%1$s Fallback";src:local("%2$s");size-adjust:%3$s;ascent-override:%4$s;descent-override:%5$s;line-gap-override:%6$s}',
+            '@font-face{font-family:"%1$s Fallback";src:%2$s;size-adjust:%3$s;ascent-override:%4$s;descent-override:%5$s;line-gap-override:%6$s}',
             $fonts[$slug]['name'],
             $local,
             $size,

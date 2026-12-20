@@ -48,23 +48,67 @@ function stackless_theme_unused_css_mode(): string
 }
 
 add_action('wp', static function (): void {
-    if (stackless_theme_unused_css_mode() !== 'off') {
+    if (stackless_theme_unused_css_mode() !== 'off' && !stackless_theme_unused_css_skipped()) {
         add_filter('stackless_theme_html', 'stackless_theme_unused_css', 200);
     }
 });
 
+/**
+ * Pages left whole: the cart, checkout and account screens of WooCommerce, Easy Digital Downloads
+ * and FluentCart, whose forms draw themselves with scripts, and the paths listed under "Leave these
+ * pages whole" (one per line, * at the end for everything below a path).
+ */
+function stackless_theme_unused_css_skipped(): bool
+{
+    $skip = (function_exists('is_cart') && (is_cart() || is_checkout() || is_account_page()))
+        || (function_exists('edd_is_checkout') && (edd_is_checkout() || (function_exists('edd_is_purchase_history_page') && edd_is_purchase_history_page())))
+        || (is_singular() && has_shortcode((string) get_post_field('post_content', (int) get_queried_object_id()), 'fluent_cart_checkout'));
+    if (!$skip) {
+        $path = '/' . ltrim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/', PHP_URL_PATH), '/'); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- compared only.
+        $home = rtrim((string) wp_parse_url(home_url(), PHP_URL_PATH), '/');
+        if ($home !== '' && strpos($path, $home) === 0) {
+            $path = substr($path, strlen($home)) ?: '/';
+        }
+        foreach (array_filter(array_map('trim', explode("\n", (string) stackless_theme_option('stackless_perf_unused_css_skip')))) as $rule) {
+            $rule = '/' . ltrim((string) (wp_parse_url($rule, PHP_URL_PATH) ?? $rule), '/');
+            if (substr($rule, -1) === '*' ? strpos($path, rtrim(substr($rule, 0, -1), '/')) === 0 : untrailingslashit($path) === untrailingslashit($rule)) {
+                $skip = true;
+                break;
+            }
+        }
+    }
+    return (bool) apply_filters('stackless_theme_unused_css_skip', $skip);
+}
+
+/** Whether the full stylesheets follow the trimmed ones, loading after the page has shown. */
+function stackless_theme_unused_css_full(): bool
+{
+    return (bool) stackless_theme_option('stackless_perf_unused_css_full') && stackless_theme_css_cache_usable();
+}
+
 /* ------------------------------------------------------------------ The page */
 
-/** Rewrites the page's stylesheets to the rules it can use. */
+/**
+ * Rewrites the page's stylesheets to the rules it can use. With the safety net on, each trimmed
+ * stylesheet is followed by its full copy as a non-blocking link (media="print"); once every full
+ * copy has arrived they switch on together, so a class that a script adds later (a lazy-loaded
+ * widget, another site's embed) is styled too, and every rule ends up in its original order.
+ */
 function stackless_theme_unused_css(string $html): string
 {
     $mode = stackless_theme_unused_css_mode();
     $used = stackless_theme_unused_css_used($html);
+    $full = stackless_theme_unused_css_full();
+    $fulls = 0;
+    $full_link = static function (string $href) use (&$fulls): string {
+        $fulls++;
+        return '<link rel="stylesheet" href="' . esc_url($href) . '" media="print" data-stackless-full>';
+    };
 
     // Linked stylesheets anywhere in the page (block styles can print in the footer).
-    $html = (string) preg_replace_callback('/<link\b[^>]*>/i', static function (array $m) use ($mode, $used): string {
+    $html = (string) preg_replace_callback('/<link\b[^>]*>/i', static function (array $m) use ($mode, $used, $full, $full_link): string {
         $a = stackless_theme_html_attributes($m[0]);
-        if (strtolower(trim($a['rel'] ?? '')) !== 'stylesheet' || empty($a['href'])) {
+        if (strtolower(trim($a['rel'] ?? '')) !== 'stylesheet' || empty($a['href']) || isset($a['data-stackless-full'])) {
             return $m[0];
         }
         $id = (string) ($a['id'] ?? '');
@@ -73,15 +117,19 @@ function stackless_theme_unused_css(string $html): string
             return $m[0];
         }
         $media = strtolower(trim((string) ($a['media'] ?? 'all')));
+        if (isset($a['onload']) || !in_array($media, ['', 'all', 'screen'], true)) {
+            return $m[0]; // Already non-blocking, or for print: left as it is.
+        }
         $css = stackless_theme_unused_css_prune_file($path, (string) $a['href'], $used);
         if ($css === null) {
             return $m[0];
         }
-        if (trim($css) === '' && !isset($a['onload'])) {
-            return ''; // Nothing on this page uses it.
+        $after = $full ? $full_link((string) $a['href']) : '';
+        if (trim($css) === '') {
+            return $after; // Nothing on this page uses it yet.
         }
-        if ($mode === 'inline' && in_array($media, ['', 'all'], true) && !isset($a['onload'])) {
-            return '<style' . ($id !== '' ? ' id="' . esc_attr($id) . '"' : '') . ' data-stackless-trimmed>' . $css . '</style>';
+        if ($mode === 'inline') {
+            return '<style' . ($id !== '' ? ' id="' . esc_attr($id) . '"' : '') . ' data-stackless-trimmed>' . $css . '</style>' . $after;
         }
         $url = stackless_theme_stylesheets_write('trim-' . substr(md5($path . '|' . $css), 0, 16), static function () use ($css): string {
             return $css;
@@ -89,11 +137,11 @@ function stackless_theme_unused_css(string $html): string
         if ($url === '') {
             return $m[0];
         }
-        return (string) preg_replace('/\shref\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', ' href="' . esc_url($url) . '"', $m[0], 1);
+        return (string) preg_replace('/\shref\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', ' href="' . esc_url($url) . '"', $m[0], 1) . $after;
     }, $html);
 
     // Inline style blocks of the theme layer and of WordPress' global and block styles.
-    $html = (string) preg_replace_callback('/<style\b([^>]*)>(.*?)<\/style>/is', static function (array $m) use ($used): string {
+    $html = (string) preg_replace_callback('/<style\b([^>]*)>(.*?)<\/style>/is', static function (array $m) use ($used, $full, $full_link): string {
         $a = stackless_theme_html_attributes('<style ' . $m[1] . '>');
         $id = (string) ($a['id'] ?? '');
         if (isset($a['data-stackless-trimmed']) || !preg_match('/^(stackless-[\w-]+|global-styles|wp-block-[\w-]+|core-block-supports(-[\w-]+)?|classic-theme-styles)-inline-css$/', $id)) {
@@ -103,9 +151,27 @@ function stackless_theme_unused_css(string $html): string
             return $m[0];
         }
         $css = stackless_theme_unused_css_prune($m[2], $used);
-        return trim($css) === '' ? '' : '<style' . $m[1] . '>' . $css . '</style>';
+        $after = '';
+        // Inline CSS with relative URLs resolves against the page, so it cannot move to a file.
+        if ($full && strlen($css) < strlen($m[2]) && !preg_match('/url\(\s*+(?:[\'"]\s*+)?+(?![\'"]|data:|https?:|\/|#)/i', $m[2])) {
+            $original = $m[2];
+            $url = stackless_theme_stylesheets_write('full-' . substr(md5($original), 0, 16), static function () use ($original): string {
+                return $original;
+            });
+            $after = $url !== '' ? $full_link($url) : '';
+        }
+        return (trim($css) === '' ? '' : '<style' . $m[1] . '>' . $css . '</style>') . $after;
     }, $html);
 
+    if ($fulls > 0) {
+        // Every full copy switches on at once when all have arrived, so the cascade never passes through a half state.
+        $js = '(function(){var l=[].slice.call(document.querySelectorAll("link[data-stackless-full]"));'
+            . 'Promise.all(l.map(function(e){return e.sheet?1:new Promise(function(r){e.addEventListener("load",r);e.addEventListener("error",r);});}))'
+            . '.then(function(){l.forEach(function(e){e.media="all";});});})();';
+        $tag = wp_get_inline_script_tag($js, ['id' => 'stackless-full-css']);
+        $end = strripos($html, '</body>');
+        $html = $end === false ? $html . $tag : substr_replace($html, $tag, $end, 0);
+    }
     return $html;
 }
 
@@ -202,12 +268,31 @@ function stackless_theme_unused_css_used(string $html): array
         }
         $words += stackless_theme_unused_css_file_words(array_values(array_unique($files)));
     }
-    foreach ((array) apply_filters('stackless_theme_unused_css_safelist', ['js', 'no-js', 'admin-bar', 'is-dark', 'is-light', 'stackless-dark', 'screen-reader-text']) as $name) {
-        $words[(string) $name] = true;
-    }
     $used['class'] += $words;
     $used['id'] += $words;
+    foreach (stackless_theme_unused_css_keep() as $name) {
+        $kind = $name[0] === '#' ? 'id' : 'class';
+        $name = ltrim($name, '.#');
+        if (substr($name, -1) === '*') {
+            $used['prefix'][] = [$kind, substr($name, 0, -1)];
+        } elseif ($name !== '') {
+            $used[$kind][$name] = true;
+        }
+    }
     return $used;
+}
+
+/**
+ * Class names (and #ids) always kept: the Customizer list "Always keep" (one per line, a * at the
+ * end for every name that starts the same) and the stackless_theme_unused_css_safelist filter.
+ */
+function stackless_theme_unused_css_keep(): array
+{
+    $list = array_merge(
+        ['js', 'no-js', 'admin-bar', 'is-dark', 'is-light', 'stackless-dark', 'screen-reader-text'],
+        preg_split('/[\s,]+/', (string) stackless_theme_option('stackless_perf_unused_css_keep')) ?: []
+    );
+    return array_values(array_unique(array_filter(array_map('strval', (array) apply_filters('stackless_theme_unused_css_safelist', $list)))));
 }
 
 /** The words in some script text, as [word => true]. */
@@ -268,7 +353,7 @@ function stackless_theme_unused_css_prune_file(string $path, string $href, array
         $relevant[$kind] = array_keys(array_intersect_key($index[$kind], $used[$kind]));
         sort($relevant[$kind]);
     }
-    $key = 'stackless_theme_trim_' . md5($source . wp_json_encode($relevant));
+    $key = 'stackless_theme_trim_' . md5($source . wp_json_encode($relevant) . wp_json_encode($used['prefix'] ?? []));
     $css = wp_cache_get($key, 'stackless_theme');
     if (is_string($css)) {
         return $css;
@@ -557,7 +642,7 @@ function stackless_theme_unused_css_satisfied(array $needs, array $used): bool
 {
     foreach (['class', 'id', 'tag'] as $kind) {
         foreach ($needs[$kind] as $name) {
-            if (!isset($used[$kind][$name])) {
+            if (!isset($used[$kind][$name]) && !stackless_theme_unused_css_prefixed($used, $kind, (string) $name)) {
                 return false;
             }
         }
@@ -575,6 +660,17 @@ function stackless_theme_unused_css_satisfied(array $needs, array $used): bool
         }
     }
     return true;
+}
+
+/** Whether a name matches one of the "Always keep" patterns that end in *. */
+function stackless_theme_unused_css_prefixed(array $used, string $kind, string $name): bool
+{
+    foreach ($used['prefix'] ?? [] as [$prefix_kind, $prefix]) {
+        if ($prefix_kind === $kind && strpos($name, $prefix) === 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 /** Every name a selector mentions, :is()/:has() alternatives included, for a stylesheet's index. */
