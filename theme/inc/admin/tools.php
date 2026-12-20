@@ -358,6 +358,8 @@ function stackless_theme_tools_performance_summary(): array
         'head_links' => __('Extra head links', 'stackless-theme'),
         'embeds' => __('Embed cards', 'stackless-theme'),
         'body_classes' => __('Body classes', 'stackless-theme'),
+        'post_classes' => __('Post classes', 'stackless-theme'),
+        'feed_links' => __('Comment feed and next/previous links', 'stackless-theme'),
         'dashicons' => __('Dashicons', 'stackless-theme'),
         'jquery_migrate' => __('jQuery Migrate', 'stackless-theme'),
     ];

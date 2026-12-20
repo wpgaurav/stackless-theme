@@ -24,6 +24,8 @@ function stackless_theme_performance_defaults(): array
         'stackless_perf_head_links' => false,
         'stackless_perf_embeds' => false,
         'stackless_perf_body_classes' => false,
+        'stackless_perf_post_classes' => false,
+        'stackless_perf_feed_links' => false,
         'stackless_perf_dashicons' => false,
         'stackless_perf_jquery_migrate' => false,
         'stackless_perf_global_styles' => 'inline',
@@ -77,7 +79,15 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
         ],
         'stackless_perf_body_classes' => [
             __('Shorter body class list', 'stackless-theme'),
-            __('Drops classes that name one item, like postid-42 or category-news, and the theme-name classes. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching.', 'stackless-theme'),
+            __('Drops classes that name one item, like postid-42 or category-news, the theme-name classes and the folder and file-name copies of a page template class. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching.', 'stackless-theme'),
+        ],
+        'stackless_perf_post_classes' => [
+            __('Shorter post class list', 'stackless-theme'),
+            __('Drops post-42, status-publish, format-standard, hentry and a class for every category and tag from each post and card. The post type, sticky and featured-image classes stay; store products keep all of theirs. Custom CSS aimed at those classes stops matching.', 'stackless-theme'),
+        ],
+        'stackless_perf_feed_links' => [
+            __('Leave out comment feed and next/previous post links', 'stackless-theme'),
+            __('The head links to the comments feeds and the rel next/prev links between single posts, which search engines no longer use. The main RSS feed link and the feeds themselves stay.', 'stackless-theme'),
         ],
         'stackless_perf_dashicons' => [
             __('Dashicons only for signed-in users', 'stackless-theme'),
@@ -235,6 +245,12 @@ function stackless_theme_performance_init(): void
         }
     }
 
+    if (stackless_theme_performance('feed_links')) {
+        add_filter('feed_links_show_comments_feed', '__return_false');
+        add_filter('feed_links_extra_show_post_comments_feed', '__return_false');
+        remove_action('wp_head', 'adjacent_posts_rel_link_wp_head');
+    }
+
     if (stackless_theme_performance('embeds')) {
         remove_action('wp_head', 'wp_oembed_add_discovery_links');
         remove_action('wp_head', 'wp_oembed_add_host_js');
@@ -269,6 +285,17 @@ function stackless_theme_performance_noisy_body_classes(): array
         if ($object->post_parent) {
             $drop[] = 'parent-pageid-' . (int) $object->post_parent;
         }
+        // A template in a folder gets a class per folder and one for its whole path on top of
+        // {type}-template and {type}-template-{file}; only those two stay.
+        $template = (string) get_page_template_slug($object);
+        if ($template !== '' && is_page_template($template)) {
+            $parts = explode('/', $template);
+            array_pop($parts);
+            foreach ($parts as $part) {
+                $drop[] = $type . '-template-' . sanitize_html_class(str_replace(['.', '/'], '-', basename($part, '.php')));
+            }
+            $drop[] = $type . '-template-' . sanitize_html_class(str_replace('.', '-', $template));
+        }
     } elseif ($object instanceof WP_Term) {
         $tax = $object->taxonomy === 'post_tag' ? 'tag' : ($object->taxonomy === 'category' ? 'category' : 'term');
         $slug = sanitize_html_class($object->slug, (string) $object->term_id);
@@ -301,6 +328,46 @@ function stackless_theme_performance_body_class(array $classes): array
         return $classes;
     }
     return array_values(array_diff(array_unique($classes), stackless_theme_performance_noisy_body_classes()));
+}
+
+/** Post types whose post classes stay whole: store plugins style and script against them. */
+function stackless_theme_performance_full_post_class_types(): array
+{
+    return (array) apply_filters('stackless_theme_performance_full_post_class_types', ['product', 'product_variation', 'download', 'fluent-products']);
+}
+
+/**
+ * Post classes that name one item: post-{id}, status-*, format-standard, hentry and one class per
+ * term (category-news, tag-guides, {taxonomy}-{slug}). Built from the post rather than matched by
+ * pattern, so a class the theme or a plugin added is never taken.
+ */
+add_filter('post_class', 'stackless_theme_performance_post_class', PHP_INT_MAX, 3);
+function stackless_theme_performance_post_class(array $classes, array $extra, $post_id): array
+{
+    if (!stackless_theme_performance('post_classes') || is_admin() || wp_is_serving_rest_request()) {
+        return $classes;
+    }
+    $post = get_post($post_id);
+    if (!$post || in_array($post->post_type, stackless_theme_performance_full_post_class_types(), true)) {
+        return $classes;
+    }
+
+    $drop = ['post-' . $post->ID, 'status-' . sanitize_html_class($post->post_status), 'format-standard', 'hentry'];
+    foreach ((array) get_object_taxonomies($post, 'objects') as $taxonomy) {
+        if (!$taxonomy->public || $taxonomy->name === 'post_format') {
+            continue;
+        }
+        $prefix = $taxonomy->name === 'post_tag' ? 'tag' : sanitize_html_class($taxonomy->name, 'taxonomy');
+        foreach ((array) get_the_terms($post, $taxonomy->name) as $term) {
+            if ($term instanceof WP_Term) {
+                $drop[] = $prefix . '-' . sanitize_html_class($term->slug, (string) $term->term_id);
+            }
+        }
+    }
+    // Classes passed to post_class() itself are the template's own: never dropped.
+    $drop = array_diff((array) apply_filters('stackless_theme_performance_post_classes_removed', $drop, $post), $extra);
+
+    return array_values(array_diff(array_unique($classes), $drop));
 }
 
 /**
