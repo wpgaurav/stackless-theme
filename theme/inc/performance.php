@@ -32,6 +32,16 @@ function stackless_theme_performance_defaults(): array
         'stackless_perf_block_css' => false,
         'stackless_perf_stylesheets' => 'default',
         'stackless_perf_search_on_demand' => false,
+        'stackless_perf_unused_css' => 'off',
+        'stackless_perf_comments_on_demand' => false,
+        'stackless_perf_content_visibility' => false,
+        'stackless_perf_early_hints' => false,
+        'stackless_perf_delay_js' => 'off',
+        'stackless_perf_delay_js_add' => '',
+        'stackless_perf_delay_js_skip' => '',
+        'stackless_perf_image_sizes' => false,
+        'stackless_perf_font_fallbacks' => false,
+        'stackless_perf_svg_sprite' => false,
     ];
 }
 
@@ -56,106 +66,113 @@ function stackless_theme_performance(string $key): bool
 add_action('customize_register', 'stackless_theme_performance_customize', 11);
 function stackless_theme_performance_customize(WP_Customize_Manager $wp_customize): void
 {
-    $wp_customize->add_section(STACKLESS_THEME_PERFORMANCE_SECTION, [
+    require_once STACKLESS_THEME_DIR . '/inc/customizer-controls.php';
+    $section = STACKLESS_THEME_PERFORMANCE_SECTION;
+    $wp_customize->add_section($section, [
         'title' => __('Performance', 'stackless-theme'),
-        'description' => __('Leave out what WordPress adds to every page that this site does not need. All start off and none touch wp-admin. If something stops working, untick the last one you ticked.', 'stackless-theme'),
+        'description' => __('Leave out what WordPress adds to every page that this site does not need, and load the rest sooner. All start off and none touch wp-admin. If something stops working, untick the last one you ticked.', 'stackless-theme'),
         'panel' => STACKLESS_THEME_PANEL,
         // After Custom code (100); without a store plugin the theme's last section sits lower still.
         'priority' => 110,
     ]);
+    // Theme controls sit below 200; Stackless Theme Pro adds its own from 200.
 
-    $options = [
-        'stackless_perf_emoji' => [
-            __('Leave out the emoji script', 'stackless-theme'),
-            __('Browsers draw emoji themselves. Saves a 23 KB script on every page.', 'stackless-theme'),
-        ],
-        'stackless_perf_head_links' => [
-            __('Leave out extra head links', 'stackless-theme'),
-            __('Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working.', 'stackless-theme'),
-        ],
-        'stackless_perf_embeds' => [
-            __('Stop other sites embedding your posts as cards', 'stackless-theme'),
-            __('Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working.', 'stackless-theme'),
-        ],
-        'stackless_perf_body_classes' => [
-            __('Shorter body class list', 'stackless-theme'),
-            __('Drops classes that name one item, like postid-42 or category-news, the theme-name classes and the folder and file-name copies of a page template class. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching.', 'stackless-theme'),
-        ],
-        'stackless_perf_post_classes' => [
-            __('Shorter post class list', 'stackless-theme'),
-            __('Drops post-42, status-publish, format-standard, hentry and a class for every category and tag from each post and card. The post type, sticky and featured-image classes stay; store products keep all of theirs. Custom CSS aimed at those classes stops matching.', 'stackless-theme'),
-        ],
-        'stackless_perf_feed_links' => [
-            __('Leave out comment feed and next/previous post links', 'stackless-theme'),
-            __('The head links to the comments feeds and the rel next/prev links between single posts, which search engines no longer use. The main RSS feed link and the feeds themselves stay.', 'stackless-theme'),
-        ],
-        'stackless_perf_dashicons' => [
-            __('Dashicons only for signed-in users', 'stackless-theme'),
-            __('The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin\'s front-end Dashicons disappear for visitors.', 'stackless-theme'),
-        ],
-        'stackless_perf_jquery_migrate' => [
-            __('Leave out jQuery Migrate', 'stackless-theme'),
-            __('A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this.', 'stackless-theme'),
-        ],
-    ];
-    $priority = 10;
-    foreach ($options as $id => [$label, $description]) {
+    $heading = static function (string $id, int $priority, string $icon, string $label, string $help) use ($wp_customize, $section): void {
+        $wp_customize->add_control(new Stackless_Theme_Heading_Control($wp_customize, 'stackless_perf_group_' . $id, [
+            'label' => $label,
+            'description' => $help,
+            'icon' => $icon,
+            'section' => $section,
+            'settings' => [],
+            'priority' => $priority,
+        ]));
+    };
+    $checkbox = static function (string $id, int $priority, string $label, string $description) use ($wp_customize, $section): void {
         $wp_customize->add_setting($id, ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
         $wp_customize->add_control($id, [
             'label' => $label,
             'description' => $description,
-            'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
+            'section' => $section,
             'type' => 'checkbox',
             'priority' => $priority,
         ]);
-        $priority += 10;
+    };
+    $radio = static function (string $id, int $priority, string $default, string $sanitize, string $label, string $description, array $choices) use ($wp_customize, $section): void {
+        $wp_customize->add_setting($id, ['default' => $default, 'sanitize_callback' => $sanitize]);
+        $wp_customize->add_control($id, [
+            'label' => $label,
+            'description' => $description,
+            'section' => $section,
+            'type' => 'radio',
+            'priority' => $priority,
+            'choices' => $choices,
+        ]);
+    };
+
+    /* Leave out */
+    $heading('trim', 5, 'eye-off', __('Leave out', 'stackless-theme'), __('Markup and files WordPress adds to every page.', 'stackless-theme'));
+    $checkbox('stackless_perf_emoji', 10, __('Leave out the emoji script', 'stackless-theme'), __('Browsers draw emoji themselves. Saves a 23 KB script on every page.', 'stackless-theme'));
+    $checkbox('stackless_perf_head_links', 15, __('Leave out extra head links', 'stackless-theme'), __('Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working.', 'stackless-theme'));
+    $checkbox('stackless_perf_feed_links', 20, __('Leave out comment feed and next/previous post links', 'stackless-theme'), __('The head links to the comments feeds and the rel next/prev links between single posts, which search engines no longer use. The main RSS feed link and the feeds themselves stay.', 'stackless-theme'));
+    $checkbox('stackless_perf_embeds', 25, __('Stop other sites embedding your posts as cards', 'stackless-theme'), __('Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working.', 'stackless-theme'));
+    $checkbox('stackless_perf_body_classes', 30, __('Shorter body class list', 'stackless-theme'), __('Drops classes that name one item, like postid-42 or category-news, the theme-name classes and the folder and file-name copies of a page template class. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching.', 'stackless-theme'));
+    $checkbox('stackless_perf_post_classes', 35, __('Shorter post class list', 'stackless-theme'), __('Drops post-42, status-publish, format-standard, hentry and a class for every category and tag from each post and card. The post type, sticky and featured-image classes stay; store products keep all of theirs. Custom CSS aimed at those classes stops matching.', 'stackless-theme'));
+    $checkbox('stackless_perf_dashicons', 40, __('Dashicons only for signed-in users', 'stackless-theme'), __('The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin\'s front-end Dashicons disappear for visitors.', 'stackless-theme'));
+    $checkbox('stackless_perf_jquery_migrate', 45, __('Leave out jQuery Migrate', 'stackless-theme'), __('A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this.', 'stackless-theme'));
+
+    /* Stylesheets */
+    $heading('css', 50, 'code', __('Stylesheets', 'stackless-theme'), __('How CSS reaches the page.', 'stackless-theme'));
+    $radio('stackless_perf_global_styles', 55, 'inline', 'stackless_theme_sanitize_global_styles', __('Global styles', 'stackless-theme'), __('The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change.', 'stackless-theme'), [
+        'inline' => __('Inline in every page (WordPress default)', 'stackless-theme'),
+        'file' => __('A cached file', 'stackless-theme'),
+        'preload' => __('A cached file, preloaded', 'stackless-theme'),
+    ]);
+    $checkbox('stackless_perf_block_css', 60, __('One stylesheet for each page\'s blocks', 'stackless-theme'), __('Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles.', 'stackless-theme'));
+    $radio('stackless_perf_stylesheets', 65, 'default', 'stackless_theme_sanitize_stylesheets', __('Theme stylesheets', 'stackless-theme'), __('How the theme\'s and Stackless Theme Pro\'s CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins\' styles print where they always did, so nothing changes order.', 'stackless-theme'), [
+        'default' => __('Separate files, small ones inline (WordPress default)', 'stackless-theme'),
+        'files' => __('Inline styles moved into cached files', 'stackless-theme'),
+        'bundle' => __('One cached stylesheet for the theme', 'stackless-theme'),
+    ]);
+    $radio('stackless_perf_unused_css', 70, 'off', 'stackless_theme_sanitize_unused_css', __('Unused CSS', 'stackless-theme'), __('Each page keeps only the theme rules that can match something on it: its classes, ids and elements, and every class its scripts can add later. Works on the theme\'s and Stackless Theme Pro\'s stylesheets and WordPress\' global and block styles; other plugins\' CSS is untouched. Inline puts the trimmed CSS in the page, so the theme costs no render-blocking request. If something looks unstyled only after a click, add its class with the stackless_theme_unused_css_safelist filter or choose Off.', 'stackless-theme'), [
+        'off' => __('Keep every rule (default)', 'stackless-theme'),
+        'files' => __('Trimmed cached files per page', 'stackless-theme'),
+        'inline' => __('Trimmed and inline in the page (critical CSS)', 'stackless-theme'),
+    ]);
+
+    /* Loading */
+    $heading('loading', 80, 'bolt', __('Loading', 'stackless-theme'), __('What waits until it is needed, and what starts early.', 'stackless-theme'));
+    $checkbox('stackless_perf_search_on_demand', 85, __('Load search when a visitor reaches for it', 'stackless-theme'), __('The search overlay\'s styles and script load when the search button is hovered, focused or tapped (or Cmd/Ctrl+K pressed), instead of on every page. The first open waits a moment for them. Not used with the sidebar header, whose search field shows all the time.', 'stackless-theme'));
+    $checkbox('stackless_perf_comments_on_demand', 90, __('Load comments when a visitor reaches them', 'stackless-theme'), __('The reply script loads on the first touch of the comment section, and the comments stylesheet stops holding up the first paint. A reply link pressed first still opens the form under its comment.', 'stackless-theme'));
+    $checkbox('stackless_perf_content_visibility', 95, __('Skip drawing the footer and comments until they are near', 'stackless-theme'), __('The browser leaves the footer and comment section undrawn until a visitor scrolls close (content-visibility). Long pages show sooner. Anything that pokes out of the footer, like a menu opening upward, is clipped: untick this if you see that.', 'stackless-theme'));
+    $checkbox('stackless_perf_early_hints', 100, __('Send preload headers', 'stackless-theme'), __('The page\'s stylesheets, fonts and lead image also go out as a Link header, so browsers fetch them before reading the page. CDNs with Early Hints (Cloudflare) send them ahead of the page itself.', 'stackless-theme'));
+    $radio('stackless_perf_delay_js', 105, 'off', 'stackless_theme_sanitize_delay_js', __('Third-party scripts', 'stackless-theme'), __('Scripts that wait run on the first scroll, tap, click or key press, in page order. Consent banners, payment and captcha scripts never wait. Visitors who leave without touching the page are not counted by delayed analytics.', 'stackless-theme'), [
+        'off' => __('Load with the page (default)', 'stackless-theme'),
+        'known' => __('Delay known trackers, pixels and chat widgets', 'stackless-theme'),
+        'all' => __('Delay every script from another site', 'stackless-theme'),
+    ]);
+    foreach ([
+        'stackless_perf_delay_js_add' => [110, __('Also delay', 'stackless-theme'), __('One per line: a word from a script\'s address or code, like widget.example.com or initChat(.', 'stackless-theme')],
+        'stackless_perf_delay_js_skip' => [115, __('Never delay', 'stackless-theme'), __('One per line. Wins over everything above.', 'stackless-theme')],
+    ] as $id => [$priority, $label, $description]) {
+        $wp_customize->add_setting($id, ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_word_list']);
+        $wp_customize->add_control($id, [
+            'label' => $label,
+            'description' => $description,
+            'section' => $section,
+            'type' => 'textarea',
+            'priority' => $priority,
+            'input_attrs' => ['rows' => 3, 'spellcheck' => 'false'],
+            'active_callback' => static function (): bool {
+                return stackless_theme_sanitize_delay_js(get_theme_mod('stackless_perf_delay_js', 'off')) !== 'off';
+            },
+        ]);
     }
 
-    $wp_customize->add_setting('stackless_perf_global_styles', ['default' => 'inline', 'sanitize_callback' => 'stackless_theme_sanitize_global_styles']);
-    $wp_customize->add_control('stackless_perf_global_styles', [
-        'label' => __('Global styles', 'stackless-theme'),
-        'description' => __('The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change.', 'stackless-theme'),
-        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
-        'type' => 'radio',
-        'priority' => $priority,
-        'choices' => [
-            'inline' => __('Inline in every page (WordPress default)', 'stackless-theme'),
-            'file' => __('A cached file', 'stackless-theme'),
-            'preload' => __('A cached file, preloaded', 'stackless-theme'),
-        ],
-    ]);
-
-    $wp_customize->add_setting('stackless_perf_block_css', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
-    $wp_customize->add_control('stackless_perf_block_css', [
-        'label' => __('One stylesheet for each page\'s blocks', 'stackless-theme'),
-        'description' => __('Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles.', 'stackless-theme'),
-        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
-        'type' => 'checkbox',
-        'priority' => $priority + 10,
-    ]);
-
-    $wp_customize->add_setting('stackless_perf_stylesheets', ['default' => 'default', 'sanitize_callback' => 'stackless_theme_sanitize_stylesheets']);
-    $wp_customize->add_control('stackless_perf_stylesheets', [
-        'label' => __('Theme stylesheets', 'stackless-theme'),
-        'description' => __('How the theme\'s and Stackless Theme Pro\'s CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins\' styles print where they always did, so nothing changes order.', 'stackless-theme'),
-        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
-        'type' => 'radio',
-        'priority' => $priority + 20,
-        'choices' => [
-            'default' => __('Separate files, small ones inline (WordPress default)', 'stackless-theme'),
-            'files' => __('Inline styles moved into cached files', 'stackless-theme'),
-            'bundle' => __('One cached stylesheet for the theme', 'stackless-theme'),
-        ],
-    ]);
-
-    $wp_customize->add_setting('stackless_perf_search_on_demand', ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
-    $wp_customize->add_control('stackless_perf_search_on_demand', [
-        'label' => __('Load search when a visitor reaches for it', 'stackless-theme'),
-        'description' => __('The search overlay\'s styles and script load when the search button is hovered, focused or tapped (or Cmd/Ctrl+K pressed), instead of on every page. The first open waits a moment for them. Not used with the sidebar header, whose search field shows all the time.', 'stackless-theme'),
-        'section' => STACKLESS_THEME_PERFORMANCE_SECTION,
-        'type' => 'checkbox',
-        'priority' => $priority + 30,
-    ]);
+    /* Images, fonts and icons */
+    $heading('media', 120, 'photo', __('Images, fonts and icons', 'stackless-theme'), __('Fewer bytes for what every page shows.', 'stackless-theme'));
+    $checkbox('stackless_perf_image_sizes', 125, __('Image sizes from the layout', 'stackless-theme'), __('Tells browsers how wide each image really shows: the content column, the wide width, a card in a grid. They download a smaller file instead of one sized for the whole screen.', 'stackless-theme'));
+    $checkbox('stackless_perf_font_fallbacks', 130, __('Fallback font sized like the web font', 'stackless-theme'), __('While an included font loads, text shows in a system font stretched to take the same room, so lines do not jump when the font arrives.', 'stackless-theme'));
+    $checkbox('stackless_perf_svg_sprite', 135, __('One SVG sprite for icons', 'stackless-theme'), __('Each theme icon\'s drawing prints once at the end of the page and every use points to it, so a page with many icons is lighter.', 'stackless-theme'));
 }
 
 /* ------------------------------------------------------------------ Cached CSS files */

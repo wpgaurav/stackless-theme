@@ -29,6 +29,10 @@ require STACKLESS_THEME_DIR . '/inc/blocks/blocks.php';
 require STACKLESS_THEME_DIR . '/inc/performance.php';
 require STACKLESS_THEME_DIR . '/inc/blocks/compiled-css.php';
 require STACKLESS_THEME_DIR . '/inc/stylesheets.php';
+require STACKLESS_THEME_DIR . '/inc/performance/html.php';
+require STACKLESS_THEME_DIR . '/inc/performance/unused-css.php';
+require STACKLESS_THEME_DIR . '/inc/performance/delay-scripts.php';
+require STACKLESS_THEME_DIR . '/inc/performance/loading.php';
 
 if (class_exists('WooCommerce')) {
     require STACKLESS_THEME_DIR . '/inc/woocommerce.php';
@@ -48,4 +52,5 @@ if (class_exists('Easy_Digital_Downloads') || class_exists('WooCommerce')) {
 
 if (is_admin()) {
     require STACKLESS_THEME_DIR . '/inc/admin/tools.php';
+    require STACKLESS_THEME_DIR . '/inc/admin/performance-report.php';
 }

@@ -29,7 +29,14 @@ function stackless_theme_icon(string $name, int $size = 20, string $label = ''):
         ? 'role="img" aria-label="' . esc_attr($label) . '"'
         : 'aria-hidden="true" focusable="false"';
     $svg = preg_replace('/width="24" height="24"/', 'width="' . $size . '" height="' . $size . '"', $cache[$name], 1);
-    return (string) preg_replace('/<svg /', '<svg class="st-icon st-icon--' . esc_attr($name) . '" ' . $a11y . ' ', (string) $svg, 1);
+    $svg = (string) preg_replace('/<svg /', '<svg class="st-icon st-icon--' . esc_attr($name) . '" ' . $a11y . ' ', (string) $svg, 1);
+    /**
+     * Filters an icon's markup (Performance > One SVG sprite for icons swaps the drawing for a reference).
+     *
+     * @param string $svg  The icon's markup.
+     * @param string $name The icon's file name.
+     */
+    return (string) apply_filters('stackless_theme_icon_svg', $svg, $name);
 }
 
 /** Echoes stackless_theme_icon(). Output is a trusted local SVG. */
