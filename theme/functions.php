@@ -33,6 +33,7 @@ require STACKLESS_THEME_DIR . '/inc/performance/html.php';
 require STACKLESS_THEME_DIR . '/inc/performance/unused-css.php';
 require STACKLESS_THEME_DIR . '/inc/performance/delay-scripts.php';
 require STACKLESS_THEME_DIR . '/inc/performance/loading.php';
+require STACKLESS_THEME_DIR . '/inc/performance/gt-performance.php';
 
 if (class_exists('WooCommerce')) {
     require STACKLESS_THEME_DIR . '/inc/woocommerce.php';
