@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless 2.3.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackless-theme\n"
+"Project-Id-Version: Stackless 2.3.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T15:18:03+00:00\n"
+"POT-Creation-Date: 2026-12-18T16:10:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Theme Name of the theme
 #: style.css
 #: inc/admin/tools.php:386
-#: inc/blocks/blocks.php:549
+#: inc/blocks/blocks.php:856
 msgid "Stackless"
 msgstr ""
 
@@ -98,7 +98,7 @@ msgstr ""
 
 #: inc/admin/tools.php:282
 #: inc/admin/tools.php:466
-#: inc/performance.php:55
+#: inc/performance.php:58
 msgid "Performance"
 msgstr ""
 
@@ -264,257 +264,257 @@ msgstr ""
 msgid "Show an icon to encourage scrolling or draw attention."
 msgstr ""
 
-#: inc/blocks/blocks.php:56
+#: inc/blocks/blocks.php:59
 #: assets/js/blocks/editor/book-card.js:95
 msgid "Book Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:57
+#: inc/blocks/blocks.php:60
 #: assets/js/blocks/editor/book-card.js:96
 msgid "Display book information. Fetch data automatically from Open Library."
 msgstr ""
 
-#: inc/blocks/blocks.php:62
+#: inc/blocks/blocks.php:79
 #: assets/js/blocks/editor/callout.js:32
 msgid "Callout"
 msgstr ""
 
-#: inc/blocks/blocks.php:63
+#: inc/blocks/blocks.php:80
 #: assets/js/blocks/editor/callout.js:33
 msgid "Create a helpful callout with icon, bullet list, and text."
 msgstr ""
 
-#: inc/blocks/blocks.php:68
+#: inc/blocks/blocks.php:113
 #: assets/js/blocks/editor/content-upgrade.js:31
 msgid "Content Upgrade"
 msgstr ""
 
-#: inc/blocks/blocks.php:69
+#: inc/blocks/blocks.php:114
 msgid "Display an offer box in your content with a link."
 msgstr ""
 
-#: inc/blocks/blocks.php:74
+#: inc/blocks/blocks.php:142
 #: assets/js/blocks/editor/faq.js:28
 msgid "FAQ"
 msgstr ""
 
-#: inc/blocks/blocks.php:75
+#: inc/blocks/blocks.php:143
 #: assets/js/blocks/editor/faq.js:29
 msgid "Create a schema-ready FAQ section with accordions."
 msgstr ""
 
-#: inc/blocks/blocks.php:86
+#: inc/blocks/blocks.php:154
 #: assets/js/blocks/editor/faq.js:138
 msgid "FAQ Item"
 msgstr ""
 
-#: inc/blocks/blocks.php:87
+#: inc/blocks/blocks.php:155
 #: assets/js/blocks/editor/faq.js:139
 msgid "A single question and answer pair."
 msgstr ""
 
-#: inc/blocks/blocks.php:95
+#: inc/blocks/blocks.php:169
 #: assets/js/blocks/editor/github-card.js:139
 msgid "GitHub Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:96
+#: inc/blocks/blocks.php:170
 #: assets/js/blocks/editor/github-card.js:140
 msgid "Display GitHub repository information. Fetch data automatically from GitHub."
 msgstr ""
 
-#: inc/blocks/blocks.php:101
-#: inc/blocks/render.php:632
+#: inc/blocks/blocks.php:192
+#: inc/blocks/render.php:637
 #: assets/js/blocks/editor/key-takeaway.js:38
 msgid "Key Takeaway"
 msgstr ""
 
-#: inc/blocks/blocks.php:102
+#: inc/blocks/blocks.php:193
 #: assets/js/blocks/editor/key-takeaway.js:39
 msgid "Highlight important points or TL;DR summaries."
 msgstr ""
 
-#: inc/blocks/blocks.php:107
+#: inc/blocks/blocks.php:210
 #: assets/js/blocks/editor/npm-card.js:151
 msgid "npm Package Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:108
+#: inc/blocks/blocks.php:211
 #: assets/js/blocks/editor/npm-card.js:152
 msgid "Display npm package information. Fetch data automatically from the npm registry."
 msgstr ""
 
-#: inc/blocks/blocks.php:113
+#: inc/blocks/blocks.php:231
 #: assets/js/blocks/editor/plugin-card.js:226
 msgid "Plugin Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:114
+#: inc/blocks/blocks.php:232
 #: assets/js/blocks/editor/plugin-card.js:227
 msgid "Display WordPress plugin information. Fetch data automatically from WordPress.org."
 msgstr ""
 
-#: inc/blocks/blocks.php:119
+#: inc/blocks/blocks.php:262
 #: assets/js/blocks/editor/podcast-card.js:77
 msgid "Podcast Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:120
+#: inc/blocks/blocks.php:263
 #: assets/js/blocks/editor/podcast-card.js:78
 msgid "Display a podcast episode card with artwork, metadata, and playback link. Fetches data from RSS feeds."
 msgstr ""
 
-#: inc/blocks/blocks.php:125
+#: inc/blocks/blocks.php:282
 #: assets/js/blocks/editor/pull-quote.js:26
 msgid "Pull Quote"
 msgstr ""
 
-#: inc/blocks/blocks.php:126
+#: inc/blocks/blocks.php:283
 #: assets/js/blocks/editor/pull-quote.js:27
 msgid "Highlight a key quote or statement from your content."
 msgstr ""
 
-#: inc/blocks/blocks.php:131
+#: inc/blocks/blocks.php:302
 #: assets/js/blocks/editor/query-loop.js:28
 msgid "Query Loop"
 msgstr ""
 
-#: inc/blocks/blocks.php:132
+#: inc/blocks/blocks.php:303
 msgid "Display posts in a grid or list with a custom query."
 msgstr ""
 
-#: inc/blocks/blocks.php:179
+#: inc/blocks/blocks.php:350
 #: inc/blocks/core-styles.php:35
 #: assets/js/blocks/editor/quote.js:141
 msgid "Quote"
 msgstr ""
 
-#: inc/blocks/blocks.php:180
+#: inc/blocks/blocks.php:351
 #: assets/js/blocks/editor/quote.js:142
 msgid "Versatile quote block with blockquote styles, testimonials, callout quotes, and more."
 msgstr ""
 
-#: inc/blocks/blocks.php:185
+#: inc/blocks/blocks.php:375
 #: assets/js/blocks/editor/related-content.js:31
 msgid "Related Content"
 msgstr ""
 
-#: inc/blocks/blocks.php:186
+#: inc/blocks/blocks.php:376
 #: assets/js/blocks/editor/related-content.js:32
 msgid "Link to related articles to keep readers engaged."
 msgstr ""
 
-#: inc/blocks/blocks.php:191
+#: inc/blocks/blocks.php:407
 #: inc/blocks/core-styles.php:41
 #: assets/js/blocks/editor/section.js:103
 #: assets/js/blocks/editor/section.js:110
 msgid "Section"
 msgstr ""
 
-#: inc/blocks/blocks.php:192
+#: inc/blocks/blocks.php:408
 #: assets/js/blocks/editor/section.js:111
 msgid "A flexible container with semantic HTML tags, layout controls, custom attributes, and CSS."
 msgstr ""
 
-#: inc/blocks/blocks.php:212
+#: inc/blocks/blocks.php:428
 #: assets/js/blocks/editor/share-notice.js:22
 msgid "Share Notice"
 msgstr ""
 
-#: inc/blocks/blocks.php:213
+#: inc/blocks/blocks.php:429
 #: assets/js/blocks/editor/share-notice.js:23
 msgid "Display quoteable text with social media share buttons."
 msgstr ""
 
-#: inc/blocks/blocks.php:218
+#: inc/blocks/blocks.php:446
 #: assets/js/blocks/editor/side-promotion.js:27
 #: assets/js/blocks/editor/side-promotion.js:80
 msgid "Side Promotion"
 msgstr ""
 
-#: inc/blocks/blocks.php:219
+#: inc/blocks/blocks.php:447
 #: assets/js/blocks/editor/side-promotion.js:28
 msgid "Display promotional panels in the sidebar or content margins."
 msgstr ""
 
-#: inc/blocks/blocks.php:224
+#: inc/blocks/blocks.php:456
 #: assets/js/blocks/editor/slider.js:57
 #: assets/js/blocks/editor/slider.js:153
 msgid "Slider"
 msgstr ""
 
-#: inc/blocks/blocks.php:225
+#: inc/blocks/blocks.php:457
 #: assets/js/blocks/editor/slider.js:58
 msgid "Full-width photo slides with a heading, text and buttons on each."
 msgstr ""
 
-#: inc/blocks/blocks.php:251
+#: inc/blocks/blocks.php:483
 #: assets/js/blocks/editor/slider.js:211
 msgid "Slide"
 msgstr ""
 
-#: inc/blocks/blocks.php:252
+#: inc/blocks/blocks.php:484
 #: assets/js/blocks/editor/slider.js:212
 msgid "One slide: a photo, an overlay, and blocks laid over it."
 msgstr ""
 
-#: inc/blocks/blocks.php:275
+#: inc/blocks/blocks.php:507
 #: inc/blocks/slider.php:406
 #: assets/js/blocks/editor/carousel.js:32
 msgid "Carousel"
 msgstr ""
 
-#: inc/blocks/blocks.php:276
+#: inc/blocks/blocks.php:508
 #: assets/js/blocks/editor/carousel.js:33
 msgid "A row of cards, images, products or posts that scrolls sideways."
 msgstr ""
 
-#: inc/blocks/blocks.php:305
+#: inc/blocks/blocks.php:537
 #: assets/js/blocks/editor/side-promotion.js:97
 msgid "Promotion Item"
 msgstr ""
 
-#: inc/blocks/blocks.php:306
+#: inc/blocks/blocks.php:538
 #: assets/js/blocks/editor/side-promotion.js:98
 msgid "A single promotional panel with image, title, and link."
 msgstr ""
 
-#: inc/blocks/blocks.php:314
+#: inc/blocks/blocks.php:553
 #: assets/js/blocks/editor/spoiler.js:23
 msgid "Spoiler"
 msgstr ""
 
-#: inc/blocks/blocks.php:315
+#: inc/blocks/blocks.php:554
 #: assets/js/blocks/editor/spoiler.js:24
 msgid "Click to reveal hidden content."
 msgstr ""
 
-#: inc/blocks/blocks.php:321
+#: inc/blocks/blocks.php:568
 #: assets/js/blocks/editor/steps.js:117
 msgid "Step"
 msgstr ""
 
-#: inc/blocks/blocks.php:329
+#: inc/blocks/blocks.php:581
 #: assets/js/blocks/editor/steps.js:75
 msgid "Steps"
 msgstr ""
 
-#: inc/blocks/blocks.php:330
+#: inc/blocks/blocks.php:582
 #: assets/js/blocks/editor/steps.js:76
 msgid "Create a sequence of steps."
 msgstr ""
 
-#: inc/blocks/blocks.php:335
+#: inc/blocks/blocks.php:587
 #: assets/js/blocks/editor/theme-card.js:209
 msgid "Theme Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:336
+#: inc/blocks/blocks.php:588
 #: assets/js/blocks/editor/theme-card.js:210
 msgid "Display WordPress theme information. Fetch data automatically from WordPress.org."
 msgstr ""
 
-#: inc/blocks/blocks.php:341
+#: inc/blocks/blocks.php:615
 #: inc/blocks/toc.php:19
 #: assets/js/blocks/editor/table-of-contents.js:39
 #: assets/js/blocks/editor/table-of-contents.js:97
@@ -522,22 +522,22 @@ msgstr ""
 msgid "Table of Contents"
 msgstr ""
 
-#: inc/blocks/blocks.php:342
+#: inc/blocks/blocks.php:616
 #: assets/js/blocks/editor/table-of-contents.js:99
 msgid "List the headings in this post, with links that jump to each section."
 msgstr ""
 
-#: inc/blocks/blocks.php:361
+#: inc/blocks/blocks.php:635
 #: assets/js/blocks/editor/youtube-card.js:88
 msgid "YouTube Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:362
+#: inc/blocks/blocks.php:636
 #: assets/js/blocks/editor/youtube-card.js:89
 msgid "Display a YouTube video card. Fetch title and channel automatically from YouTube."
 msgstr ""
 
-#: inc/blocks/blocks.php:742
+#: inc/blocks/blocks.php:1049
 #: inc/design.php:802
 #: inc/design.php:1612
 #: inc/menus.php:55
@@ -568,7 +568,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: inc/blocks/blocks.php:753
+#: inc/blocks/blocks.php:1060
 msgid "You do not have permission to search posts."
 msgstr ""
 
@@ -1039,69 +1039,69 @@ msgstr ""
 msgid "Download now"
 msgstr ""
 
-#: inc/blocks/render.php:829
+#: inc/blocks/render.php:834
 #, php-format
 msgid "%d out of 5 stars"
 msgstr ""
 
-#: inc/blocks/render.php:920
+#: inc/blocks/render.php:925
 msgid "Recommended Reading"
 msgstr ""
 
-#: inc/blocks/render.php:921
+#: inc/blocks/render.php:926
 #: assets/js/blocks/editor/query-loop.js:344
 msgid "Read More"
 msgstr ""
 
-#: inc/blocks/render.php:1071
+#: inc/blocks/render.php:1076
 #: assets/js/blocks/editor/share-notice.js:198
 msgid "Enter share text here..."
 msgstr ""
 
-#: inc/blocks/render.php:1109
+#: inc/blocks/render.php:1114
 msgid "Share"
 msgstr ""
 
-#: inc/blocks/render.php:1129
+#: inc/blocks/render.php:1134
 #: assets/js/blocks/editor/share-notice.js:75
 msgid "Tweet This"
 msgstr ""
 
-#: inc/blocks/render.php:1131
+#: inc/blocks/render.php:1136
 #: assets/js/blocks/editor/share-notice.js:77
 msgid "Post to Facebook"
 msgstr ""
 
-#: inc/blocks/render.php:1133
+#: inc/blocks/render.php:1138
 #: assets/js/blocks/editor/share-notice.js:79
 msgid "Pin This"
 msgstr ""
 
-#: inc/blocks/render.php:1135
+#: inc/blocks/render.php:1140
 #: assets/js/blocks/editor/share-notice.js:81
 msgid "Share on LinkedIn"
 msgstr ""
 
-#: inc/blocks/render.php:1137
+#: inc/blocks/render.php:1142
 #: assets/js/blocks/editor/share-notice.js:83
 msgid "Share on Reddit"
 msgstr ""
 
-#: inc/blocks/render.php:1139
+#: inc/blocks/render.php:1144
 #: assets/js/blocks/editor/share-notice.js:85
 msgid "Send via WhatsApp"
 msgstr ""
 
-#: inc/blocks/render.php:1141
+#: inc/blocks/render.php:1146
 #: assets/js/blocks/editor/share-notice.js:87
 msgid "Send via Telegram"
 msgstr ""
 
-#: inc/blocks/render.php:1328
+#: inc/blocks/render.php:1334
 msgid "Click to reveal"
 msgstr ""
 
-#: inc/blocks/render.php:1329
+#: inc/blocks/render.php:1335
 #: inc/customizer.php:498
 msgid "Hide"
 msgstr ""
@@ -1191,7 +1191,7 @@ msgid "slide"
 msgstr ""
 
 #. translators: %d: number of headings listed in the table of contents
-#: inc/blocks/toc.php:147
+#: inc/blocks/toc.php:152
 #: assets/js/blocks/editor/table-of-contents.js:326
 #, php-format,js-format
 msgid "%d section"
@@ -1199,7 +1199,7 @@ msgid_plural "%d sections"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/blocks/toc.php:150
+#: inc/blocks/toc.php:155
 msgid "Toggle table of contents"
 msgstr ""
 
@@ -3229,8 +3229,8 @@ msgstr ""
 #. translators: %d: number of items in the cart
 #: inc/edd.php:280
 #: inc/edd.php:321
-#: inc/fluentcart.php:200
-#: inc/fluentcart.php:224
+#: inc/fluentcart.php:243
+#: inc/fluentcart.php:267
 #: inc/template-tags.php:317
 #, php-format
 msgid "Cart, %d item"
@@ -3267,7 +3267,7 @@ msgid_plural "items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/fluentcart.php:332
+#: inc/fluentcart.php:375
 msgid "Related products"
 msgstr ""
 
@@ -3369,76 +3369,112 @@ msgstr ""
 msgid "Stackless: Above the download grid"
 msgstr ""
 
-#: inc/performance.php:56
+#: inc/performance.php:59
 msgid "Leave out what WordPress adds to every page that this site does not need. All start off and none touch wp-admin. If something stops working, untick the last one you ticked."
 msgstr ""
 
-#: inc/performance.php:64
+#: inc/performance.php:67
 msgid "Leave out the emoji script"
 msgstr ""
 
-#: inc/performance.php:65
+#: inc/performance.php:68
 msgid "Browsers draw emoji themselves. Saves a 23 KB script on every page."
 msgstr ""
 
-#: inc/performance.php:68
+#: inc/performance.php:71
 msgid "Leave out extra head links"
 msgstr ""
 
-#: inc/performance.php:69
+#: inc/performance.php:72
 msgid "Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working."
 msgstr ""
 
-#: inc/performance.php:72
+#: inc/performance.php:75
 msgid "Stop other sites embedding your posts as cards"
 msgstr ""
 
-#: inc/performance.php:73
+#: inc/performance.php:76
 msgid "Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working."
 msgstr ""
 
-#: inc/performance.php:76
+#: inc/performance.php:79
 msgid "Shorter body class list"
 msgstr ""
 
-#: inc/performance.php:77
+#: inc/performance.php:80
 msgid "Drops classes that name one item, like postid-42 or category-news, and the theme-name classes. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching."
 msgstr ""
 
-#: inc/performance.php:80
+#: inc/performance.php:83
 msgid "Dashicons only for signed-in users"
 msgstr ""
 
-#: inc/performance.php:81
+#: inc/performance.php:84
 msgid "The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin's front-end Dashicons disappear for visitors."
 msgstr ""
 
-#: inc/performance.php:84
+#: inc/performance.php:87
 msgid "Leave out jQuery Migrate"
 msgstr ""
 
-#: inc/performance.php:85
+#: inc/performance.php:88
 msgid "A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this."
 msgstr ""
 
-#: inc/performance.php:103
+#: inc/performance.php:106
 msgid "Global styles"
 msgstr ""
 
-#: inc/performance.php:104
+#: inc/performance.php:107
 msgid "The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change."
 msgstr ""
 
-#: inc/performance.php:109
+#: inc/performance.php:112
 msgid "Inline in every page (WordPress default)"
 msgstr ""
 
-#: inc/performance.php:110
+#: inc/performance.php:113
 msgid "A cached file"
 msgstr ""
 
-#: inc/performance.php:111
+#: inc/performance.php:114
 msgid "A cached file, preloaded"
+msgstr ""
+
+#: inc/performance.php:120
+msgid "One stylesheet for each page's blocks"
+msgstr ""
+
+#: inc/performance.php:121
+msgid "Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles."
+msgstr ""
+
+#: inc/performance.php:129
+msgid "Theme stylesheets"
+msgstr ""
+
+#: inc/performance.php:130
+msgid "How the theme's and Stackless Theme Pro's CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins' styles print where they always did, so nothing changes order."
+msgstr ""
+
+#: inc/performance.php:135
+msgid "Separate files, small ones inline (WordPress default)"
+msgstr ""
+
+#: inc/performance.php:136
+msgid "Inline styles moved into cached files"
+msgstr ""
+
+#: inc/performance.php:137
+msgid "One cached stylesheet for the theme"
+msgstr ""
+
+#: inc/performance.php:143
+msgid "Load search when a visitor reaches for it"
+msgstr ""
+
+#: inc/performance.php:144
+msgid "The search overlay's styles and script load when the search button is hovered, focused or tapped (or Cmd/Ctrl+K pressed), instead of on every page. The first open waits a moment for them. Not used with the sidebar header, whose search field shows all the time."
 msgstr ""
 
 #: inc/setup.php:45
