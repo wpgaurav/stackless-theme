@@ -51,7 +51,7 @@ Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.
 
 == Changelog ==
 
-= 2.3.6 =
+= 2.4.0 =
 * New: Customize > Stackless Theme > Performance is grouped under Leave out, Stylesheets, Loading, and Images, fonts and icons.
 * New: "Unused CSS" gives each page only the theme rules it can use, as trimmed cached files or inline in the page (critical CSS, no render-blocking theme requests). The full stylesheets follow in the background, so anything a script adds later is styled. "Always keep these classes" and "Leave these pages whole" fine-tune it; cart, checkout and account pages of WooCommerce, Easy Digital Downloads and FluentCart are always left whole.
 * New: "Third-party scripts" delays known trackers, pixels and chat widgets, or every script from another site, until the first interaction or a few seconds after load. Consent, payment and captcha scripts never wait.
@@ -59,6 +59,13 @@ Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.
 * New: shorter post class lists, and comment feed and next/previous post links can be left out. Shorter class lists keep any class your Additional CSS or header and footer code uses.
 * New: Appearance > Stackless > Measure performance compares a few pages with every option off and as set now.
 * New: with GT Performance active, each asset is optimized once: GT Performance leaves the theme's CSS and scripts to the theme's own options when they are on.
+* New: menu items get a searchable icon picker with keyboard navigation and a preview of the label with its icon, in light and dark. 432 more Tabler icons ship with the theme (599 in all), including about 90 brand logos.
+* New: the blog sidebar's tag cloud shows a # before each topic, and Fluent Player videos and playlists get matching layout and dark mode styles.
+* New: FluentCart products can use the Full width and Canvas templates without FluentCart's automatic header, and Full width, Canvas and Page Blocks templates span the block editor canvas.
+* Fix: the desktop header keeps its menu on one row and folds it before it wraps, including between 1080 and 1320 pixels wide.
+* Fix: the currency switcher stops waiting after 10 seconds when a rate request stalls and no longer wraps its label, and details blocks with a custom summary toggle open and close correctly.
+* Fix: the WooCommerce Cart and Checkout blocks keep the header cart count and its accessible label in step.
+* Fix: footer widget and search overlay titles are paragraphs rather than headings, so the page outline stays clean.
 
 = 2.3.5 =
 * New: Customize > Stackless Theme > Performance > "One stylesheet for each page's blocks" joins the Stackless block styles a page uses into one cached file, rebuilt when the page is saved. Pages without Stackless blocks skip the work, and unused files are cleaned up after 90 days.

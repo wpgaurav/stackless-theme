@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless 2.3.5\n"
+"Project-Id-Version: Stackless 2.4.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T16:10:06+00:00\n"
+"POT-Creation-Date: 2026-12-20T13:05:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
 
 #. Theme Name of the theme
 #: style.css
-#: inc/admin/tools.php:386
+#: inc/admin/tools.php:404
 #: inc/blocks/blocks.php:856
 msgid "Stackless"
 msgstr ""
@@ -76,6 +76,69 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+#: inc/admin/performance-report.php:22
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: inc/admin/performance-report.php:37
+msgid "Front page"
+msgstr ""
+
+#: inc/admin/performance-report.php:40
+msgid "Newest post"
+msgstr ""
+
+#: inc/admin/performance-report.php:44
+msgid "A page"
+msgstr ""
+
+#: inc/admin/performance-report.php:47
+#: inc/setup.php:67
+msgid "Blog"
+msgstr ""
+
+#. translators: %s: size in kilobytes
+#: inc/admin/performance-report.php:175
+#, php-format
+msgid "%s KB"
+msgstr ""
+
+#: inc/admin/performance-report.php:198
+msgid "Measure what visitors download with the Performance options off and as they are set now. The site fetches a few of its own pages; it takes a few seconds."
+msgstr ""
+
+#. translators: %s: date and time
+#: inc/admin/performance-report.php:205
+#, php-format
+msgid "Measured %s. Every option off, then as set now; gzipped sizes, signed out. Delayed scripts are not counted: they load after the first interaction."
+msgstr ""
+
+#: inc/admin/performance-report.php:213
+#: template-parts/content-post.php:138
+#: template-parts/content-single.php:66
+msgid "Page"
+msgstr ""
+
+#: inc/admin/performance-report.php:214
+msgid "HTML"
+msgstr ""
+
+#: inc/admin/performance-report.php:215
+msgid "CSS"
+msgstr ""
+
+#: inc/admin/performance-report.php:216
+msgid "JavaScript"
+msgstr ""
+
+#: inc/admin/performance-report.php:217
+msgid "Requests"
+msgstr ""
+
+#: inc/admin/performance-report.php:218
+msgid "Render-blocking"
+msgstr ""
+
 #: inc/admin/tools.php:22
 msgid "Stackless tools"
 msgstr ""
@@ -97,8 +160,8 @@ msgid "Customize"
 msgstr ""
 
 #: inc/admin/tools.php:282
-#: inc/admin/tools.php:466
-#: inc/performance.php:58
+#: inc/admin/tools.php:484
+#: inc/performance.php:76
 msgid "Performance"
 msgstr ""
 
@@ -128,129 +191,198 @@ msgstr ""
 msgid "That backup no longer exists."
 msgstr ""
 
-#: inc/admin/tools.php:357
-msgid "Emoji script"
+#: inc/admin/tools.php:347
+msgid "Performance measured. The report is below."
 msgstr ""
 
-#: inc/admin/tools.php:358
-msgid "Extra head links"
+#: inc/admin/tools.php:348
+msgid "The site could not fetch its own pages. A firewall or a login wall may be blocking requests from the server to itself."
 msgstr ""
 
 #: inc/admin/tools.php:359
-msgid "Embed cards"
+msgid "Emoji script"
 msgstr ""
 
 #: inc/admin/tools.php:360
-msgid "Body classes"
+msgid "Extra head links"
 msgstr ""
 
 #: inc/admin/tools.php:361
-msgid "Dashicons"
+msgid "Embed cards"
 msgstr ""
 
 #: inc/admin/tools.php:362
+msgid "Body classes"
+msgstr ""
+
+#: inc/admin/tools.php:363
+msgid "Post classes"
+msgstr ""
+
+#: inc/admin/tools.php:364
+msgid "Comment feed and next/previous links"
+msgstr ""
+
+#: inc/admin/tools.php:365
+msgid "Dashicons"
+msgstr ""
+
+#: inc/admin/tools.php:366
 msgid "jQuery Migrate"
 msgstr ""
 
-#: inc/admin/tools.php:387
+#: inc/admin/tools.php:367
+msgid "Global styles as a file"
+msgstr ""
+
+#: inc/admin/tools.php:368
+msgid "One block stylesheet per page"
+msgstr ""
+
+#: inc/admin/tools.php:369
+msgid "Cached theme stylesheets"
+msgstr ""
+
+#: inc/admin/tools.php:370
+#: inc/performance.php:140
+msgid "Unused CSS"
+msgstr ""
+
+#: inc/admin/tools.php:371
+msgid "Search on demand"
+msgstr ""
+
+#: inc/admin/tools.php:372
+msgid "Comments on demand"
+msgstr ""
+
+#: inc/admin/tools.php:373
+msgid "Off-screen drawing"
+msgstr ""
+
+#: inc/admin/tools.php:374
+msgid "Preload headers"
+msgstr ""
+
+#: inc/admin/tools.php:375
+msgid "Delayed third-party scripts"
+msgstr ""
+
+#: inc/admin/tools.php:376
+msgid "Image sizes"
+msgstr ""
+
+#: inc/admin/tools.php:377
+msgid "Fallback font metrics"
+msgstr ""
+
+#: inc/admin/tools.php:378
+msgid "SVG icon sprite"
+msgstr ""
+
+#: inc/admin/tools.php:405
 msgid "Move the theme settings between sites, and go back to the settings you had before an import."
 msgstr ""
 
 #. translators: %s: theme version
-#: inc/admin/tools.php:389
+#: inc/admin/tools.php:407
 #, php-format
 msgid "Theme %s"
 msgstr ""
 
-#: inc/admin/tools.php:396
+#: inc/admin/tools.php:414
 msgid "Export settings"
 msgstr ""
 
-#: inc/admin/tools.php:398
+#: inc/admin/tools.php:416
 msgid "A JSON file with every Stackless Customizer setting: design, header, blog, store, footer, code and performance. Menus, widgets and the logo stay with this site."
 msgstr ""
 
-#: inc/admin/tools.php:403
+#: inc/admin/tools.php:421
 msgid "Nothing on this site changes."
 msgstr ""
 
-#: inc/admin/tools.php:404
+#: inc/admin/tools.php:422
 msgid "Download settings"
 msgstr ""
 
-#: inc/admin/tools.php:409
+#: inc/admin/tools.php:427
 msgid "Import settings"
 msgstr ""
 
-#: inc/admin/tools.php:415
+#: inc/admin/tools.php:433
 msgid "Settings file"
 msgstr ""
 
-#: inc/admin/tools.php:420
+#: inc/admin/tools.php:438
 msgid "Replaces the current settings. They are backed up first."
 msgstr ""
 
-#: inc/admin/tools.php:421
+#: inc/admin/tools.php:439
 msgid "Import"
 msgstr ""
 
-#: inc/admin/tools.php:428
+#: inc/admin/tools.php:446
 msgid "Backups"
 msgstr ""
 
 #. translators: 1: backups saved, 2: backups kept
 #. translators: 1: slide number, 2: number of slides.
-#: inc/admin/tools.php:430
+#: inc/admin/tools.php:448
 #: inc/blocks/slider.php:120
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: inc/admin/tools.php:434
+#: inc/admin/tools.php:452
 msgid "Every import saves the settings, logo, menu locations, widget areas and changed page layouts first. The last three are kept here."
 msgstr ""
 
 #. translators: %d: number of posts
-#: inc/admin/tools.php:447
+#: inc/admin/tools.php:465
 #, php-format
 msgid "%d post layout"
 msgid_plural "%d post layouts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/tools.php:451
+#: inc/admin/tools.php:469
 msgid "Restore this backup? The current settings are replaced."
 msgstr ""
 
 #. translators: %s: backup label
-#: inc/admin/tools.php:455
+#: inc/admin/tools.php:473
 #, php-format
 msgid "Restore: %s"
 msgstr ""
 
 #. translators: %s: backup label
-#: inc/admin/tools.php:455
+#: inc/admin/tools.php:473
 msgid "Restore"
 msgstr ""
 
 #. translators: 1: options on, 2: all options
-#: inc/admin/tools.php:468
+#: inc/admin/tools.php:486
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr ""
 
-#. translators: %s: list of options, e.g. "Emoji script, Dashicons"
-#: inc/admin/tools.php:475
+#. translators: %s: list of options that are on, e.g. "Emoji script, Dashicons"
+#: inc/admin/tools.php:493
 #, php-format
-msgid "Left out of every page: %s."
+msgid "On: %s."
 msgstr ""
 
-#: inc/admin/tools.php:476
+#: inc/admin/tools.php:494
 msgid "WordPress adds an emoji script, head links, embed discovery and more to every page. Choose what this site can do without."
 msgstr ""
 
-#: inc/admin/tools.php:479
+#: inc/admin/tools.php:500
 msgid "Open Performance in the Customizer"
+msgstr ""
+
+#: inc/admin/tools.php:505
+msgid "Measure performance"
 msgstr ""
 
 #: inc/blocks/blocks.php:50
@@ -540,7 +672,8 @@ msgstr ""
 #: inc/blocks/blocks.php:1049
 #: inc/design.php:802
 #: inc/design.php:1612
-#: inc/menus.php:55
+#: inc/menus.php:57
+#: inc/menus.php:89
 #: assets/js/blocks/editor/book-card.js:225
 #: assets/js/blocks/editor/callout.js:223
 #: assets/js/blocks/editor/callout.js:236
@@ -959,6 +1092,7 @@ msgid "Checked"
 msgstr ""
 
 #: inc/blocks/core-styles.php:138
+#: inc/menus.php:94
 msgid "Cancel"
 msgstr ""
 
@@ -3232,6 +3366,8 @@ msgstr ""
 #: inc/fluentcart.php:243
 #: inc/fluentcart.php:267
 #: inc/template-tags.php:317
+#: inc/woocommerce.php:119
+#: inc/woocommerce.php:121
 #, php-format
 msgid "Cart, %d item"
 msgid_plural "Cart, %d items"
@@ -3267,7 +3403,7 @@ msgid_plural "items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/fluentcart.php:375
+#: inc/fluentcart.php:383
 msgid "Related products"
 msgstr ""
 
@@ -3357,6 +3493,70 @@ msgstr ""
 msgid "Icon"
 msgstr ""
 
+#: inc/menus.php:58
+#: inc/menus.php:97
+msgid "Change icon"
+msgstr ""
+
+#: inc/menus.php:58
+#: inc/menus.php:96
+msgid "Choose icon"
+msgstr ""
+
+#: inc/menus.php:59
+#: assets/js/blocks/editor/plugin-card.js:414
+#: assets/js/blocks/editor/plugin-card.js:443
+#: assets/js/blocks/editor/quote.js:417
+#: assets/js/blocks/editor/related-content.js:297
+#: assets/js/blocks/editor/related-content.js:380
+#: assets/js/blocks/editor/section.js:76
+#: assets/js/blocks/editor/side-promotion.js:146
+#: assets/js/blocks/editor/theme-card.js:388
+msgid "Remove"
+msgstr ""
+
+#: inc/menus.php:86
+msgid "Choose an icon"
+msgstr ""
+
+#: inc/menus.php:87
+msgid "Search icons"
+msgstr ""
+
+#: inc/menus.php:88
+msgid "No icon"
+msgstr ""
+
+#: inc/menus.php:90
+msgid "Preview in the menu"
+msgstr ""
+
+#: inc/menus.php:91
+msgid "Menu item"
+msgstr ""
+
+#: inc/menus.php:92
+msgid "Use this icon"
+msgstr ""
+
+#: inc/menus.php:93
+msgid "Use no icon"
+msgstr ""
+
+#: inc/menus.php:95
+msgid "Close"
+msgstr ""
+
+#. translators: %d: number of icons shown.
+#: inc/menus.php:99
+#, php-format
+msgid "%d icons"
+msgstr ""
+
+#: inc/menus.php:100
+msgid "No icons match."
+msgstr ""
+
 #: inc/page-blocks.php:97
 msgid "Stackless: Post sidebar (top, posts with a sidebar layout)"
 msgstr ""
@@ -3369,112 +3569,308 @@ msgstr ""
 msgid "Stackless: Above the download grid"
 msgstr ""
 
-#: inc/performance.php:59
-msgid "Leave out what WordPress adds to every page that this site does not need. All start off and none touch wp-admin. If something stops working, untick the last one you ticked."
+#: inc/performance.php:77
+msgid "Leave out what WordPress adds to every page that this site does not need, and load the rest sooner. All start off and none touch wp-admin. If something stops working, untick the last one you ticked."
 msgstr ""
 
-#: inc/performance.php:67
+#: inc/performance.php:117
+msgid "Leave out"
+msgstr ""
+
+#: inc/performance.php:117
+msgid "Markup and files WordPress adds to every page."
+msgstr ""
+
+#: inc/performance.php:118
 msgid "Leave out the emoji script"
 msgstr ""
 
-#: inc/performance.php:68
+#: inc/performance.php:118
 msgid "Browsers draw emoji themselves. Saves a 23 KB script on every page."
 msgstr ""
 
-#: inc/performance.php:71
+#: inc/performance.php:119
 msgid "Leave out extra head links"
 msgstr ""
 
-#: inc/performance.php:72
+#: inc/performance.php:119
 msgid "Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working."
 msgstr ""
 
-#: inc/performance.php:75
-msgid "Stop other sites embedding your posts as cards"
-msgstr ""
-
-#: inc/performance.php:76
-msgid "Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working."
-msgstr ""
-
-#: inc/performance.php:79
-msgid "Shorter body class list"
-msgstr ""
-
-#: inc/performance.php:80
-msgid "Drops classes that name one item, like postid-42 or category-news, and the theme-name classes. Classes the theme and store plugins use stay. Custom CSS aimed at those classes stops matching."
-msgstr ""
-
-#: inc/performance.php:83
-msgid "Dashicons only for signed-in users"
-msgstr ""
-
-#: inc/performance.php:84
-msgid "The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin's front-end Dashicons disappear for visitors."
-msgstr ""
-
-#: inc/performance.php:87
-msgid "Leave out jQuery Migrate"
-msgstr ""
-
-#: inc/performance.php:88
-msgid "A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this."
-msgstr ""
-
-#: inc/performance.php:106
-msgid "Global styles"
-msgstr ""
-
-#: inc/performance.php:107
-msgid "The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change."
-msgstr ""
-
-#: inc/performance.php:112
-msgid "Inline in every page (WordPress default)"
-msgstr ""
-
-#: inc/performance.php:113
-msgid "A cached file"
-msgstr ""
-
-#: inc/performance.php:114
-msgid "A cached file, preloaded"
+#: inc/performance.php:120
+msgid "Leave out comment feed and next/previous post links"
 msgstr ""
 
 #: inc/performance.php:120
-msgid "One stylesheet for each page's blocks"
+msgid "The head links to the comments feeds and the rel next/prev links between single posts, which search engines no longer use. The main RSS feed link and the feeds themselves stay."
 msgstr ""
 
 #: inc/performance.php:121
-msgid "Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles."
+msgid "Stop other sites embedding your posts as cards"
+msgstr ""
+
+#: inc/performance.php:121
+msgid "Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working."
+msgstr ""
+
+#: inc/performance.php:122
+msgid "Shorter body class list"
+msgstr ""
+
+#: inc/performance.php:122
+msgid "Drops classes that name one item, like postid-42 or category-news, the theme-name classes and the folder and file-name copies of a page template class. Classes the theme and store plugins use stay, and so does any class your Additional CSS or header and footer code mentions."
+msgstr ""
+
+#: inc/performance.php:123
+msgid "Shorter post class list"
+msgstr ""
+
+#: inc/performance.php:123
+msgid "Drops post-42, status-publish, format-standard, hentry and a class for every category and tag from each post and card. The post type, sticky and featured-image classes stay; store products keep all of theirs, and so does any class your Additional CSS or header and footer code mentions."
+msgstr ""
+
+#: inc/performance.php:124
+msgid "Dashicons only for signed-in users"
+msgstr ""
+
+#: inc/performance.php:124
+msgid "The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin's front-end Dashicons disappear for visitors."
+msgstr ""
+
+#: inc/performance.php:125
+msgid "Leave out jQuery Migrate"
+msgstr ""
+
+#: inc/performance.php:125
+msgid "A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this."
+msgstr ""
+
+#: inc/performance.php:128
+msgid "Stylesheets"
+msgstr ""
+
+#: inc/performance.php:128
+msgid "How CSS reaches the page."
 msgstr ""
 
 #: inc/performance.php:129
-msgid "Theme stylesheets"
+msgid "Global styles"
+msgstr ""
+
+#: inc/performance.php:129
+msgid "The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change."
 msgstr ""
 
 #: inc/performance.php:130
-msgid "How the theme's and Stackless Theme Pro's CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins' styles print where they always did, so nothing changes order."
+msgid "Inline in every page (WordPress default)"
+msgstr ""
+
+#: inc/performance.php:131
+msgid "A cached file"
+msgstr ""
+
+#: inc/performance.php:132
+msgid "A cached file, preloaded"
+msgstr ""
+
+#: inc/performance.php:134
+msgid "One stylesheet for each page's blocks"
+msgstr ""
+
+#: inc/performance.php:134
+msgid "Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles."
 msgstr ""
 
 #: inc/performance.php:135
-msgid "Separate files, small ones inline (WordPress default)"
+msgid "Theme stylesheets"
+msgstr ""
+
+#: inc/performance.php:135
+msgid "How the theme's and Stackless Theme Pro's CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins' styles print where they always did, so nothing changes order."
 msgstr ""
 
 #: inc/performance.php:136
-msgid "Inline styles moved into cached files"
+msgid "Separate files, small ones inline (WordPress default)"
 msgstr ""
 
 #: inc/performance.php:137
+msgid "Inline styles moved into cached files"
+msgstr ""
+
+#: inc/performance.php:138
 msgid "One cached stylesheet for the theme"
 msgstr ""
 
+#: inc/performance.php:140
+msgid "Each page first gets only the theme rules that can match something on it: its classes, ids and elements, and every class its scripts can add. Works on the theme's and Stackless Theme Pro's stylesheets and WordPress' global and block styles; other plugins' CSS is untouched. Inline puts the trimmed CSS in the page, so the theme costs no render-blocking request. Cart, checkout and account pages are left whole."
+msgstr ""
+
+#: inc/performance.php:141
+msgid "Keep every rule (default)"
+msgstr ""
+
+#: inc/performance.php:142
+msgid "Trimmed cached files per page"
+msgstr ""
+
 #: inc/performance.php:143
+msgid "Trimmed and inline in the page (critical CSS)"
+msgstr ""
+
+#: inc/performance.php:150
+msgid "Then load the full stylesheets in the background"
+msgstr ""
+
+#: inc/performance.php:151
+msgid "After the page shows, the complete stylesheets arrive without holding anything up and switch on together, so anything a script adds later (a popup, a lazy widget, another site's embed) is styled as before. Leave this on unless you have tested every page."
+msgstr ""
+
+#: inc/performance.php:158
+msgid "Always keep these classes"
+msgstr ""
+
+#: inc/performance.php:158
+msgid "One per line, without the dot: is-open, or a prefix with a star like slider-*. Start with # for an id. Rules that need them stay in every page."
+msgstr ""
+
+#: inc/performance.php:159
+msgid "Leave these pages whole"
+msgstr ""
+
+#: inc/performance.php:159
+msgid "One path per line, like /pricing/ or /docs/* for a whole section. These pages load every rule, as with Off."
+msgstr ""
+
+#: inc/performance.php:174
+msgid "Loading"
+msgstr ""
+
+#: inc/performance.php:174
+msgid "What waits until it is needed, and what starts early."
+msgstr ""
+
+#: inc/performance.php:175
 msgid "Load search when a visitor reaches for it"
 msgstr ""
 
-#: inc/performance.php:144
+#: inc/performance.php:175
 msgid "The search overlay's styles and script load when the search button is hovered, focused or tapped (or Cmd/Ctrl+K pressed), instead of on every page. The first open waits a moment for them. Not used with the sidebar header, whose search field shows all the time."
+msgstr ""
+
+#: inc/performance.php:176
+msgid "Load comments when a visitor reaches them"
+msgstr ""
+
+#: inc/performance.php:176
+msgid "The reply script loads on the first touch of the comment section, and the comments stylesheet stops holding up the first paint. A reply link pressed first still opens the form under its comment."
+msgstr ""
+
+#: inc/performance.php:177
+msgid "Skip drawing the footer and comments until they are near"
+msgstr ""
+
+#: inc/performance.php:177
+msgid "The browser leaves the footer and comment section undrawn while they are far below the screen (content-visibility), so long pages show sooner. They are drawn normally a screen before they come into view, and at once when a link points into them."
+msgstr ""
+
+#: inc/performance.php:178
+msgid "Send preload headers"
+msgstr ""
+
+#: inc/performance.php:178
+msgid "The page's stylesheets, fonts and lead image also go out as a Link header, so browsers fetch them before reading the page. CDNs with Early Hints (Cloudflare) send them ahead of the page itself."
+msgstr ""
+
+#: inc/performance.php:179
+msgid "Third-party scripts"
+msgstr ""
+
+#: inc/performance.php:179
+msgid "Scripts that wait run in page order on the first scroll, tap, click or key press, or a few seconds after the page has loaded, whichever comes first. Consent banners, payment and captcha scripts never wait."
+msgstr ""
+
+#: inc/performance.php:180
+msgid "Load with the page (default)"
+msgstr ""
+
+#: inc/performance.php:181
+msgid "Delay known trackers, pixels and chat widgets"
+msgstr ""
+
+#: inc/performance.php:182
+msgid "Delay every script from another site"
+msgstr ""
+
+#: inc/performance.php:186
+msgid "Run them anyway after"
+msgstr ""
+
+#: inc/performance.php:187
+msgid "Seconds after the page has loaded. Analytics then count visitors who read without touching the page."
+msgstr ""
+
+#: inc/performance.php:192
+msgid "Never: wait for an interaction"
+msgstr ""
+
+#: inc/performance.php:193
+msgid "2 seconds"
+msgstr ""
+
+#: inc/performance.php:194
+msgid "5 seconds (default)"
+msgstr ""
+
+#: inc/performance.php:195
+msgid "10 seconds"
+msgstr ""
+
+#: inc/performance.php:202
+msgid "Also delay"
+msgstr ""
+
+#: inc/performance.php:202
+msgid "One per line: a word from a script's address or code, like widget.example.com or initChat(."
+msgstr ""
+
+#: inc/performance.php:203
+msgid "Never delay"
+msgstr ""
+
+#: inc/performance.php:203
+msgid "One per line. Wins over everything above."
+msgstr ""
+
+#: inc/performance.php:220
+msgid "Images, fonts and icons"
+msgstr ""
+
+#: inc/performance.php:220
+msgid "Fewer bytes for what every page shows."
+msgstr ""
+
+#: inc/performance.php:221
+msgid "Image sizes from the layout"
+msgstr ""
+
+#: inc/performance.php:221
+msgid "Tells browsers how wide each image really shows: the content column, the wide width, a card in a grid. They download a smaller file instead of one sized for the whole screen."
+msgstr ""
+
+#: inc/performance.php:222
+msgid "Fallback font sized like the web font"
+msgstr ""
+
+#: inc/performance.php:222
+msgid "While an included font loads, text shows in a system font stretched to take the same room, so lines do not jump when the font arrives."
+msgstr ""
+
+#: inc/performance.php:223
+msgid "One SVG sprite for icons"
+msgstr ""
+
+#: inc/performance.php:223
+msgid "Each theme icon's drawing prints once at the end of the page and every use points to it, so a page with many icons is lighter."
 msgstr ""
 
 #: inc/setup.php:45
@@ -3503,10 +3899,6 @@ msgstr ""
 
 #: inc/setup.php:60
 msgid "Widgets in the site footer, laid out in columns."
-msgstr ""
-
-#: inc/setup.php:67
-msgid "Blog"
 msgstr ""
 
 #: inc/setup.php:69
@@ -3818,11 +4210,6 @@ msgstr ""
 
 #: template-parts/content-none.php:30
 msgid "Browse all products"
-msgstr ""
-
-#: template-parts/content-post.php:138
-#: template-parts/content-single.php:66
-msgid "Page"
 msgstr ""
 
 #: template-parts/content-post.php:164
@@ -4725,17 +5112,6 @@ msgstr ""
 #: assets/js/blocks/editor/plugin-card.js:435
 #: assets/js/blocks/editor/theme-card.js:380
 msgid "Upload"
-msgstr ""
-
-#: assets/js/blocks/editor/plugin-card.js:414
-#: assets/js/blocks/editor/plugin-card.js:443
-#: assets/js/blocks/editor/quote.js:417
-#: assets/js/blocks/editor/related-content.js:297
-#: assets/js/blocks/editor/related-content.js:380
-#: assets/js/blocks/editor/section.js:76
-#: assets/js/blocks/editor/side-promotion.js:146
-#: assets/js/blocks/editor/theme-card.js:388
-msgid "Remove"
 msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:416
