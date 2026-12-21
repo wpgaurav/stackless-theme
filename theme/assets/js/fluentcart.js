@@ -166,6 +166,8 @@
 
 	/* ------------------------------------------------ Checkout order summary */
 	// FluentCart's toggle is a plain div: make it a button that reports whether the summary is open.
+	var summarySeq = 0;
+
 	function syncSummaryToggles() {
 		document.querySelectorAll('[data-fluent-cart-checkout-cart-items-toggle]').forEach(function (toggle) {
 			if (toggle.getAttribute('role') !== 'button') {
@@ -176,7 +178,13 @@
 			var panel = form.querySelector('[data-fluent-cart-checkout-page-cart-items-wrapper]');
 			if (panel) {
 				if (!panel.id) {
-					panel.id = 'st-fc-order-summary';
+					summarySeq++;
+					var nextId = summarySeq === 1 ? 'st-fc-order-summary' : 'st-fc-order-summary-' + summarySeq;
+					while (document.getElementById(nextId)) {
+						summarySeq++;
+						nextId = 'st-fc-order-summary-' + summarySeq;
+					}
+					panel.id = nextId;
 				}
 				toggle.setAttribute('aria-controls', panel.id);
 				toggle.setAttribute('aria-expanded', panel.classList.contains('box_closed') ? 'false' : 'true');
@@ -188,11 +196,17 @@
 		if (event.key !== 'Enter' && event.key !== ' ') {
 			return;
 		}
-		var toggle = event.target.closest && event.target.closest('[data-fluent-cart-checkout-cart-items-toggle]');
-		if (toggle) {
-			event.preventDefault();
-			toggle.click();
+		var target = event.target && event.target.closest ? event.target : null;
+		var toggle = target && target.closest('[data-fluent-cart-checkout-cart-items-toggle]');
+		if (!toggle) {
+			return;
 		}
+		var interactive = target.closest('a[href], button, input, select, textarea, summary, [contenteditable]');
+		if (interactive && toggle.contains(interactive)) {
+			return;
+		}
+		event.preventDefault();
+		toggle.click();
 	});
 
 	document.addEventListener('click', function (event) {
@@ -215,12 +229,19 @@
 
 	/* ------------------------------------------------ Price slider */
 	// The slider's handles expose values but no names; they take the labels of the fields they move.
+	function escapeAttr(value) {
+		if (window.CSS && typeof window.CSS.escape === 'function') {
+			return window.CSS.escape(value);
+		}
+		return String(value).replace(/["\\\n\r\f]/g, '\\$&');
+	}
+
 	function nameSliderHandles() {
 		document.querySelectorAll('[data-filter-type="range"]').forEach(function (range) {
 			[['.noUi-handle-lower', '[data-range-slider-from-value]'], ['.noUi-handle-upper', '[data-range-slider-to-value]']].forEach(function (pair) {
 				var handle = range.querySelector(pair[0]);
 				var input = range.querySelector(pair[1]);
-				var label = input && input.id ? range.querySelector('label[for="' + input.id + '"]') : null;
+				var label = input && input.id ? range.querySelector('label[for="' + escapeAttr(input.id) + '"]') : null;
 				var name = label ? label.textContent.trim() : '';
 				if (handle && name && handle.getAttribute('aria-label') !== name) {
 					handle.setAttribute('aria-label', name);
@@ -279,13 +300,34 @@
 			|| !!document.querySelector('[data-fluent-cart-cart-drawer], [data-fluent-cart-shop-app], [data-fluent-cart-checkout-cart-items-toggle], [data-fluent-cart-shop-app-responsive-filter-wrapper], .fluent-cart-shop-app-responsive-filter-wrapper');
 	}
 
-	function start() {
-		if (!hasFluentCart()) {
+	var started = false;
+	function activate() {
+		if (started) {
 			return;
 		}
+		started = true;
 		enhance();
-		if (window.MutationObserver) {
+		if (window.MutationObserver && document.body) {
 			new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+		}
+	}
+
+	function start() {
+		if (!document.body) {
+			return;
+		}
+		if (hasFluentCart()) {
+			activate();
+			return;
+		}
+		if (window.MutationObserver) {
+			var bootObserver = new MutationObserver(function () {
+				if (hasFluentCart()) {
+					bootObserver.disconnect();
+					activate();
+				}
+			});
+			bootObserver.observe(document.body, { childList: true });
 		}
 	}
 

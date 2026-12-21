@@ -19,13 +19,15 @@
 	var pending = '';
 
 	function svg(name, size) {
-		return data.icons[name] ? '<svg ' + svgNS + ' width="' + size + '" height="' + size + '">' + data.icons[name] + '</svg>' : '';
+		return Object.prototype.hasOwnProperty.call(data.icons, name) && data.icons[name]
+			? '<svg ' + svgNS + ' width="' + size + '" height="' + size + '">' + data.icons[name] + '</svg>'
+			: '';
 	}
 
 	function esc(text) {
-		var span = document.createElement('span');
-		span.textContent = text;
-		return span.innerHTML;
+		return String(text == null ? '' : text).replace(/[&<>"']/g, function (ch) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+		});
 	}
 
 	function build() {
@@ -34,7 +36,9 @@
 		dialog.setAttribute('aria-labelledby', 'st-icon-picker-title');
 		var tiles = '<button type="button" class="st-icon-picker__tile st-icon-picker__tile--none" data-icon="" aria-pressed="false" data-terms="none no icon"><span class="st-icon-picker__none" aria-hidden="true"></span><span class="st-icon-picker__tile-name">' + esc(t.none) + '</span></button>';
 		names.forEach(function (name) {
-			tiles += '<button type="button" class="st-icon-picker__tile" data-icon="' + name + '" data-terms="' + name.replace(/-/g, ' ') + ' ' + name + '" aria-pressed="false" title="' + name + '">' + svg(name, 24) + '<span class="st-icon-picker__tile-name">' + name + '</span></button>';
+			var safe = esc(name);
+			var terms = esc(name.replace(/-/g, ' ') + ' ' + name);
+			tiles += '<button type="button" class="st-icon-picker__tile" data-icon="' + safe + '" data-terms="' + terms + '" aria-pressed="false" title="' + safe + '">' + svg(name, 24) + '<span class="st-icon-picker__tile-name">' + safe + '</span></button>';
 		});
 		dialog.innerHTML =
 			'<form method="dialog" class="st-icon-picker__frame">' +
@@ -131,18 +135,22 @@
 	function filter() {
 		var words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
 		var shown = 0;
+		var visible = 0;
 		Array.prototype.forEach.call(grid.children, function (tile) {
-			var terms = tile.getAttribute('data-terms');
+			var terms = (tile.getAttribute('data-terms') || '').toLowerCase();
 			var match = words.every(function (word) {
 				return terms.indexOf(word) !== -1;
 			});
 			tile.hidden = !match;
-			if (match && tile.getAttribute('data-icon')) {
-				shown++;
+			if (match) {
+				visible++;
+				if (tile.getAttribute('data-icon')) {
+					shown++;
+				}
 			}
 		});
 		count.textContent = (t.count || '%d').replace('%d', shown);
-		dialog.querySelector('.st-icon-picker__empty').hidden = shown > 0 || !words.length ? true : false;
+		dialog.querySelector('.st-icon-picker__empty').hidden = visible > 0 || !words.length;
 	}
 
 	function moveFocus(event) {

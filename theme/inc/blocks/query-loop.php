@@ -16,7 +16,11 @@ function stackless_theme_blocks_render_query_loop(array $attributes, string $con
         $cache_key = 'ql_' . (is_singular() ? get_the_ID() : 0) . '_' . substr(md5((string) wp_json_encode($attributes)), 0, 12) . '_v' . stackless_theme_blocks_query_cache_version();
         $cached = wp_cache_get($cache_key, 'stackless_query_loop');
         if ($cached !== false) {
-            return (string) $cached;
+            $cached = (string) $cached;
+            if (function_exists('stackless_theme_icon_sprite_scan')) {
+                stackless_theme_icon_sprite_scan($cached);
+            }
+            return $cached;
         }
     }
 
@@ -50,12 +54,16 @@ function stackless_theme_blocks_render_query_loop(array $attributes, string $con
         if (empty($attributes[$keys[0]]) || empty($attributes[$keys[1]])) {
             continue;
         }
-        $values = array_map('trim', explode(',', (string) $attributes[$keys[1]]));
-        $slugs = (bool) array_filter($values, static function ($value): bool {
+        $values = array_values(array_filter(array_map('trim', explode(',', (string) $attributes[$keys[1]])), static function (string $value): bool {
+            return $value !== '';
+        }));
+        if (!$values) {
+            continue;
+        }
+        $slugs = (bool) array_filter($values, static function (string $value): bool {
             return !is_numeric($value);
         });
-        if ($index === 1) {
-            $args['tax_query'] = $args['tax_query'] ?? [];
+        if (!empty($args['tax_query'])) {
             $args['tax_query']['relation'] = 'OR';
         }
         $args['tax_query'][] = [
@@ -103,8 +111,20 @@ function stackless_theme_blocks_render_query_loop(array $attributes, string $con
     }
 
     $excerpt_length = isset($attributes['excerptLength']) ? (int) $attributes['excerptLength'] : 0;
-    $output = stackless_theme_blocks_query_loop_html($query, $attributes, $excerpt_length);
-    wp_reset_postdata();
+    // Keep cached HTML self-contained: never store sprite <use> references that rely on this request's footer.
+    $suspend_sprite = $cache_key !== '';
+    $prev_suspend = !empty($GLOBALS['stackless_theme_icon_sprite_suspend']);
+    if ($suspend_sprite) {
+        $GLOBALS['stackless_theme_icon_sprite_suspend'] = true;
+    }
+    try {
+        $output = stackless_theme_blocks_query_loop_html($query, $attributes, $excerpt_length);
+    } finally {
+        if ($suspend_sprite) {
+            $GLOBALS['stackless_theme_icon_sprite_suspend'] = $prev_suspend;
+        }
+        wp_reset_postdata();
+    }
 
     if ($cache_key !== '') {
         wp_cache_set($cache_key, $output, 'stackless_query_loop', HOUR_IN_SECONDS);
@@ -126,6 +146,7 @@ function stackless_theme_blocks_query_guard(array $args, array $attributes): ?ar
     }
     $args['post_type'] = count($types) === 1 ? $types[0] : $types;
     $args['post_status'] = 'publish';
+    $args['has_password'] = false;
 
     /** Filters the most posts one Query Loop block may render. */
     $max = max(1, (int) apply_filters('stackless_theme_blocks_query_loop_max_posts', 50, $attributes));
@@ -238,7 +259,7 @@ function stackless_theme_blocks_query_loop_html(WP_Query $query, array $attribut
         $link = esc_url((string) get_permalink());
 
         $excerpt = '';
-        if ($on('showExcerpt')) {
+        if ($on('showExcerpt') && !post_password_required()) {
             $source = has_excerpt() ? get_the_excerpt() : strip_shortcodes(excerpt_remove_blocks((string) get_post()->post_content));
             $excerpt = wp_trim_words(wp_strip_all_tags($source), $excerpt_length > 0 ? $excerpt_length : ($is_featured ? 28 : 20), '&hellip;');
         }

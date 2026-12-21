@@ -7,6 +7,23 @@
 
 defined('ABSPATH') || exit;
 
+/**
+ * Sanitizes an image URL for use inside a CSS url('...') declaration in a style attribute.
+ * Returns '' when the URL is empty, not http(s), or contains whitespace or control characters.
+ */
+function stackless_theme_blocks_css_url(string $url): string
+{
+    $url = trim($url);
+    if ($url === '') {
+        return '';
+    }
+    $url = esc_url_raw($url, ['http', 'https']);
+    if ($url === '' || preg_match('/[\s\x00-\x1f\x7f]/', $url)) {
+        return '';
+    }
+    return str_replace(["'", '"', '(', ')', '\\'], ['%27', '%22', '%28', '%29', '%5C'], $url);
+}
+
 function stackless_theme_blocks_render_arrow(array $attributes, string $content = ''): string
 {
     $icon = isset( $attributes['icon'] ) ? $attributes['icon'] : 'stb-icon-angle-down';
@@ -36,7 +53,7 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
     $borderColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'borderColor' ) );
     $bgColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'bgColor' ) );
     $bgColorClass = stackless_theme_blocks_field( $attributes, 'bgColorClass' );
-    $bgImage = stackless_theme_blocks_field( $attributes, 'bgImage' );
+    $bgImage = stackless_theme_blocks_css_url( (string) stackless_theme_blocks_field( $attributes, 'bgImage' ) );
     $iconColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'iconColor' ) );
     $textColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'textColor' ) );
     $textColorClass = stackless_theme_blocks_field( $attributes, 'textColorClass' );
@@ -53,15 +70,15 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
     $style_parts = array();
     if ( ! in_array( $preset, array( 'tip', 'info', 'warning', 'success', 'error' ), true ) ) {
         if ( empty( $bgColorClass ) && ! empty( $bgColor ) )
-            $style_parts[] = 'background-color: ' . esc_attr( $bgColor );
+            $style_parts[] = 'background-color: ' . $bgColor;
         if ( ! empty( $borderColor ) )
-            $style_parts[] = 'border-color: ' . esc_attr( $borderColor );
+            $style_parts[] = 'border-color: ' . $borderColor;
         if ( ! empty( $textColor ) && empty( $textColorClass ) )
-            $style_parts[] = 'color: ' . esc_attr( $textColor );
+            $style_parts[] = 'color: ' . $textColor;
     }
-    if ( ! empty( $bgImage ) )
-        $style_parts[] = "background-image: url('" . esc_url( $bgImage ) . "')";
-    $style = ! empty( $style_parts ) ? ' style="' . implode( '; ', $style_parts ) . ';"' : '';
+    if ( $bgImage !== '' )
+        $style_parts[] = "background-image: url('" . $bgImage . "')";
+    $style = ! empty( $style_parts ) ? ' style="' . esc_attr( implode( '; ', $style_parts ) . ';' ) . '"' : '';
 
     $has_buttonColor = ! empty( $buttonColor ) && empty( $buttonColorClass );
     $has_buttonTextColor = ! empty( $buttonTextColor ) && empty( $buttonTextColorClass );
@@ -159,7 +176,7 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
     $buttonText = stackless_theme_blocks_field( $attributes, 'buttonText' );
     $bgColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'bgColor' ) );
     $bgColorClass = stackless_theme_blocks_field( $attributes, 'bgColorClass' );
-    $bgImage = stackless_theme_blocks_field( $attributes, 'bgImage' );
+    $bgImage = stackless_theme_blocks_css_url( (string) stackless_theme_blocks_field( $attributes, 'bgImage' ) );
     $textColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'textColor' ) );
     $textColorClass = stackless_theme_blocks_field( $attributes, 'textColorClass' );
     $buttonColor = stackless_theme_blocks_sanitize_color( stackless_theme_blocks_field( $attributes, 'buttonColor' ) );
@@ -186,10 +203,14 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
     $button_style = $button_bg || $button_color ? ' style="' . $button_bg . $button_color . '"' : '';
     $eff_bg = ! empty( $bgColor ) ? $bgColor : ( empty( $bgColorClass ) ? '#1e293b' : '' );
     $eff_text = ! empty( $textColor ) ? $textColor : ( empty( $textColorClass ) ? '#ffffff' : '' );
-    $bg_color = $eff_bg ? 'background-color: ' . esc_attr( $eff_bg ) . '; ' : '';
-    $bg_image = ! empty( $bgImage ) ? ' background-image: url(\'' . esc_url( $bgImage ) . '\');' : '';
-    $text_style = $eff_text ? ' color: ' . esc_attr( $eff_text ) . ';' : '';
-    $style = $bg_color || $bg_image || $text_style ? ' style="' . $bg_color . $bg_image . $text_style . '"' : '';
+    $style_parts = array();
+    if ( $eff_bg )
+        $style_parts[] = 'background-color: ' . $eff_bg;
+    if ( $bgImage !== '' )
+        $style_parts[] = "background-image: url('" . $bgImage . "')";
+    if ( $eff_text )
+        $style_parts[] = 'color: ' . $eff_text;
+    $style = ! empty( $style_parts ) ? ' style="' . esc_attr( implode( '; ', $style_parts ) . ';' ) . '"' : '';
     $classes = $button_classes = array();
     $classes[] = 'content-upgrade';
     $classes[] = ! empty( $align ) ? "align{$align}" : '';
@@ -1029,7 +1050,7 @@ function stackless_theme_blocks_render_related_content(array $attributes, string
                 $thumb_html = '';
                 if ( $p_id && has_post_thumbnail( $p_id ) ) {
                     $thumb_html = get_the_post_thumbnail( $p_id, (string) apply_filters( 'stackless_theme_blocks_related_image_size', 'medium_large' ), array(
-                        'alt'     => esc_attr( $p_title ),
+                        'alt'     => $p_title,
                         'loading' => 'lazy',
                         'class'   => 'stb-related-content-img'
                     ) );
@@ -1202,7 +1223,7 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
     $attrs .= ' class="' . esc_attr( implode( ' ', $classes ) ) . '"';
 
     // Role attribute
-    $resolved_role = ( $role === 'custom' && $custom_role ) ? $custom_role : $role;
+    $resolved_role = ( $role === 'custom' ) ? $custom_role : $role;
     if ( $resolved_role ) {
         $attrs .= ' role="' . esc_attr( $resolved_role ) . '"';
     }
@@ -1233,7 +1254,11 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
     // Raw CSS prints only when trusted (see section-trust.php); otherwise it is left out.
     // Feeds skip it: readers drop <style> or show the rules as text.
     if ( $css && ! is_feed() && stackless_theme_blocks_section_trusted( 'css', $css ) ) {
-        $safe_css = preg_replace( '#</\s*style\b[^>]*>#i', '', wp_strip_all_tags( $css ) );
+        $safe_css = (string) $css;
+        do {
+            $prev     = $safe_css;
+            $safe_css = (string) preg_replace( '#<\s*/\s*style(?:\b[^>]*>?)?#i', '', $safe_css );
+        } while ( $safe_css !== $prev );
         $output .= '<style>' . $safe_css . '</style>';
     }
 
@@ -1259,7 +1284,7 @@ function stackless_theme_blocks_section_tag(string $custom_tag): string
 {
     $tag = sanitize_key( $custom_tag );
 
-    if ( '' === $tag )
+    if ( '' === $tag || ! preg_match( '/^[a-z][a-z0-9-]*$/', $tag ) || in_array( $tag, array( 'script', 'style' ), true ) )
         return 'div';
 
     if ( stackless_theme_blocks_section_trusted( 'tag', $tag ) )

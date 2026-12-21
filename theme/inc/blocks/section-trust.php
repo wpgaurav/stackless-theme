@@ -11,19 +11,21 @@
  *
  * The rule. A Section value prints unfiltered when any of these holds:
  *
- * 1. The post's author has unfiltered_html (the earlier rule, kept).
- * 2. The value was in the post when a user with unfiltered_html saved it. On every save the
- *    theme stores a hash of each Section value in the post meta _stackless_section_trust: all
- *    of them when the user saving has the capability; otherwise only the ones that were already
- *    trusted and are still in the post. A user without the capability can edit the rest of the
- *    post and keep a trusted value, but a value they add or change is not trusted.
- * 3. The post has never been saved under this rule (no _stackless_section_trust meta), and the
- *    last user who edited it (_edit_last) has unfiltered_html. This covers content saved before
- *    the record existed, until it is next saved.
+ * 1. The post has a _stackless_section_trust record and the value's hash is in it. On every save
+ *    the theme stores a hash of each Section value in _stackless_section_trust: all of them when
+ *    the user saving has unfiltered_html; otherwise only the ones that were already trusted and
+ *    are still in the post. A user without the capability can edit the rest of the post and keep
+ *    a trusted value, but a value they add or change is not trusted even if the original author
+ *    had unfiltered_html.
+ * 2. The post has never been saved under this rule (no _stackless_section_trust meta), and its
+ *    author or the last user who edited it (_edit_last) has unfiltered_html. This covers content
+ *    saved before the record existed, until it is next saved.
  *
- * Outside a post, the current user's capability decides. The answer passes through
- * stackless_theme_blocks_section_trusted. A value that is not trusted is not printed raw: the
- * CSS is left out, the custom tag falls back to the safe list, and attributes keep the safe set.
+ * Synced Patterns (core/block -> wp_block) are checked against the wp_block post itself, not the
+ * outer post that embeds them. Outside a post, the current user's capability decides. The answer
+ * passes through stackless_theme_blocks_section_trusted. A value that is not trusted is not
+ * printed raw: the CSS is left out, the custom tag falls back to the safe list, and attributes
+ * keep the safe set.
  *
  * Content written straight to the database (an importer or migration that bypasses
  * wp_insert_post()) can record its trust by calling stackless_theme_blocks_trust_sections() as a
@@ -96,14 +98,61 @@ function stackless_theme_blocks_section_legacy_trust(WP_Post $post): bool
         || stackless_theme_blocks_user_can_unfiltered_html((int) get_post_meta($post->ID, '_edit_last', true));
 }
 
-/** Whether a Section value may print unfiltered on the current post. */
+/**
+ * Tracks the active synced-pattern (wp_block) post ID stack while core/block renders, so a
+ * Section inside a synced pattern is checked against the wp_block post instead of the outer post.
+ */
+function stackless_theme_blocks_section_trust_context(string $op, int $post_id = 0): int
+{
+    static $stack = [];
+    if ($op === 'push') {
+        $stack[] = $post_id;
+        return $post_id;
+    }
+    if ($op === 'pop') {
+        array_pop($stack);
+        return 0;
+    }
+    return $stack ? (int) end($stack) : 0;
+}
+
+add_filter('render_block_data', 'stackless_theme_blocks_section_trust_enter', 99);
+function stackless_theme_blocks_section_trust_enter($parsed_block)
+{
+    if (is_array($parsed_block) && ($parsed_block['blockName'] ?? '') === 'core/block') {
+        $ref = isset($parsed_block['attrs']['ref']) ? (int) $parsed_block['attrs']['ref'] : 0;
+        if ($ref > 0) {
+            stackless_theme_blocks_section_trust_context('push', $ref);
+            $parsed_block['stackless_section_trust_ref'] = $ref;
+        }
+    }
+    return $parsed_block;
+}
+
+add_filter('render_block', 'stackless_theme_blocks_section_trust_leave', 1, 2);
+function stackless_theme_blocks_section_trust_leave($block_content, $parsed_block)
+{
+    if (is_array($parsed_block) && !empty($parsed_block['stackless_section_trust_ref'])) {
+        stackless_theme_blocks_section_trust_context('pop');
+    }
+    return $block_content;
+}
+
+/** Whether a Section value may print unfiltered on the current post (or active synced pattern). */
 function stackless_theme_blocks_section_trusted(string $kind, string $value): bool
 {
-    $post = get_post();
+    $ref = stackless_theme_blocks_section_trust_context('current');
+    if ($ref > 0) {
+        $post = get_post($ref);
+        if (!$post instanceof WP_Post || $post->post_type !== 'wp_block') {
+            return (bool) apply_filters('stackless_theme_blocks_section_trusted', false, $kind, $value, null);
+        }
+    } else {
+        $post = get_post();
+    }
+
     if (!$post instanceof WP_Post) {
         $trusted = current_user_can('unfiltered_html');
-    } elseif (stackless_theme_blocks_user_can_unfiltered_html((int) $post->post_author)) {
-        $trusted = true;
     } elseif (metadata_exists('post', $post->ID, STACKLESS_THEME_SECTION_TRUST_META)) {
         $trusted = in_array(stackless_theme_blocks_section_hash($kind, $value), (array) get_post_meta($post->ID, STACKLESS_THEME_SECTION_TRUST_META, true), true);
     } else {

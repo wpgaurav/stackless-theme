@@ -64,7 +64,7 @@ function stackless_theme_menu_icon_field($item_id, $item): void
 
 /** The picker's script, styles and icons, on Appearance > Menus only. */
 add_action('admin_enqueue_scripts', 'stackless_theme_menu_icon_assets');
-function stackless_theme_menu_icon_assets(string $hook): void
+function stackless_theme_menu_icon_assets($hook = ''): void
 {
     if ($hook !== 'nav-menus.php') {
         return;

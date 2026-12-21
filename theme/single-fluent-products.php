@@ -26,7 +26,8 @@ get_header();
 	while (have_posts()) {
 		the_post();
 		$stackless_theme_id = get_the_ID();
-		$stackless_theme_renderer = stackless_theme_fluentcart_renderer($stackless_theme_id);
+		$stackless_theme_locked = post_password_required();
+		$stackless_theme_renderer = $stackless_theme_locked ? null : stackless_theme_fluentcart_renderer($stackless_theme_id);
 		$stackless_theme_terms = get_the_terms($stackless_theme_id, 'product-categories');
 		$stackless_theme_category = is_array($stackless_theme_terms) ? $stackless_theme_terms[0] : null;
 		$stackless_theme_shop = stackless_theme_fluentcart_page_id('shop');
@@ -53,8 +54,8 @@ get_header();
 
 		<?php if (stackless_theme_part_start('product', $stackless_theme_ctx)) : ?>
 		<div class="fct-single-product-page st-fc-single" data-fluent-cart-single-product-page data-product-id="<?php echo esc_attr((string) $stackless_theme_id); ?>">
-			<article id="post-<?php the_ID(); ?>" <?php post_class(stackless_theme_class_list('product', ['st-download', 'st-fc-product', 'has-media'], $stackless_theme_ctx)); ?>>
-				<?php if (stackless_theme_part_start('product_media', $stackless_theme_ctx)) : ?>
+			<article id="post-<?php the_ID(); ?>" <?php post_class(stackless_theme_class_list('product', ['st-download', 'st-fc-product', !$stackless_theme_locked ? 'has-media' : ''], $stackless_theme_ctx)); ?>>
+				<?php if (!$stackless_theme_locked && stackless_theme_part_start('product_media', $stackless_theme_ctx)) : ?>
 				<div class="st-download__media st-fc-product__media">
 					<?php
 					stackless_theme_sale_badge($stackless_theme_ctx + ['placement' => 'single']);
@@ -76,13 +77,13 @@ get_header();
 						stackless_theme_part_end();
 					}
 					?>
-					<?php if ($stackless_theme_renderer && stackless_theme_part_start('product_price', $stackless_theme_ctx)) : ?>
+					<?php if (!$stackless_theme_locked && $stackless_theme_renderer && stackless_theme_part_start('product_price', $stackless_theme_ctx)) : ?>
 						<div class="st-download__price"><?php $stackless_theme_renderer->renderPrices(); ?></div>
 					<?php stackless_theme_part_end(); endif; ?>
-					<?php if (has_excerpt() && stackless_theme_part_start('product_excerpt', $stackless_theme_ctx)) : ?>
+					<?php if (!$stackless_theme_locked && has_excerpt() && stackless_theme_part_start('product_excerpt', $stackless_theme_ctx)) : ?>
 						<div class="st-download__excerpt"><?php the_excerpt(); ?></div>
 					<?php stackless_theme_part_end(); endif; ?>
-					<?php if ($stackless_theme_renderer && stackless_theme_part_start('product_purchase', $stackless_theme_ctx)) : ?>
+					<?php if (!$stackless_theme_locked && $stackless_theme_renderer && stackless_theme_part_start('product_purchase', $stackless_theme_ctx)) : ?>
 						<div class="st-download__purchase"><?php $stackless_theme_renderer->renderBuySection(); ?></div>
 					<?php stackless_theme_part_end(); endif; ?>
 					<?php

@@ -89,9 +89,16 @@ function stackless_theme_blocks_toc_fill($content)
     }
     stackless_theme_blocks_toc_pending(false);
 
-    // Give every heading an id and collect the list.
+    // Pre-collect existing heading ids so generated anchors never collide with later manual ones.
     $headings = [];
     $used = [];
+    if (preg_match_all('/<h[1-6]\b([^>]*)>/i', $content, $existing)) {
+        foreach ($existing[1] as $existing_attrs) {
+            if (preg_match('/\bid=(["\'])(.*?)\1/i', $existing_attrs, $found) && $found[2] !== '') {
+                $used[$found[2]] = true;
+            }
+        }
+    }
     $content = (string) preg_replace_callback('/<(h[1-6])\b([^>]*)>(.*?)<\/\1>/is', static function (array $match) use (&$headings, &$used): string {
         $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags($match[3]), ENT_QUOTES, 'UTF-8')));
         if ($text === '') {
@@ -119,18 +126,22 @@ function stackless_theme_blocks_toc_fill($content)
         if (!is_array($args)) {
             return '';
         }
-        $list = array_values(array_filter($headings, static function (array $heading) use ($args): bool {
-            if (!in_array($heading['tag'], (array) $args['levels'], true)) {
+        $defaults = stackless_theme_blocks_toc_defaults();
+        $levels = isset($args['levels']) && is_array($args['levels']) ? $args['levels'] : stackless_theme_blocks_toc_levels($defaults['levels']);
+        $exclude = isset($args['exclude']) && is_array($args['exclude']) ? $args['exclude'] : [];
+        $min = max(1, (int) ($args['min'] ?? $defaults['min']));
+        $list = array_values(array_filter($headings, static function (array $heading) use ($levels, $exclude): bool {
+            if (!in_array($heading['tag'], $levels, true)) {
                 return false;
             }
-            foreach ((array) $args['exclude'] as $needle) {
+            foreach ($exclude as $needle) {
                 if ($needle !== '' && stripos($heading['text'], (string) $needle) !== false) {
                     return false;
                 }
             }
             return true;
         }));
-        if (count($list) < max(1, (int) $args['min'])) {
+        if (count($list) < $min) {
             return '';
         }
         // Unique when a post holds more than one table of contents.
@@ -147,7 +158,7 @@ function stackless_theme_blocks_toc_inner(array $headings, array $args, string $
 {
     $out = '<div class="stb-toc-head">';
     // A paragraph, not a heading, so the title stays out of the document outline and the list.
-    $out .= '<p class="stb-toc-title" id="' . esc_attr($id) . '-title">' . esc_html((string) $args['title']) . '</p>';
+    $out .= '<p class="stb-toc-title" id="' . esc_attr($id) . '-title">' . esc_html((string) ($args['title'] ?? '')) . '</p>';
     /* translators: %d: number of headings listed in the table of contents */
     $out .= '<span class="stb-toc-count">' . esc_html(sprintf(_n('%d section', '%d sections', count($headings), 'stackless-theme'), count($headings))) . '</span>';
     if (!empty($args['collapsible'])) {

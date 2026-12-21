@@ -32,39 +32,59 @@
 		}
 	}
 
-	var query = new URLSearchParams({ st_currency: Date.now().toString() });
-	if (cartHash()) {
-		query.set('cart_hash', cartHash());
-	}
-	fetch(config.endpoint + (config.endpoint.indexOf('?') === -1 ? '?' : '&') + query.toString(), { credentials: 'same-origin', cache: 'no-store' })
-		.then(function (response) { return response.ok ? response.json() : null; })
-		.then(function (data) {
-			if (data && data.current && !busy) {
-				current = data.current;
-				each(function (select) { select.value = current; });
+	function hasOption(select, value) {
+		for (var i = 0; i < select.options.length; i++) {
+			if (select.options[i].value === value) {
+				return true;
 			}
-		})
-		.catch(function () {});
+		}
+		return false;
+	}
+
+	function syncCurrent() {
+		var query = new URLSearchParams({ st_currency: Date.now().toString() });
+		if (cartHash()) {
+			query.set('cart_hash', cartHash());
+		}
+		fetch(config.endpoint + (config.endpoint.indexOf('?') === -1 ? '?' : '&') + query.toString(), { credentials: 'same-origin', cache: 'no-store' })
+			.then(function (response) { return response.ok ? response.json() : null; })
+			.then(function (data) {
+				if (!data || !data.current || busy) {
+					return;
+				}
+				var next = String(data.current);
+				var matched = false;
+				each(function (select) {
+					if (hasOption(select, next)) {
+						select.value = next;
+						matched = true;
+					}
+				});
+				if (matched) {
+					current = next;
+				}
+			})
+			.catch(function () {});
+	}
+	syncCurrent();
 
 	function resetBusy(revert) {
 		busy = false;
 		each(function (field) {
 			field.disabled = false;
-			if (revert) {
+			if (revert && hasOption(field, current)) {
 				field.value = current;
 			}
-		});
-		each(function (field) {
-			var box = field.closest('[data-st-currency]');
-			if (box) {
-				box.classList.remove('is-busy');
-			}
+			status(field, '');
 		});
 	}
 
-	window.addEventListener('pageshow', function () {
+	window.addEventListener('pageshow', function (event) {
 		if (busy) {
 			resetBusy(false);
+		}
+		if (event && event.persisted) {
+			syncCurrent();
 		}
 	});
 

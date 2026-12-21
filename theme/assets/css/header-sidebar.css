@@ -555,6 +555,11 @@ html.is-header-hidden:not(.rail-open):not(.search-open) .has-bar-autohide .site-
 		clip-path: none;
 	}
 
+	.rail-collapse-icons.rail-collapsed .site-rail .menu-item-label .site-account__role {
+		color: inherit;
+		opacity: .85;
+	}
+
 	.rail-collapse-icons.rail-collapsed .site-account__menu {
 		inset-inline-start: .25rem;
 		min-width: 12rem;
@@ -616,6 +621,13 @@ html.is-header-hidden:not(.rail-open):not(.search-open) .has-bar-autohide .site-
 
 	html:not(.js) .site-rail-open {
 		display: none;
+	}
+}
+
+/* WordPress switches #wpadminbar from fixed to absolute at 600px, so the fixed drawer starts at 0. */
+@media (max-width: 600px) {
+	.admin-bar .site-rail {
+		top: 0;
 	}
 }
 

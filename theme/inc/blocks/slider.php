@@ -76,7 +76,7 @@ function stackless_theme_blocks_scroller_data($parsed_block, $source_block = nul
         return $parsed_block;
     }
     $parent = $parent_block instanceof WP_Block ? (string) $parent_block->name : '';
-    if ($parent === 'stackless/slider' || $parent === 'stackless/carousel') {
+    if (($parent === 'stackless/slider' && $parsed_block['blockName'] === 'stackless/slide') || $parent === 'stackless/carousel') {
         $total = 0;
         foreach ((array) ($parent_block->parsed_block['innerBlocks'] ?? []) as $inner) {
             if (!empty($inner['blockName']) && ($parent === 'stackless/carousel' || $inner['blockName'] === 'stackless/slide')) {
@@ -288,7 +288,8 @@ function stackless_theme_blocks_render_slide(array $attributes, string $content 
         'loading' => $first ? 'eager' : 'lazy',
         'style' => 'object-position:' . $position,
     ];
-    if ($first && stackless_theme_blocks_slider_first()) {
+    $has_media = ($media_id && wp_attachment_is_image($media_id)) || $media_url !== '';
+    if ($first && $has_media && stackless_theme_blocks_slider_first()) {
         $image_attrs['fetchpriority'] = 'high';
     }
     $image = '';
@@ -297,7 +298,8 @@ function stackless_theme_blocks_render_slide(array $attributes, string $content 
         $image_attrs['alt'] = $alt;
         $image = wp_get_attachment_image($media_id, 'full', false, $image_attrs);
     } elseif ($media_url !== '') {
-        $image = '<img src="' . esc_url($media_url) . '" class="stb-slide-image" alt="" decoding="' . esc_attr($image_attrs['decoding']) . '" loading="' . esc_attr($image_attrs['loading']) . '" style="' . esc_attr($image_attrs['style']) . '" />';
+        $priority = !empty($image_attrs['fetchpriority']) ? ' fetchpriority="' . esc_attr($image_attrs['fetchpriority']) . '"' : '';
+        $image = '<img src="' . esc_url($media_url) . '" class="stb-slide-image" alt="" decoding="' . esc_attr($image_attrs['decoding']) . '" loading="' . esc_attr($image_attrs['loading']) . '"' . $priority . ' style="' . esc_attr($image_attrs['style']) . '" />';
     }
 
     $classes = ['stb-slide', 'is-v-' . $vertical, 'is-h-' . $horizontal];

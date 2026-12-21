@@ -46,10 +46,11 @@ get_header();
 		</nav>
 		<?php stackless_theme_part_end(); endif; ?>
 
+		<?php $stackless_theme_locked = post_password_required(); ?>
 		<?php if (stackless_theme_part_start('product', $stackless_theme_ctx)) : ?>
-		<article id="post-<?php the_ID(); ?>" <?php post_class(stackless_theme_class_list('product', ['st-download', has_post_thumbnail() ? 'has-media' : ''], $stackless_theme_ctx)); ?>>
+		<article id="post-<?php the_ID(); ?>" <?php post_class(stackless_theme_class_list('product', ['st-download', !$stackless_theme_locked && has_post_thumbnail() ? 'has-media' : ''], $stackless_theme_ctx)); ?>>
 			<?php $stackless_theme_badge_shown = false; ?>
-			<?php if (has_post_thumbnail() && !post_password_required() && stackless_theme_part_start('product_media', $stackless_theme_ctx)) : ?>
+			<?php if (!$stackless_theme_locked && has_post_thumbnail() && stackless_theme_part_start('product_media', $stackless_theme_ctx)) : ?>
 				<figure class="st-download__media"><?php stackless_theme_sale_badge($stackless_theme_ctx + ['placement' => 'single']); $stackless_theme_badge_shown = true; ?><?php the_post_thumbnail('large', ['fetchpriority' => 'high']); ?></figure>
 			<?php stackless_theme_part_end(); endif; ?>
 
@@ -58,7 +59,7 @@ get_header();
 				<?php do_action('stackless_theme_product_summary_start', $stackless_theme_ctx); ?>
 				<?php
 				// Without an image the badge sits above the title.
-				if (!$stackless_theme_badge_shown) {
+				if (!$stackless_theme_locked && !$stackless_theme_badge_shown) {
 					stackless_theme_sale_badge($stackless_theme_ctx + ['placement' => 'single']);
 				}
 				?>
@@ -68,13 +69,13 @@ get_header();
 					stackless_theme_part_end();
 				}
 				?>
-				<?php if (stackless_theme_part_start('product_price', $stackless_theme_ctx)) : ?>
+				<?php if (!$stackless_theme_locked && stackless_theme_part_start('product_price', $stackless_theme_ctx)) : ?>
 				<p class="st-download__price"><?php echo stackless_theme_edd_price_html($stackless_theme_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?></p>
 				<?php stackless_theme_part_end(); endif; ?>
-				<?php if (has_excerpt() && stackless_theme_part_start('product_excerpt', $stackless_theme_ctx)) : ?>
+				<?php if (!$stackless_theme_locked && has_excerpt() && stackless_theme_part_start('product_excerpt', $stackless_theme_ctx)) : ?>
 					<div class="st-download__excerpt"><?php the_excerpt(); ?></div>
 				<?php stackless_theme_part_end(); endif; ?>
-				<?php if (stackless_theme_part_start('product_purchase', $stackless_theme_ctx)) : ?>
+				<?php if (!$stackless_theme_locked && stackless_theme_part_start('product_purchase', $stackless_theme_ctx)) : ?>
 				<div class="st-download__purchase">
 					<?php echo stackless_theme_edd_purchase_form($stackless_theme_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EDD escapes its purchase form. ?>
 					<?php

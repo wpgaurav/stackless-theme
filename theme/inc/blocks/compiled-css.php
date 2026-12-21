@@ -174,11 +174,15 @@ function stackless_theme_block_css_path(string $handle): string
         return '';
     }
     $src = (string) strtok($style->src, '?');
-    $base = untrailingslashit(STACKLESS_THEME_URI) . '/';
-    if (strpos($src, $base) !== 0) {
+    if (strpos($src, '//') === 0) {
+        $src = (is_ssl() ? 'https:' : 'http:') . $src;
+    }
+    $plain = (string) preg_replace('#^https?:#i', '', untrailingslashit(STACKLESS_THEME_URI) . '/');
+    $candidate = (string) preg_replace('#^https?:#i', '', $src);
+    if (strpos($candidate, $plain) !== 0) {
         return '';
     }
-    $path = realpath(STACKLESS_THEME_DIR . '/' . substr($src, strlen($base)));
+    $path = realpath(STACKLESS_THEME_DIR . '/' . substr($candidate, strlen($plain)));
     $root = realpath(STACKLESS_THEME_DIR);
     if ($path === false || $root === false || strpos($path, $root . DIRECTORY_SEPARATOR) !== 0 || substr($path, -4) !== '.css' || !is_readable($path)) {
         return '';
@@ -325,7 +329,7 @@ add_action('before_delete_post', static function (int $post_id): void {
 add_action('wp_enqueue_scripts', 'stackless_theme_block_css_enqueue', 9);
 function stackless_theme_block_css_enqueue(): void
 {
-    if (!stackless_theme_block_css_on() || !is_singular() || is_preview() || is_customize_preview()) {
+    if (!stackless_theme_block_css_on() || !is_singular() || is_preview() || is_customize_preview() || !function_exists('stackless_theme_css_cache_usable') || !stackless_theme_css_cache_usable()) {
         return;
     }
     $post_id = (int) get_queried_object_id();
@@ -358,7 +362,11 @@ function stackless_theme_block_css_enqueue(): void
     // The file name carries its content hash, so no version query is needed.
     wp_register_style('stackless-blocks-compiled', $url . '/' . $meta['file'], [], null);
     $GLOBALS['stackless_theme_block_css_post'] = $post_id;
-    stackless_theme_block_css_claim_slot();
+    if (stackless_theme_blocks_on_demand()) {
+        stackless_theme_block_css_claim_slot();
+    } else {
+        wp_enqueue_style('stackless-blocks-compiled');
+    }
 
     $styles = wp_styles();
     foreach ($meta['handles'] as $handle) {

@@ -1066,6 +1066,7 @@ function stackless_theme_blocks_search_posts(): void
     $query = new WP_Query([
         'post_type' => get_post_types(['public' => true]),
         'post_status' => 'publish',
+        'has_password' => false,
         's' => $search,
         'posts_per_page' => 5,
         'no_found_rows' => true,
@@ -1073,7 +1074,9 @@ function stackless_theme_blocks_search_posts(): void
     $results = [];
     foreach ($query->posts as $post) {
         $thumb = get_the_post_thumbnail_url($post, 'thumbnail');
-        $source = $post->post_excerpt !== '' ? $post->post_excerpt : strip_shortcodes(excerpt_remove_blocks($post->post_content));
+        $source = post_password_required($post)
+            ? ''
+            : ($post->post_excerpt !== '' ? $post->post_excerpt : strip_shortcodes(excerpt_remove_blocks($post->post_content)));
         $type = get_post_type_object($post->post_type);
         $results[] = [
             'id' => $post->ID,

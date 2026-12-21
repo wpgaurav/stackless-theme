@@ -171,8 +171,8 @@
 			out['--st-nav-transform'] = 'uppercase';
 		}
 		var railW = parseInt(value('stackless_header_rail_width'), 10);
-		if (railW >= 240 && railW <= 320 && railW !== 280) {
-			out['--st-rail-width'] = railW + 'px';
+		if (railW >= 240 && railW <= 320) {
+			out['--st-rail'] = railW + 'px';
 		}
 		var cardRatio = value('stackless_archive_image_ratio');
 		if (['16/9', '4/3', '3/2', '1/1', 'auto'].indexOf(cardRatio) !== -1) {
@@ -350,18 +350,18 @@
 			var logoCss = (logoW >= 40 && logoW <= 400) ? '.custom-logo-link .custom-logo{width:min(' + logoW + 'px,60vw);max-height:none;height:auto}' : '';
 			var extra = '';
 			if (api('stackless_type_quote_heading_font') && api('stackless_type_quote_heading_font').get()) {
-				extra += ':where(.entry-content blockquote, .entry-standfirst){font-family:var(--st-font-heading,inherit)}';
+				extra += ':where(.entry-content blockquote, .post-standfirst, .entry-standfirst){font-family:var(--st-font-heading,inherit)}';
 			}
 			if (value('stackless_type_button_case') === 'uppercase') {
 				extra += ':where(.button, button[type="submit"], .wp-element-button, .wp-block-button__link){text-transform:uppercase;letter-spacing:.04em}';
 			}
 			var pRatio = value('stackless_store_card_ratio');
 			if (['1/1', '4/3', '3/4', '16/10'].indexOf(pRatio) !== -1) {
-				extra += 'body.stackless-theme :is(.fct-product-card-image-wrap, .fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){aspect-ratio:' + pRatio + '}';
+				extra += 'body.stackless-theme :is(.fct-product-card-image-wrap, .fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail),body.stackless-theme.woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail{aspect-ratio:' + pRatio + '}';
 			}
 			var pFit = value('stackless_store_card_fit');
 			if (pFit === 'cover' || pFit === 'contain') {
-				extra += 'body.stackless-theme :is(.fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){object-fit:' + pFit + '}';
+				extra += 'body.stackless-theme :is(.fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail),body.stackless-theme.woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail{object-fit:' + pFit + '}';
 			}
 			/* Layout properties print as :root:root, as stackless_theme_design_split_layout() does. */
 			var all = vars();

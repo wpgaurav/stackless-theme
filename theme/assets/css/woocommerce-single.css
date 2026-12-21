@@ -27,14 +27,10 @@
 
 	.woocommerce div.product div.summary {
 		position: sticky;
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + 5.5rem);
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--st-header-height, 4rem) + 1.5rem);
 		grid-column: 2;
 		grid-row: 1 / span 20;
 		margin-bottom: 2rem;
-	}
-
-	.woocommerce div.product .woocommerce-tabs {
-		margin-top: 1rem;
 	}
 
 	.woocommerce div.product :is(.related, .upsells) ul.products[class*="columns-"] {
@@ -309,6 +305,12 @@
 /* Tabs. */
 .woocommerce div.product .woocommerce-tabs {
 	margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+	.woocommerce div.product .woocommerce-tabs {
+		margin-top: 1rem;
+	}
 }
 
 .woocommerce div.product .woocommerce-tabs ul.tabs {

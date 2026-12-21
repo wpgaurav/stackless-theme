@@ -101,25 +101,81 @@ function stackless_theme_cart_fragment(array $fragments): array
     return $fragments;
 }
 
-// The Cart and Checkout blocks update the Store API cart without refreshing classic fragments.
-add_action('wp_enqueue_scripts', 'stackless_theme_woo_cart_count', 30);
-function stackless_theme_woo_cart_count(): void
+/** WooCommerce blocks that can mutate the Store API cart without firing classic fragments. */
+function stackless_theme_woo_store_api_blocks(): array
 {
-    if ((!is_cart() && !is_checkout()) || !wp_script_is('wc-blocks-data-store', 'registered')) {
-        return;
-    }
-    $post = get_post();
-    if (!$post || (!has_block('woocommerce/cart', $post) && !has_block('woocommerce/checkout', $post))) {
+    return [
+        'woocommerce/cart',
+        'woocommerce/checkout',
+        'woocommerce/mini-cart',
+        'woocommerce/all-products',
+        'woocommerce/product-collection',
+        'woocommerce/product-button',
+        'woocommerce/add-to-cart-form',
+        'woocommerce/handpicked-products',
+        'woocommerce/product-best-sellers',
+        'woocommerce/product-category',
+        'woocommerce/product-new',
+        'woocommerce/product-on-sale',
+        'woocommerce/product-tag',
+        'woocommerce/product-top-rated',
+        'woocommerce/featured-product',
+    ];
+}
+
+/** Enqueues the Store API header cart badge sync script with a full gettext plural map. */
+function stackless_theme_woo_enqueue_cart_count(): void
+{
+    if (wp_script_is('stackless-theme-woo-cart', 'enqueued') || !wp_script_is('wc-blocks-data-store', 'registered')) {
         return;
     }
     $js = stackless_theme_asset('assets/js/woocommerce-cart.js');
     wp_enqueue_script('stackless-theme-woo-cart', STACKLESS_THEME_URI . '/' . $js, ['wc-blocks-data-store', 'wp-data'], stackless_theme_asset_version($js), ['in_footer' => true, 'strategy' => 'defer']);
+    $forms = [];
+    $map = [];
+    for ($n = 0; $n < 200; $n++) {
+        /* translators: %d: number of items in the cart */
+        $form = _n('Cart, %d item', 'Cart, %d items', $n, 'stackless-theme');
+        if (!in_array($form, $forms, true)) {
+            $forms[] = $form;
+        }
+        $map[] = array_search($form, $forms, true);
+    }
     wp_localize_script('stackless-theme-woo-cart', 'stacklessWooCart', [
-        /* translators: %d: number of items in the cart */
-        'one' => _n('Cart, %d item', 'Cart, %d items', 1, 'stackless-theme'),
-        /* translators: %d: number of items in the cart */
-        'many' => _n('Cart, %d item', 'Cart, %d items', 2, 'stackless-theme'),
+        'forms' => $forms,
+        'map' => implode('', $map),
     ]);
+}
+
+// Cart, Checkout, Mini-Cart and Product blocks update the Store API cart without refreshing classic fragments.
+add_action('wp_enqueue_scripts', 'stackless_theme_woo_cart_count', 30);
+function stackless_theme_woo_cart_count(): void
+{
+    if (!wp_script_is('wc-blocks-data-store', 'registered')) {
+        return;
+    }
+    if (wp_script_is('wc-blocks-data-store', 'enqueued')) {
+        stackless_theme_woo_enqueue_cart_count();
+        return;
+    }
+    $post = get_post();
+    if (!$post instanceof WP_Post || $post->post_content === '') {
+        return;
+    }
+    foreach (stackless_theme_woo_store_api_blocks() as $block_name) {
+        if (has_block($block_name, $post)) {
+            stackless_theme_woo_enqueue_cart_count();
+            return;
+        }
+    }
+}
+
+add_action('wp_footer', 'stackless_theme_woo_cart_count_late', 1);
+function stackless_theme_woo_cart_count_late(): void
+{
+    if (wp_script_is('wc-blocks-data-store', 'enqueued')) {
+        stackless_theme_woo_enqueue_cart_count();
+    }
 }
 
 add_filter('body_class', 'stackless_theme_woocommerce_body_class');
@@ -281,6 +337,9 @@ function stackless_theme_woo_late_block_style($content, array $block)
         $name = (string) $block['blockName'];
         $parts = in_array($name, ['woocommerce/cart', 'woocommerce/checkout'], true) ? ['checkout'] : [];
         stackless_theme_woo_enqueue_style($parts);
+        if (wp_script_is('wc-blocks-data-store', 'enqueued') || in_array($name, stackless_theme_woo_store_api_blocks(), true)) {
+            stackless_theme_woo_enqueue_cart_count();
+        }
     }
     return $content;
 }

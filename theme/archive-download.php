@@ -21,9 +21,9 @@ $stackless_theme_current = is_tax('download_category') ? (int) get_queried_objec
 	<header class="page-header">
 		<h1 class="page-title">
 			<?php
-			if (is_search()) {
+			if (is_search() && trim((string) get_search_query(false)) !== '') {
 				/* translators: %s: search query */
-				printf(esc_html(stackless_theme_text('search_results_title', __('Results for "%s"', 'stackless-theme'), $stackless_theme_ctx)), esc_html(get_search_query()));
+				printf(esc_html(stackless_theme_text('search_results_title', __('Results for "%s"', 'stackless-theme'), $stackless_theme_ctx)), esc_html(get_search_query(false)));
 			} elseif (is_tax()) {
 				single_term_title();
 			} else {

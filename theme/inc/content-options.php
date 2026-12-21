@@ -390,10 +390,8 @@ function stackless_theme_post_list_class(): string
 {
     $layout = stackless_theme_option('stackless_archive_layout');
     if (is_post_type_archive()) {
-        $pt = (string) get_query_var('post_type');
-        if (is_array($pt)) {
-            $pt = (string) reset($pt);
-        }
+        $pt = get_query_var('post_type');
+        $pt = is_array($pt) ? (string) reset($pt) : (string) $pt;
         if ($pt !== '' && isset(stackless_theme_custom_post_types()[$pt])) {
             $cpt_layout = (string) stackless_theme_cpt_option($pt, 'archive_layout');
             if ($cpt_layout !== '') {
@@ -507,12 +505,18 @@ function stackless_theme_cpt_related(): void
         return;
     }
     $object = get_post_type_object($type);
-    stackless_theme_template_part('template-parts/related', 'posts', [
-        'post_type' => $type,
-        'count' => $count,
-        /* translators: %s: post type name, e.g. "Case studies" */
-        'title' => sprintf(__('More %s', 'stackless-theme'), $object ? (string) $object->labels->name : ''),
-    ]);
+    $prev = !empty($GLOBALS['stackless_theme_in_related_posts']);
+    $GLOBALS['stackless_theme_in_related_posts'] = true;
+    try {
+        stackless_theme_template_part('template-parts/related', 'posts', [
+            'post_type' => $type,
+            'count' => $count,
+            /* translators: %s: post type name, e.g. "Case studies" */
+            'title' => sprintf(__('More %s', 'stackless-theme'), $object ? (string) $object->labels->name : ''),
+        ]);
+    } finally {
+        $GLOBALS['stackless_theme_in_related_posts'] = $prev;
+    }
 }
 
 /* ------------------------------------------------------------------ Customizer */

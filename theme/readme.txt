@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,20 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.1 =
+* Improved: password-protected downloads and FluentCart products hide their price, image, excerpt, sale badge and buy buttons until the password is entered. Protected posts also stay out of Query Loop excerpts, the block editor's post search, live download search, and popular and related downloads.
+* Improved: Section blocks are stricter about custom CSS and tags. A value added or changed by a user without the unfiltered_html capability is no longer trusted just because the post's author has it, Sections inside synced patterns are checked against the pattern, and a custom tag can't be script or style. Callout and Content Upgrade background images accept only http and https links.
+* Improved: importing a settings file or restoring a backup keeps the settings that need the unfiltered_html capability when the person doing it lacks that capability.
+* Improved: screen readers hear the star rating and rating count on plugin and theme cards, and the star and fork counts on GitHub cards. Focus inside dialogs and drawers skips hidden, disabled and inert controls.
+* Fix: the Easy Digital Downloads store toolbar's sort menu keeps the search term and category page, a search keeps the chosen sort, and downloads without a price or sales record stay in the list when sorting by price or popularity. Cards for downloads with variable prices keep their wishlist button and respect a hidden purchase button.
+* Fix: the header cart count stays current with WooCommerce's Mini-Cart and product blocks, not only on the Cart and Checkout pages, and its spoken label uses the right plural in every language. With Easy Digital Downloads and FluentCart, every cart count on the page updates from the start.
+* Fix: dark mode colors win over the Customizer's border and shadow settings, WooCommerce's country and state dropdowns follow the theme's colors in light and dark, and focus outlines on FluentCart buttons stay visible on dark pages.
+* Fix: product card image ratio and fit, hiding sale badges and turning off the sticky purchase summary now work on WooCommerce shop and product pages, and the sticky summary clears the header at any header height.
+* Fix: the sidebar header's width previews live in the Customizer, the phone drawer sits at the top of the screen below 600 pixels when logged in, and a tap outside the open drawer closes it without also pressing what was underneath. Opening the menu, search or drawer closes whichever one was already open.
+* Fix: "Unused CSS" turns the full stylesheets on within 5 seconds even if one never reports loading, and a "Leave these pages whole" rule such as /shop/* matches /shop and its subpages but not /shopping. Delayed third-party scripts skip legacy nomodule scripts, and one that fails to load no longer holds up the rest.
+* Fix: icons in cached Query Loop blocks keep their drawings when the SVG sprite is on, cached global styles stay in place for cached pages until they expire, the per-page block stylesheet loads when block styles are not loaded on demand, and Measure performance counts render-blocking files more accurately, including on sites installed in a subfolder.
+* Fix: the currency switcher only picks currencies it offers and catches up after the Back button, Table of Contents anchors no longer clash with ids already on headings, the first slider image loads with high priority when it comes from a link, an SVG logo containing $ or backslashes shows correctly, the heading font option for quotes covers post standfirsts, and an empty store search shows the normal archive title.
 
 = 2.4.0 =
 * New: Customize > Stackless Theme > Performance is grouped under Leave out, Stylesheets, Loading, and Images, fonts and icons.

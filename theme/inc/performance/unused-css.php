@@ -66,12 +66,20 @@ function stackless_theme_unused_css_skipped(): bool
     if (!$skip) {
         $path = '/' . ltrim((string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '/', PHP_URL_PATH), '/'); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- compared only.
         $home = rtrim((string) wp_parse_url(home_url(), PHP_URL_PATH), '/');
-        if ($home !== '' && strpos($path, $home) === 0) {
+        if ($home !== '' && ($path === $home || strpos($path, $home . '/') === 0)) {
             $path = substr($path, strlen($home)) ?: '/';
         }
         foreach (array_filter(array_map('trim', explode("\n", (string) stackless_theme_option('stackless_perf_unused_css_skip')))) as $rule) {
             $rule = '/' . ltrim((string) (wp_parse_url($rule, PHP_URL_PATH) ?? $rule), '/');
-            if (substr($rule, -1) === '*' ? strpos($path, rtrim(substr($rule, 0, -1), '/')) === 0 : untrailingslashit($path) === untrailingslashit($rule)) {
+            if (substr($rule, -2) === '/*') {
+                $prefix = rtrim(substr($rule, 0, -2), '/');
+                $matched = $prefix === '' || $path === $prefix || strpos($path, $prefix . '/') === 0;
+            } elseif (substr($rule, -1) === '*') {
+                $matched = strpos($path, substr($rule, 0, -1)) === 0;
+            } else {
+                $matched = untrailingslashit($path) === untrailingslashit($rule);
+            }
+            if ($matched) {
                 $skip = true;
                 break;
             }
@@ -130,11 +138,14 @@ function stackless_theme_unused_css(string $html): string
     $fulls = 0;
     $full_link = static function (string $href) use (&$fulls): string {
         $fulls++;
-        return '<link rel="stylesheet" href="' . esc_url($href) . '" media="print" data-stackless-full>';
+        return '<link rel="stylesheet" href="' . esc_url($href) . '" media="print" data-stackless-full onload="this.dataset.sl=1" onerror="this.dataset.sl=1">';
     };
 
-    // Linked stylesheets anywhere in the page (block styles can print in the footer).
-    $html = (string) preg_replace_callback('/<link\b[^>]*>/i', static function (array $m) use ($mode, $used, $full, $full_link): string {
+    // Linked stylesheets anywhere in the page (block styles can print in the footer), skipping <noscript>.
+    $html = preg_replace_callback('/<noscript\b[^>]*>.*?<\/noscript>|<link\b[^>]*>/is', static function (array $m) use ($mode, $used, $full, $full_link): string {
+        if (stripos($m[0], '<noscript') === 0) {
+            return $m[0];
+        }
         $a = stackless_theme_html_attributes($m[0]);
         if (strtolower(trim($a['rel'] ?? '')) !== 'stylesheet' || empty($a['href']) || isset($a['data-stackless-full'])) {
             return $m[0];
@@ -166,10 +177,13 @@ function stackless_theme_unused_css(string $html): string
             return $m[0];
         }
         return (string) preg_replace('/\shref\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', ' href="' . esc_url($url) . '"', $m[0], 1) . $after;
-    }, $html);
+    }, $html) ?? $html;
 
-    // Inline style blocks of the theme layer and of WordPress' global and block styles.
-    $html = (string) preg_replace_callback('/<style\b([^>]*)>(.*?)<\/style>/is', static function (array $m) use ($used, $full, $full_link): string {
+    // Inline style blocks of the theme layer and of WordPress' global and block styles, skipping <noscript>.
+    $html = preg_replace_callback('/<noscript\b[^>]*>.*?<\/noscript>|<style\b([^>]*)>(.*?)<\/style>/is', static function (array $m) use ($used, $full, $full_link): string {
+        if (stripos($m[0], '<noscript') === 0) {
+            return $m[0];
+        }
         $a = stackless_theme_html_attributes('<style ' . $m[1] . '>');
         $id = (string) ($a['id'] ?? '');
         if (isset($a['data-stackless-trimmed']) || !preg_match('/^(stackless-[\w-]+|global-styles|wp-block-[\w-]+|core-block-supports(-[\w-]+)?|classic-theme-styles)-inline-css$/', $id)) {
@@ -189,13 +203,14 @@ function stackless_theme_unused_css(string $html): string
             $after = $url !== '' ? $full_link($url) : '';
         }
         return (trim($css) === '' ? '' : '<style' . $m[1] . '>' . $css . '</style>') . $after;
-    }, $html);
+    }, $html) ?? $html;
 
     if ($fulls > 0) {
         // Every full copy switches on at once when all have arrived, so the cascade never passes through a half state.
-        $js = '(function(){var l=[].slice.call(document.querySelectorAll("link[data-stackless-full]"));'
-            . 'Promise.all(l.map(function(e){return e.sheet?1:new Promise(function(r){e.addEventListener("load",r);e.addEventListener("error",r);});}))'
-            . '.then(function(){l.forEach(function(e){e.media="all";});});})();';
+        $js = '(function(){var l=[].slice.call(document.querySelectorAll("link[data-stackless-full]")),done=false;'
+            . 'function show(){if(done)return;done=true;l.forEach(function(e){e.media="all";});}'
+            . 'Promise.all(l.map(function(e){return e.sheet||e.dataset.sl?1:new Promise(function(r){e.addEventListener("load",r,{once:true});e.addEventListener("error",r,{once:true});});}))'
+            . '.then(show);setTimeout(show,5000);})();';
         $tag = wp_get_inline_script_tag($js, ['id' => 'stackless-full-css']);
         $end = strripos($html, '</body>');
         $html = $end === false ? $html . $tag : substr_replace($html, $tag, $end, 0);
@@ -724,6 +739,25 @@ function stackless_theme_unused_css_unescape(string $name): string
     }
     return (string) preg_replace_callback('/\\\\([0-9a-fA-F]{1,6}\s?|.)/u', static function (array $m): string {
         $hex = rtrim($m[1]);
-        return ctype_xdigit($hex) ? (string) mb_chr((int) hexdec($hex), 'UTF-8') : $m[1];
+        if (!ctype_xdigit($hex)) {
+            return $m[1];
+        }
+        $code = (int) hexdec($hex);
+        if ($code === 0 || $code > 0x10FFFF || ($code >= 0xD800 && $code <= 0xDFFF)) {
+            return "\xEF\xBF\xBD";
+        }
+        if (function_exists('mb_chr')) {
+            return (string) mb_chr($code, 'UTF-8');
+        }
+        if ($code < 0x80) {
+            return chr($code);
+        }
+        if ($code < 0x800) {
+            return chr(0xC0 | ($code >> 6)) . chr(0x80 | ($code & 0x3F));
+        }
+        if ($code < 0x10000) {
+            return chr(0xE0 | ($code >> 12)) . chr(0x80 | (($code >> 6) & 0x3F)) . chr(0x80 | ($code & 0x3F));
+        }
+        return chr(0xF0 | ($code >> 18)) . chr(0x80 | (($code >> 12) & 0x3F)) . chr(0x80 | (($code >> 6) & 0x3F)) . chr(0x80 | ($code & 0x3F));
     }, $name);
 }

@@ -378,7 +378,11 @@ function stackless_theme_performance_noisy_body_classes(): array
             $drop[] = $where . '-paged-' . $paged;
         }
         if (is_post_type_archive()) {
-            $drop[] = sanitize_html_class((string) get_query_var('post_type')) . '-paged-' . $paged;
+            $pt = get_query_var('post_type');
+            $pt = is_array($pt) ? (string) reset($pt) : (string) $pt;
+            if ($pt !== '') {
+                $drop[] = sanitize_html_class($pt) . '-paged-' . $paged;
+            }
         }
     }
 
@@ -513,15 +517,21 @@ function stackless_theme_global_styles_location(): array
 
 /**
  * Writes the CSS to uploads/stackless/global-styles-{hash}.css once per distinct stylesheet and
- * returns its URL, or '' when the folder cannot be written (the styles then stay inline). Older
- * copies are removed, and the name is remembered for the preload link.
+ * returns its URL, or '' when uploads cannot be used or written (the styles then stay inline).
+ * Active files are touched and old copies are removed by the daily prune after the cache TTL,
+ * and the name is remembered for the preload link.
  */
 function stackless_theme_global_styles_file(string $css): string
 {
+    if (!stackless_theme_css_cache_usable()) {
+        return '';
+    }
     [$dir, $url] = stackless_theme_global_styles_location();
     $name = 'global-styles-' . substr(md5($css), 0, 12) . '.css';
     $path = $dir . '/' . $name;
-    if (!is_file($path)) {
+    if (is_file($path)) {
+        stackless_theme_css_cache_touch($path);
+    } else {
         if (!wp_mkdir_p($dir) || !is_writable($dir)) {
             return '';
         }
@@ -531,12 +541,8 @@ function stackless_theme_global_styles_file(string $css): string
             wp_delete_file($temp);
             return '';
         }
-        foreach ((array) glob($dir . '/global-styles-*.css') as $old) {
-            if ($old !== $path) {
-                wp_delete_file($old);
-            }
-        }
     }
+    stackless_theme_css_cache_prune($dir);
     if (get_option('stackless_theme_global_styles_file') !== $name) {
         update_option('stackless_theme_global_styles_file', $name, true);
     }
@@ -553,7 +559,7 @@ add_action('wp_enqueue_scripts', 'stackless_theme_performance_global_styles', 20
 add_action('wp_footer', 'stackless_theme_performance_global_styles', 2);
 function stackless_theme_performance_global_styles(): void
 {
-    if (stackless_theme_sanitize_global_styles(stackless_theme_option('stackless_perf_global_styles')) === 'inline' || is_customize_preview()) {
+    if (stackless_theme_sanitize_global_styles(stackless_theme_option('stackless_perf_global_styles')) === 'inline' || is_customize_preview() || !stackless_theme_css_cache_usable()) {
         return;
     }
     $style = wp_styles()->registered['global-styles'] ?? null;
@@ -573,7 +579,7 @@ function stackless_theme_performance_global_styles(): void
 add_action('wp_head', 'stackless_theme_performance_global_styles_preload', 1);
 function stackless_theme_performance_global_styles_preload(): void
 {
-    if (stackless_theme_sanitize_global_styles(stackless_theme_option('stackless_perf_global_styles')) !== 'preload' || is_customize_preview()) {
+    if (stackless_theme_sanitize_global_styles(stackless_theme_option('stackless_perf_global_styles')) !== 'preload' || is_customize_preview() || !stackless_theme_css_cache_usable()) {
         return;
     }
     $name = (string) get_option('stackless_theme_global_styles_file', '');

@@ -105,7 +105,13 @@ function stackless_theme_store_links(string $store): array
             $links['quote'] = ['label' => __('Request a quote', 'stackless-theme'), 'icon' => 'message-circle', 'url' => $url];
         }
     } else {
-        foreach (['wishlist' => ['wishlist', __('Wishlist', 'stackless-theme'), 'heart'], 'quote' => ['request-a-quote', __('Request a quote', 'stackless-theme'), 'message-circle']] as $key => [$slug, $label, $icon]) {
+        foreach ([
+            'wishlist' => ['wishlist', 'wishlist', __('Wishlist', 'stackless-theme'), 'heart'],
+            'quote' => ['request_quotes', 'request-a-quote', __('Request a quote', 'stackless-theme'), 'message-circle'],
+        ] as $key => [$module, $slug, $label, $icon]) {
+            if (!$active($module)) {
+                continue;
+            }
             $p = get_page_by_path($slug);
             if ($p instanceof WP_Post && $p->post_status === 'publish') {
                 $links[$key] = ['label' => $label, 'icon' => $icon, 'url' => (string) get_permalink($p)];
@@ -163,7 +169,18 @@ function stackless_theme_store_toolbar(string $store, int $current_term = 0): vo
     $terms = stackless_theme_store_option($store, 'chips') ? stackless_theme_store_terms($store) : [];
     $links = stackless_theme_store_option($store, 'links') ? stackless_theme_store_links($store) : [];
     $archive = stackless_theme_store_archive_url($store);
-    $in_archive = $store === 'edd' ? (is_post_type_archive('download') || is_tax('download_category')) && !is_search() : (function_exists('is_shop') && is_shop());
+    $search_query = trim((string) get_search_query(false));
+    $has_search = is_search() && $search_query !== '';
+    $in_archive = $store === 'edd' ? (is_post_type_archive('download') || is_tax('download_category')) && !$has_search : (function_exists('is_shop') && is_shop());
+    $sort_action = $archive;
+    if ($store === 'edd' && is_tax(['download_category', 'download_tag'])) {
+        $queried = get_queried_object();
+        $term_link = $queried instanceof WP_Term ? get_term_link($queried) : '';
+        if (is_string($term_link) && $term_link !== '') {
+            $sort_action = $term_link;
+        }
+    }
+    $current_sort = $store === 'edd' ? stackless_theme_edd_current_sort() : 'newest';
 
     if ($promo_text === '' && $promo_code === '' && !$currency && !$search && !$terms && !$links) {
         return;
@@ -191,16 +208,26 @@ function stackless_theme_store_toolbar(string $store, int $current_term = 0): vo
 						<label class="screen-reader-text" for="st-store-search-field"><?php esc_html_e('Search downloads', 'stackless-theme'); ?></label>
 						<span class="st-store-search__field">
 							<?php stackless_theme_the_icon('search', 18); ?>
-							<input type="search" id="st-store-search-field" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="<?php esc_attr_e('Search downloads', 'stackless-theme'); ?>">
+							<input type="search" id="st-store-search-field" name="s" value="<?php echo esc_attr($search_query); ?>" placeholder="<?php esc_attr_e('Search downloads', 'stackless-theme'); ?>">
 						</span>
 						<input type="hidden" name="post_type" value="download">
+						<?php if ($current_sort !== 'newest') : ?>
+							<input type="hidden" name="sort" value="<?php echo esc_attr($current_sort); ?>">
+						<?php endif; ?>
+						<button type="submit" class="st-store-search__submit"><?php esc_html_e('Search', 'stackless-theme'); ?></button>
+					</form>
+					<form class="st-store-sort-form" method="get" action="<?php echo esc_url($sort_action); ?>">
+						<?php if ($search_query !== '') : ?>
+							<input type="hidden" name="s" value="<?php echo esc_attr($search_query); ?>">
+							<input type="hidden" name="post_type" value="download">
+						<?php endif; ?>
 						<label class="screen-reader-text" for="st-store-sort"><?php esc_html_e('Sort by', 'stackless-theme'); ?></label>
-						<select id="st-store-sort" class="st-store-sort" name="sort" onchange="this.form.submit()">
+						<select id="st-store-sort" class="st-store-sort" name="sort" data-st-auto-submit>
 							<?php foreach (stackless_theme_edd_sorts() as $value => $label) : ?>
-								<option value="<?php echo esc_attr($value); ?>"<?php selected(stackless_theme_edd_current_sort(), $value); ?>><?php echo esc_html($label); ?></option>
+								<option value="<?php echo esc_attr($value); ?>"<?php selected($current_sort, $value); ?>><?php echo esc_html($label); ?></option>
 							<?php endforeach; ?>
 						</select>
-						<button type="submit" class="st-store-search__submit"><?php esc_html_e('Search', 'stackless-theme'); ?></button>
+						<noscript><button type="submit" class="st-store-sort__submit"><?php esc_html_e('Sort', 'stackless-theme'); ?></button></noscript>
 					</form>
 				<?php endif; ?>
 				<?php if ($currency && $currency_at === 'toolbar') : ?>
@@ -294,15 +321,42 @@ function stackless_theme_edd_store_sort(WP_Query $query): void
     if ($query->is_search()) {
         $query->set('posts_per_page', (int) apply_filters('stackless_theme_downloads_per_page', 12));
     }
-    switch (stackless_theme_edd_current_sort()) {
+    $sort = stackless_theme_edd_current_sort();
+    $meta_query = $query->get('meta_query');
+    $meta_query = is_array($meta_query) ? $meta_query : [];
+    switch ($sort) {
         case 'price':
         case 'price-desc':
-            $query->set('meta_key', 'edd_price');
-            $query->set('orderby', ['meta_value_num' => stackless_theme_edd_current_sort() === 'price' ? 'ASC' : 'DESC', 'title' => 'ASC']);
+            $meta_query[] = [
+                'relation' => 'OR',
+                'st_edd_price' => [
+                    'key' => 'edd_price',
+                    'compare' => 'NOT EXISTS',
+                    'type' => 'DECIMAL(12,2)',
+                ],
+                [
+                    'key' => 'edd_price',
+                    'compare' => 'EXISTS',
+                ],
+            ];
+            $query->set('meta_query', $meta_query);
+            $query->set('orderby', ['st_edd_price' => $sort === 'price' ? 'ASC' : 'DESC', 'title' => 'ASC']);
             break;
         case 'popular':
-            $query->set('meta_key', '_edd_download_sales');
-            $query->set('orderby', ['meta_value_num' => 'DESC', 'date' => 'DESC']);
+            $meta_query[] = [
+                'relation' => 'OR',
+                'st_edd_sales' => [
+                    'key' => '_edd_download_sales',
+                    'compare' => 'NOT EXISTS',
+                    'type' => 'NUMERIC',
+                ],
+                [
+                    'key' => '_edd_download_sales',
+                    'compare' => 'EXISTS',
+                ],
+            ];
+            $query->set('meta_query', $meta_query);
+            $query->set('orderby', ['st_edd_sales' => 'DESC', 'date' => 'DESC']);
             break;
     }
 }

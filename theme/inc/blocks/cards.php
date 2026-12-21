@@ -264,9 +264,13 @@ function stackless_theme_blocks_render_plugin_card(array $attributes, string $co
                 <?php echo stackless_theme_blocks_card_price($schema); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
                 <?php if ($stars !== '') : ?>
                     <span class="stb-plugin-card-rating">
+                        <span class="screen-reader-text"><?php
+                            /* translators: %s: star rating out of 5, e.g. 4.5 */
+                            echo esc_html(sprintf(__('Rated %s out of 5', 'stackless-theme'), fmod($rating, 1.0) === 0.0 ? number_format_i18n($rating, 0) : number_format_i18n($rating, 1)));
+                        ?></span>
                         <?php echo $stars; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
                         <?php if ($rating_count > 0) : ?>
-                            <span class="stb-plugin-card-rating-count">(<?php echo esc_html(number_format_i18n($rating_count)); ?>)</span>
+                            <span class="stb-plugin-card-rating-count">(<?php echo esc_html(number_format_i18n($rating_count)); ?><span class="screen-reader-text"> <?php echo esc_html(_n('rating', 'ratings', $rating_count, 'stackless-theme')); ?></span>)</span>
                         <?php endif; ?>
                     </span>
                 <?php endif; ?>
@@ -353,9 +357,13 @@ function stackless_theme_blocks_render_theme_card(array $attributes, string $con
                 <?php echo stackless_theme_blocks_card_price($schema); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
                 <?php if ($stars !== '') : ?>
                     <span class="stb-theme-card-rating">
+                        <span class="screen-reader-text"><?php
+                            /* translators: %s: star rating out of 5, e.g. 4.5 */
+                            echo esc_html(sprintf(__('Rated %s out of 5', 'stackless-theme'), fmod($rating, 1.0) === 0.0 ? number_format_i18n($rating, 0) : number_format_i18n($rating, 1)));
+                        ?></span>
                         <?php echo $stars; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
                         <?php if ($rating_count > 0) : ?>
-                            <span class="stb-theme-card-rating-count">(<?php echo esc_html(number_format_i18n($rating_count)); ?>)</span>
+                            <span class="stb-theme-card-rating-count">(<?php echo esc_html(number_format_i18n($rating_count)); ?><span class="screen-reader-text"> <?php echo esc_html(_n('rating', 'ratings', $rating_count, 'stackless-theme')); ?></span>)</span>
                         <?php endif; ?>
                     </span>
                 <?php endif; ?>
@@ -447,10 +455,10 @@ function stackless_theme_blocks_render_github_card(array $attributes, string $co
         <?php endif; ?>
         <div class="stb-github-card-meta">
             <?php if ($stars > 0) : ?>
-                <span class="stb-github-card-stat stb-github-card-stars"><span class="stb-icon-star-full"></span> <?php echo esc_html(number_format_i18n($stars)); ?></span>
+                <span class="stb-github-card-stat stb-github-card-stars"><span class="stb-icon-star-full"></span> <?php echo esc_html(number_format_i18n($stars)); ?><span class="screen-reader-text"> <?php echo esc_html(_n('star', 'stars', $stars, 'stackless-theme')); ?></span></span>
             <?php endif; ?>
             <?php if ($forks > 0) : ?>
-                <span class="stb-github-card-stat stb-github-card-forks"><?php echo stackless_theme_blocks_card_icon('git-fork', 14, 'stb-github-card-icon'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php echo esc_html(number_format_i18n($forks)); ?></span>
+                <span class="stb-github-card-stat stb-github-card-forks"><?php echo stackless_theme_blocks_card_icon('git-fork', 14, 'stb-github-card-icon'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php echo esc_html(number_format_i18n($forks)); ?><span class="screen-reader-text"> <?php echo esc_html(_n('fork', 'forks', $forks, 'stackless-theme')); ?></span></span>
             <?php endif; ?>
             <?php if ($language !== '') : ?>
                 <span class="stb-github-card-language">

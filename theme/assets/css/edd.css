@@ -16,7 +16,10 @@ body.stackless-theme {
 
 /* ------------------------------------------------------------------ Buttons */
 /* Primary: purchase, checkout and form submits. EDD's color classes (blue, green...) give way to the theme. */
-body.stackless-theme :is(.edd-submit, .edd-submit.button, input[type="submit"].edd-submit, a.edd-submit.button),
+body.stackless-theme .edd-submit,
+body.stackless-theme .edd-submit.button,
+body.stackless-theme input[type="submit"].edd-submit,
+body.stackless-theme a.edd-submit.button,
 body.stackless-theme #edd-purchase-button {
 	position: relative;
 	display: inline-flex;
@@ -42,7 +45,10 @@ body.stackless-theme #edd-purchase-button {
 	transition: background-color var(--st-ease), border-color var(--st-ease), color var(--st-ease), box-shadow var(--st-ease);
 }
 
-body.stackless-theme :is(.edd-submit, .edd-submit.button, input[type="submit"].edd-submit, a.edd-submit.button):is(:hover, :focus, :active),
+body.stackless-theme .edd-submit:is(:hover, :focus, :active),
+body.stackless-theme .edd-submit.button:is(:hover, :focus, :active),
+body.stackless-theme input[type="submit"].edd-submit:is(:hover, :focus, :active),
+body.stackless-theme a.edd-submit.button:is(:hover, :focus, :active),
 body.stackless-theme #edd-purchase-button:is(:hover, :focus, :active) {
 	border-color: var(--st-primary-hover);
 	background: var(--st-primary-hover);
@@ -97,7 +103,7 @@ body.stackless-theme.edd-js :is(.edd-no-js, input.edd-no-js.edd-submit.button, i
 	display: none;
 }
 
-body.stackless-theme.edd-js-none .edd-has-js {
+body.stackless-theme.edd-js-none :is(.edd-has-js, a.edd-has-js.edd-submit.button, input.edd-has-js.edd-submit.button) {
 	display: none;
 }
 
@@ -107,14 +113,20 @@ body.stackless-theme .edd-button-secondary:disabled {
 }
 
 /* Plain buttons read as links. */
-body.stackless-theme .edd-submit.plain,
-body.stackless-theme input.edd_submit_plain {
+body.stackless-theme :is(.edd-submit.plain, input[type="submit"].edd-submit.plain, a.edd-submit.button.plain, input.edd_submit_plain) {
 	min-height: 0;
 	padding: 0;
 	border: 0;
 	background: none;
 	box-shadow: none;
 	color: var(--st-link, var(--st-primary));
+	text-decoration: underline;
+}
+
+body.stackless-theme :is(.edd-submit.plain, input[type="submit"].edd-submit.plain, a.edd-submit.button.plain, input.edd_submit_plain):is(:hover, :focus, :active) {
+	border: 0;
+	background: none;
+	color: var(--st-link-hover, var(--st-primary-hover));
 	text-decoration: underline;
 }
 
@@ -260,22 +272,22 @@ body.stackless-theme .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form 
 	font-size: .9375rem;
 }
 
-body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .stackless-account) select:not([multiple]):not([size]) {
+body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form, .stackless-account) select:not([multiple]):not([size]) {
 	padding-right: 2.25rem;
 }
 
-body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .stackless-account) textarea {
+body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form, .stackless-account) :is(textarea, textarea.edd-input) {
 	padding-block: .5rem;
 }
 
-body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .edd-blocks-form__cart, .edd_download_purchase_form, .stackless-account) :is(input, select, textarea):focus {
+body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form, .edd-blocks-form__cart, .edd_download_purchase_form, .stackless-account) :is(input, select, textarea):focus {
 	border-color: var(--st-primary);
 	box-shadow: var(--st-ring);
 	outline: 0;
 }
 
-body.stackless-theme #edd_checkout_form_wrap :is(input.edd-input.error, textarea.edd-input.error),
-body.stackless-theme :is(.edd_form, .edd-blocks-form) :is(input, select):user-invalid {
+body.stackless-theme :is(#edd_checkout_form_wrap, .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form) :is(input.edd-input.error, textarea.edd-input.error),
+body.stackless-theme :is(.edd_form, .edd-blocks-form, #edd_checkout_form_wrap, .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form, .stackless-account) :is(input, select, textarea):user-invalid {
 	border-color: var(--st-danger);
 }
 
@@ -397,7 +409,7 @@ body.stackless-theme .wp-pwd {
 	display: grid;
 }
 
-body.stackless-theme .wp-pwd input {
+body.stackless-theme :is(.wp-pwd, .edd-blocks-form .wp-pwd, #edd_checkout_form_wrap .wp-pwd, .wp-block-edd-checkout #edd_purchase_form .edd-blocks-form .wp-pwd) input {
 	padding-right: 2.75rem;
 }
 
@@ -593,7 +605,7 @@ body.stackless-theme .stackless-pwyl__input {
 	background: var(--st-surface);
 }
 
-body.stackless-theme .stackless-pwyl__input input {
+body.stackless-theme :is(.edd_download_purchase_form .stackless-pwyl__input, .stackless-pwyl__input) input {
 	height: 100%;
 	min-height: 0;
 	border: 0;

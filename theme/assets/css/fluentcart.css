@@ -230,13 +230,13 @@ body.stackless-theme:not(.fluent-cart-no-colors) :is(.fluent-cart-direct-checkou
 
 /* An outline, as on links: the fills' shadows and forced colors cannot hide it. */
 body.stackless-theme :is(.fluent-cart-direct-checkout-button, .fluent-cart-add-to-cart-button, .fct-product-view-button, .fct_place_order_btn, .fct-review-cta-btn):focus-visible {
-	outline: 2px solid var(--st-primary);
+	outline: 2px solid var(--st-link, var(--st-primary));
 	outline-offset: 2px;
 }
 
 /* The pricing table switches its outlines off with !important. */
 body.stackless-theme .fluent-cart-pricing-table-variant .fluent-cart-direct-checkout-button:focus-visible {
-	outline: 2px solid var(--st-primary) !important;
+	outline: 2px solid var(--st-link, var(--st-primary)) !important;
 }
 
 /* Not .checkout-button, which FluentCart adds beside it: WooCommerce uses that class too. */
@@ -349,7 +349,7 @@ body.stackless-theme:not(.fluent-cart-no-colors) .gtfc-quick-download-button:hov
 }
 
 body.stackless-theme .gtfc-quick-download-button:focus-visible {
-	outline: 2px solid var(--st-primary);
+	outline: 2px solid var(--st-link, var(--st-primary));
 	outline-offset: 2px;
 }
 

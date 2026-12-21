@@ -170,12 +170,28 @@ p.demo_store a {
 }
 
 /* ------------------------------------------------------------------ Store Customizer options */
+/* Separate sort form beside the EDD search form in .st-store-toolbar. */
+body.stackless-theme .st-store-sort-form {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	flex: none;
+	margin: 0;
+}
+
+body.stackless-theme .st-store-sort-form .st-store-sort {
+	width: auto;
+	min-width: 11rem;
+}
+
 /* Sticky purchase summary switched off (Store > Sticky purchase summary on product pages). */
-body.stackless-theme.has-static-product-summary :is(.st-fc-product > .st-download__summary, .st-download > .st-download__summary, .woocommerce div.product div.summary) {
+body.stackless-theme.has-static-product-summary :is(.st-fc-product > .st-download__summary, .st-download > .st-download__summary, .woocommerce div.product div.summary),
+body.stackless-theme.has-static-product-summary.woocommerce div.product div.summary {
 	position: static;
 }
 
 /* Automatic sale badges switched off (Store > Show sale badges). */
-body.stackless-theme.has-no-sale-badge :is(.stackless-sale-badge, .woocommerce span.onsale, .woocommerce ul.products li.product .onsale, .fct-sale-badge, .fluent-cart-sale-badge) {
+body.stackless-theme.has-no-sale-badge :is(.stackless-sale-badge, .woocommerce span.onsale, .woocommerce ul.products li.product .onsale, .fct-sale-badge, .fluent-cart-sale-badge),
+body.stackless-theme.has-no-sale-badge.woocommerce :is(span.onsale, ul.products li.product .onsale) {
 	display: none !important;
 }

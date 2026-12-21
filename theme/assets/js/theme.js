@@ -8,10 +8,29 @@
 
 	var lastToggle = null;
 	var inerted = [];
+	var closeRail = function () {};
+
+	function parseColor(value) {
+		var match = /^rgba?\(([^)]+)\)/.exec(value || '');
+		var scale = 1;
+		if (!match) {
+			match = /^color\(srgb\s+([^)]+)\)/.exec(value || '');
+			scale = 255;
+		}
+		if (!match) {
+			return null;
+		}
+		var parts = match[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+		if (parts.length < 3 || isNaN(parts[0]) || isNaN(parts[1]) || isNaN(parts[2])) {
+			return null;
+		}
+		var alpha = parts.length > 3 && !isNaN(parts[3]) ? parts[3] : 1;
+		return { r: parts[0] * scale, g: parts[1] * scale, b: parts[2] * scale, a: alpha };
+	}
 
 	// Author archive: on phones the bio is clamped to five lines; Read more shows when it is cut off.
 	var authorBio = document.querySelector('[data-author-bio]');
-	var authorMore = authorBio && authorBio.parentNode.querySelector('.author-header__more');
+	var authorMore = authorBio && authorBio.parentNode ? authorBio.parentNode.querySelector('.author-header__more') : null;
 	if (authorBio && authorMore) {
 		var checkBio = function () {
 			if (authorBio.classList.contains('is-open')) {
@@ -36,19 +55,6 @@
 	// state changes and scrolling, so the address bar matches the page in light and dark.
 	var chromeMeta = document.querySelector('meta[name="theme-color"]:not([media])');
 	if (chromeMeta && document.elementsFromPoint && window.requestAnimationFrame) {
-		var chromeParse = function (value) {
-			var match = /^rgba?\(([^)]+)\)/.exec(value || '');
-			var scale = 1;
-			if (!match) {
-				match = /^color\(srgb\s+([^)]+)\)/.exec(value || '');
-				scale = 255;
-			}
-			if (!match) {
-				return null;
-			}
-			var parts = match[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
-			return { r: parts[0] * scale, g: parts[1] * scale, b: parts[2] * scale, a: parts.length > 3 ? parts[3] : 1 };
-		};
 		var chromeLast = chromeMeta.getAttribute('content') || '';
 		var chromeQueued = false;
 		var chromeSync = function () {
@@ -56,9 +62,9 @@
 			if (!document.body) {
 				return;
 			}
-			var out = chromeParse(getComputedStyle(document.body).backgroundColor);
+			var out = parseColor(getComputedStyle(document.body).backgroundColor);
 			if (!out || out.a < 0.5) {
-				out = chromeParse(getComputedStyle(html).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+				out = parseColor(getComputedStyle(html).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
 			}
 			// Composite every background stacked under the top-center pixel, bottom to top. A near-opaque
 			// glass header reads as solid, so the bar does not flicker over the content scrolling under it.
@@ -67,7 +73,7 @@
 				if (stack[i] === html || stack[i] === document.body) {
 					continue;
 				}
-				var c = chromeParse(getComputedStyle(stack[i]).backgroundColor);
+				var c = parseColor(getComputedStyle(stack[i]).backgroundColor);
 				if (!c || c.a <= 0.01) {
 					continue;
 				}
@@ -112,29 +118,44 @@
 			return;
 		}
 		if (active) {
-			inerted = [];
+			if (inerted.length) {
+				return;
+			}
 			Array.prototype.forEach.call(target.parentNode.children, function (el) {
 				if (el !== target && !el.inert) {
 					el.inert = true;
+					el.setAttribute('data-st-inert', '');
 					inerted.push(el);
 				}
 			});
 		} else {
 			inerted.forEach(function (el) {
-				el.inert = false;
+				if (el.hasAttribute('data-st-inert')) {
+					el.inert = false;
+					el.removeAttribute('data-st-inert');
+				}
 			});
 			inerted = [];
 		}
 	}
 
 	function panelFor(button) {
-		return document.getElementById(button.getAttribute('aria-controls'));
+		var id = button && button.getAttribute('aria-controls');
+		return id ? document.getElementById(id) : null;
 	}
 
 	function setOpen(button, open) {
 		var target = panelFor(button);
 		if (!target) {
 			return;
+		}
+		if (open) {
+			document.querySelectorAll('[data-st-toggle][aria-expanded="true"]').forEach(function (other) {
+				if (other !== button) {
+					setOpen(other, false);
+				}
+			});
+			closeRail();
 		}
 		button.setAttribute('aria-expanded', open ? 'true' : 'false');
 		if (button.dataset.stToggle === 'search') {
@@ -167,7 +188,10 @@
 	}
 
 	function navLinks(nav) {
-		return Array.prototype.filter.call(nav.querySelectorAll('a[href], button, select, input:not([type="hidden"])'), function (el) {
+		if (!nav) {
+			return [];
+		}
+		return Array.prototype.filter.call(nav.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([type="hidden"]):not([disabled])'), function (el) {
 			return el.offsetParent !== null;
 		});
 	}
@@ -179,19 +203,29 @@
 	}
 
 	document.addEventListener('click', function (event) {
-		var button = event.target.closest('[data-st-toggle]');
+		var targetEl = event.target && event.target.closest ? event.target : null;
+		var button = targetEl && targetEl.closest('[data-st-toggle]');
 		if (button) {
 			setOpen(button, button.getAttribute('aria-expanded') !== 'true');
 			return;
 		}
-		if (event.target.closest('[data-st-close]')) {
+		if (targetEl && targetEl.closest('[data-st-close]')) {
 			closeAll();
 			return;
 		}
 		// A click outside the mobile menu closes it. The search overlay covers the page, so only its close button or Esc close it.
 		var navToggle = document.querySelector('[data-st-toggle="nav"][aria-expanded="true"]');
-		if (navToggle && !panelFor(navToggle).contains(event.target)) {
+		var navPanel = navToggle && panelFor(navToggle);
+		if (navToggle && (!navPanel || !navPanel.contains(event.target))) {
 			setOpen(navToggle, false);
+		}
+	});
+
+	// Store archive sort select: submits its own form without an inline onchange handler.
+	document.addEventListener('change', function (event) {
+		var select = event.target && event.target.closest ? event.target.closest('[data-st-auto-submit]') : null;
+		if (select && select.form) {
+			select.form.submit();
 		}
 	});
 
@@ -224,7 +258,8 @@
 		// In the open mobile menu, Tab past the last link or Shift+Tab before the first returns to Menu.
 		var navToggle = event.key === 'Tab' && document.querySelector('[data-st-toggle="nav"][aria-expanded="true"]');
 		if (navToggle) {
-			var links = navLinks(panelFor(navToggle));
+			var navPanel = panelFor(navToggle);
+			var links = navPanel ? navLinks(navPanel) : [];
 			if (links.length) {
 				if (event.shiftKey && document.activeElement === links[0]) {
 					event.preventDefault();
@@ -251,9 +286,12 @@
 		}
 		// Keep keyboard focus inside the open search overlay.
 		if (event.key === 'Tab' && html.classList.contains('search-open')) {
-			var overlay = document.querySelector('[data-st-search]');
+			var searchOverlay = document.querySelector('[data-st-search]');
+			if (!searchOverlay) {
+				return;
+			}
 			var focusable = Array.prototype.filter.call(
-				overlay.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+				searchOverlay.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
 				function (el) {
 					return el.offsetParent !== null;
 				}
@@ -414,14 +452,6 @@
 		&& document.elementsFromPoint
 		&& document.querySelector('.site-header');
 	if (clearHeader) {
-		var parseRgb = function (value) {
-			var match = /rgba?\(([^)]+)\)/.exec(value || '');
-			if (!match) {
-				return null;
-			}
-			var parts = match[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
-			return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
-		};
 		var luminance = function (c) {
 			var ch = [c.r, c.g, c.b].map(function (v) {
 				v /= 255;
@@ -438,7 +468,7 @@
 					continue;
 				}
 				var style = getComputedStyle(stack[i]);
-				var bg = parseRgb(style.backgroundColor);
+				var bg = parseColor(style.backgroundColor);
 				if (bg && bg.a >= 0.5) {
 					return luminance(bg) < 0.179 ? 'dark' : 'light';
 				}
@@ -466,7 +496,7 @@
 					votes[tone]++;
 				}
 			});
-			var text = parseRgb(getComputedStyle(clearHeader).color);
+			var text = parseColor(getComputedStyle(clearHeader).color);
 			if (!text || votes.dark === votes.light) {
 				return;
 			}
@@ -613,8 +643,27 @@
 			}
 			railSync();
 		};
+		closeRail = function () {
+			if (html.classList.contains('rail-open')) {
+				railDrawer(false);
+			}
+		};
+		// Intercept outside clicks in capture phase while the mobile drawer is open so dimmed page controls do not receive click-through.
 		document.addEventListener('click', function (event) {
-			var button = event.target.closest('[data-st-rail-toggle]');
+			if (!html.classList.contains('rail-open')) {
+				return;
+			}
+			var el = event.target && event.target.nodeType === 1 ? event.target : event.target && event.target.parentElement;
+			if (rail.contains(event.target) || (el && el.closest('[data-st-rail-toggle]'))) {
+				return;
+			}
+			event.preventDefault();
+			event.stopPropagation();
+			railDrawer(false);
+		}, true);
+		document.addEventListener('click', function (event) {
+			var targetEl = event.target && event.target.closest ? event.target : null;
+			var button = targetEl && targetEl.closest('[data-st-rail-toggle]');
 			if (button && wide.matches) {
 				var collapsed = !body.classList.contains('rail-collapsed');
 				body.classList.toggle('rail-collapsed', collapsed);
@@ -642,8 +691,6 @@
 				}
 			} else if (button) {
 				railDrawer(!html.classList.contains('rail-open'), button);
-			} else if (html.classList.contains('rail-open') && !rail.contains(event.target)) {
-				railDrawer(false);
 			}
 		});
 		onWideChange(function () {
@@ -676,8 +723,9 @@
 
 	// Account menu (sidebar layout): opens above its button, closes on Escape or a click elsewhere.
 	var account = document.querySelector('[data-st-account]');
-	if (account) {
-		var accountMenu = document.getElementById(account.getAttribute('aria-controls'));
+	var accountMenuId = account && account.getAttribute('aria-controls');
+	var accountMenu = accountMenuId ? document.getElementById(accountMenuId) : null;
+	if (account && accountMenu) {
 		var accountOpen = function (open) {
 			account.setAttribute('aria-expanded', open ? 'true' : 'false');
 			accountMenu.hidden = !open;
@@ -697,11 +745,13 @@
 			account.focus();
 			return true;
 		};
-		account.parentNode.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape' && closeAccount()) {
-				event.stopPropagation();
-			}
-		});
+		if (account.parentNode) {
+			account.parentNode.addEventListener('keydown', function (event) {
+				if (event.key === 'Escape' && closeAccount()) {
+					event.stopPropagation();
+				}
+			});
+		}
 	}
 
 	/* ---------------------------------------------------------------- Live product search */
@@ -715,12 +765,27 @@
 	var title = overlay.querySelector('[data-st-results-title]');
 	var all = overlay.querySelector('[data-st-results-all]');
 	var discover = overlay.querySelector('[data-st-discover]');
+	if (!field || !results || !list) {
+		return;
+	}
 	var timer = null;
 	var controller = null;
 	var i18n = config.i18n || {};
 
 	function format(text, value) {
 		return String(text || '').replace('%s', value);
+	}
+
+	function safeUrl(raw) {
+		if (typeof raw !== 'string' || !raw.trim()) {
+			return '';
+		}
+		try {
+			var parsed = new URL(raw, window.location.href);
+			return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
+		} catch (e) {
+			return '';
+		}
 	}
 
 	var allowedPriceTags = { SPAN: 1, BDI: 1, DEL: 1, INS: 1, SMALL: 1, STRONG: 1, EM: 1, B: 1, SUB: 1, SUP: 1 };
@@ -763,16 +828,21 @@
 	}
 
 	function item(product) {
+		var href = safeUrl(product && product.permalink);
+		if (!href) {
+			return null;
+		}
 		var li = document.createElement('li');
 		var link = document.createElement('a');
 		link.className = 'search-result';
-		link.href = product.permalink;
+		link.href = href;
 
 		var media = document.createElement('span');
 		media.className = 'search-result__image';
-		if (product.images && product.images[0]) {
+		var imgUrl = product.images && product.images[0] ? safeUrl(product.images[0].thumbnail || product.images[0].src) : '';
+		if (imgUrl) {
 			var img = document.createElement('img');
-			img.src = product.images[0].thumbnail || product.images[0].src;
+			img.src = imgUrl;
 			img.alt = '';
 			img.loading = 'lazy';
 			media.appendChild(img);
@@ -783,7 +853,7 @@
 		var name = document.createElement('span');
 		name.className = 'search-result__name';
 		// Store API names are HTML-escaped; decode them as text, never as markup.
-		name.textContent = new DOMParser().parseFromString(product.name, 'text/html').documentElement.textContent;
+		name.textContent = new DOMParser().parseFromString(String(product.name || ''), 'text/html').documentElement.textContent;
 		var price = document.createElement('span');
 		price.className = 'search-result__price';
 		appendSafePrice(price, product.price_html);
@@ -793,7 +863,7 @@
 		if (product.category) {
 			var meta = document.createElement('span');
 			meta.className = 'search-result__meta';
-			meta.textContent = new DOMParser().parseFromString(product.category, 'text/html').documentElement.textContent;
+			meta.textContent = new DOMParser().parseFromString(String(product.category), 'text/html').documentElement.textContent;
 			text.appendChild(meta);
 		}
 		text.appendChild(price);
@@ -804,27 +874,43 @@
 	}
 
 	function render(term, products) {
+		var valid = products.filter(function (product) {
+			return Boolean(safeUrl(product && product.permalink));
+		});
 		list.textContent = '';
 		results.hidden = false;
-		discover.hidden = Boolean(products.length);
-		title.textContent = format(i18n.results, term);
-		all.href = config.searchUrl + (config.searchUrl.indexOf('?') === -1 ? '?' : '&') + 's=' + encodeURIComponent(term) + '&post_type=' + encodeURIComponent(config.postType || 'product');
-		all.hidden = !products.length;
-		if (!products.length) {
+		if (discover) {
+			discover.hidden = Boolean(valid.length);
+		}
+		if (title) {
+			title.textContent = format(i18n.results, term);
+		}
+		if (all) {
+			if (config.searchUrl) {
+				all.href = config.searchUrl + (config.searchUrl.indexOf('?') === -1 ? '?' : '&') + 's=' + encodeURIComponent(term) + '&post_type=' + encodeURIComponent(config.postType || 'product');
+			}
+			all.hidden = !valid.length || !config.searchUrl;
+		}
+		if (!valid.length) {
 			var empty = document.createElement('li');
 			empty.className = 'search-results__empty';
 			empty.textContent = format(i18n.noResults, term);
 			list.appendChild(empty);
 			return;
 		}
-		products.forEach(function (product) {
-			list.appendChild(item(product));
+		valid.forEach(function (product) {
+			var row = item(product);
+			if (row) {
+				list.appendChild(row);
+			}
 		});
 	}
 
 	function reset() {
 		results.hidden = true;
-		discover.hidden = false;
+		if (discover) {
+			discover.hidden = false;
+		}
 		list.textContent = '';
 	}
 
@@ -832,21 +918,25 @@
 		if (controller) {
 			controller.abort();
 		}
-		controller = new AbortController();
+		var current = typeof AbortController === 'function' ? new AbortController() : { signal: undefined, abort: function () {} };
+		controller = current;
 		results.classList.add('is-loading');
 		var url = config.productsApi + (config.productsApi.indexOf('?') === -1 ? '?' : '&') + 'per_page=8&search=' + encodeURIComponent(term);
-		fetch(url, { signal: controller.signal, credentials: 'same-origin' })
+		fetch(url, { signal: current.signal, credentials: 'same-origin' })
 			.then(function (response) {
 				return response.ok ? response.json() : [];
 			})
 			.then(function (products) {
-				if (field.value.trim() === term) {
+				if (controller === current && field.value.trim() === term) {
 					render(term, Array.isArray(products) ? products : []);
 				}
 			})
 			.catch(function () {})
 			.then(function () {
-				results.classList.remove('is-loading');
+				if (controller === current) {
+					controller = null;
+					results.classList.remove('is-loading');
+				}
 			});
 	}
 
@@ -880,7 +970,9 @@
 		if (term.length < 2) {
 			if (controller) {
 				controller.abort();
+				controller = null;
 			}
+			results.classList.remove('is-loading');
 			reset();
 			return;
 		}

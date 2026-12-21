@@ -26,26 +26,28 @@ $stackless_theme_ctx = ['template' => 'singular', 'post_type' => (string) get_po
 	}
 	while (have_posts()) {
 		the_post();
-		if ($stackless_theme_sidebar && stackless_theme_part_start('single_layout', $stackless_theme_ctx)) {
-			?>
-			<div class="<?php echo stackless_theme_class('single_layout', ['single-layout', 'container', 'single-layout--' . stackless_theme_single_layout()], $stackless_theme_ctx); ?>">
-				<div class="single-layout__main">
+		if ($stackless_theme_sidebar) {
+			if (stackless_theme_part_start('single_layout', $stackless_theme_ctx)) {
+				?>
+				<div class="<?php echo stackless_theme_class('single_layout', ['single-layout', 'container', 'single-layout--' . stackless_theme_single_layout()], $stackless_theme_ctx); ?>">
+					<div class="single-layout__main">
+						<?php
+						stackless_theme_template_part('template-parts/content', get_post_type() === 'post' ? 'post' : 'single');
+						if (comments_open() || get_comments_number()) {
+							comments_template();
+						}
+						?>
+					</div>
 					<?php
-					stackless_theme_template_part('template-parts/content', get_post_type() === 'post' ? 'post' : 'single');
-					if (comments_open() || get_comments_number()) {
-						comments_template();
+					if (stackless_theme_part_start('single_sidebar', $stackless_theme_ctx)) {
+						get_sidebar('single');
+						stackless_theme_part_end();
 					}
 					?>
 				</div>
 				<?php
-				if (stackless_theme_part_start('single_sidebar', $stackless_theme_ctx)) {
-					get_sidebar('single');
-					stackless_theme_part_end();
-				}
-				?>
-			</div>
-			<?php
-			stackless_theme_part_end();
+				stackless_theme_part_end();
+			}
 			if (get_post_type() === 'post') {
 				stackless_theme_part('related_posts', static function (): void {
 					stackless_theme_template_part('template-parts/related', 'posts');

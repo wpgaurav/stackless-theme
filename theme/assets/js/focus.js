@@ -24,12 +24,36 @@
 	var stack = [];
 
 	function shown(el) {
-		return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+		if (!el || !el.isConnected) {
+			return false;
+		}
+		if (el.disabled || (el.matches && el.matches(':disabled'))) {
+			return false;
+		}
+		for (var node = el; node && node.nodeType === 1; node = node.parentElement) {
+			if (node.inert || node.hasAttribute('inert')) {
+				return false;
+			}
+		}
+		if (!(el.offsetWidth || el.offsetHeight || el.getClientRects().length)) {
+			return false;
+		}
+		if (window.getComputedStyle) {
+			var cs = window.getComputedStyle(el);
+			if (cs.visibility === 'hidden' || cs.visibility === 'collapse') {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	function tabbable(el) {
+		return shown(el) && el.tabIndex >= 0;
 	}
 
 	/** The visible elements in root that take focus with Tab, in document order. */
 	function focusables(root) {
-		return Array.prototype.filter.call(root.querySelectorAll(FOCUSABLE), shown);
+		return Array.prototype.filter.call(root.querySelectorAll(FOCUSABLE), tabbable);
 	}
 
 	function find(container) {
@@ -89,6 +113,9 @@
 	}
 
 	document.addEventListener('keydown', function (event) {
+		while (stack.length && !stack[stack.length - 1].container.isConnected) {
+			stack.pop();
+		}
 		var active = stack[stack.length - 1];
 		if (!active) {
 			return;

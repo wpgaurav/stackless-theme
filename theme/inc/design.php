@@ -1025,7 +1025,7 @@ function stackless_theme_design_vars(): array
     }
     $rail_w = absint(get_theme_mod('stackless_header_rail_width', 0));
     if ($rail_w >= 240 && $rail_w <= 320 && $rail_w !== 280) {
-        $vars['--st-rail-width'] = $rail_w . 'px';
+        $vars['--st-rail'] = $rail_w . 'px';
     }
     $card_ratio = (string) get_theme_mod('stackless_archive_image_ratio', '');
     if (in_array($card_ratio, ['16/9', '4/3', '3/2', '1/1', 'auto'], true)) {
@@ -1083,7 +1083,7 @@ function stackless_theme_design_vars(): array
  */
 function stackless_theme_design_live_properties(): array
 {
-    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-link-hover', '--st-border-strong', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-control-h', '--st-button-transform', '--st-header-bar-h', '--st-header-height', '--st-nav-size', '--st-nav-transform', '--st-rail-width', '--st-card-ratio', '--st-single-media-ratio', '--st-related-cols', '--st-product-card-ratio', '--st-product-card-fit', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-h5', '--st-h6', '--st-post-title', '--st-font-mono'];
+    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-link-hover', '--st-border-strong', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-control-h', '--st-button-transform', '--st-header-bar-h', '--st-header-height', '--st-nav-size', '--st-nav-transform', '--st-rail', '--st-card-ratio', '--st-single-media-ratio', '--st-related-cols', '--st-product-card-ratio', '--st-product-card-fit', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-h5', '--st-h6', '--st-post-title', '--st-font-mono'];
     foreach (stackless_theme_type_weights() as [$property]) {
         $properties[] = $property;
     }
@@ -1129,7 +1129,11 @@ function stackless_theme_design_split_layout(array $vars): array
     foreach (stackless_theme_layout_settings() as [$property]) {
         $keys[$property] = true;
     }
-    foreach (array_merge(stackless_theme_layout_corners(), stackless_theme_layout_shadows(), stackless_theme_layout_densities(), stackless_theme_layout_borders()) as [, $set]) {
+    $sets = array_merge(stackless_theme_layout_corners(), stackless_theme_layout_shadows(), stackless_theme_layout_densities());
+    if (stackless_theme_sanitize_layout_borders(get_theme_mod('stackless_layout_borders', '')) !== '') {
+        $sets = array_merge($sets, stackless_theme_layout_borders());
+    }
+    foreach ($sets as [, $set]) {
         $keys += array_fill_keys(array_keys($set), true);
     }
     return [array_diff_key($vars, $keys), array_intersect_key($vars, $keys)];
@@ -1192,18 +1196,18 @@ function stackless_theme_extra_design_rules(): string
 {
     $css = '';
     if (get_theme_mod('stackless_type_quote_heading_font', false)) {
-        $css .= ':where(.entry-content blockquote, .entry-standfirst){font-family:var(--st-font-heading,inherit)}';
+        $css .= ':where(.entry-content blockquote, .post-standfirst, .entry-standfirst){font-family:var(--st-font-heading,inherit)}';
     }
     if (stackless_theme_sanitize_heading_case(get_theme_mod('stackless_type_button_case', 'none')) === 'uppercase') {
         $css .= ':where(.button, button[type="submit"], .wp-element-button, .wp-block-button__link){text-transform:uppercase;letter-spacing:.04em}';
     }
     $prod_ratio = (string) get_theme_mod('stackless_store_card_ratio', '');
     if (in_array($prod_ratio, ['1/1', '4/3', '3/4', '16/10'], true)) {
-        $css .= 'body.stackless-theme :is(.fct-product-card-image-wrap, .fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){aspect-ratio:' . $prod_ratio . '}';
+        $css .= 'body.stackless-theme :is(.fct-product-card-image-wrap, .fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail), body.stackless-theme.woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail{aspect-ratio:' . $prod_ratio . '}';
     }
     $prod_fit = (string) get_theme_mod('stackless_store_card_fit', '');
     if (in_array($prod_fit, ['cover', 'contain'], true)) {
-        $css .= 'body.stackless-theme :is(.fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail){object-fit:' . $prod_fit . '}';
+        $css .= 'body.stackless-theme :is(.fct-product-card-image-wrap img, img.fct-product-card-image, .st-download-card__media img, .woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail), body.stackless-theme.woocommerce ul.products li.product a img.attachment-woocommerce_thumbnail{object-fit:' . $prod_fit . '}';
     }
     return $css;
 }

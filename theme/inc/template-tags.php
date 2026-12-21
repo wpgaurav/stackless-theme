@@ -583,12 +583,17 @@ function stackless_theme_inline_svg_logo(string $html, $blog_id = 0): string
     if ($svg === '') {
         return $html;
     }
-    $inline = preg_replace('/<img\b[^>]*>/i', $svg, $html, 1);
+    $inline = preg_replace_callback('/<img\b[^>]*>/i', static function () use ($svg): string {
+        return $svg;
+    }, $html, 1);
     if (!is_string($inline)) {
         return $html;
     }
     if (stripos($inline, 'aria-label=') === false) {
-        $inline = preg_replace('/<a\b/i', '<a aria-label="' . esc_attr($name) . '"', $inline, 1);
+        $label = esc_attr($name);
+        $inline = preg_replace_callback('/<a\b/i', static function (array $m) use ($label): string {
+            return $m[0] . ' aria-label="' . $label . '"';
+        }, $inline, 1);
     }
     return (string) $inline;
 }
@@ -615,10 +620,12 @@ function stackless_theme_logo_svg_markup(int $id): string
     // Strip external references from <use> so inline SVGs can only reference local #ids.
     $svg = (string) preg_replace('/\s(?:xlink:)?href="(?!#)[^"]*"/i', '', $svg);
     // The link carries the accessible name, as the <img> alt did: the graphic itself is decorative here.
-    $svg = preg_replace('/\s(role|aria-labelledby|aria-hidden|class|width|height)="[^"]*"/i', '', $svg);
-    $svg = preg_replace('/<(title|desc)\b[^>]*>.*?<\/\1>/is', '', (string) $svg);
-    $svg = preg_replace('/^<svg\b/i', '<svg class="custom-logo" aria-hidden="true" focusable="false"', (string) $svg, 1);
-    return (string) $svg;
+    $svg = (string) preg_replace_callback('/^<svg\b[^>]*>/i', static function (array $m): string {
+        $open = (string) preg_replace('/\s(?:role|aria-labelledby|aria-hidden|focusable|class|width|height)=(?:"[^"]*"|\'[^\']*\')/i', '', $m[0]);
+        return (string) preg_replace('/^<svg\b/i', '<svg class="custom-logo" aria-hidden="true" focusable="false"', $open, 1);
+    }, $svg, 1);
+    $svg = (string) preg_replace('/<(title|desc)\b[^>]*>.*?<\/\1>/is', '', $svg);
+    return $svg;
 }
 
 /* ------------------------------------------------------------------ Author profile */

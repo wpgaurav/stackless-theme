@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -19,13 +21,29 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--channel',choices=['wordpress-org','direct','all'],default='wordpress-org')
     parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--allow-dirty',action='store_true',help='Allow building with uncommitted changes in the git working tree')
     args=parser.parse_args()
     root=args.root.resolve(); source=root/'theme';slug=header((source/'style.css').read_text(),'Text Domain')
     style=(source/'style.css').read_text();version=header(style,'Version')
     assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug)
     assert re.fullmatch(r'\d+(?:\.\d+){1,3}(?:-(?:alpha|beta|rc)\.\d+)?',version)  # 1.8.0 or a pre-release such as 1.8.0-beta.1
+    functions_match=re.search(r"define\(\s*['\"]STACKLESS_THEME_VERSION['\"]\s*,\s*['\"]([^'\"]+)['\"]\s*\)",(source/'functions.php').read_text())
+    assert functions_match and functions_match[1]==version, f'STACKLESS_THEME_VERSION ({functions_match[1] if functions_match else "missing"}) does not match style.css Version ({version})'
+    stable_tag=header((source/'readme.txt').read_text(),'Stable tag')
+    assert stable_tag==version, f'readme.txt Stable tag ({stable_tag}) does not match style.css Version ({version})'
     assert 'Update URI:' not in style and not (source/'inc/gt-theme-updater.php').exists() and not (source/'inc/gt-license.php').exists(), 'Canonical theme must remain updater-free'
-    import subprocess
+    if (root/'.git').exists():
+        status=subprocess.run(['git','-C',str(root),'status','--porcelain'],capture_output=True,text=True)
+        if status.returncode==0 and status.stdout.strip():
+            if not args.allow_dirty:
+                raise SystemExit('Refusing to build from a dirty git working tree (pass --allow-dirty to override).')
+            print('Warning: building from a dirty git working tree.',file=sys.stderr)
+    php=shutil.which('php')
+    assert php, 'php binary not found in PATH'
+    for php_file in sorted(source.rglob('*.php')):
+        lint=subprocess.run([php,'-l',str(php_file)],capture_output=True,text=True)
+        if lint.returncode!=0:
+            raise SystemExit((lint.stderr or lint.stdout).strip())
     subprocess.run([str(root/'scripts/minify.sh'),'--check'],check=True)  # minified assets must match their sources
     output=root/'build';output.mkdir(exist_ok=True)
     channels=['wordpress-org','direct'] if args.channel=='all' else [args.channel]

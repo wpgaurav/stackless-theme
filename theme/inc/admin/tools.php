@@ -122,6 +122,23 @@ function stackless_theme_backup_posts(string $id, array $posts): void
     update_option(STACKLESS_THEME_BACKUPS, $backups, false);
 }
 
+/** Theme mods that require unfiltered_html, preserved when the current user lacks that capability. */
+function stackless_theme_preserved_mods(): array
+{
+    if (current_user_can('unfiltered_html')) {
+        return [];
+    }
+    $manager = stackless_theme_customize_manager();
+    $preserve = [];
+    foreach (stackless_theme_settings_mods() as $key => $value) {
+        $setting = $manager ? $manager->get_setting($key) : null;
+        if ($setting instanceof WP_Customize_Setting && $setting->capability === 'unfiltered_html') {
+            $preserve[$key] = $value;
+        }
+    }
+    return $preserve;
+}
+
 function stackless_theme_restore_backup(string $id): bool
 {
     $backups = stackless_theme_backups();
@@ -129,16 +146,7 @@ function stackless_theme_restore_backup(string $id): bool
     if (!is_array($backup)) {
         return false;
     }
-    $manager = stackless_theme_customize_manager();
-    $preserve = [];
-    if (!current_user_can('unfiltered_html')) {
-        foreach (stackless_theme_settings_mods() as $key => $value) {
-            $setting = $manager ? $manager->get_setting($key) : null;
-            if ($setting instanceof WP_Customize_Setting && $setting->capability === 'unfiltered_html') {
-                $preserve[$key] = $value;
-            }
-        }
-    }
+    $preserve = stackless_theme_preserved_mods();
     [$clean] = stackless_theme_sanitize_mods((array) ($backup['mods'] ?? []));
     foreach (array_keys(stackless_theme_settings_mods()) as $key) {
         if (!array_key_exists($key, $preserve)) {
@@ -228,13 +236,18 @@ function stackless_theme_import_file(): void
         stackless_theme_tools_redirect('bad-file');
     }
 
+    $preserve = stackless_theme_preserved_mods();
     [$clean, $dropped] = stackless_theme_sanitize_mods($data['settings']);
     stackless_theme_backup(__('Before importing a settings file', 'stackless-theme'));
     foreach (array_keys(stackless_theme_settings_mods()) as $key) {
-        remove_theme_mod($key);
+        if (!array_key_exists($key, $preserve)) {
+            remove_theme_mod($key);
+        }
     }
     foreach ($clean as $key => $value) {
-        set_theme_mod($key, $value);
+        if (!array_key_exists($key, $preserve)) {
+            set_theme_mod($key, $value);
+        }
     }
     stackless_theme_tools_redirect('imported', ['count' => count($clean), 'dropped' => count($dropped)]);
 }
@@ -263,7 +276,7 @@ function stackless_theme_admin_style_register(): void
 }
 
 add_action('admin_enqueue_scripts', 'stackless_theme_tools_assets');
-function stackless_theme_tools_assets(string $hook): void
+function stackless_theme_tools_assets($hook = ''): void
 {
     if ($hook === 'appearance_page_' . STACKLESS_THEME_TOOLS_PAGE) {
         wp_enqueue_style('stackless-theme-admin');

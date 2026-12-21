@@ -76,15 +76,16 @@
 
 /*
  * Dark colors, for a page whose <html> carries the stackless-dark class or data-theme="dark". The
- * theme never sets either itself; a plugin or a script does. html.stackless-dark outranks :root, so these neutrals
- * also win over the Customizer's colors, which print on :root. The primary color is kept, custom
+ * theme never sets either itself; a plugin or a script does. :root:root.stackless-dark (0,3,0) outranks
+ * both :root and :root:root layout overrides, so these neutrals always win over the Customizer's
+ * light colors and border/shadow tokens. The primary color is kept, custom
  * or not, as the fill of buttons with white labels; text links use --st-link, a lighter mix of it
  * with white (45/55) that reads at 4.5:1 or more on the dark background and surfaces whatever the
  * primary is. Light pages leave --st-link, --st-link-hover, --st-code-* and --st-inverse-text
  * unset, so their rules fall back to the light values.
  */
-html.stackless-dark,
-html[data-theme="dark"] {
+:root:root.stackless-dark,
+:root:root[data-theme="dark"] {
 	--st-primary-light: color-mix(in srgb, var(--st-primary) 22%, #1b1b1b);
 	--st-primary-text: color-mix(in srgb, var(--st-primary) 40%, #fff);
 	--st-link: color-mix(in srgb, var(--st-primary) 45%, #fff);

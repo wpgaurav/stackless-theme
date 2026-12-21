@@ -36,8 +36,17 @@ function stackless_theme_menus_use_legacy_icons(): bool
     }
     $uses = false;
     foreach (array_unique(array_filter(array_map('intval', (array) get_nav_menu_locations()))) as $menu_id) {
-        foreach ((array) wp_get_nav_menu_items($menu_id, ['update_post_term_cache' => false]) as $item) {
-            if (strpos(implode(' ', (array) $item->classes) . ' ' . $item->title, 'md-icon-') !== false) {
+        $items = wp_get_nav_menu_items($menu_id, ['update_post_term_cache' => false]);
+        if (!is_array($items)) {
+            continue;
+        }
+        foreach ($items as $item) {
+            if (!is_object($item)) {
+                continue;
+            }
+            $classes = isset($item->classes) ? implode(' ', (array) $item->classes) : '';
+            $title = isset($item->title) ? (string) $item->title : '';
+            if (strpos($classes . ' ' . $title, 'md-icon-') !== false) {
                 $uses = true;
                 return $uses;
             }

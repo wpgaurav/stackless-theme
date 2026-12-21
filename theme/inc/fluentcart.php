@@ -233,8 +233,15 @@ function stackless_theme_fluentcart_cart_link(string $html): string
     if ($html !== '') {
         return $html;
     }
-    $page = stackless_theme_fluentcart_page_id('cart') ?: stackless_theme_fluentcart_page_id('checkout');
-    if ($page < 1 || get_post_status($page) !== 'publish') {
+    $page = 0;
+    foreach (['cart', 'checkout'] as $slug) {
+        $candidate = stackless_theme_fluentcart_page_id($slug);
+        if ($candidate > 0 && get_post_status($candidate) === 'publish') {
+            $page = $candidate;
+            break;
+        }
+    }
+    if ($page < 1) {
         return $html;
     }
     $count = stackless_theme_fluentcart_cart_count();
@@ -271,7 +278,10 @@ function stackless_theme_fluentcart_cart_count_script(): void
         $map[] = array_search($form, $forms, true);
     }
     $labels = wp_json_encode(['forms' => $forms, 'map' => implode('', $map)], JSON_HEX_TAG | JSON_HEX_AMP);
-    wp_add_inline_script('stackless-theme-fluentcart-cart', "(function(l){var c=document.querySelector('.header-cart__count[data-cart-badge-count]');if(!c||!window.MutationObserver){return;}function sync(){var n=parseInt(c.textContent,10)||0,f=l.forms[+l.map.charAt(n<200?n:100+n%100)];c.classList.toggle('is-empty',n<1);if(f){c.parentNode.setAttribute('aria-label',f.replace(/%(1\\$)?d/,n));}}new MutationObserver(sync).observe(c,{childList:true,characterData:true,subtree:true});})(" . $labels . ");");
+    wp_add_inline_script(
+        'stackless-theme-fluentcart-cart',
+        "(function(l){var cs=document.querySelectorAll('.header-cart__count[data-cart-badge-count]');if(!cs.length){return;}function sync(c){var n=parseInt(c.textContent,10)||0,f=l.forms[+l.map.charAt(n<200?n:100+n%100)];c.classList.toggle('is-empty',n<1);if(f&&c.parentNode&&c.parentNode.setAttribute){c.parentNode.setAttribute('aria-label',f.replace(/%(1\\$)?d/,n));}}cs.forEach(function(c){sync(c);if(window.MutationObserver){new MutationObserver(function(){sync(c);}).observe(c,{childList:true,characterData:true,subtree:true});}});})(" . $labels . ");"
+    );
 }
 
 add_filter('stackless_theme_account_url', 'stackless_theme_fluentcart_account_url', 20);
@@ -388,39 +398,64 @@ function stackless_theme_fluentcart_related(int $product_id): void
 }
 
 /**
+ * Per-request cache of FluentCart sale status keyed by product post ID, so cards that already hold
+ * their product model avoid a second ProductDataSetup::getProductModel() query.
+ */
+function stackless_theme_fluentcart_sale_cache(int $post_id, ?bool $value = null): ?bool
+{
+    static $seen = [];
+    if ($value !== null) {
+        $seen[$post_id] = $value;
+    }
+    return $seen[$post_id] ?? null;
+}
+
+/**
  * Whether a FluentCart product has a variation priced below its compare-at price. Answers are kept
  * per request, so a card that already holds its product model costs no second query.
  */
 function stackless_theme_fluentcart_model_on_sale($product): bool
 {
-    static $seen = [];
     if (!is_object($product) || empty($product->ID)) {
         return false;
     }
     $id = (int) $product->ID;
-    if (!isset($seen[$id])) {
-        $seen[$id] = false;
-        // Read the relation directly: empty() on a model property that is not loaded yet is true.
-        $variants = $product->variants;
-        foreach (is_iterable($variants) ? $variants : [] as $variant) {
-            $compare = (int) ($variant->compare_price ?? 0);
-            if ($compare > 0 && $compare > (int) ($variant->item_price ?? 0)) {
-                $seen[$id] = true;
-                break;
-            }
+    $cached = stackless_theme_fluentcart_sale_cache($id);
+    if ($cached !== null) {
+        return $cached;
+    }
+    $on_sale = false;
+    // Read the relation directly: empty() on a model property that is not loaded yet is true.
+    $variants = $product->variants;
+    foreach (is_iterable($variants) ? $variants : [] as $variant) {
+        $compare = (int) ($variant->compare_price ?? 0);
+        if ($compare > 0 && $compare > (int) ($variant->item_price ?? 0)) {
+            $on_sale = true;
+            break;
         }
     }
-    return $seen[$id];
+    return (bool) stackless_theme_fluentcart_sale_cache($id, $on_sale);
 }
 
 /** The theme's own answer for FluentCart products; plugins filter after it at the default priority. */
 add_filter('stackless_theme_product_on_sale', 'stackless_theme_fluentcart_on_sale', 5, 3);
 function stackless_theme_fluentcart_on_sale($on_sale, int $post_id, string $store): bool
 {
-    if ($store !== 'fluentcart' || $post_id < 1 || !class_exists('\FluentCart\App\Modules\Data\ProductDataSetup')) {
+    if ($store !== 'fluentcart' || $post_id < 1) {
         return (bool) $on_sale;
     }
-    return stackless_theme_fluentcart_model_on_sale(\FluentCart\App\Modules\Data\ProductDataSetup::getProductModel($post_id));
+    $cached = stackless_theme_fluentcart_sale_cache($post_id);
+    if ($cached !== null) {
+        return $cached;
+    }
+    if (!class_exists('\FluentCart\App\Modules\Data\ProductDataSetup')) {
+        return (bool) $on_sale;
+    }
+    $model = \FluentCart\App\Modules\Data\ProductDataSetup::getProductModel($post_id);
+    if (!is_object($model) || empty($model->ID)) {
+        return (bool) stackless_theme_fluentcart_sale_cache($post_id, false);
+    }
+    return stackless_theme_fluentcart_model_on_sale($model);
 }
 
 /**

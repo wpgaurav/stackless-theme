@@ -18,7 +18,7 @@ function stackless_theme_rail_assets(): void
     }
     stackless_theme_style('stackless-theme-header-sidebar', 'assets/css/header-sidebar.css', ['stackless-theme-layout']);
     $width = stackless_theme_sanitize_rail_width(stackless_theme_option('stackless_header_rail_width'));
-    if ($width !== 280) {
+    if ($width !== 280 && !is_customize_preview()) {
         wp_add_inline_style('stackless-theme-header-sidebar', ':root{--st-rail:' . $width . 'px}');
     }
     // The phone drawer traps focus with window.StacklessFocus.

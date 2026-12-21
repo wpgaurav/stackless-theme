@@ -183,6 +183,20 @@ function stackless_theme_image_block_sizes(string $html, array $block): string
     }, $html, 1);
 }
 
+/** Whether the current render call is inside the theme's related-posts section. */
+function stackless_theme_in_related_posts(): bool
+{
+    if (!empty($GLOBALS['stackless_theme_in_related_posts'])) {
+        return true;
+    }
+    foreach ((array) ($GLOBALS['stackless_theme_open_parts'] ?? []) as $part) {
+        if (is_array($part) && ($part[0] ?? '') === 'related_posts') {
+            return true;
+        }
+    }
+    return false;
+}
+
 /**
  * Featured images and cards printed by the theme's templates: the post hero fills the screen, the
  * single post's media the wide width, archive grids one column of their grid, list cards 16rem
@@ -194,20 +208,26 @@ function stackless_theme_thumbnail_sizes(array $attr, $attachment, $size): array
     if (is_admin() || empty($attr['sizes']) || empty($attr['srcset']) || !stackless_theme_performance('image_sizes') || wp_is_serving_rest_request()) {
         return $attr;
     }
-    [$content, $wide] = stackless_theme_layout_widths();
     $class = (string) ($attr['class'] ?? '');
+    if (
+        preg_match('/(?:^|\s)(?:custom-logo|stb-[^\s]+)(?:\s|$)/', $class)
+        || preg_match('/^(?:auto\s*,\s*)?100vw$/i', trim((string) $attr['sizes']))
+    ) {
+        return $attr;
+    }
+    [$content, $wide] = stackless_theme_layout_widths();
     $post = get_post();
     $queried = (int) get_queried_object_id();
+    $is_thumb = strpos($class, 'wp-post-image') !== false;
     $sizes = '';
     if (strpos($class, 'post-hero__image') !== false) {
         $sizes = '100vw';
-    } elseif (is_singular() && $post && (int) $post->ID === $queried && in_the_loop()) {
-        $sizes = stackless_theme_sizes_for($wide);
-    } elseif (is_singular()) {
-        // Related posts and other cards on a single view.
+    } elseif (is_singular() && stackless_theme_in_related_posts() && $is_thumb) {
         $columns = max(1, (int) stackless_theme_option('stackless_related_columns') ?: 3);
         $sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, ' . (int) round($wide / $columns) . 'px';
-    } elseif (is_home() || is_archive() || is_search()) {
+    } elseif (is_singular() && $is_thumb && $post && (int) $post->ID === $queried && in_the_loop()) {
+        $sizes = stackless_theme_sizes_for($wide);
+    } elseif ((is_home() || is_archive() || is_search()) && $is_thumb && in_the_loop()) {
         $list = function_exists('stackless_theme_post_list_class') ? stackless_theme_post_list_class() : '';
         if (strpos($list, 'grid-3') !== false) {
             $sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, ' . (int) round($wide / 3) . 'px';
@@ -304,12 +324,54 @@ function stackless_theme_font_fallback_faces(string $css): string
 /** Whether theme icons print as references to one sprite on this request. */
 function stackless_theme_icon_sprite_on(): bool
 {
+    if (!did_action('wp')) {
+        return false;
+    }
     static $on = null;
     if ($on === null) {
-        $on = did_action('wp') && !is_admin() && !wp_doing_ajax() && !wp_is_serving_rest_request() && !is_feed() && !is_customize_preview()
+        $on = !is_admin() && !wp_doing_ajax() && !wp_is_serving_rest_request() && !is_feed() && !is_customize_preview()
             && stackless_theme_performance('svg_sprite');
     }
     return $on;
+}
+
+/** Loads a local theme icon and registers its symbol in the sprite map, if not already registered. */
+function stackless_theme_icon_sprite_register(string $name): bool
+{
+    $name = sanitize_key($name);
+    if ($name === '') {
+        return false;
+    }
+    if (isset($GLOBALS['stackless_theme_icon_sprite'][$name])) {
+        return true;
+    }
+    $file = STACKLESS_THEME_DIR . '/assets/icons/' . $name . '.svg';
+    if (!is_readable($file)) {
+        return false;
+    }
+    $svg = (string) file_get_contents($file); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
+    if (!preg_match('/^(<svg\b[^>]*>)(.*)<\/svg>\s*$/s', trim($svg), $m)) {
+        return false;
+    }
+    $inner = trim($m[2]);
+    if ($inner === '' || preg_match('/\sid=|<style|<script|<foreignObject/i', $inner)) {
+        return false;
+    }
+    $GLOBALS['stackless_theme_icon_sprite'][$name] = [preg_match('/\sviewBox="([^"]*)"/', $m[1], $box) ? $box[1] : '0 0 24 24', $inner];
+    return true;
+}
+
+/** Registers symbols for any cached <use href="#st-i-NAME"> icon references found in a fragment. */
+function stackless_theme_icon_sprite_scan(string $html): void
+{
+    if ($html === '' || strpos($html, '#st-i-') === false || !stackless_theme_icon_sprite_on()) {
+        return;
+    }
+    if (preg_match_all('/\bhref=["\']#st-i-([a-z0-9_-]+)["\']/i', $html, $matches)) {
+        foreach (array_unique($matches[1]) as $name) {
+            stackless_theme_icon_sprite_register((string) $name);
+        }
+    }
 }
 
 /**
@@ -319,7 +381,7 @@ function stackless_theme_icon_sprite_on(): bool
 add_filter('stackless_theme_icon_svg', 'stackless_theme_icon_sprite_use', 10, 2);
 function stackless_theme_icon_sprite_use(string $svg, string $name): string
 {
-    if ($svg === '' || !stackless_theme_icon_sprite_on() || !preg_match('/^(<svg\b[^>]*>)(.*)<\/svg>\s*$/s', trim($svg), $m)) {
+    if ($svg === '' || !empty($GLOBALS['stackless_theme_icon_sprite_suspend']) || !stackless_theme_icon_sprite_on() || !preg_match('/^(<svg\b[^>]*>)(.*)<\/svg>\s*$/s', trim($svg), $m)) {
         return $svg;
     }
     $inner = trim($m[2]);
@@ -328,6 +390,47 @@ function stackless_theme_icon_sprite_use(string $svg, string $name): string
     }
     $GLOBALS['stackless_theme_icon_sprite'][$name] = [preg_match('/\sviewBox="([^"]*)"/', $m[1], $box) ? $box[1] : '0 0 24 24', $inner];
     return $m[1] . '<use href="#st-i-' . esc_attr($name) . '"></use></svg>';
+}
+
+/** Picks up <use href="#st-i-NAME"> from cached blocks before wp_footer prints the sprite. */
+add_filter('render_block', 'stackless_theme_icon_sprite_scan_block', 20);
+function stackless_theme_icon_sprite_scan_block($html)
+{
+    if (is_string($html) && strpos($html, '#st-i-') !== false) {
+        stackless_theme_icon_sprite_scan($html);
+    }
+    return $html;
+}
+
+/** When the full-page HTML pass is active, ensures no cached <use> is left without its <symbol>. */
+add_action('template_redirect', static function (): void {
+    if (has_filter('stackless_theme_html') && stackless_theme_icon_sprite_on()) {
+        add_filter('stackless_theme_html', 'stackless_theme_icon_sprite_complete_html', 50);
+    }
+}, PHP_INT_MAX - 1);
+
+function stackless_theme_icon_sprite_complete_html(string $html): string
+{
+    if (strpos($html, '#st-i-') === false || !preg_match_all('/\bhref=["\']#st-i-([a-z0-9_-]+)["\']/i', $html, $matches)) {
+        return $html;
+    }
+    $missing = '';
+    foreach (array_unique($matches[1]) as $raw) {
+        $name = sanitize_key((string) $raw);
+        if ($name === '' || strpos($html, 'id="st-i-' . $name . '"') !== false) {
+            continue;
+        }
+        if (stackless_theme_icon_sprite_register($name) && isset($GLOBALS['stackless_theme_icon_sprite'][$name])) {
+            [$box, $inner] = $GLOBALS['stackless_theme_icon_sprite'][$name];
+            $missing .= '<symbol id="st-i-' . esc_attr($name) . '" viewBox="' . esc_attr((string) $box) . '">' . $inner . '</symbol>';
+        }
+    }
+    if ($missing === '') {
+        return $html;
+    }
+    $sprite = '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">' . $missing . '</svg>';
+    $end = strripos($html, '</body>');
+    return $end === false ? $html . $sprite : substr_replace($html, $sprite, $end, 0);
 }
 
 /** The sprite, last in the page, after every icon has asked for its symbol. */

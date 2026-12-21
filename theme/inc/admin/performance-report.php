@@ -101,9 +101,13 @@ function stackless_theme_perf_report_measure(string $url, array &$assets): ?arra
         return [$a[0] + $b[0], $a[1] + $b[1]];
     };
     $fetch = static function (string $src) use (&$assets, $size, $host): array {
-        $src = html_entity_decode($src, ENT_QUOTES);
+        $src = html_entity_decode($src, ENT_QUOTES | ENT_HTML5);
         if (strpos($src, '//') === 0) {
             $src = (is_ssl() ? 'https:' : 'http:') . $src;
+        } elseif ($src !== '' && $src[0] === '/') {
+            // Root-relative: resolve against scheme and host only, so subfolder installs don't double the path.
+            $home = wp_parse_url(home_url());
+            $src = ($home['scheme'] ?? 'https') . '://' . ($home['host'] ?? '') . (isset($home['port']) ? ':' . $home['port'] : '') . $src;
         }
         if (!isset($assets[$src])) {
             $assets[$src] = [0, 0];
@@ -116,40 +120,47 @@ function stackless_theme_perf_report_measure(string $url, array &$assets): ?arra
         return $assets[$src];
     };
 
-    $head = (string) substr($html, 0, (int) stripos($html, '</head>'));
+    $clean_html = (string) preg_replace('/<noscript\b[^>]*>.*?<\/noscript>/is', '', $html);
+    $head_end = stripos($clean_html, '</head>');
+    $head = $head_end === false ? '' : substr($clean_html, 0, $head_end);
     $css = [0, 0];
     $js = [0, 0];
     $requests = 0;
     $blocking = 0;
 
-    if (preg_match_all('/<style\b[^>]*>(.*?)<\/style>/is', $html, $styles)) {
+    if (preg_match_all('/<style\b[^>]*>(.*?)<\/style>/is', $clean_html, $styles)) {
         foreach ($styles[1] as $style) {
             $css = $add($css, $size($style));
         }
     }
-    foreach (stackless_theme_html_tags(preg_replace('/<noscript\b.*?<\/noscript>/is', '', $html), 'link') as [, $a]) {
+    foreach (stackless_theme_html_tags($head, 'link') as [, $a]) {
+        if (strtolower(trim($a['rel'] ?? '')) === 'stylesheet' && !empty($a['href']) && !isset($a['disabled']) && in_array(strtolower(trim($a['media'] ?? 'all')), ['', 'all', 'screen'], true)) {
+            $blocking++;
+        }
+    }
+    foreach (stackless_theme_html_tags($head, 'script') as [, $a]) {
+        $type = strtolower(trim((string) ($a['type'] ?? '')));
+        if (in_array($type, ['', 'text/javascript', 'application/javascript'], true) && !empty($a['src']) && !isset($a['async']) && !isset($a['defer']) && !isset($a['nomodule'])) {
+            $blocking++;
+        }
+    }
+    foreach (stackless_theme_html_tags($clean_html, 'link') as [, $a]) {
         if (strtolower(trim($a['rel'] ?? '')) !== 'stylesheet' || empty($a['href'])) {
             continue;
         }
         $requests++;
         $css = $add($css, $fetch((string) $a['href']));
-        if (stripos($head, (string) $a['href']) !== false && in_array(strtolower($a['media'] ?? 'all'), ['', 'all', 'screen'], true)) {
-            $blocking++;
-        }
     }
-    if (preg_match_all('/<script\b([^>]*)>(.*?)<\/script>/is', $html, $scripts, PREG_SET_ORDER)) {
+    if (preg_match_all('/<script\b([^>]*)>(.*?)<\/script>/is', $clean_html, $scripts, PREG_SET_ORDER)) {
         foreach ($scripts as $script) {
             $a = stackless_theme_html_attributes('<script ' . $script[1] . '>');
-            $type = strtolower((string) ($a['type'] ?? ''));
-            if (!in_array($type, ['', 'text/javascript', 'module'], true)) {
+            $type = strtolower(trim((string) ($a['type'] ?? '')));
+            if (!in_array($type, ['', 'text/javascript', 'application/javascript', 'module'], true)) {
                 continue; // JSON, import maps, delayed scripts (they load after the first interaction).
             }
             if (!empty($a['src'])) {
                 $requests++;
                 $js = $add($js, $fetch((string) $a['src']));
-                if (stripos($head, (string) $a['src']) !== false && !isset($a['async']) && !isset($a['defer']) && $type !== 'module') {
-                    $blocking++;
-                }
             } else {
                 $js = $add($js, $size((string) $script[2]));
             }

@@ -45,6 +45,10 @@ function stackless_theme_html_buffer_start(): void
 function stackless_theme_html_buffer_end(string $chunk, int $phase): string
 {
     static $held = '';
+    if ($phase & PHP_OUTPUT_HANDLER_CLEAN) {
+        $held = '';
+        return '';
+    }
     $held .= $chunk;
     if (!($phase & PHP_OUTPUT_HANDLER_FINAL)) {
         return '';
@@ -188,6 +192,7 @@ function stackless_theme_preload_headers(string $html): string
         return $html;
     }
     $head = (string) substr($html, 0, (int) stripos($html, '</head>'));
+    $head = (string) preg_replace('/<noscript\b[^>]*>.*?<\/noscript>/is', '', $head);
     $host = (string) wp_parse_url(home_url(), PHP_URL_HOST);
     $links = [];
     foreach (stackless_theme_html_tags($head, 'link') as [, $a]) {
@@ -200,25 +205,39 @@ function stackless_theme_preload_headers(string $html): string
         if ($href_host !== '' && strcasecmp($href_host, $host) !== 0) {
             continue;
         }
-        $path = (string) wp_parse_url($href, PHP_URL_PATH) . (($query = wp_parse_url($href, PHP_URL_QUERY)) ? '?' . $query : '');
-        if ($rel === 'stylesheet' && in_array(strtolower($a['media'] ?? 'all'), ['', 'all', 'screen'], true)) {
+        $raw_path = (string) wp_parse_url($href, PHP_URL_PATH);
+        $raw_query = (string) wp_parse_url($href, PHP_URL_QUERY);
+        $path = str_replace(["\r", "\n", '<', '>', ';', '"'], '', $raw_path . ($raw_query !== '' ? '?' . $raw_query : ''));
+        if ($path === '' || $path[0] !== '/') {
+            continue;
+        }
+        $as = strtolower(trim($a['as'] ?? ''));
+        if ($rel === 'stylesheet' && in_array(strtolower(trim($a['media'] ?? 'all')), ['', 'all', 'screen'], true)) {
             $links[] = '<' . $path . '>; rel=preload; as=style';
-        } elseif ($rel === 'preload' && in_array($a['as'] ?? '', ['font', 'image', 'style', 'script'], true)) {
-            $entry = '<' . $path . '>; rel=preload; as=' . $a['as'];
+        } elseif ($rel === 'preload' && in_array($as, ['font', 'image', 'style', 'script'], true)) {
+            $entry = '<' . $path . '>; rel=preload; as=' . $as;
             if (!empty($a['type'])) {
-                $entry .= '; type="' . str_replace('"', '', $a['type']) . '"';
+                $type = str_replace(["\r", "\n", '<', '>', ';', '"'], '', trim((string) $a['type']));
+                if ($type !== '') {
+                    $entry .= '; type="' . $type . '"';
+                }
             }
-            if (isset($a['crossorigin']) || $a['as'] === 'font') {
+            if (isset($a['crossorigin']) || $as === 'font') {
                 $entry .= '; crossorigin';
             }
             if (!empty($a['fetchpriority'])) {
-                $entry .= '; fetchpriority=' . sanitize_key($a['fetchpriority']);
+                $priority = sanitize_key((string) $a['fetchpriority']);
+                if ($priority !== '') {
+                    $entry .= '; fetchpriority=' . $priority;
+                }
             }
             $links[] = $entry;
         }
     }
     $links = array_slice(array_values(array_unique($links)), 0, (int) apply_filters('stackless_theme_preload_headers_limit', 8));
-    $links = (array) apply_filters('stackless_theme_preload_headers', $links);
+    $links = array_values(array_filter(array_map(static function ($entry): string {
+        return str_replace(["\r", "\n"], '', (string) $entry);
+    }, (array) apply_filters('stackless_theme_preload_headers', $links))));
     if ($links) {
         header('Link: ' . implode(', ', $links), false);
     }
