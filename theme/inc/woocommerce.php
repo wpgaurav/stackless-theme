@@ -89,6 +89,13 @@ function stackless_theme_upsells(array $args): array
     return $args;
 }
 
+/**
+ * The product tabs already name each panel, so the panel's own "Description" and "Additional
+ * information" headings only repeat the tab label above them.
+ */
+add_filter('woocommerce_product_description_heading', '__return_empty_string');
+add_filter('woocommerce_product_additional_information_heading', '__return_empty_string');
+
 add_filter('woocommerce_cross_sells_columns', static function (): int {
     return 3;
 });

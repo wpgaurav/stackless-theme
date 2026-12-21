@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 2.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.2 =
+* Improved: on WooCommerce product pages, up-sells and related products run the full width below the gallery and summary, so a short summary no longer leaves half the page empty beside them.
+* Improved: product tabs no longer repeat their label as a heading inside the panel ("Description", "Additional information").
+* Improved: an open FAQ item is marked by its border color alone, without the glow.
+* Fix: the phone menu drawer starts below the header wherever the header sits, so an announcement bar or a scrolled page no longer puts the first menu item under the logo.
 
 = 2.4.1 =
 * Improved: password-protected downloads and FluentCart products hide their price, image, excerpt, sale badge and buy buttons until the password is entered. Protected posts also stay out of Query Loop excerpts, the block editor's post search, live download search, and popular and related downloads.

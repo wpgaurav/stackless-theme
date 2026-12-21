@@ -175,6 +175,15 @@
 		} else {
 			var wasOpen = html.classList.contains('nav-open');
 			html.classList.toggle('nav-open', open);
+			// The drawer starts below the header wherever the header sits now, so an announcement bar
+			// or a scrolled page never puts the first menu item under the logo.
+			if (open) {
+				var header = document.querySelector('.site-header');
+				if (header) {
+					var bottom = Math.round(header.getBoundingClientRect().bottom);
+					html.style.setProperty('--st-drawer-top', Math.max(bottom, header.offsetHeight) + 'px');
+				}
+			}
 			// The menu sits before its toggle in the source, so move focus into it on open and back to Menu on close.
 			if (open) {
 				var first = navLinks(target)[0];

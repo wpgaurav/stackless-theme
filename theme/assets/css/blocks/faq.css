@@ -25,7 +25,7 @@
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-l);
 	overflow: hidden;
-	transition: border-color 0.3s var(--faq-ease), box-shadow 0.3s var(--faq-ease);
+	transition: border-color 0.3s var(--faq-ease);
 }
 
 .faq-accordion .faq-item.accordion-group:hover {
@@ -34,7 +34,6 @@
 
 .faq-accordion .faq-item.accordion-group.active {
 	border-color: color-mix(in srgb, var(--faq-accent) 55%, var(--color-border));
-	box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--faq-accent) 60%, transparent);
 }
 
 /* The question is a <button> inside a role="heading" wrapper. Neither

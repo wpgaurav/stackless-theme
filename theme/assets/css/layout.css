@@ -587,7 +587,7 @@ svg.custom-logo {
 		inset: 0;
 		z-index: -1;
 		max-height: none;
-		padding: calc(4rem + var(--st-drawer-offset, 0px) + 1.5rem) var(--st-gutter) calc(2.5rem + env(safe-area-inset-bottom, 0px));
+		padding: calc(var(--st-drawer-top, calc(4rem + var(--st-drawer-offset, 0px))) + 1.5rem) var(--st-gutter) calc(2.5rem + env(safe-area-inset-bottom, 0px));
 		border-bottom: 0;
 		background: var(--st-surface, #ffffff);
 		box-shadow: none;
@@ -701,7 +701,7 @@ svg.custom-logo {
 		inset: 0;
 		z-index: -1;
 		max-height: none;
-		padding: calc(4rem + var(--st-drawer-offset, 0px) + 1.5rem) var(--st-gutter) calc(2.5rem + env(safe-area-inset-bottom, 0px));
+		padding: calc(var(--st-drawer-top, calc(4rem + var(--st-drawer-offset, 0px))) + 1.5rem) var(--st-gutter) calc(2.5rem + env(safe-area-inset-bottom, 0px));
 		border-bottom: 0;
 		background: var(--st-surface, #ffffff);
 		box-shadow: none;
