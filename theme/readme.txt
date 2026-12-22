@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,13 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.3 =
+* Fix: on WooCommerce product pages, related products and up-sells no longer slide over the product summary and its buy buttons.
+* Fix: country and state fields at the Checkout block keep the height of the other fields.
+* Fix: the WooCommerce Mini-Cart drawer opens inside the window.
+* Improved: a product summary taller than the window scrolls to its end before it stays in place, so its buttons are always in reach.
+* Improved: the comment form's consent checkbox is larger, and its whole label can be tapped.
 
 = 2.4.2 =
 * Improved: on WooCommerce product pages, up-sells and related products run the full width below the gallery and summary, so a short summary no longer leaves half the page empty beside them.
