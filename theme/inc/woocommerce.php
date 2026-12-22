@@ -81,6 +81,22 @@ function stackless_theme_maybe_hide_related(): void
     }
 }
 
+/**
+ * Up-sells and related products run the full width below the product, outside its two-column grid.
+ * Inside it the sticky summary slid over them, and they covered its buttons. Sections that a plugin
+ * or a child theme removed or moved are left as they are.
+ */
+add_action('woocommerce_after_single_product_summary', 'stackless_theme_move_related', 2);
+function stackless_theme_move_related(): void
+{
+    foreach (['woocommerce_upsell_display' => 15, 'woocommerce_output_related_products' => 20] as $section => $priority) {
+        if (has_action('woocommerce_after_single_product_summary', $section) === $priority) {
+            remove_action('woocommerce_after_single_product_summary', $section, $priority);
+            add_action('woocommerce_after_single_product', $section, $priority);
+        }
+    }
+}
+
 add_filter('woocommerce_upsell_display_args', 'stackless_theme_upsells');
 function stackless_theme_upsells(array $args): array
 {
@@ -330,6 +346,32 @@ function stackless_theme_woo_enqueue_style(?array $parts = null): void
     $parts = $parts === null ? stackless_theme_woo_parts() : array_values(array_intersect(STACKLESS_THEME_WOO_PARTS, $parts));
     if ($parts && function_exists('stackless_theme_style_parts')) {
         stackless_theme_style_parts('woocommerce', $parts);
+    }
+}
+
+/**
+ * WooCommerce blocks add some of their CSS to its blocks stylesheet while they render, such as the
+ * width of the Mini-Cart drawer. This theme prints that stylesheet in the head, so what is added
+ * later never arrived and the drawer opened outside the window. It is printed in the footer.
+ */
+add_action('wp_head', 'stackless_theme_woo_inline_printed', PHP_INT_MAX);
+function stackless_theme_woo_inline_printed(): void
+{
+    if (wp_style_is('wc-blocks-style', 'done')) {
+        $GLOBALS['stackless_theme_woo_inline'] = count((array) (wp_styles()->get_data('wc-blocks-style', 'after') ?: []));
+    }
+}
+
+add_action('wp_footer', 'stackless_theme_woo_inline_late', 100);
+function stackless_theme_woo_inline_late(): void
+{
+    if (!isset($GLOBALS['stackless_theme_woo_inline'])) {
+        return;
+    }
+    $late = array_slice((array) (wp_styles()->get_data('wc-blocks-style', 'after') ?: []), (int) $GLOBALS['stackless_theme_woo_inline']);
+    $css = trim(implode("\n", array_unique(array_filter($late, 'is_string'))));
+    if ($css !== '') {
+        echo '<style id="stackless-theme-wc-blocks-late">' . wp_strip_all_tags($css) . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the blocks' own CSS, printed as WordPress prints inline styles.
     }
 }
 

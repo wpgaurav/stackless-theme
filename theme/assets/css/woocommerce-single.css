@@ -4,8 +4,10 @@
 	margin-bottom: 0;
 }
 
-/* Two columns: the summary stays in view on the right while the gallery and
-   tabs scroll on the left. The summary spans every row, so sticky never overlaps. */
+/* Two columns: the summary stays in view on the right while the gallery and tabs scroll on the
+   left. Browsers let it travel to the end of the grid, whichever rows it spans, so up-sells and
+   related products are printed after the grid (stackless_theme_move_related). A summary taller than
+   the window gets a smaller top from theme.js, so its end is reached before it sticks. */
 @media (min-width: 900px) {
 	.woocommerce div.product {
 		display: grid;
@@ -27,17 +29,10 @@
 
 	.woocommerce div.product div.summary {
 		position: sticky;
-		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--st-header-height, 4rem) + 1.5rem);
+		top: var(--st-summary-top, calc(var(--wp-admin--admin-bar--height, 0px) + var(--st-header-height, 4rem) + 1.5rem));
 		grid-column: 2;
 		grid-row: 1 / span 20;
 		margin-bottom: 2rem;
-	}
-
-	/* Up-sells and related products run the full width below the gallery and summary, so a short
-	   summary doesn't leave the right half of the page empty beside them. The summary spans rows
-	   1-20, so a full-width item is placed after it. */
-	.woocommerce div.product > :is(.related, .upsells) {
-		grid-column: 1 / -1;
 	}
 }
 

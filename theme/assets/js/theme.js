@@ -990,3 +990,24 @@
 		}, 220);
 	});
 })();
+
+/* A sticky product summary taller than the window scrolls to its end before it sticks, so its
+   buttons are never out of reach. */
+(function () {
+	var summary = document.querySelector('.woocommerce div.product div.summary');
+	if (!summary || !('ResizeObserver' in window)) {
+		return;
+	}
+	function fit() {
+		summary.style.removeProperty('--st-summary-top');
+		if (getComputedStyle(summary).position !== 'sticky') {
+			return;
+		}
+		var room = window.innerHeight - summary.offsetHeight - 24;
+		if (room < parseFloat(getComputedStyle(summary).top)) {
+			summary.style.setProperty('--st-summary-top', room + 'px');
+		}
+	}
+	new ResizeObserver(fit).observe(summary);
+	window.addEventListener('resize', fit);
+})();

@@ -697,12 +697,13 @@ optgroup {
 	background-size: 14px 10px;
 }
 
-:where(select[multiple], select[size]) {
+/* List boxes. size="1" is an ordinary dropdown: WooCommerce prints its country and state fields so. */
+:where(select[multiple], select[size]:not([size="1"])) {
 	min-height: 7.5rem;
 	padding: .35rem;
 }
 
-:where(select[multiple], select[size]) option {
+:where(select[multiple], select[size]:not([size="1"])) option {
 	padding: .35rem .5rem;
 	border-radius: var(--st-radius-sm);
 }
