@@ -1286,8 +1286,8 @@ label:not([class]):has(+ :is(input:not([type="checkbox"]):not([type="radio"]):no
 	display: block;
 }
 
-/* Checkbox and radio choices: one evenly spaced column. */
-label:has(> input[type="checkbox"], > input[type="radio"]) {
+/* Checkbox and radio choices: one evenly spaced column. The Checkout block lays out its own options (shipping, payment). */
+label:where(:not(.wc-block-components-radio-control__option)):has(> input[type="checkbox"], > input[type="radio"]) {
 	display: inline-flex;
 	align-items: center;
 	gap: .55em;
