@@ -38,7 +38,10 @@ body.stackless-theme .st-currency .stackless-currency-selector__select {
 	border: 0;
 	border-radius: var(--st-radius);
 	background-color: transparent;
+	/* Named here because the store plugins' own selector style removes it, and appearance: none hides the browser's arrow. */
+	background-image: var(--st-select-arrow);
 	background-position: right .45rem center;
+	background-repeat: no-repeat;
 	background-size: 10px 8px;
 	box-shadow: none;
 	color: var(--st-gray-600);

@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.4 =
+* Fix: the currency selector in the header, phone menu and footer shows its dropdown arrow again with Stackless for WooCommerce 2.7 and Stackless for EDD 2.7.
 
 = 2.4.3 =
 * Fix: on WooCommerce product pages, related products and up-sells no longer slide over the product summary and its buy buttons.
