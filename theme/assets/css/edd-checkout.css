@@ -377,9 +377,8 @@ body.stackless-theme #edd_terms {
 
 /* ------------------------------------------------------------------ Stackless for EDD: Checkout Builder */
 /* The layout's panel is the card, so the cart inside it drops its own card and keeps the row hairlines.
-   Corners follow the theme, whatever radius the layout asks for. */
+   Corners follow the layout's Corner radius setting. */
 body.stackless-theme.stackless-cb {
-	--stackless-cb-radius: var(--st-radius-sm);
 	--stackless-cb-line: var(--st-border);
 }
 
