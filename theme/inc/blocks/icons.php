@@ -175,7 +175,7 @@ function stackless_theme_blocks_icon_map(): array
 function stackless_theme_blocks_icon_aliases(): array
 {
     return [
-        // Marketers Delight names with no Stackless icon of the same name.
+        // Older names with no Stackless icon of the same name.
         'alert' => 'alert-triangle',
         'badge-dollar' => 'currency-dollar',
         'cartsmooth' => 'shopping-cart',

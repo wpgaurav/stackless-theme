@@ -1,6 +1,6 @@
 /*
- * Icon classes from Marketers Delight content (md-icon-<name>), drawn with the theme's Tabler
- * icons. MD drew each one as a ::before glyph from an icon font: on an empty <i> or <span>, or on
+ * Older icon classes in content (md-icon-<name>), drawn with the theme's Tabler
+ * icons. Each one was a ::before glyph from an icon font: on an empty <i> or <span>, or on
  * a link, button or menu item that carries the class. The same ::before is drawn here as a mask
  * filled with the text color, so the icon follows the text's size and color, dark mode included.
  * Loaded only on views whose content or menus use these classes (inc/legacy-icons.php).

@@ -1,7 +1,7 @@
 /*
  * Stackless utilities: spacing, grid, width and visibility classes for content, Page Blocks and
  * templates. Names follow the classes long-running sites already store in their posts (block-*,
- * mt-*, mb-*, grid-*), so content moved from Marketers Delight keeps its layout.
+ * mt-*, mb-*, grid-*), so existing content keeps its layout.
  *
  * The scale is one step, --st-space-single, and fractions and multiples of it. Override the
  * tokens on :root to retune every class at once. Grid containers use :where() so a block's own

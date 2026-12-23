@@ -1,6 +1,6 @@
 <?php
 /**
- * Render test for the blocks converted from Marketers Delight: FAQ and Steps in both their forms
+ * Render test for blocks converted from older content: FAQ and Steps in both their forms
  * (attribute and inner blocks), the page's single FAQPage schema with and without Rank Math,
  * affiliate rel on call-to-action links, step numbering and title level, hidden="until-found"
  * answers, and the Section trust rule.

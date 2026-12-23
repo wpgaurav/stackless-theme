@@ -173,7 +173,7 @@ Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.
 
 = 2.2.0 =
 * New: category archives can list their subcategories as links under the title, with the current one marked. Turn it on in Customizer > Blog and archives > Subcategories on category archives. Off by default.
-* New: icons from Marketers Delight content (md-icon classes) show again, drawn with the theme's Tabler icons in the text color. The icon styles load only on pages that use them.
+* New: icons from older content (md-icon classes) show again, drawn with the theme's Tabler icons in the text color. The icon styles load only on pages that use them.
 * Improved: a clear header with no text color chosen for it reads the section under it and switches to light text over a dark hero, or to dark text over a light section in dark mode. The current menu item stays readable over a dark section.
 * Improved: the FluentCart checkout and customer portal follow dark mode, the portal uses the site's wide width, the sign-in card is centered, and the On Hold badge, the Log out button and table headings are easier to read.
 * Fixed: headings and form labels inside a colored section, such as a dark Page Blocks Builder band, a newsletter panel or a dark footer, keep that section's text color instead of the theme's heading color.
@@ -209,7 +209,7 @@ Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.
 * Changed: breadcrumbs line up with the post title, centered over a centered title and left-aligned over a left one or beside a sidebar. Every trail, the theme's own or an SEO plugin's, uses one small chevron between items, and the current page stays quiet and short. On phones the trail ends at the section, since the title shows right below it.
 * Fixed: in the block editor, a Callout ignored its preset and layout, so an accent-bar or colored callout looked like the default card while you edited it. The preview now matches the published block.
 * Fixed: the buttons in the Callout, Content Upgrade and Share Notice previews were unstyled or greyed out, and Share Notice showed its default label instead of your button text.
-* Fixed: blocks moved over from Marketers Delight with an older icon name (such as alert, edit or youtube-play) showed no icon. Those names now show the matching icon.
+* Fixed: blocks with an older icon name (such as alert, edit or youtube-play) showed no icon. Those names now show the matching icon.
 
 = 1.9.3 =
 * New: a Performance section under Customize > Stackless Theme. Six options, all off until ticked: leave out the emoji script, leave out extra head links (RSD, shortlink, REST link, version tag), stop other sites showing your posts as embed cards, a shorter body class list (classes the theme and store plugins use stay), Dashicons only for signed-in users, and leave out jQuery Migrate. None of them touch wp-admin.

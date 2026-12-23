@@ -1,6 +1,6 @@
 <?php
 /**
- * Marketers Delight icon classes (md-icon-<name>) in content and menus, drawn with the theme's
+ * Older icon classes (md-icon-<name>) in content and menus, drawn with the theme's
  * Tabler icons by assets/css/legacy-icons.css.
  *
  * The stylesheet loads only where the classes are used: from the head when the singular post's
