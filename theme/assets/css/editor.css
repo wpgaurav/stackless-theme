@@ -25,3 +25,9 @@ body {
 .wp-block[data-align="right"] > * {
 	max-width: 50%;
 }
+
+/* The classic editor's whole page is editable, so the focus ring drew a line under the last line of text. */
+body.mce-content-body:focus,
+body.mce-content-body:focus-visible {
+	outline: 0;
+}
