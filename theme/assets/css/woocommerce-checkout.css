@@ -583,6 +583,12 @@ body.stackless-theme .wc-block-components-totals-coupon .wc-block-components-pan
 	font-weight: 500;
 }
 
+/* The Cart and Checkout blocks scroll the page to a new notice: it stops below the sticky header, not
+   under it. WordPress itself leaves room for the admin bar. */
+body.stackless-theme .wc-block-components-notices {
+	scroll-margin-top: calc(var(--st-header-height, 4rem) + 1.5rem);
+}
+
 body.stackless-theme .wc-block-components-notice-banner {
 	border-radius: var(--st-radius);
 	font-size: .9375rem;
