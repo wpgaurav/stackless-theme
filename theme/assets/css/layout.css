@@ -872,6 +872,15 @@ html.is-header-hidden:not(.nav-open):not(.search-open) .has-header-autohide .sit
 	margin-inline: auto;
 }
 
+/*
+ * A Section block with its own CSS prints a <style> ahead of it. When it opens a group, core's
+ * :first-child rule meets that <style>, so the section would keep the block gap above it. One class
+ * of specificity: the section's own CSS still sets its margin.
+ */
+:where(.is-layout-flow, .is-layout-constrained) > :where(style:first-child) + .wp-block-stackless-section {
+	margin-block-start: 0;
+}
+
 .entry-header {
 	margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
 }
@@ -954,12 +963,15 @@ html.is-header-hidden:not(.nav-open):not(.search-open) .has-header-autohide .sit
 	padding-inline: var(--st-gutter);
 }
 
-/* Text that opens or closes the page, or sits against a section, keeps the usual space on that side. */
-.entry--full .entry-content > :not(.alignfull, section, .wp-block-cover, .wp-block-group.has-background):is(:first-child, :where(.alignfull, section, .wp-block-cover, .wp-block-group.has-background) + *) {
+/*
+ * Text that opens or closes the page, or sits against a section, keeps the usual space on that side.
+ * A Section block with its own CSS prints a <style> ahead of it, which is looked past.
+ */
+.entry--full .entry-content > :not(.alignfull, section, .wp-block-cover, .wp-block-group.has-background):is(:first-child, :where(style:first-child, .alignfull, section, .wp-block-cover, .wp-block-group.has-background) + *, :where(.alignfull, section, .wp-block-cover, .wp-block-group.has-background) + style + *) {
 	margin-top: clamp(2rem, 5vw, 3.5rem);
 }
 
-.entry--full .entry-content > :not(.alignfull, section, .wp-block-cover, .wp-block-group.has-background, style, script):is(:last-child, :has(+ :where(.alignfull, section, .wp-block-cover, .wp-block-group.has-background))) {
+.entry--full .entry-content > :not(.alignfull, section, .wp-block-cover, .wp-block-group.has-background, style, script):is(:last-child, :has(+ :where(.alignfull, section, .wp-block-cover, .wp-block-group.has-background)), :has(+ style + :where(.alignfull, section, .wp-block-cover, .wp-block-group.has-background))) {
 	margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
