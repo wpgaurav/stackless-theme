@@ -237,6 +237,10 @@ function stackless_theme_blocks_render_slider(array $attributes, string $content
     if (!stackless_theme_blocks_flag($attributes, 'arrows', true)) {
         $classes[] = 'has-no-arrows';
     }
+    // WordPress 6.6 adds the alignment class only when the block stores one, not for the default.
+    if (!empty($attributes['align']) && is_string($attributes['align'])) {
+        $classes[] = 'align' . sanitize_html_class($attributes['align']);
+    }
 
     return '<section class="' . esc_attr(implode(' ', array_unique($classes))) . '" style="' . esc_attr('--stb-slider-height:' . $css_height) . '"' . stackless_theme_blocks_scroller_attrs($attributes, 'slider', $label) . '>'
         . '<div class="stb-scroller-viewport">'
