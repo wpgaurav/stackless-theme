@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.6 =
+* Fix: a Section block with its own CSS keeps its layout. Its content width, block spacing, grid and row settings now apply on the site, as they do in the editor. The space around headings and paragraphs inside these sections can change a little.
+* Fix: on the Full width and Canvas templates, text above or below a section with its own CSS keeps its usual space.
+* Fix: the Slider is full width by default on WordPress 6.6.
+* Change: at the Easy Digital Downloads checkout, corners follow the Corner radius setting of Checkout Builder in Stackless for EDD. If you never changed that setting, corners go from the theme's small ones (2px by default) to 4px.
 
 = 2.4.5 =
 * Fix: at the WooCommerce Cart and Checkout blocks, a new error stops below the sticky header. Before, the header covered it, so a refused order looked like a button that did nothing.
