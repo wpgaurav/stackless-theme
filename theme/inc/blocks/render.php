@@ -1184,7 +1184,6 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
 {
     $html_tag        = ! empty( $attributes['htmlTag'] ) ? $attributes['htmlTag'] : 'div';
     $custom_tag      = ! empty( $attributes['customTag'] ) ? $attributes['customTag'] : '';
-    $css             = ! empty( $attributes['sectionCSS'] ) ? $attributes['sectionCSS'] : '';
     $anchor          = ! empty( $attributes['anchor'] ) ? $attributes['anchor'] : '';
     $class_name      = ! empty( $attributes['className'] ) ? $attributes['className'] : '';
     $align           = ! empty( $attributes['align'] ) ? 'align' . $attributes['align'] : '';
@@ -1249,24 +1248,36 @@ function stackless_theme_blocks_render_section(array $attributes, string $conten
         $attrs .= ' ' . stackless_theme_blocks_safe_attributes( $html_attributes );
     }
 
-    $output = '';
+    // The section's own CSS is added later, by stackless_theme_blocks_section_css().
+    return '<' . $tag . $attrs . '>' . $content . '</' . $tag . '>';
+}
+
+/**
+ * Prints a Section's own CSS ahead of it. WordPress adds a block's layout, position, link color
+ * and visibility classes to the first tag of its markup (on render_block), so a <style> already
+ * there would take the classes meant for the section. This hook runs after all of those.
+ */
+add_filter( 'render_block_stackless/section', 'stackless_theme_blocks_section_css', 99, 3 );
+function stackless_theme_blocks_section_css( $html, $parsed_block = array(), $block = null )
+{
+    // An empty section is one a hook or a visibility setting left out; its CSS goes with it.
+    if ( ! is_string( $html ) || trim( $html ) === '' ) {
+        return $html;
+    }
+    $attributes = $block instanceof WP_Block ? $block->attributes : ( $parsed_block['attrs'] ?? array() );
+    $css        = $attributes['sectionCSS'] ?? '';
 
     // Raw CSS prints only when trusted (see section-trust.php); otherwise it is left out.
     // Feeds skip it: readers drop <style> or show the rules as text.
-    if ( $css && ! is_feed() && stackless_theme_blocks_section_trusted( 'css', $css ) ) {
-        $safe_css = (string) $css;
-        do {
-            $prev     = $safe_css;
-            $safe_css = (string) preg_replace( '#<\s*/\s*style(?:\b[^>]*>?)?#i', '', $safe_css );
-        } while ( $safe_css !== $prev );
-        $output .= '<style>' . $safe_css . '</style>';
+    if ( ! is_string( $css ) || $css === '' || is_feed() || ! stackless_theme_blocks_section_trusted( 'css', $css ) ) {
+        return $html;
     }
+    do {
+        $prev = $css;
+        $css  = (string) preg_replace( '#<\s*/\s*style(?:\b[^>]*>?)?#i', '', $css );
+    } while ( $css !== $prev );
 
-    $output .= '<' . $tag . $attrs . '>';
-    $output .= $content;
-    $output .= '</' . $tag . '>';
-
-    return $output;
+    return '<style>' . $css . '</style>' . $html;
 }
 
 /**

@@ -3,7 +3,7 @@
  * Render test for blocks converted from older content: FAQ and Steps in both their forms
  * (attribute and inner blocks), the page's single FAQPage schema with and without Rank Math,
  * affiliate rel on call-to-action links, step numbering and title level, hidden="until-found"
- * answers, and the Section trust rule.
+ * answers, the Section trust rule, and the layout classes of a Section with and without its own CSS.
  *
  * Usage (on a local site running the theme; it creates and deletes its own posts and users):
  *   studio wp --path <site> eval-file tests/blocks/render-md-parity.php
@@ -278,6 +278,101 @@ $stb_check(stackless_theme_blocks_trust_sections($id2) && strpos($stb_render_as(
 wp_set_current_user($author_id);
 $stb_check(!stackless_theme_blocks_trust_sections($id2), 'trust: stackless_theme_blocks_trust_sections() refuses without the capability');
 wp_set_current_user($admin_id);
+
+/* ------------------------------------------------------------------ Section layout classes */
+// WordPress adds a block's layout classes to the first tag of its markup, so a <style> ahead of
+// the section must not be there yet when it does. Outside a post the current user, an admin, is
+// what makes the CSS trusted.
+$GLOBALS['post'] = null;
+$section_with = static function (array $attrs, string $inner = '<!-- wp:paragraph --><p>Body</p><!-- /wp:paragraph -->'): string {
+    return '<!-- wp:stackless/section ' . wp_json_encode($attrs + ['className' => 'promo']) . ' -->' . $inner . '<!-- /wp:stackless/section -->';
+};
+// The classes of the first Section in some markup, sorted, without core's per-block numbers and hashes.
+$section_classes = static function (string $html): array {
+    $tags = new WP_HTML_Tag_Processor($html);
+    $classes = $tags->next_tag(['class_name' => 'wp-block-stackless-section']) ? preg_split('/\s+/', trim((string) $tags->get_attribute('class'))) : [];
+    $classes = preg_replace('/^(wp-container|wp-elements)-.*$/', '$1', $classes);
+    sort($classes);
+    return $classes;
+};
+$layouts = [
+    'none' => [[], 'flow'],
+    'default' => [['layout' => ['type' => 'default']], 'flow'],
+    'constrained' => [['layout' => ['type' => 'constrained']], 'constrained'],
+    'constrained, own width and gap' => [['layout' => ['type' => 'constrained', 'contentSize' => '480px'], 'style' => ['spacing' => ['blockGap' => '40px']]], 'constrained'],
+    'flex' => [['layout' => ['type' => 'flex']], 'flex'],
+    'grid' => [['layout' => ['type' => 'grid', 'columnCount' => 3]], 'grid'],
+    'link color' => [['layout' => ['type' => 'constrained'], 'style' => ['elements' => ['link' => ['color' => ['text' => '#cc0000']]]]], 'constrained'],
+];
+// WordPress 6.6 leaves the namespace out of the second class.
+foreach ($layouts as $name => [$attrs, $type]) {
+    $plain = do_blocks($section_with($attrs));
+    $styled = do_blocks($section_with($attrs + ['sectionCSS' => $css_a]));
+    foreach (['without CSS' => $plain, 'with CSS' => $styled] as $case => $html) {
+        $classes = $section_classes($html);
+        $stb_check(in_array('is-layout-' . $type, $classes, true) && (bool) preg_grep('/^wp-block-(?:stackless-)?section-is-layout-' . $type . '$/', $classes), "section layout ($name), $case: the section has the $type classes");
+    }
+    $stb_check($section_classes($plain) === $section_classes($styled), "section layout ($name): the same classes with and without CSS");
+    $stb_check(strpos($styled, '<style>' . $css_a . '</style><div ') === 0 && strpos($plain, '<style') === false, "section layout ($name): the CSS prints ahead of the section, on a bare <style>");
+}
+
+// A Section in a Section: each keeps its own classes and CSS, outer CSS first.
+$html = do_blocks($section_with(['layout' => ['type' => 'constrained'], 'sectionCSS' => $css_a], $section_with(['layout' => ['type' => 'grid'], 'sectionCSS' => $css_b])));
+$stb_check((bool) preg_match('#^<style>\.promo\{color:red\}</style><div class="[^"]*\bis-layout-constrained\b[^"]*">\s*<style>\.promo\{color:blue\}</style><div class="[^"]*\bis-layout-grid\b[^"]*">#', $html), 'section layout: a nested section keeps its own classes and CSS');
+
+$html = do_blocks($section_with(['sectionCSS' => '.promo{color:red}</style><script>x()</script><sty</style>le>']));
+$stb_check($stb_count(strtolower($html), '</style') === 1 && strpos($html, '</style><div ') !== false, 'section CSS cannot close its <style>');
+
+$GLOBALS['wp_query']->is_feed = true;
+$html = do_blocks($section_with(['layout' => ['type' => 'constrained'], 'sectionCSS' => $css_a]));
+$GLOBALS['wp_query']->is_feed = false;
+$stb_check(strpos($html, 'color:red') === false && in_array('is-layout-constrained', $section_classes($html), true), 'section CSS stays out of feeds, the layout classes do not');
+
+// In a synced pattern the pattern's own trust decides, whoever wrote the post around it.
+foreach (['admin' => $admin_id, 'author' => $author_id] as $role => $user) {
+    wp_set_current_user($user);
+    $pattern = wp_insert_post(['post_type' => 'wp_block', 'post_status' => 'publish', 'post_author' => $user, 'post_title' => "Pattern $role", 'post_content' => wp_slash($section_with(['layout' => ['type' => 'constrained'], 'sectionCSS' => $css_a]))]);
+    $stb_posts[] = $pattern;
+    $html = $stb_render_as($role === 'admin' ? $id2 : $id, '<!-- wp:block {"ref":' . $pattern . '} /-->');
+    $stb_check((strpos($html, '<style>' . $css_a . '</style>') !== false) === ($role === 'admin') && in_array('is-layout-constrained', $section_classes($html), true), "section in a synced pattern saved by an $role: " . ($role === 'admin' ? 'prints its CSS' : 'no CSS') . ', keeps the classes');
+}
+wp_set_current_user($admin_id);
+
+// No Stackless block may hand WordPress markup that starts with a tag that is not its element.
+$GLOBALS['post'] = null;
+$stb_heads = [];
+$stb_seen = [];
+$stb_first_tag = static function ($html, $parsed) use (&$stb_heads, &$stb_seen) {
+    $name = (string) ($parsed['blockName'] ?? '');
+    $tags = new WP_HTML_Tag_Processor((string) $html);
+    if (strpos($name, 'stackless/') === 0 && $tags->next_tag()) {
+        $stb_seen[$name] = true;
+        if (in_array($tags->get_tag(), ['STYLE', 'SCRIPT', 'LINK', 'META'], true)) {
+            $stb_heads[$name] = $tags->get_tag();
+        }
+    }
+    return $html;
+};
+add_filter('render_block', $stb_first_tag, 0, 2);
+$stb_samples = ['url' => 'https://example.test/', 'number' => 1, 'integer' => 1, 'boolean' => true];
+foreach (WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $type) {
+    if (strpos($name, 'stackless/') !== 0) {
+        continue;
+    }
+    $attrs = [];
+    foreach ((array) $type->attributes as $key => $schema) {
+        $kind = ((array) ($schema['type'] ?? ''))[0];
+        if ($kind === 'string' && empty($schema['enum']) && empty($schema['default'])) {
+            $attrs[$key] = preg_match('/url|image|link|avatar/i', $key) ? $stb_samples['url'] : 'sample';
+        } elseif (isset($stb_samples[$kind]) && !array_key_exists('default', $schema)) {
+            $attrs[$key] = $stb_samples[$kind];
+        }
+    }
+    unset($attrs['lock'], $attrs['metadata']);
+    do_blocks('<!-- wp:' . $name . ' ' . wp_json_encode($attrs, JSON_UNESCAPED_SLASHES) . ' --><!-- wp:paragraph --><p>Body</p><!-- /wp:paragraph --><!-- /wp:' . $name . ' -->');
+}
+remove_filter('render_block', $stb_first_tag, 0);
+$stb_check(!$stb_heads && isset($stb_seen['stackless/section']), 'no block prints a <style>, <script>, <link> or <meta> ahead of its element (' . count($stb_seen) . ' checked' . ($stb_heads ? '; ' . wp_json_encode($stb_heads) : '') . ')');
 
 /* ------------------------------------------------------------------ Clean up */
 foreach ($stb_posts as $stb_post) {

@@ -476,6 +476,8 @@ A Section's CSS (`sectionCSS`), a custom tag outside the safe list (`customTag`)
 
 Outside a post the current user's capability decides, and `stackless_theme_blocks_section_trusted` has the last word. An untrusted value is not printed raw: its CSS is left out, its custom tag falls back to the safe list (or `div`), and its attributes keep the safe set with `style` run through `safecss_filter_attr()`. An importer or migration that writes post content without `wp_insert_post()` calls `stackless_theme_blocks_trust_sections($post_id)` as a user with the capability to record trust.
 
+The CSS prints as a `<style>` ahead of the section on `render_block_stackless/section` (priority 99), after WordPress has added its layout classes to the block's first tag. `stackless_theme_block_section_html` and `render_block` filters therefore see the section without it.
+
 ### Page wrapper
 
 The `main` class filter is `stackless_theme_main_class`. Its `$context['template']` is `singular`, `index`, `404`, `full-width`, `canvas`, `single-download`, `single-fluent-products`, `archive-download` or `woocommerce`.
