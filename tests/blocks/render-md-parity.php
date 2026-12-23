@@ -316,6 +316,25 @@ foreach ($layouts as $name => [$attrs, $type]) {
     $stb_check(strpos($styled, '<style>' . $css_a . '</style><div ') === 0 && strpos($plain, '<style') === false, "section layout ($name): the CSS prints ahead of the section, on a bare <style>");
 }
 
+// Its own CSS makes the section a grid or a flex row: no flow margins on its items.
+$own_layout = [
+    'grid' => ['.promo{gap:1rem;display:grid}', true],
+    'in a media query' => ['@media (min-width:800px){.promo{display:grid;gap:1rem}}', true],
+    'one of several selectors' => ['.other, section.promo:not(.x) {display: inline-flex}', true],
+    'nested CSS' => ['.promo{color:red;.card{margin:0} @media (width > 800px){display:grid}}', true],
+    'by its anchor' => ['#deals{display:flex}', true],
+    'a child is the grid' => ['.promo .card{display:grid} .promo > ul{display:flex}', false],
+    'a class that only starts the same' => ['.promo-list{display:grid}', false],
+    'in a comment' => ['/* .promo{display:grid} */.promo{color:red}', false],
+    'not a grid' => ['.promo{display:block}', false],
+];
+foreach ($own_layout as $name => [$css, $own]) {
+    $classes = $section_classes(do_blocks($section_with(['anchor' => 'deals', 'sectionCSS' => $css])));
+    $stb_check(in_array('is-layout-flow', $classes, true) !== $own && (bool) preg_grep('/section-is-layout-flow$/', $classes), "section laid out by its own CSS ($name): " . ($own ? 'no flow margins' : 'keeps the flow class'));
+}
+$classes = $section_classes(do_blocks($section_with(['layout' => ['type' => 'constrained'], 'sectionCSS' => '.promo{display:grid}'])));
+$stb_check(in_array('is-layout-constrained', $classes, true), 'section laid out by its own CSS: a layout chosen in the editor stays');
+
 // A Section in a Section: each keeps its own classes and CSS, outer CSS first.
 $html = do_blocks($section_with(['layout' => ['type' => 'constrained'], 'sectionCSS' => $css_a], $section_with(['layout' => ['type' => 'grid'], 'sectionCSS' => $css_b])));
 $stb_check((bool) preg_match('#^<style>\.promo\{color:red\}</style><div class="[^"]*\bis-layout-constrained\b[^"]*">\s*<style>\.promo\{color:blue\}</style><div class="[^"]*\bis-layout-grid\b[^"]*">#', $html), 'section layout: a nested section keeps its own classes and CSS');

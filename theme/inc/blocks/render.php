@@ -1277,7 +1277,63 @@ function stackless_theme_blocks_section_css( $html, $parsed_block = array(), $bl
         $css  = (string) preg_replace( '#<\s*/\s*style(?:\b[^>]*>?)?#i', '', $css );
     } while ( $css !== $prev );
 
+    if ( stackless_theme_blocks_section_own_layout( $css, (array) $attributes ) ) {
+        $tags = new WP_HTML_Tag_Processor( $html );
+        if ( $tags->next_tag( array( 'class_name' => 'wp-block-stackless-section' ) ) ) {
+            $tags->remove_class( 'is-layout-flow' );
+            $html = $tags->get_updated_html();
+        }
+    }
+
     return '<style>' . $css . '</style>' . $html;
+}
+
+/**
+ * Whether a Section with no layout of its own is made a grid or a flex row by its CSS. WordPress
+ * gives such a block is-layout-flow, whose top margin on every child but the first would push the
+ * items of a row out of line, so the class is left off.
+ */
+function stackless_theme_blocks_section_own_layout( string $css, array $attributes ): bool
+{
+    $layout = $attributes['layout'] ?? array();
+    if ( stripos( $css, 'display' ) === false || ! in_array( $layout['type'] ?? 'default', array( 'default', 'flow' ), true ) || ! empty( $layout['inherit'] ) || ! empty( $layout['contentSize'] ) ) {
+        return false;
+    }
+    $names = array( '\\.wp-block-stackless-section' );
+    foreach ( preg_split( '/\s+/', (string) ( $attributes['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY ) as $class ) {
+        $names[] = '\\.' . preg_quote( $class, '/' );
+    }
+    if ( ! empty( $attributes['anchor'] ) ) {
+        $names[] = '#' . preg_quote( (string) $attributes['anchor'], '/' );
+    }
+    // The last part of a selector, "b" in "a > b", is the element it styles.
+    $is_section = '/(?:' . implode( '|', $names ) . ')(?![\w-])[^\s>+~]*$/';
+
+    // Walk the declarations with the selectors around each one; @media and the like are looked through.
+    $selectors = array();
+    $text      = '';
+    foreach ( preg_split( '/([{};])/', (string) preg_replace( '#/\*.*?\*/#s', '', $css ), -1, PREG_SPLIT_DELIM_CAPTURE ) as $token ) {
+        if ( $token === '{' ) {
+            $text        = trim( $text );
+            $selectors[] = $text !== '' && $text[0] !== '@' && $text !== '&' ? $text : (string) end( $selectors );
+        } elseif ( $token === '}' || $token === ';' ) {
+            if ( preg_match( '/^\s*display\s*:\s*(?:inline-)?(?:grid|flex)\b/i', $text ) ) {
+                foreach ( explode( ',', (string) end( $selectors ) ) as $selector ) {
+                    if ( preg_match( $is_section, trim( $selector ) ) ) {
+                        return true;
+                    }
+                }
+            }
+            if ( $token === '}' ) {
+                array_pop( $selectors );
+            }
+        } else {
+            $text = $token;
+            continue;
+        }
+        $text = '';
+    }
+    return false;
 }
 
 /**
