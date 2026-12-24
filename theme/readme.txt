@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.7
+Stable tag: 2.4.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,10 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.8 =
+* New: a post updated after the day it was published can show its original publish date: at the end of the post, after the author box, or beside the updated date in the byline. Choose the place and edit the sentence in Customize > Stackless Theme > Single posts. It is off by default and translated into German, French, Spanish and Italian.
+* Fix: in the list layout, featured images further down the page no longer stretch their cards to about 1,500 pixels tall on WordPress 6.7 and later. Cards with the Original image ratio are fixed in grids too. Portrait and square images now show in their own shape there, so those cards are taller than the rest; pick a fixed ratio for cards of the same height.
 
 = 2.4.7 =
 * Fix: on phones, tables with fixed width cells and Comparison tables give every column enough room and scroll sideways. Before, words broke in half and headings ran into each other.

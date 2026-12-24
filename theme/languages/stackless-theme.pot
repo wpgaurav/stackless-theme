@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless 2.4.7\n"
+"Project-Id-Version: Stackless 2.4.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackless-theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T15:15:42+00:00\n"
+"POT-Creation-Date: 2026-12-24T16:11:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
@@ -1262,7 +1262,7 @@ msgid "Click to reveal"
 msgstr ""
 
 #: inc/blocks/render.php:1427
-#: inc/customizer.php:500
+#: inc/customizer.php:503
 msgid "Hide"
 msgstr ""
 
@@ -1478,8 +1478,8 @@ msgid "Keeps grid cards even when images have mixed dimensions."
 msgstr ""
 
 #: inc/content-options.php:651
-#: inc/customizer.php:653
-#: inc/customizer.php:666
+#: inc/customizer.php:656
+#: inc/customizer.php:669
 #: inc/design.php:571
 #: inc/design.php:1575
 #: inc/design.php:1584
@@ -1606,7 +1606,7 @@ msgid "Sidebar placement and how the post opens."
 msgstr ""
 
 #: inc/content-options.php:704
-#: inc/customizer.php:350
+#: inc/customizer.php:353
 #: inc/layout.php:338
 #: inc/layout.php:361
 #: assets/js/blocks/editor/query-loop.js:83
@@ -1704,8 +1704,8 @@ msgstr ""
 #: inc/content-options.php:782
 #: inc/content-options.php:791
 #: inc/content-options.php:817
-#: inc/customizer.php:540
-#: inc/customizer.php:570
+#: inc/customizer.php:543
+#: inc/customizer.php:573
 #: inc/store.php:421
 msgid "Hidden"
 msgstr ""
@@ -1980,29 +1980,29 @@ msgstr ""
 msgid "Sidebar: a fixed side rail with the menus, and a slim top bar"
 msgstr ""
 
-#: inc/customizer.php:331
+#: inc/customizer.php:334
 msgid "Colors, type, header, store and footer options for the Stackless theme."
 msgstr ""
 
-#: inc/customizer.php:332
+#: inc/customizer.php:335
 msgid "Colors, type, header and footer options for the Stackless theme."
 msgstr ""
 
 #. translators: %s: "Stackless Theme Pro", linked to its product page
-#: inc/customizer.php:337
+#: inc/customizer.php:340
 #, php-format
 msgid "More header layouts, design presets and modules come with %s."
 msgstr ""
 
-#: inc/customizer.php:338
+#: inc/customizer.php:341
 msgid "Stackless Theme Pro"
 msgstr ""
 
-#: inc/customizer.php:342
+#: inc/customizer.php:345
 msgid "Stackless Theme"
 msgstr ""
 
-#: inc/customizer.php:348
+#: inc/customizer.php:351
 #: assets/js/blocks/editor/callout.js:185
 #: assets/js/blocks/editor/content-upgrade.js:155
 #: assets/js/blocks/editor/key-takeaway.js:139
@@ -2013,578 +2013,578 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: inc/customizer.php:348
+#: inc/customizer.php:351
 msgid "Leave a color empty to keep the theme default."
 msgstr ""
 
-#: inc/customizer.php:349
+#: inc/customizer.php:352
 msgid "Typography"
 msgstr ""
 
-#: inc/customizer.php:349
+#: inc/customizer.php:352
 msgid "Fonts, sizes and spacing for text and headings. The preview updates as you change them."
 msgstr ""
 
-#: inc/customizer.php:350
+#: inc/customizer.php:353
 msgid "Widths, spacing, sidebars, corners and shadows. The preview updates as you change them; the arrow beside a setting puts it back to the default."
 msgstr ""
 
-#: inc/customizer.php:351
+#: inc/customizer.php:354
 msgid "Header and menu"
 msgstr ""
 
-#: inc/customizer.php:351
+#: inc/customizer.php:354
 msgid "The bar at the top of every page and the menu on phones and tablets."
 msgstr ""
 
-#: inc/customizer.php:352
+#: inc/customizer.php:355
 msgid "Blog and archives"
 msgstr ""
 
-#: inc/customizer.php:352
+#: inc/customizer.php:355
 msgid "The blog page, category, tag, author and date archives, custom post type archives and search results."
 msgstr ""
 
-#: inc/customizer.php:353
+#: inc/customizer.php:356
 msgid "Single posts"
 msgstr ""
 
-#: inc/customizer.php:353
+#: inc/customizer.php:356
 msgid "What a blog post shows around its content."
 msgstr ""
 
-#: inc/customizer.php:358
+#: inc/customizer.php:361
 msgid "Store"
 msgstr ""
 
 #. translators: %s: store plugin names, e.g. "FluentCart"
-#: inc/customizer.php:360
+#: inc/customizer.php:363
 #, php-format
 msgid "Store elements the theme adds. Detected: %s. Options for store plugins that are not active stay hidden."
 msgstr ""
 
-#: inc/customizer.php:363
+#: inc/customizer.php:366
 #: inc/setup.php:58
 #: template-parts/site-footer.php:36
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:364
+#: inc/customizer.php:367
 msgid "Widgets"
 msgstr ""
 
-#: inc/customizer.php:364
+#: inc/customizer.php:367
 msgid "How widgets are edited in wp-admin. Nothing here changes what visitors see."
 msgstr ""
 
-#: inc/customizer.php:365
+#: inc/customizer.php:368
 msgid "Custom code"
 msgstr ""
 
-#: inc/customizer.php:365
+#: inc/customizer.php:368
 msgid "Analytics, verification tags and similar snippets. Printed on every front-end page."
 msgstr ""
 
-#: inc/customizer.php:413
+#: inc/customizer.php:416
 msgid "Header bar"
 msgstr ""
 
-#: inc/customizer.php:413
+#: inc/customizer.php:416
 msgid "Layout, height, width and scrolling behavior."
 msgstr ""
 
-#: inc/customizer.php:416
+#: inc/customizer.php:419
 msgid "Header layout"
 msgstr ""
 
-#: inc/customizer.php:417
+#: inc/customizer.php:420
 msgid "Split needs a menu in the Header right menu location. On phones and tablets both menus open from the Menu button."
 msgstr ""
 
-#: inc/customizer.php:424
+#: inc/customizer.php:427
 msgid "Header height"
 msgstr ""
 
-#: inc/customizer.php:425
+#: inc/customizer.php:428
 msgid "Default 64 px."
 msgstr ""
 
-#: inc/customizer.php:434
+#: inc/customizer.php:437
 msgid "Header width"
 msgstr ""
 
-#: inc/customizer.php:437
+#: inc/customizer.php:440
 msgid "Wide container"
 msgstr ""
 
-#: inc/customizer.php:438
+#: inc/customizer.php:441
 msgid "Full width"
 msgstr ""
 
-#: inc/customizer.php:442
+#: inc/customizer.php:445
 msgid "Keep the header in view while scrolling"
 msgstr ""
 
-#: inc/customizer.php:442
+#: inc/customizer.php:445
 msgid "Off, the header scrolls away with the page."
 msgstr ""
 
-#: inc/customizer.php:443
+#: inc/customizer.php:446
 msgid "Hide the header while scrolling down"
 msgstr ""
 
-#: inc/customizer.php:443
+#: inc/customizer.php:446
 msgid "It slides back as soon as the visitor scrolls up, and stays while the menu or search is open. In the sidebar layout it hides only the top bar."
 msgstr ""
 
-#: inc/customizer.php:447
+#: inc/customizer.php:450
 msgid "Bottom hairline border"
 msgstr ""
 
-#: inc/customizer.php:448
+#: inc/customizer.php:451
 msgid "Translucent blur backdrop"
 msgstr ""
 
-#: inc/customizer.php:448
+#: inc/customizer.php:451
 msgid "Off uses a solid header background."
 msgstr ""
 
-#: inc/customizer.php:450
+#: inc/customizer.php:453
 msgid "Navigation and mobile"
 msgstr ""
 
-#: inc/customizer.php:450
+#: inc/customizer.php:453
 msgid "Menu typography, search and small-screen behavior."
 msgstr ""
 
-#: inc/customizer.php:453
+#: inc/customizer.php:456
 msgid "Menu link size"
 msgstr ""
 
-#: inc/customizer.php:454
+#: inc/customizer.php:457
 msgid "Default 15 px."
 msgstr ""
 
-#: inc/customizer.php:462
+#: inc/customizer.php:465
 msgid "Menu link case"
 msgstr ""
 
-#: inc/customizer.php:465
+#: inc/customizer.php:468
 #: inc/design.php:1786
 #: inc/design.php:1833
 msgid "As written"
 msgstr ""
 
-#: inc/customizer.php:466
+#: inc/customizer.php:469
 #: inc/design.php:1787
 #: inc/design.php:1834
 msgid "Capitals"
 msgstr ""
 
-#: inc/customizer.php:471
+#: inc/customizer.php:474
 msgid "Mobile menu style"
 msgstr ""
 
-#: inc/customizer.php:472
+#: inc/customizer.php:475
 msgid "How the menu opens below 1080px wide."
 msgstr ""
 
-#: inc/customizer.php:475
+#: inc/customizer.php:478
 msgid "Dropdown"
 msgstr ""
 
-#: inc/customizer.php:476
+#: inc/customizer.php:479
 msgid "Full-screen drawer"
 msgstr ""
 
-#: inc/customizer.php:479
+#: inc/customizer.php:482
 msgid "Search button"
 msgstr ""
 
-#: inc/customizer.php:479
+#: inc/customizer.php:482
 msgid "Opens full-screen search from the header."
 msgstr ""
 
-#: inc/customizer.php:480
+#: inc/customizer.php:483
 msgid "Lean menu markup"
 msgstr ""
 
-#: inc/customizer.php:480
+#: inc/customizer.php:483
 msgid "Drops the id and the generated classes WordPress gives every menu item (menu-item-123, menu-item-type-..., menu-item-object-...). Keeps menu-item, menu-item-has-children, the current-menu classes and any CSS classes you add to an item. Custom CSS aimed at the dropped ones stops matching."
 msgstr ""
 
-#: inc/customizer.php:482
+#: inc/customizer.php:485
 msgid "Sidebar rail"
 msgstr ""
 
-#: inc/customizer.php:482
+#: inc/customizer.php:485
 msgid "Width, collapse behavior and sidebar search."
 msgstr ""
 
-#: inc/customizer.php:485
+#: inc/customizer.php:488
 #: inc/design.php:771
 msgid "Sidebar width"
 msgstr ""
 
-#: inc/customizer.php:486
+#: inc/customizer.php:489
 msgid "In pixels, 240 to 320. Default 280 px."
 msgstr ""
 
-#: inc/customizer.php:495
+#: inc/customizer.php:498
 msgid "Sidebar collapse button"
 msgstr ""
 
-#: inc/customizer.php:496
+#: inc/customizer.php:499
 msgid "On screens 1080px and wider. Each visitor's choice is remembered in their browser."
 msgstr ""
 
-#: inc/customizer.php:499
+#: inc/customizer.php:502
 msgid "Icons"
 msgstr ""
 
-#: inc/customizer.php:501
-#: inc/customizer.php:602
+#: inc/customizer.php:504
+#: inc/customizer.php:605
 msgid "Off"
 msgstr ""
 
-#: inc/customizer.php:507
+#: inc/customizer.php:510
 msgid "Sidebar on a first visit"
 msgstr ""
 
-#: inc/customizer.php:510
+#: inc/customizer.php:513
 msgid "Expanded"
 msgstr ""
 
-#: inc/customizer.php:511
+#: inc/customizer.php:514
 msgid "Collapsed"
 msgstr ""
 
-#: inc/customizer.php:517
+#: inc/customizer.php:520
 msgid "Search field in the sidebar"
 msgstr ""
 
-#: inc/customizer.php:520
+#: inc/customizer.php:523
 msgid "Sidebar list title"
 msgstr ""
 
-#: inc/customizer.php:521
+#: inc/customizer.php:524
 msgid "A heading over the Sidebar list menu. Give a menu item the CSS class has-dot for a small dot beside it."
 msgstr ""
 
-#: inc/customizer.php:527
+#: inc/customizer.php:530
 msgid "Sidebar account area"
 msgstr ""
 
-#: inc/customizer.php:527
+#: inc/customizer.php:530
 msgid "Signed-in and signed-out controls at the bottom of the rail."
 msgstr ""
 
-#: inc/customizer.php:533
+#: inc/customizer.php:536
 msgid "Account button for signed-in users"
 msgstr ""
 
-#: inc/customizer.php:534
+#: inc/customizer.php:537
 msgid "At the bottom of the sidebar. It opens the Account menu, or the links below when no menu is set."
 msgstr ""
 
-#: inc/customizer.php:537
-#: inc/customizer.php:569
+#: inc/customizer.php:540
+#: inc/customizer.php:572
 msgid "Both"
 msgstr ""
 
-#: inc/customizer.php:538
+#: inc/customizer.php:541
 #: assets/js/blocks/editor/quote.js:401
 msgid "Avatar"
 msgstr ""
 
-#: inc/customizer.php:539
+#: inc/customizer.php:542
 #: assets/js/blocks/editor/section.js:293
 msgid "Name"
 msgstr ""
 
-#: inc/customizer.php:544
+#: inc/customizer.php:547
 msgid "Show the user's role under the name"
 msgstr ""
 
-#: inc/customizer.php:544
+#: inc/customizer.php:547
 msgid "Such as Administrator or Customer."
 msgstr ""
 
-#: inc/customizer.php:547
+#: inc/customizer.php:550
 msgid "Dashboard link"
 msgstr ""
 
-#: inc/customizer.php:547
+#: inc/customizer.php:550
 msgid "Only for users who can write posts."
 msgstr ""
 
-#: inc/customizer.php:548
+#: inc/customizer.php:551
 msgid "Edit profile link"
 msgstr ""
 
-#: inc/customizer.php:549
+#: inc/customizer.php:552
 msgid "Add these links and Log out after the Account menu"
 msgstr ""
 
-#: inc/customizer.php:549
+#: inc/customizer.php:552
 msgid "Without an Account menu they always show."
 msgstr ""
 
-#: inc/customizer.php:552
+#: inc/customizer.php:555
 msgid "After logging out"
 msgstr ""
 
-#: inc/customizer.php:556
+#: inc/customizer.php:559
 msgid "Go to the home page"
 msgstr ""
 
-#: inc/customizer.php:557
+#: inc/customizer.php:560
 msgid "Stay on the same page"
 msgstr ""
 
-#: inc/customizer.php:558
+#: inc/customizer.php:561
 msgid "Go to the sign-in page"
 msgstr ""
 
-#: inc/customizer.php:564
+#: inc/customizer.php:567
 msgid "Account area for signed-out visitors"
 msgstr ""
 
-#: inc/customizer.php:565
+#: inc/customizer.php:568
 msgid "Create account shows only when the site accepts registrations or a store plugin handles them on its account page."
 msgstr ""
 
-#: inc/customizer.php:568
-#: inc/customizer.php:582
+#: inc/customizer.php:571
+#: inc/customizer.php:585
 #: template-parts/site-header.php:102
 #: template-parts/site-header.php:239
 msgid "Sign in"
 msgstr ""
 
-#: inc/customizer.php:579
+#: inc/customizer.php:582
 msgid "Sign in label"
 msgstr ""
 
-#: inc/customizer.php:587
+#: inc/customizer.php:590
 msgid "Sign in link"
 msgstr ""
 
-#: inc/customizer.php:588
+#: inc/customizer.php:591
 msgid "Empty uses the store account page, or the WordPress sign-in page that returns visitors to where they were."
 msgstr ""
 
-#: inc/customizer.php:594
+#: inc/customizer.php:597
 msgid "Transparent header"
 msgstr ""
 
-#: inc/customizer.php:594
+#: inc/customizer.php:597
 msgid "Overlay the header over a full-width Cover block or hero."
 msgstr ""
 
-#: inc/customizer.php:597
+#: inc/customizer.php:600
 #: inc/layout.php:21
 msgid "Header over the first section"
 msgstr ""
 
-#: inc/customizer.php:598
+#: inc/customizer.php:601
 msgid "A clear header over a full-width Cover block, featured image or hero. Pages that open with a title keep the solid header. A page can also turn it on from its own Layout panel."
 msgstr ""
 
-#: inc/customizer.php:603
+#: inc/customizer.php:606
 msgid "Front page only"
 msgstr ""
 
-#: inc/customizer.php:604
+#: inc/customizer.php:607
 msgid "Pages that open with a Cover block or hero"
 msgstr ""
 
-#: inc/customizer.php:605
+#: inc/customizer.php:608
 msgid "Every page that opens with a full-width section"
 msgstr ""
 
-#: inc/customizer.php:611
+#: inc/customizer.php:614
 msgid "Header text over the first section"
 msgstr ""
 
-#: inc/customizer.php:612
+#: inc/customizer.php:615
 msgid "Logo text, menu and buttons while the header is clear. They take the usual colors once it turns solid."
 msgstr ""
 
-#: inc/customizer.php:615
+#: inc/customizer.php:618
 #: inc/design.php:1794
 msgid "Light"
 msgstr ""
 
-#: inc/customizer.php:616
+#: inc/customizer.php:619
 #: inc/design.php:1943
 msgid "Dark"
 msgstr ""
 
-#: inc/customizer.php:625
+#: inc/customizer.php:628
 msgid "Classic widgets"
 msgstr ""
 
-#: inc/customizer.php:625
+#: inc/customizer.php:628
 msgid "Edit widgets under Appearance > Widgets and in the Customizer with the classic widget forms instead of the block editor. Block widgets already in a widget area keep working and show as Block widgets. Save, then reload the Customizer."
 msgstr ""
 
-#: inc/customizer.php:626
+#: inc/customizer.php:629
 msgid "Sidebar on the blog, archives and search"
 msgstr ""
 
-#: inc/customizer.php:626
+#: inc/customizer.php:629
 msgid "Shows the Blog widget area, or search, recent posts and categories until widgets are added."
 msgstr ""
 
-#: inc/customizer.php:630
+#: inc/customizer.php:633
 msgid "Related posts"
 msgstr ""
 
-#: inc/customizer.php:631
+#: inc/customizer.php:634
 msgid "How many to show below the post, from the same category first. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:638
+#: inc/customizer.php:641
 msgid "Header and product page"
 msgstr ""
 
-#: inc/customizer.php:638
+#: inc/customizer.php:641
 msgid "Store buttons, product metadata and sticky summary."
 msgstr ""
 
-#: inc/customizer.php:639
+#: inc/customizer.php:642
 msgid "Cart button in the header"
 msgstr ""
 
-#: inc/customizer.php:639
+#: inc/customizer.php:642
 msgid "With the item count. Hide it for stores that only sell through Buy Now."
 msgstr ""
 
-#: inc/customizer.php:640
+#: inc/customizer.php:643
 msgid "Account button in the header"
 msgstr ""
 
-#: inc/customizer.php:640
+#: inc/customizer.php:643
 msgid "Links to the customer account page, or sign-in for visitors."
 msgstr ""
 
-#: inc/customizer.php:641
+#: inc/customizer.php:644
 msgid "Breadcrumb on product pages"
 msgstr ""
 
-#: inc/customizer.php:642
+#: inc/customizer.php:645
 msgid "Category line on product pages"
 msgstr ""
 
-#: inc/customizer.php:643
+#: inc/customizer.php:646
 msgid "Sticky purchase summary on product pages"
 msgstr ""
 
-#: inc/customizer.php:643
+#: inc/customizer.php:646
 msgid "Keeps the price and buy buttons in view beside the gallery on wide screens."
 msgstr ""
 
-#: inc/customizer.php:644
+#: inc/customizer.php:647
 msgid "Show sale badges"
 msgstr ""
 
-#: inc/customizer.php:644
+#: inc/customizer.php:647
 msgid "Off hides automatic sale badges on cards and single products."
 msgstr ""
 
-#: inc/customizer.php:646
+#: inc/customizer.php:649
 msgid "Product cards and related items"
 msgstr ""
 
-#: inc/customizer.php:646
+#: inc/customizer.php:649
 msgid "Thumbnail aspect ratio, fit and related product counts."
 msgstr ""
 
-#: inc/customizer.php:649
+#: inc/customizer.php:652
 msgid "Product card image ratio"
 msgstr ""
 
-#: inc/customizer.php:650
+#: inc/customizer.php:653
 msgid "Keeps product grids aligned even when photos have different dimensions."
 msgstr ""
 
-#: inc/customizer.php:662
+#: inc/customizer.php:665
 msgid "Product card image fit"
 msgstr ""
 
-#: inc/customizer.php:663
+#: inc/customizer.php:666
 msgid "Contain shows full book covers or packaging without cropping."
 msgstr ""
 
-#: inc/customizer.php:667
+#: inc/customizer.php:670
 msgid "Fill (cover)"
 msgstr ""
 
-#: inc/customizer.php:668
+#: inc/customizer.php:671
 msgid "Fit (contain)"
 msgstr ""
 
-#: inc/customizer.php:672
+#: inc/customizer.php:675
 msgid "Related products on FluentCart product pages"
 msgstr ""
 
-#: inc/customizer.php:672
+#: inc/customizer.php:675
 msgid "Also needs \"Show Relevant In Single Page\" on in FluentCart store settings, under Product Page."
 msgstr ""
 
-#: inc/customizer.php:675
+#: inc/customizer.php:678
 msgid "Related FluentCart products"
 msgstr ""
 
-#: inc/customizer.php:676
+#: inc/customizer.php:679
 msgid "How many to show below a product, from the same category first. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:682
+#: inc/customizer.php:685
 msgid "Related WooCommerce products"
 msgstr ""
 
-#: inc/customizer.php:683
+#: inc/customizer.php:686
 msgid "Shown below a single product. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:689
+#: inc/customizer.php:692
 msgid "Related downloads"
 msgstr ""
 
-#: inc/customizer.php:690
+#: inc/customizer.php:693
 msgid "Shown below a single download, from the same category first. 0 hides them."
 msgstr ""
 
-#: inc/customizer.php:693
+#: inc/customizer.php:696
 msgid "Store search"
 msgstr ""
 
-#: inc/customizer.php:693
+#: inc/customizer.php:696
 msgid "How products appear in header search and search results."
 msgstr ""
 
-#: inc/customizer.php:695
+#: inc/customizer.php:698
 msgid "Live product results in header search"
 msgstr ""
 
-#: inc/customizer.php:695
+#: inc/customizer.php:698
 msgid "Products appear while typing. Off, search goes straight to the results page."
 msgstr ""
 
-#: inc/customizer.php:697
+#: inc/customizer.php:700
 msgid "Products in search results show image and price"
 msgstr ""
 
-#: inc/customizer.php:697
+#: inc/customizer.php:700
 msgid "Off, products are listed like posts, with an excerpt."
 msgstr ""
 
-#: inc/customizer.php:698
+#: inc/customizer.php:701
 msgid "Shop links when a search finds nothing"
 msgstr ""
 
-#: inc/customizer.php:698
+#: inc/customizer.php:701
 msgid "Browse all products and the product categories that have products."
 msgstr ""
 
