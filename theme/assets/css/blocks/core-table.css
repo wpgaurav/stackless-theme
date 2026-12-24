@@ -97,6 +97,27 @@
 	text-align: left;
 }
 
+/* Same phone rule as fixed width tables in base.css: room for each column, then scroll. */
+@media (max-width: 640px) {
+	.wp-block-table.is-style-comparison table {
+		table-layout: auto;
+	}
+
+	.wp-block-table.is-style-comparison :is(td, th) {
+		min-width: 7rem;
+		overflow-wrap: break-word;
+	}
+
+	.wp-block-table.is-style-comparison :is(td, th):first-child:nth-last-child(n+4),
+	.wp-block-table.is-style-comparison :is(td, th):first-child:nth-last-child(n+4) ~ :is(td, th) {
+		min-width: 8.5rem;
+	}
+
+	.wp-block-table.is-style-comparison thead th {
+		white-space: normal;
+	}
+}
+
 /* With has-sticky-column the feature names stay in view while the table pans. */
 .wp-block-table.is-style-comparison.has-sticky-column :is(td, th):first-child {
 	position: sticky;

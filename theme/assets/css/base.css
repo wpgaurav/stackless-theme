@@ -1050,6 +1050,35 @@ input[type="reset"]:hover,
 	border-bottom: 1px solid var(--st-border);
 }
 
+/* "Fixed width table cells" split a phone's width between every column, which breaks words in half.
+   Give the columns room there and let the figure scroll. */
+@media (max-width: 640px) {
+	.wp-block-table table.has-fixed-layout {
+		table-layout: auto;
+	}
+
+	.wp-block-table table.has-fixed-layout :is(td, th) {
+		min-width: 7rem;
+		overflow-wrap: break-word;
+	}
+
+	.wp-block-table table.has-fixed-layout :is(td, th):first-child:nth-last-child(n+4),
+	.wp-block-table table.has-fixed-layout :is(td, th):first-child:nth-last-child(n+4) ~ :is(td, th) {
+		min-width: 8.5rem;
+	}
+
+	.wp-block-table table.has-fixed-layout thead th {
+		white-space: normal;
+	}
+
+	/* Aligned tables are display: table in core, so they can't scroll. */
+	.wp-block-table:is(.aligncenter, .alignleft, .alignright):has(> table.has-fixed-layout) {
+		display: block;
+		float: none;
+		width: auto;
+	}
+}
+
 .wp-block-table.is-style-stripes {
 	border-bottom: 0;
 }
