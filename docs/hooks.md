@@ -215,7 +215,7 @@ The Customizer's menu editor does not show the field. Use Appearance > Menus. In
 
 `$context` holds:
 - `post_id`
-- `category_position`, `byline_position`
+- `category_position`, `byline_position`, `original_date_position`
 - `header_style`
 - `layout`
 
@@ -233,6 +233,7 @@ The Customizer's menu editor does not show the field. Use Appearance > Menus. In
 | `post_title` | The title | | |
 | `post_standfirst` | Excerpt under the title | | |
 | `post_content` | The content | | |
+| `post_original_date` | "This post was originally published on ..." on updated posts, inside `post_content` or `post_footer` | yes | |
 | `post_footer` | Tags and author box | yes | `post_footer_start`, `post_footer_end` |
 | `post_tags` | Category and tag chips | | |
 | `post_author_box` | Author box | | |
@@ -490,7 +491,7 @@ Filter `stackless_theme_text_{key}` (or `stackless_theme_text` with the key as t
 |---|---|
 | Header and menus | `menu`, `search`, `my_account`, `sign_in`, `log_out`, `primary_menu_label`, `header_right_menu_label`, `rail_list_label`, `sidebar`, `footer_menu_label` |
 | Search | `search_store_title`, `search_for`, `search_placeholder`, `search_results_title`, `popular_categories`, `best_sellers` |
-| Posts | `previous`, `next`, `read_more`, `filed_under`, `written_by`, `about_author`, `related_posts_title`, `page_links_label`, `blog_sidebar_label` |
+| Posts | `previous`, `next`, `read_more`, `filed_under`, `written_by`, `about_author`, `original_date` (`{published}` and `{updated}` become the dates), `related_posts_title`, `page_links_label`, `blog_sidebar_label` |
 | Empty states | `empty_title`, `empty_text`, `empty_search_text`, `browse_all_products`, `not_found_title`, `not_found_text`, `back_home` |
 | Store | `sale_badge`, `view_product`, `choose_option`, `choose_options`, `related_products_title`, `product_category_label`, `product_tags_label`, `breadcrumb_label`, `home` |
 | Footer | `theme_credit` (keep the `%s`; it becomes the theme link) |
@@ -665,7 +666,8 @@ Markup: `.wrap.stackless-admin` (add `.is-wide` for a sidebar column), `.stackle
 | `stackless_theme_comment_list_args`, `stackless_theme_comment_form_args` | `wp_list_comments()`, `comment_form()` |
 | `stackless_theme_post_navigation_args` | `the_post_navigation()` (posts, pages, custom post types) |
 | `stackless_theme_related_posts_query` | The related items `WP_Query` |
-| `stackless_theme_post_byline_meta` | Byline items: `date`, `reading_time`, `category` |
+| `stackless_theme_post_byline_meta` | Byline items: `date`, `published` (the original date, when it sits beside the updated one), `reading_time`, `category` |
+| `stackless_theme_post_was_updated` | Whether a post counts as updated for its original publish date: `bool $updated, int $post_id`. By default, when it was modified on a later day than it was published. |
 | `stackless_theme_post_media_size`, `stackless_theme_post_hero_size`, `stackless_theme_entry_media_size`, `stackless_theme_card_media_size` | Image sizes |
 | `stackless_theme_search_terms`, `stackless_theme_search_popular` | What the search overlay's Discover shows |
 | `stackless_theme_search_product` | A store product in search results (image and price) |

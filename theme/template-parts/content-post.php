@@ -5,8 +5,8 @@
  * Stackless Theme > Single posts, and the post's own Layout choices.
  *
  * Parts (see inc/hooks.php): post, post_breadcrumbs, post_media, post_header, post_category,
- * post_byline, post_title, post_standfirst, post_content, post_footer, post_tags,
- * post_author_box, post_navigation. Each gets $context with the post ID and placements.
+ * post_byline, post_title, post_standfirst, post_content, post_original_date, post_footer,
+ * post_tags, post_author_box, post_navigation. Each gets $context with the post ID and placements.
  * Inside actions: stackless_theme_post_header_start/_end, stackless_theme_post_footer_start/_end.
  *
  * @package Stackless_Theme
@@ -16,11 +16,13 @@ defined('ABSPATH') || exit;
 
 $stackless_theme_category_at = stackless_theme_single_category_position();
 $stackless_theme_byline_at = stackless_theme_single_byline_position();
+$stackless_theme_original_at = stackless_theme_single_original_date_position();
 $stackless_theme_header = stackless_theme_single_header();
 $stackless_theme_ctx = [
 	'post_id' => (int) get_the_ID(),
 	'category_position' => $stackless_theme_category_at,
 	'byline_position' => $stackless_theme_byline_at,
+	'original_date_position' => $stackless_theme_original_at,
 	'header_style' => $stackless_theme_header,
 	'layout' => stackless_theme_single_layout(),
 ];
@@ -38,10 +40,8 @@ $stackless_theme_left = $stackless_theme_header === 'left' || stackless_theme_si
 $stackless_theme_byline_meta = null;
 $stackless_theme_get_byline_meta = static function () use (&$stackless_theme_byline_meta, $stackless_theme_category, $stackless_theme_category_at, $stackless_theme_ctx): array {
 	if ($stackless_theme_byline_meta === null) {
-		$date = stackless_theme_single_date();
 		$reading = stackless_theme_option('stackless_single_reading_time') ? stackless_theme_reading_time() : '';
-		$stackless_theme_byline_meta = (array) apply_filters('stackless_theme_post_byline_meta', array_filter([
-			'date' => $date,
+		$stackless_theme_byline_meta = (array) apply_filters('stackless_theme_post_byline_meta', array_filter(stackless_theme_single_dates() + [
 			'reading_time' => $reading !== '' ? esc_html($reading) : '',
 			'category' => $stackless_theme_category && $stackless_theme_category_at === 'byline'
 				? '<a class="post-byline__category" href="' . esc_url(get_category_link($stackless_theme_category)) . '">' . esc_html($stackless_theme_category->name) . '</a>'
@@ -78,6 +78,15 @@ $stackless_theme_render_byline = static function () use ($stackless_theme_author
 	</div>
 	<?php
 	stackless_theme_part_end();
+};
+
+// "This post was originally published on ...", for an updated post. Printed at the end of the content or in the footer.
+$stackless_theme_original_date = in_array($stackless_theme_original_at, ['content', 'footer'], true) ? stackless_theme_original_date_html($stackless_theme_ctx) : '';
+$stackless_theme_render_original_date = static function () use ($stackless_theme_original_date, $stackless_theme_ctx): void {
+	if ($stackless_theme_original_date !== '' && stackless_theme_part_start('post_original_date', $stackless_theme_ctx)) {
+		echo '<p class="' . stackless_theme_class('post_original_date', ['post-original-date'], $stackless_theme_ctx) . '">' . $stackless_theme_original_date . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helpers.
+		stackless_theme_part_end();
+	}
 };
 
 // The featured image: in the article, unless the header style puts it full width above the post (singular.php prints it).
@@ -142,6 +151,10 @@ $stackless_theme_render_media = static function () use ($stackless_theme_image, 
 	<div class="entry-content">
 		<?php
 		the_content();
+		// On a post split into pages, the end of the post is its last page.
+		if ($stackless_theme_original_at === 'content' && (int) $GLOBALS['page'] >= (int) $GLOBALS['numpages']) {
+			$stackless_theme_render_original_date();
+		}
 		wp_link_pages([
 			'before' => '<nav class="page-links" aria-label="' . esc_attr(stackless_theme_text('page_links_label', __('Page', 'stackless-theme'))) . '">',
 			'after' => '</nav>',
@@ -159,8 +172,10 @@ $stackless_theme_render_media = static function () use ($stackless_theme_image, 
 	$stackless_theme_byline_end = $stackless_theme_byline_at === 'end'
 		&& ($stackless_theme_author || $stackless_theme_get_byline_meta())
 		&& stackless_theme_shows_part('post_byline', $stackless_theme_ctx);
+	$stackless_theme_original_end = $stackless_theme_original_at === 'footer' && $stackless_theme_original_date !== ''
+		&& stackless_theme_shows_part('post_original_date', $stackless_theme_ctx);
 	?>
-	<?php if (($stackless_theme_tags || $stackless_theme_box || $stackless_theme_category_below || $stackless_theme_byline_end || has_action('stackless_theme_post_footer_start') || has_action('stackless_theme_post_footer_end')) && stackless_theme_part_start('post_footer', $stackless_theme_ctx)) : ?>
+	<?php if (($stackless_theme_tags || $stackless_theme_box || $stackless_theme_category_below || $stackless_theme_byline_end || $stackless_theme_original_end || has_action('stackless_theme_post_footer_start') || has_action('stackless_theme_post_footer_end')) && stackless_theme_part_start('post_footer', $stackless_theme_ctx)) : ?>
 		<footer class="<?php echo stackless_theme_class('post_footer', ['entry-footer', 'post-footer'], $stackless_theme_ctx); ?>">
 			<?php do_action('stackless_theme_post_footer_start', $stackless_theme_ctx); ?>
 			<?php
@@ -197,6 +212,11 @@ $stackless_theme_render_media = static function () use ($stackless_theme_image, 
 					</div>
 				</section>
 			<?php stackless_theme_part_end(); endif; ?>
+			<?php
+			if ($stackless_theme_original_end) {
+				$stackless_theme_render_original_date();
+			}
+			?>
 			<?php do_action('stackless_theme_post_footer_end', $stackless_theme_ctx); ?>
 		</footer>
 	<?php stackless_theme_part_end(); endif; ?>

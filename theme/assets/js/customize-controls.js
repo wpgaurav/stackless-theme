@@ -336,6 +336,17 @@
 			sync();
 		});
 
+		api('stackless_single_original_date', function (setting) {
+			var sync = function () {
+				var ctrl = api.control('stackless_single_original_date_text');
+				if (ctrl) {
+					ctrl.active.set(setting.get() === 'content' || setting.get() === 'footer');
+				}
+			};
+			setting.bind(sync);
+			sync();
+		});
+
 		api('stackless_archive_read_more', function (setting) {
 			var sync = function () {
 				var ctrl = api.control('stackless_archive_read_more_text');

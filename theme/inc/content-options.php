@@ -142,6 +142,16 @@ function stackless_theme_single_byline_position(): string
     return stackless_theme_sanitize_byline_position(stackless_theme_option('stackless_single_byline_position'));
 }
 
+/**
+ * Where an updated post shows the day it was first published: 'hidden', 'byline-before' or
+ * 'byline-after' the updated date, at the end of the post ('content'), or in the 'footer' after
+ * the tags and author box.
+ */
+function stackless_theme_single_original_date_position(): string
+{
+    return stackless_theme_sanitize_original_date(stackless_theme_option('stackless_single_original_date'));
+}
+
 add_action('widgets_init', static function (): void {
     register_sidebar([
         'name' => __('Single post', 'stackless-theme'),
@@ -333,6 +343,11 @@ function stackless_theme_sanitize_single_date($value): string
     return in_array($value, ['published', 'updated', 'hidden'], true) ? $value : 'published';
 }
 
+function stackless_theme_sanitize_original_date($value): string
+{
+    return in_array($value, ['hidden', 'byline-before', 'byline-after', 'content', 'footer'], true) ? $value : 'hidden';
+}
+
 function stackless_theme_sanitize_single_image($value): string
 {
     return in_array($value, ['wide', 'content', 'hidden'], true) ? $value : 'wide';
@@ -490,6 +505,56 @@ function stackless_theme_single_date(): string
         );
     }
     return sprintf('<time datetime="%1$s">%2$s</time>', esc_attr(get_the_date(DATE_W3C)), esc_html(get_the_date()));
+}
+
+/** Whether the current post was updated on a later day than it was published, by the site's calendar. */
+function stackless_theme_post_was_updated(): bool
+{
+    $updated = (int) get_post_modified_time('Ymd') > (int) get_post_time('Ymd');
+    return (bool) apply_filters('stackless_theme_post_was_updated', $updated, (int) get_the_ID());
+}
+
+/**
+ * The dates in a single post's byline, in order: 'date' (see stackless_theme_single_date()) and,
+ * when Original publish date is placed beside the updated date, 'published'.
+ *
+ * @return array<string, string>
+ */
+function stackless_theme_single_dates(): array
+{
+    $dates = ['date' => stackless_theme_single_date()];
+    $position = stackless_theme_single_original_date_position();
+    if (!in_array($position, ['byline-before', 'byline-after'], true) || stackless_theme_option('stackless_single_date') !== 'updated' || !stackless_theme_post_was_updated()) {
+        return $dates;
+    }
+    $published = ['published' => sprintf(
+        '<time datetime="%1$s">%2$s</time>',
+        esc_attr(get_the_date(DATE_W3C)),
+        /* translators: %s: date the post was first published */
+        esc_html(sprintf(__('Published %s', 'stackless-theme'), get_the_date()))
+    )];
+    return $position === 'byline-before' ? $published + $dates : $dates + $published;
+}
+
+/** The original publish date sentence used while its Customizer text is empty. */
+function stackless_theme_original_date_default_text(): string
+{
+    /* translators: keep {published} as it is: the theme puts the date there. {updated} works too, for the date of the last update. */
+    return __('This post was originally published on {published}.', 'stackless-theme');
+}
+
+/** The sentence with an updated post's original publish date, escaped, or '' for a post that was not updated. */
+function stackless_theme_original_date_html(array $context = []): string
+{
+    if (!stackless_theme_post_was_updated()) {
+        return '';
+    }
+    $text = trim((string) stackless_theme_option('stackless_single_original_date_text'))
+        ?: stackless_theme_text('original_date', stackless_theme_original_date_default_text(), $context);
+    return strtr(esc_html($text), [
+        '{published}' => sprintf('<time datetime="%1$s">%2$s</time>', esc_attr(get_the_date(DATE_W3C)), esc_html(get_the_date())),
+        '{updated}' => sprintf('<time datetime="%1$s">%2$s</time>', esc_attr(get_the_modified_date(DATE_W3C)), esc_html(get_the_modified_date())),
+    ]);
 }
 
 /** Related items below a custom post type single, when its count is above 0. */
@@ -718,6 +783,29 @@ function stackless_theme_content_customize_register(WP_Customize_Manager $wp_cus
         ],
         'description' => __('"Updated" shows the published date until the post is edited.', 'stackless-theme'),
     ], 'stackless_theme_sanitize_single_date');
+    $add('stackless_single_original_date', $single, [
+        'label' => __('Original publish date', 'stackless-theme'),
+        'priority' => 26,
+        'type' => 'select',
+        'choices' => [
+            'hidden' => __('Hidden', 'stackless-theme'),
+            'content' => __('At the end of the post', 'stackless-theme'),
+            'footer' => __('After the tags and author box', 'stackless-theme'),
+            'byline-before' => __('In the byline, before the updated date', 'stackless-theme'),
+            'byline-after' => __('In the byline, after the updated date', 'stackless-theme'),
+        ],
+        'description' => __('Only for posts updated on a later day than they were published. The byline choices need Date set to "Updated".', 'stackless-theme'),
+    ], 'stackless_theme_sanitize_original_date');
+    $add('stackless_single_original_date_text', $single, [
+        'label' => __('Original publish date text', 'stackless-theme'),
+        'priority' => 26,
+        'type' => 'textarea',
+        'input_attrs' => ['placeholder' => stackless_theme_original_date_default_text()],
+        'description' => __('{published} and {updated} are filled in with the dates. Leave empty for the default text in the site language.', 'stackless-theme'),
+        'active_callback' => static function (): bool {
+            return in_array(stackless_theme_single_original_date_position(), ['content', 'footer'], true);
+        },
+    ], 'sanitize_text_field');
     $check('stackless_single_reading_time', $single, __('Reading time', 'stackless-theme'), '', 27);
     $add('stackless_single_image', $single, [
         'class' => 'Stackless_Theme_Choice_Control',

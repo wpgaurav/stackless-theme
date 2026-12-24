@@ -358,6 +358,23 @@
 	margin: 0 0 1.5rem;
 }
 
+/* An updated post's original publish date, at the end of the content or of the post footer. */
+.entry--post .post-original-date {
+	margin-top: 2rem;
+	margin-bottom: 0;
+	color: var(--st-muted);
+	font-size: var(--st-text-sm);
+	line-height: 1.5;
+}
+
+.entry--post .post-footer .post-original-date {
+	margin-top: 1.5rem;
+}
+
+.post-original-date time {
+	white-space: nowrap;
+}
+
 .post-byline__category {
 	color: var(--st-primary-text, var(--st-primary));
 	font-weight: 500;

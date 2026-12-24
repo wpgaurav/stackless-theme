@@ -1245,6 +1245,49 @@ msgstr "Subcategorías"
 msgid "Updated %s"
 msgstr "Actualizado el %s"
 
+#. translators: %s: date the post was first published
+#: inc/content-options.php
+#, php-format
+msgid "Published %s"
+msgstr "Publicado el %s"
+
+#. translators: keep {published} as it is: the theme puts the date there. {updated} works too, for the date of the last update.
+#: inc/content-options.php
+msgid "This post was originally published on {published}."
+msgstr "Esta entrada se publicó originalmente el {published}."
+
+#: inc/content-options.php
+msgid "Original publish date"
+msgstr "Fecha de publicación original"
+
+#: inc/content-options.php
+msgid "At the end of the post"
+msgstr "Al final de la entrada"
+
+#: inc/content-options.php
+msgid "After the tags and author box"
+msgstr "Después de las etiquetas y la caja de autor"
+
+#: inc/content-options.php
+msgid "In the byline, before the updated date"
+msgstr "En la firma, antes de la fecha de actualización"
+
+#: inc/content-options.php
+msgid "In the byline, after the updated date"
+msgstr "En la firma, después de la fecha de actualización"
+
+#: inc/content-options.php
+msgid "Only for posts updated on a later day than they were published. The byline choices need Date set to \"Updated\"."
+msgstr "Solo para entradas actualizadas en un día posterior al de su publicación. Las opciones de la firma necesitan que «Fecha» esté en «Actualizada»."
+
+#: inc/content-options.php
+msgid "Original publish date text"
+msgstr "Texto de la fecha de publicación original"
+
+#: inc/content-options.php
+msgid "{published} and {updated} are filled in with the dates. Leave empty for the default text in the site language."
+msgstr "{published} y {updated} se sustituyen por las fechas. Déjalo vacío para usar el texto predeterminado en el idioma del sitio."
+
 #. translators: %s: post type name, e.g. "Case studies"
 #: inc/content-options.php:514
 #, php-format

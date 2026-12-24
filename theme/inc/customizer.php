@@ -78,6 +78,8 @@ function stackless_theme_core_option_defaults(): array
         'stackless_single_standfirst' => true,
         'stackless_single_author' => true,
         'stackless_single_date' => 'published',
+        'stackless_single_original_date' => 'hidden',
+        'stackless_single_original_date_text' => '',
         'stackless_single_reading_time' => true,
         'stackless_single_image' => 'wide',
         'stackless_single_image_ratio' => '',
