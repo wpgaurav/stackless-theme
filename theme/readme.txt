@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.6
+Stable tag: 2.4.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.4.7 =
+* Fix: on phones, tables with fixed width cells and Comparison tables give every column enough room and scroll sideways. Before, words broke in half and headings ran into each other.
 
 = 2.4.6 =
 * Fix: a Section block with its own CSS keeps its layout. Its content width, block spacing, grid and row settings now apply on the site, as they do in the editor. The space around headings and paragraphs inside these sections can change a little.
