@@ -296,7 +296,8 @@
 
 /* Single featured image aspect ratio (Single posts > Featured image ratio). */
 .entry-media img {
-	aspect-ratio: var(--st-single-media-ratio, auto);
+	/* Without a ratio, the one from the image's width and height attributes (see .post-card__media img). */
+	aspect-ratio: var(--st-single-media-ratio, revert-layer);
 	object-fit: cover;
 }
 

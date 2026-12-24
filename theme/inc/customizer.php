@@ -288,6 +288,9 @@ function stackless_theme_option_body_class(array $classes): array
     if (in_array($card_style, ['plain', 'elevated'], true)) {
         $classes[] = 'has-cards-' . $card_style;
     }
+    if (stackless_theme_option('stackless_archive_image_ratio') === 'auto') {
+        $classes[] = 'has-cards-original';
+    }
     if (!stackless_theme_option('stackless_store_sticky_summary')) {
         $classes[] = 'has-static-product-summary';
     }

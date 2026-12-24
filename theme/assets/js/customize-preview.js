@@ -341,6 +341,7 @@
 		queued = true;
 		window.requestAnimationFrame(function () {
 			queued = false;
+			document.body.classList.toggle('has-cards-original', value('stackless_archive_image_ratio') === 'auto');
 			var palette = {};
 			Object.keys(data.palette).forEach(function (property) {
 				palette['--wp--preset--color--' + data.palette[property]] = 'var(' + property + ')';
