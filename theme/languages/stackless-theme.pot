@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T03:39:22+00:00\n"
+"POT-Creation-Date: 2026-12-26T06:41:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Theme Name of the theme
 #: style.css
 #: inc/admin/tools.php:417
-#: inc/blocks/blocks.php:856
+#: inc/blocks/blocks.php:1021
 msgid "Stackless"
 msgstr ""
 
@@ -385,268 +385,268 @@ msgstr ""
 msgid "Measure performance"
 msgstr ""
 
-#: inc/blocks/blocks.php:50
+#: inc/blocks/blocks.php:53
 #: inc/blocks/core-styles.php:162
 #: assets/js/blocks/editor/arrow.js:20
 msgid "Arrow"
 msgstr ""
 
-#: inc/blocks/blocks.php:51
+#: inc/blocks/blocks.php:54
 #: assets/js/blocks/editor/arrow.js:21
 msgid "Show an icon to encourage scrolling or draw attention."
 msgstr ""
 
-#: inc/blocks/blocks.php:59
+#: inc/blocks/blocks.php:62
 #: assets/js/blocks/editor/book-card.js:95
 msgid "Book Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:60
+#: inc/blocks/blocks.php:63
 #: assets/js/blocks/editor/book-card.js:96
 msgid "Display book information. Fetch data automatically from Open Library."
 msgstr ""
 
-#: inc/blocks/blocks.php:79
+#: inc/blocks/blocks.php:82
 #: assets/js/blocks/editor/callout.js:32
 msgid "Callout"
 msgstr ""
 
-#: inc/blocks/blocks.php:80
+#: inc/blocks/blocks.php:83
 #: assets/js/blocks/editor/callout.js:33
 msgid "Create a helpful callout with icon, bullet list, and text."
 msgstr ""
 
-#: inc/blocks/blocks.php:113
+#: inc/blocks/blocks.php:116
 #: assets/js/blocks/editor/content-upgrade.js:31
 msgid "Content Upgrade"
 msgstr ""
 
-#: inc/blocks/blocks.php:114
+#: inc/blocks/blocks.php:117
 msgid "Display an offer box in your content with a link."
 msgstr ""
 
-#: inc/blocks/blocks.php:142
+#: inc/blocks/blocks.php:145
 #: assets/js/blocks/editor/faq.js:28
 msgid "FAQ"
 msgstr ""
 
-#: inc/blocks/blocks.php:143
+#: inc/blocks/blocks.php:146
 #: assets/js/blocks/editor/faq.js:29
 msgid "Create a schema-ready FAQ section with accordions."
 msgstr ""
 
-#: inc/blocks/blocks.php:154
+#: inc/blocks/blocks.php:157
 #: assets/js/blocks/editor/faq.js:198
 msgid "FAQ Item"
 msgstr ""
 
-#: inc/blocks/blocks.php:155
+#: inc/blocks/blocks.php:158
 #: assets/js/blocks/editor/faq.js:199
 msgid "A single question and answer pair."
 msgstr ""
 
-#: inc/blocks/blocks.php:169
+#: inc/blocks/blocks.php:172
 #: assets/js/blocks/editor/github-card.js:139
 msgid "GitHub Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:170
+#: inc/blocks/blocks.php:173
 #: assets/js/blocks/editor/github-card.js:140
 msgid "Display GitHub repository information. Fetch data automatically from GitHub."
 msgstr ""
 
-#: inc/blocks/blocks.php:192
+#: inc/blocks/blocks.php:195
 #: inc/blocks/render.php:658
 #: assets/js/blocks/editor/key-takeaway.js:38
 msgid "Key Takeaway"
 msgstr ""
 
-#: inc/blocks/blocks.php:193
+#: inc/blocks/blocks.php:196
 #: assets/js/blocks/editor/key-takeaway.js:39
 msgid "Highlight important points or TL;DR summaries."
 msgstr ""
 
-#: inc/blocks/blocks.php:210
+#: inc/blocks/blocks.php:213
 #: assets/js/blocks/editor/npm-card.js:151
 msgid "npm Package Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:211
+#: inc/blocks/blocks.php:214
 #: assets/js/blocks/editor/npm-card.js:152
 msgid "Display npm package information. Fetch data automatically from the npm registry."
 msgstr ""
 
-#: inc/blocks/blocks.php:231
+#: inc/blocks/blocks.php:234
 #: assets/js/blocks/editor/plugin-card.js:226
 msgid "Plugin Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:232
+#: inc/blocks/blocks.php:235
 #: assets/js/blocks/editor/plugin-card.js:227
 msgid "Display WordPress plugin information. Fetch data automatically from WordPress.org."
 msgstr ""
 
-#: inc/blocks/blocks.php:262
+#: inc/blocks/blocks.php:265
 #: assets/js/blocks/editor/podcast-card.js:77
 msgid "Podcast Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:263
+#: inc/blocks/blocks.php:266
 #: assets/js/blocks/editor/podcast-card.js:78
 msgid "Display a podcast episode card with artwork, metadata, and playback link. Fetches data from RSS feeds."
 msgstr ""
 
-#: inc/blocks/blocks.php:282
+#: inc/blocks/blocks.php:285
 #: assets/js/blocks/editor/pull-quote.js:26
 msgid "Pull Quote"
 msgstr ""
 
-#: inc/blocks/blocks.php:283
+#: inc/blocks/blocks.php:286
 #: assets/js/blocks/editor/pull-quote.js:27
 msgid "Highlight a key quote or statement from your content."
 msgstr ""
 
-#: inc/blocks/blocks.php:302
+#: inc/blocks/blocks.php:305
 #: assets/js/blocks/editor/query-loop.js:28
 msgid "Query Loop"
 msgstr ""
 
-#: inc/blocks/blocks.php:303
+#: inc/blocks/blocks.php:306
 msgid "Display posts in a grid or list with a custom query."
 msgstr ""
 
-#: inc/blocks/blocks.php:350
+#: inc/blocks/blocks.php:353
 #: inc/blocks/core-styles.php:35
 #: assets/js/blocks/editor/quote.js:141
 msgid "Quote"
 msgstr ""
 
-#: inc/blocks/blocks.php:351
+#: inc/blocks/blocks.php:354
 #: assets/js/blocks/editor/quote.js:142
 msgid "Versatile quote block with blockquote styles, testimonials, callout quotes, and more."
 msgstr ""
 
-#: inc/blocks/blocks.php:375
+#: inc/blocks/blocks.php:378
 #: assets/js/blocks/editor/related-content.js:31
 msgid "Related Content"
 msgstr ""
 
-#: inc/blocks/blocks.php:376
+#: inc/blocks/blocks.php:379
 #: assets/js/blocks/editor/related-content.js:32
 msgid "Link to related articles to keep readers engaged."
 msgstr ""
 
-#: inc/blocks/blocks.php:407
+#: inc/blocks/blocks.php:410
 #: inc/blocks/core-styles.php:41
 #: assets/js/blocks/editor/section.js:131
 #: assets/js/blocks/editor/section.js:138
 msgid "Section"
 msgstr ""
 
-#: inc/blocks/blocks.php:408
+#: inc/blocks/blocks.php:411
 #: assets/js/blocks/editor/section.js:139
 msgid "A flexible container with semantic HTML tags, layout controls, custom attributes, and CSS."
 msgstr ""
 
-#: inc/blocks/blocks.php:428
+#: inc/blocks/blocks.php:431
 #: assets/js/blocks/editor/share-notice.js:22
 msgid "Share Notice"
 msgstr ""
 
-#: inc/blocks/blocks.php:429
+#: inc/blocks/blocks.php:432
 #: assets/js/blocks/editor/share-notice.js:23
 msgid "Display quoteable text with social media share buttons."
 msgstr ""
 
-#: inc/blocks/blocks.php:446
+#: inc/blocks/blocks.php:449
 #: assets/js/blocks/editor/side-promotion.js:27
 #: assets/js/blocks/editor/side-promotion.js:80
 msgid "Side Promotion"
 msgstr ""
 
-#: inc/blocks/blocks.php:447
+#: inc/blocks/blocks.php:450
 #: assets/js/blocks/editor/side-promotion.js:28
 msgid "Display promotional panels in the sidebar or content margins."
 msgstr ""
 
-#: inc/blocks/blocks.php:456
+#: inc/blocks/blocks.php:459
 #: assets/js/blocks/editor/slider.js:57
 #: assets/js/blocks/editor/slider.js:153
 msgid "Slider"
 msgstr ""
 
-#: inc/blocks/blocks.php:457
+#: inc/blocks/blocks.php:460
 #: assets/js/blocks/editor/slider.js:58
 msgid "Full-width photo slides with a heading, text and buttons on each."
 msgstr ""
 
-#: inc/blocks/blocks.php:483
+#: inc/blocks/blocks.php:486
 #: assets/js/blocks/editor/slider.js:211
 msgid "Slide"
 msgstr ""
 
-#: inc/blocks/blocks.php:484
+#: inc/blocks/blocks.php:487
 #: assets/js/blocks/editor/slider.js:212
 msgid "One slide: a photo, an overlay, and blocks laid over it."
 msgstr ""
 
-#: inc/blocks/blocks.php:507
+#: inc/blocks/blocks.php:510
 #: inc/blocks/slider.php:412
 #: assets/js/blocks/editor/carousel.js:32
 msgid "Carousel"
 msgstr ""
 
-#: inc/blocks/blocks.php:508
+#: inc/blocks/blocks.php:511
 #: assets/js/blocks/editor/carousel.js:33
 msgid "A row of cards, images, products or posts that scrolls sideways."
 msgstr ""
 
-#: inc/blocks/blocks.php:537
+#: inc/blocks/blocks.php:540
 #: assets/js/blocks/editor/side-promotion.js:97
 msgid "Promotion Item"
 msgstr ""
 
-#: inc/blocks/blocks.php:538
+#: inc/blocks/blocks.php:541
 #: assets/js/blocks/editor/side-promotion.js:98
 msgid "A single promotional panel with image, title, and link."
 msgstr ""
 
-#: inc/blocks/blocks.php:553
+#: inc/blocks/blocks.php:556
 #: assets/js/blocks/editor/spoiler.js:23
 msgid "Spoiler"
 msgstr ""
 
-#: inc/blocks/blocks.php:554
+#: inc/blocks/blocks.php:557
 #: assets/js/blocks/editor/spoiler.js:24
 msgid "Click to reveal hidden content."
 msgstr ""
 
-#: inc/blocks/blocks.php:568
+#: inc/blocks/blocks.php:571
 #: assets/js/blocks/editor/steps.js:134
 msgid "Step"
 msgstr ""
 
-#: inc/blocks/blocks.php:581
+#: inc/blocks/blocks.php:584
 #: assets/js/blocks/editor/steps.js:75
 msgid "Steps"
 msgstr ""
 
-#: inc/blocks/blocks.php:582
+#: inc/blocks/blocks.php:585
 #: assets/js/blocks/editor/steps.js:76
 msgid "Create a sequence of steps."
 msgstr ""
 
-#: inc/blocks/blocks.php:587
+#: inc/blocks/blocks.php:590
 #: assets/js/blocks/editor/theme-card.js:209
 msgid "Theme Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:588
+#: inc/blocks/blocks.php:591
 #: assets/js/blocks/editor/theme-card.js:210
 msgid "Display WordPress theme information. Fetch data automatically from WordPress.org."
 msgstr ""
 
-#: inc/blocks/blocks.php:615
+#: inc/blocks/blocks.php:618
 #: inc/blocks/toc.php:19
 #: assets/js/blocks/editor/table-of-contents.js:39
 #: assets/js/blocks/editor/table-of-contents.js:97
@@ -654,22 +654,104 @@ msgstr ""
 msgid "Table of Contents"
 msgstr ""
 
-#: inc/blocks/blocks.php:616
+#: inc/blocks/blocks.php:619
 #: assets/js/blocks/editor/table-of-contents.js:99
 msgid "List the headings in this post, with links that jump to each section."
 msgstr ""
 
-#: inc/blocks/blocks.php:635
+#: inc/blocks/blocks.php:638
 #: assets/js/blocks/editor/youtube-card.js:88
 msgid "YouTube Card"
 msgstr ""
 
-#: inc/blocks/blocks.php:636
+#: inc/blocks/blocks.php:639
 #: assets/js/blocks/editor/youtube-card.js:89
 msgid "Display a YouTube video card. Fetch title and channel automatically from YouTube."
 msgstr ""
 
-#: inc/blocks/blocks.php:1049
+#: inc/blocks/blocks.php:653
+#: assets/js/blocks/editor/coupon.js:41
+msgid "Coupon"
+msgstr ""
+
+#: inc/blocks/blocks.php:654
+#: assets/js/blocks/editor/coupon.js:42
+msgid "A deal with its discount, a code to copy, an expiry date and a button."
+msgstr ""
+
+#: inc/blocks/blocks.php:673
+#: assets/js/blocks/editor/tabs.js:50
+msgid "Tabs"
+msgstr ""
+
+#: inc/blocks/blocks.php:674
+#: assets/js/blocks/editor/tabs.js:51
+msgid "Panels of content behind a row of tabs."
+msgstr ""
+
+#: inc/blocks/blocks.php:694
+#: assets/js/blocks/editor/tabs.js:254
+msgid "Tab"
+msgstr ""
+
+#: inc/blocks/blocks.php:695
+#: assets/js/blocks/editor/tabs.js:255
+msgid "One tab: its title and the blocks it shows."
+msgstr ""
+
+#: inc/blocks/blocks.php:715
+#: assets/js/blocks/editor/timeline.js:30
+msgid "Timeline"
+msgstr ""
+
+#: inc/blocks/blocks.php:716
+#: assets/js/blocks/editor/timeline.js:31
+msgid "Dated entries along a line, for histories, changelogs and roadmaps."
+msgstr ""
+
+#: inc/blocks/blocks.php:731
+#: assets/js/blocks/editor/timeline.js:87
+msgid "Timeline Item"
+msgstr ""
+
+#: inc/blocks/blocks.php:732
+#: assets/js/blocks/editor/timeline.js:88
+msgid "One entry: a date, a title and what happened."
+msgstr ""
+
+#: inc/blocks/blocks.php:753
+#: assets/js/blocks/editor/link-card.js:33
+#: assets/js/blocks/editor/link-card.js:219
+msgid "Link Card"
+msgstr ""
+
+#: inc/blocks/blocks.php:754
+#: assets/js/blocks/editor/link-card.js:34
+msgid "Preview any web page as a card. Fetch its title, description and image automatically."
+msgstr ""
+
+#: inc/blocks/blocks.php:772
+#: assets/js/blocks/editor/app-card.js:50
+#: assets/js/blocks/editor/app-card.js:207
+msgid "App Card"
+msgstr ""
+
+#: inc/blocks/blocks.php:773
+#: assets/js/blocks/editor/app-card.js:51
+msgid "Display a mobile app with its icon, rating, price and store buttons. Fetch data automatically from the App Store or Google Play."
+msgstr ""
+
+#: inc/blocks/blocks.php:795
+#: assets/js/blocks/editor/person-card.js:63
+msgid "Person Card"
+msgstr ""
+
+#: inc/blocks/blocks.php:796
+#: assets/js/blocks/editor/person-card.js:64
+msgid "Introduce a person with a photo, role, short bio and links."
+msgstr ""
+
+#: inc/blocks/blocks.php:1215
 #: inc/design.php:802
 #: inc/design.php:1616
 #: inc/menus.php:57
@@ -701,175 +783,221 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: inc/blocks/blocks.php:1060
+#: inc/blocks/blocks.php:1226
 msgid "You do not have permission to search posts."
 msgstr ""
 
-#: inc/blocks/cards.php:183
+#: inc/blocks/cards.php:192
+#: inc/blocks/cards.php:1294
 #: inc/edd.php:398
+#: assets/js/blocks/editor/app-card.js:45
 msgid "Free"
 msgstr ""
 
 #. translators: %s: the plugin's author.
 #. translators: %s: the theme's author.
-#: inc/blocks/cards.php:256
-#: inc/blocks/cards.php:351
+#: inc/blocks/cards.php:265
+#: inc/blocks/cards.php:360
 #, php-format
 msgid "by %s"
 msgstr ""
 
 #. translators: %s: star rating out of 5, e.g. 4.5
-#: inc/blocks/cards.php:269
-#: inc/blocks/cards.php:362
+#: inc/blocks/cards.php:278
+#: inc/blocks/cards.php:371
+#: inc/blocks/cards.php:1325
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: inc/blocks/cards.php:273
-#: inc/blocks/cards.php:366
+#: inc/blocks/cards.php:282
+#: inc/blocks/cards.php:375
+#: inc/blocks/cards.php:1329
 msgid "rating"
 msgid_plural "ratings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/blocks/cards.php:287
+#: inc/blocks/cards.php:296
 msgid "Tested up to:"
-msgstr ""
-
-#: inc/blocks/cards.php:290
-#: inc/blocks/cards.php:380
-msgid "Requires WP:"
-msgstr ""
-
-#: inc/blocks/cards.php:293
-#: inc/blocks/cards.php:383
-msgid "Requires PHP:"
 msgstr ""
 
 #: inc/blocks/cards.php:299
 #: inc/blocks/cards.php:389
+msgid "Requires WP:"
+msgstr ""
+
+#: inc/blocks/cards.php:302
+#: inc/blocks/cards.php:392
+msgid "Requires PHP:"
+msgstr ""
+
+#: inc/blocks/cards.php:308
+#: inc/blocks/cards.php:398
 #: assets/js/blocks/editor/plugin-card.js:542
 #: assets/js/blocks/editor/theme-card.js:473
 msgid "View on WordPress.org"
 msgstr ""
 
-#: inc/blocks/cards.php:302
+#: inc/blocks/cards.php:311
 #: assets/js/blocks/editor/plugin-card.js:543
 msgid "Download"
 msgstr ""
 
-#: inc/blocks/cards.php:342
+#: inc/blocks/cards.php:351
 #: assets/js/blocks/editor/theme-card.js:450
 msgid "Preview"
 msgstr ""
 
-#: inc/blocks/cards.php:392
+#: inc/blocks/cards.php:401
 #: assets/js/blocks/editor/theme-card.js:474
 msgid "Live Preview"
 msgstr ""
 
-#: inc/blocks/cards.php:458
+#: inc/blocks/cards.php:467
 msgid "star"
 msgid_plural "stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/blocks/cards.php:461
+#: inc/blocks/cards.php:470
 msgid "fork"
 msgid_plural "forks"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a time span such as "3 days".
-#: inc/blocks/cards.php:474
+#: inc/blocks/cards.php:483
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: inc/blocks/cards.php:486
+#: inc/blocks/cards.php:495
 #: assets/js/blocks/editor/github-card.js:304
 msgid "View on GitHub"
 msgstr ""
 
 #. translators: %s: a download count such as "1.2M".
-#: inc/blocks/cards.php:550
+#: inc/blocks/cards.php:559
 #, php-format
 msgid "%s/wk"
 msgstr ""
 
-#: inc/blocks/cards.php:568
+#: inc/blocks/cards.php:577
 #: assets/js/blocks/editor/npm-card.js:318
 msgid "View on npm"
 msgstr ""
 
-#: inc/blocks/cards.php:571
+#: inc/blocks/cards.php:580
 #: assets/js/blocks/editor/npm-card.js:264
 #: assets/js/blocks/editor/npm-card.js:319
 msgid "Homepage"
 msgstr ""
 
 #. translators: %s: a number of pages.
-#: inc/blocks/cards.php:642
+#: inc/blocks/cards.php:651
 #, php-format
 msgid "%s page"
 msgid_plural "%s pages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/blocks/cards.php:657
+#: inc/blocks/cards.php:666
 #: assets/js/blocks/editor/book-card.js:260
 msgid "View on Open Library"
 msgstr ""
 
-#: inc/blocks/cards.php:696
+#: inc/blocks/cards.php:705
 #: assets/js/blocks/editor/youtube-card.js:241
 msgid "Watch on YouTube"
 msgstr ""
 
-#: inc/blocks/cards.php:764
+#: inc/blocks/cards.php:773
 #: assets/js/blocks/editor/podcast-card.js:243
 msgid "Listen"
 msgstr ""
 
-#: inc/blocks/cards.php:767
+#: inc/blocks/cards.php:776
 #: assets/js/blocks/editor/podcast-card.js:244
 msgid "View Episode"
 msgstr ""
 
-#: inc/blocks/cards.php:979
+#: inc/blocks/cards.php:988
 msgid "You do not have permission to upload files."
 msgstr ""
 
-#: inc/blocks/cards.php:987
+#: inc/blocks/cards.php:996
 msgid "Missing parameters."
 msgstr ""
 
-#: inc/blocks/cards.php:1032
+#: inc/blocks/cards.php:1041
 msgid "Invalid image source."
 msgstr ""
 
-#: inc/blocks/cards.php:1074
+#: inc/blocks/cards.php:1083
 msgid "You do not have permission to fetch feeds."
 msgstr ""
 
-#: inc/blocks/cards.php:1081
+#: inc/blocks/cards.php:1090
 msgid "Invalid feed URL."
 msgstr ""
 
-#: inc/blocks/cards.php:1090
+#: inc/blocks/cards.php:1099
 msgid "This server cannot read feeds: PHP's SimpleXML extension is missing."
 msgstr ""
 
-#: inc/blocks/cards.php:1104
+#: inc/blocks/cards.php:1113
 msgid "The feed could not be read."
 msgstr ""
 
-#: inc/blocks/cards.php:1116
+#: inc/blocks/cards.php:1125
 msgid "Failed to parse feed XML."
 msgstr ""
 
-#: inc/blocks/cards.php:1122
+#: inc/blocks/cards.php:1131
 msgid "Episode not found at the specified index."
+msgstr ""
+
+#: inc/blocks/cards.php:1344
+#: assets/js/blocks/editor/app-card.js:259
+msgid "App Store"
+msgstr ""
+
+#: inc/blocks/cards.php:1347
+#: assets/js/blocks/editor/app-card.js:260
+msgid "Google Play"
+msgstr ""
+
+#: inc/blocks/cards.php:1407
+msgid "Email"
+msgstr ""
+
+#: inc/blocks/cards.php:1409
+#: inc/template-tags.php:661
+msgid "Website"
+msgstr ""
+
+#: inc/blocks/cards.php:1595
+msgid "You do not have permission to fetch pages."
+msgstr ""
+
+#: inc/blocks/cards.php:1599
+msgid "Enter a full web address, starting with https://."
+msgstr ""
+
+#: inc/blocks/cards.php:1621
+#: assets/js/blocks/editor/link-card.js:109
+msgid "The page could not be read. Type the title and description by hand."
+msgstr ""
+
+#: inc/blocks/cards.php:1725
+#: assets/js/blocks/editor/app-card.js:88
+msgid "Enter an App Store or Google Play link."
+msgstr ""
+
+#: inc/blocks/cards.php:1734
+#: assets/js/blocks/editor/app-card.js:116
+msgid "The app could not be found. Check the link, or type the details by hand."
 msgstr ""
 
 #: inc/blocks/core-styles.php:29
@@ -985,6 +1113,7 @@ msgid "Secondary"
 msgstr ""
 
 #: inc/blocks/core-styles.php:73
+#: assets/js/blocks/editor/link-card.js:167
 msgid "Link"
 msgstr ""
 
@@ -1020,6 +1149,7 @@ msgstr ""
 #: inc/blocks/core-styles.php:88
 #: assets/js/blocks/editor/pull-quote.js:156
 #: assets/js/blocks/editor/spoiler.js:110
+#: assets/js/blocks/editor/tabs.js:58
 msgid "Boxed"
 msgstr ""
 
@@ -1028,10 +1158,12 @@ msgid "Notice"
 msgstr ""
 
 #: inc/blocks/core-styles.php:111
+#: assets/js/blocks/editor/app-card.js:188
 #: assets/js/blocks/editor/book-card.js:217
 #: assets/js/blocks/editor/github-card.js:254
 #: assets/js/blocks/editor/key-takeaway.js:131
 #: assets/js/blocks/editor/npm-card.js:275
+#: assets/js/blocks/editor/person-card.js:202
 #: assets/js/blocks/editor/plugin-card.js:487
 #: assets/js/blocks/editor/podcast-card.js:209
 #: assets/js/blocks/editor/pull-quote.js:157
@@ -1067,6 +1199,7 @@ msgstr ""
 #: assets/js/blocks/editor/key-takeaway.js:121
 #: assets/js/blocks/editor/related-content.js:315
 #: assets/js/blocks/editor/slider.js:155
+#: assets/js/blocks/editor/tabs.js:203
 msgid "Label"
 msgstr ""
 
@@ -1076,6 +1209,7 @@ msgstr ""
 #: inc/content-options.php:889
 #: inc/design.php:1593
 #: inc/design.php:1932
+#: assets/js/blocks/editor/person-card.js:201
 msgid "Centered"
 msgstr ""
 
@@ -1188,6 +1322,40 @@ msgstr ""
 
 #: inc/blocks/core-styles.php:175
 msgid "Box Shadow"
+msgstr ""
+
+#: inc/blocks/coupon.php:48
+#: assets/js/blocks/editor/coupon.js:170
+msgid "Get Deal"
+msgstr ""
+
+#. translators: %s: a date, e.g. December 31, 2026.
+#: inc/blocks/coupon.php:55
+#: assets/js/blocks/editor/coupon.js:162
+#, php-format,js-format
+msgid "Expires %s"
+msgstr ""
+
+#. translators: %s: a date, e.g. December 31, 2026.
+#: inc/blocks/coupon.php:57
+#: assets/js/blocks/editor/coupon.js:162
+#, php-format,js-format
+msgid "Expired %s"
+msgstr ""
+
+#. translators: %s: a coupon code.
+#: inc/blocks/coupon.php:60
+#, php-format
+msgid "Copy the code %s"
+msgstr ""
+
+#: inc/blocks/coupon.php:92
+#: assets/js/blocks/editor/coupon.js:168
+msgid "Copy"
+msgstr ""
+
+#: inc/blocks/coupon.php:92
+msgid "Copied"
 msgstr ""
 
 #: inc/blocks/query-loop.php:109
@@ -1350,6 +1518,13 @@ msgstr ""
 msgid "slide"
 msgstr ""
 
+#. translators: %d: the tab's position, starting at 1.
+#: inc/blocks/tabs.php:49
+#: assets/js/blocks/editor/tabs.js:41
+#, php-format,js-format
+msgid "Tab %d"
+msgstr ""
+
 #. translators: %d: number of headings listed in the table of contents
 #: inc/blocks/toc.php:163
 #: assets/js/blocks/editor/table-of-contents.js:326
@@ -1451,9 +1626,12 @@ msgid "Card style"
 msgstr ""
 
 #: inc/content-options.php:640
+#: assets/js/blocks/editor/app-card.js:186
 #: assets/js/blocks/editor/book-card.js:215
 #: assets/js/blocks/editor/github-card.js:252
+#: assets/js/blocks/editor/link-card.js:204
 #: assets/js/blocks/editor/npm-card.js:273
+#: assets/js/blocks/editor/person-card.js:200
 #: assets/js/blocks/editor/podcast-card.js:207
 #: assets/js/blocks/editor/section.js:209
 #: assets/js/blocks/editor/theme-card.js:424
@@ -1488,10 +1666,13 @@ msgstr ""
 #: inc/design.php:1616
 #: inc/design.php:1794
 #: inc/layout.php:79
+#: assets/js/blocks/editor/coupon.js:47
 #: assets/js/blocks/editor/query-loop.js:92
 #: assets/js/blocks/editor/query-loop.js:139
 #: assets/js/blocks/editor/section.js:208
 #: assets/js/blocks/editor/spoiler.js:109
+#: assets/js/blocks/editor/tabs.js:56
+#: assets/js/blocks/editor/timeline.js:36
 msgid "Default"
 msgstr ""
 
@@ -1686,6 +1867,7 @@ msgid "Home / Category / Post title. With Yoast SEO, Rank Math, SEOPress, All in
 msgstr ""
 
 #: inc/content-options.php:752
+#: assets/js/blocks/editor/app-card.js:161
 #: assets/js/blocks/editor/query-loop.js:175
 msgid "Category"
 msgstr ""
@@ -1748,6 +1930,7 @@ msgstr ""
 #: inc/content-options.php:777
 #: assets/js/blocks/editor/query-loop.js:190
 #: assets/js/blocks/editor/query-loop.js:215
+#: assets/js/blocks/editor/timeline.js:116
 msgid "Date"
 msgstr ""
 
@@ -1917,6 +2100,7 @@ msgstr ""
 
 #: inc/currency.php:89
 #: inc/template-tags.php:408
+#: assets/js/blocks/editor/app-card.js:165
 #: assets/js/blocks/editor/plugin-card.js:327
 #: assets/js/blocks/editor/theme-card.js:302
 msgid "Currency"
@@ -2300,6 +2484,7 @@ msgid "Avatar"
 msgstr ""
 
 #: inc/customizer.php:542
+#: assets/js/blocks/editor/person-card.js:231
 #: assets/js/blocks/editor/section.js:385
 msgid "Name"
 msgstr ""
@@ -2869,8 +3054,11 @@ msgstr ""
 #: inc/design.php:585
 #: inc/design.php:613
 #: inc/design.php:1584
+#: assets/js/blocks/editor/app-card.js:187
 #: assets/js/blocks/editor/book-card.js:216
+#: assets/js/blocks/editor/coupon.js:49
 #: assets/js/blocks/editor/github-card.js:253
+#: assets/js/blocks/editor/link-card.js:206
 #: assets/js/blocks/editor/npm-card.js:274
 #: assets/js/blocks/editor/plugin-card.js:486
 #: assets/js/blocks/editor/podcast-card.js:208
@@ -3575,6 +3763,9 @@ msgid "Choose icon"
 msgstr ""
 
 #: inc/menus.php:59
+#: assets/js/blocks/editor/app-card.js:175
+#: assets/js/blocks/editor/link-card.js:193
+#: assets/js/blocks/editor/person-card.js:164
 #: assets/js/blocks/editor/plugin-card.js:414
 #: assets/js/blocks/editor/plugin-card.js:443
 #: assets/js/blocks/editor/quote.js:429
@@ -4187,10 +4378,6 @@ msgstr[1] ""
 msgid "Sale"
 msgstr ""
 
-#: inc/template-tags.php:661
-msgid "Website"
-msgstr ""
-
 #: inc/template-tags.php:739
 msgid "Credentials"
 msgstr ""
@@ -4384,6 +4571,134 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+#: assets/js/blocks/editor/app-card.js:146
+msgid "Fetch from a store"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:147
+msgid "App Store link"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:148
+msgid "Google Play link"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:154
+#: assets/js/blocks/editor/app-card.js:230
+msgid "Fetch App Data"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:157
+msgid "App details"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:158
+msgid "App name"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:159
+msgid "Developer"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:160
+#: assets/js/blocks/editor/book-card.js:201
+#: assets/js/blocks/editor/github-card.js:233
+#: assets/js/blocks/editor/link-card.js:182
+#: assets/js/blocks/editor/npm-card.js:244
+#: assets/js/blocks/editor/plugin-card.js:358
+#: assets/js/blocks/editor/related-content.js:326
+#: assets/js/blocks/editor/theme-card.js:333
+msgid "Description"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:162
+msgid "Rating (0 to 5)"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:163
+msgid "Number of ratings"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:164
+msgid "Price"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:164
+msgid "A number, with 0 for a free app. Other text shows as typed."
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:165
+msgid "A three-letter code such as USD."
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:174
+#: assets/js/blocks/editor/link-card.js:192
+#: assets/js/blocks/editor/quote.js:428
+#: assets/js/blocks/editor/related-content.js:373
+#: assets/js/blocks/editor/side-promotion.js:139
+msgid "Replace"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:174
+#: assets/js/blocks/editor/link-card.js:192
+#: assets/js/blocks/editor/related-content.js:386
+#: assets/js/blocks/editor/side-promotion.js:151
+msgid "Select Image"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:181
+#: assets/js/blocks/editor/book-card.js:211
+#: assets/js/blocks/editor/callout.js:216
+#: assets/js/blocks/editor/content-upgrade.js:211
+#: assets/js/blocks/editor/github-card.js:248
+#: assets/js/blocks/editor/key-takeaway.js:183
+#: assets/js/blocks/editor/link-card.js:199
+#: assets/js/blocks/editor/npm-card.js:269
+#: assets/js/blocks/editor/person-card.js:195
+#: assets/js/blocks/editor/plugin-card.js:480
+#: assets/js/blocks/editor/podcast-card.js:203
+#: assets/js/blocks/editor/related-content.js:467
+#: assets/js/blocks/editor/theme-card.js:420
+#: assets/js/blocks/editor/youtube-card.js:206
+msgid "Design"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:183
+#: assets/js/blocks/editor/book-card.js:213
+#: assets/js/blocks/editor/github-card.js:250
+#: assets/js/blocks/editor/key-takeaway.js:126
+#: assets/js/blocks/editor/link-card.js:201
+#: assets/js/blocks/editor/npm-card.js:271
+#: assets/js/blocks/editor/person-card.js:197
+#: assets/js/blocks/editor/plugin-card.js:482
+#: assets/js/blocks/editor/podcast-card.js:205
+#: assets/js/blocks/editor/pull-quote.js:152
+#: assets/js/blocks/editor/quote.js:359
+#: assets/js/blocks/editor/spoiler.js:107
+#: assets/js/blocks/editor/theme-card.js:422
+#: assets/js/blocks/editor/youtube-card.js:208
+msgid "Style"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:193
+#: assets/js/blocks/editor/person-card.js:207
+#: assets/js/blocks/editor/plugin-card.js:324
+#: assets/js/blocks/editor/theme-card.js:299
+msgid "Structured data"
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:194
+msgid "Tells search engines about the app. Needs a rating, a number of ratings and a numeric price."
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:208
+msgid "Paste the app's App Store or Google Play link. Add the other store's link in the sidebar afterwards."
+msgstr ""
+
+#: assets/js/blocks/editor/app-card.js:225
+msgid "App Store or Google Play link"
+msgstr ""
+
 #: assets/js/blocks/editor/arrow.js:36
 msgid "Icon Settings"
 msgstr ""
@@ -4425,11 +4740,13 @@ msgid "Book Details"
 msgstr ""
 
 #: assets/js/blocks/editor/book-card.js:178
+#: assets/js/blocks/editor/link-card.js:181
 #: assets/js/blocks/editor/query-loop.js:216
 #: assets/js/blocks/editor/query-loop.js:326
 #: assets/js/blocks/editor/related-content.js:320
 #: assets/js/blocks/editor/side-promotion.js:157
 #: assets/js/blocks/editor/table-of-contents.js:190
+#: assets/js/blocks/editor/timeline.js:125
 #: assets/js/blocks/editor/youtube-card.js:191
 msgid "Title"
 msgstr ""
@@ -4450,45 +4767,8 @@ msgstr ""
 msgid "Publish Year"
 msgstr ""
 
-#: assets/js/blocks/editor/book-card.js:201
-#: assets/js/blocks/editor/github-card.js:233
-#: assets/js/blocks/editor/npm-card.js:244
-#: assets/js/blocks/editor/plugin-card.js:358
-#: assets/js/blocks/editor/related-content.js:326
-#: assets/js/blocks/editor/theme-card.js:333
-msgid "Description"
-msgstr ""
-
 #: assets/js/blocks/editor/book-card.js:206
 msgid "Cover Image URL"
-msgstr ""
-
-#: assets/js/blocks/editor/book-card.js:211
-#: assets/js/blocks/editor/callout.js:216
-#: assets/js/blocks/editor/content-upgrade.js:211
-#: assets/js/blocks/editor/github-card.js:248
-#: assets/js/blocks/editor/key-takeaway.js:183
-#: assets/js/blocks/editor/npm-card.js:269
-#: assets/js/blocks/editor/plugin-card.js:480
-#: assets/js/blocks/editor/podcast-card.js:203
-#: assets/js/blocks/editor/related-content.js:467
-#: assets/js/blocks/editor/theme-card.js:420
-#: assets/js/blocks/editor/youtube-card.js:206
-msgid "Design"
-msgstr ""
-
-#: assets/js/blocks/editor/book-card.js:213
-#: assets/js/blocks/editor/github-card.js:250
-#: assets/js/blocks/editor/key-takeaway.js:126
-#: assets/js/blocks/editor/npm-card.js:271
-#: assets/js/blocks/editor/plugin-card.js:482
-#: assets/js/blocks/editor/podcast-card.js:205
-#: assets/js/blocks/editor/pull-quote.js:152
-#: assets/js/blocks/editor/quote.js:359
-#: assets/js/blocks/editor/spoiler.js:107
-#: assets/js/blocks/editor/theme-card.js:422
-#: assets/js/blocks/editor/youtube-card.js:208
-msgid "Style"
 msgstr ""
 
 #: assets/js/blocks/editor/book-card.js:223
@@ -4581,6 +4861,8 @@ msgstr ""
 #: assets/js/blocks/editor/pull-quote.js:150
 #: assets/js/blocks/editor/share-notice.js:139
 #: assets/js/blocks/editor/spoiler.js:94
+#: assets/js/blocks/editor/tabs.js:181
+#: assets/js/blocks/editor/tabs.js:268
 msgid "Settings"
 msgstr ""
 
@@ -4647,6 +4929,7 @@ msgstr ""
 
 #: assets/js/blocks/editor/callout.js:192
 #: assets/js/blocks/editor/content-upgrade.js:139
+#: assets/js/blocks/editor/coupon.js:113
 msgid "Button Text"
 msgstr ""
 
@@ -4891,6 +5174,91 @@ msgstr ""
 msgid "Enter description text (optional)"
 msgstr ""
 
+#: assets/js/blocks/editor/coupon.js:48
+msgid "Ticket"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:66
+msgid "Save on every annual plan"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:110
+msgid "Deal"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:111
+msgid "Coupon code"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:111
+msgid "Leave empty for a deal that needs no code."
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:112
+msgid "Deal link"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:113
+msgid "Leave empty for \"Get Deal\"."
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:114
+#: assets/js/blocks/editor/link-card.js:176
+#: assets/js/blocks/editor/related-content.js:344
+#: assets/js/blocks/editor/side-promotion.js:232
+msgid "Open in new tab"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:115
+#: assets/js/blocks/editor/link-card.js:178
+msgid "Sponsored link"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:115
+#: assets/js/blocks/editor/link-card.js:178
+msgid "Adds rel=\"sponsored nofollow\". Links under /go/ get it without this."
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:117
+msgid "Expiry"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:118
+msgid "Last day"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:118
+msgid "The coupon ends at midnight on this day, in the site's time zone. Leave empty for no end."
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:120
+msgid "After the last day"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:123
+msgid "Mark the coupon as expired"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:124
+msgid "Hide the coupon"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:129
+msgid "This coupon has ended and is hidden on the site."
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:138
+msgid "40% OFF"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:147
+msgid "What the deal is"
+msgstr ""
+
+#: assets/js/blocks/editor/coupon.js:155
+msgid "Terms, or who it is for"
+msgstr ""
+
 #: assets/js/blocks/editor/faq.js:110
 msgid "Include FAQ schema"
 msgstr ""
@@ -5027,6 +5395,40 @@ msgstr ""
 msgid "Write your key takeaway or summary here..."
 msgstr ""
 
+#: assets/js/blocks/editor/link-card.js:88
+msgid "Enter a link first."
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:158
+#: assets/js/blocks/editor/link-card.js:238
+msgid "Fetch preview"
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:169
+#: assets/js/blocks/editor/link-card.js:233
+msgid "Web address"
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:177
+msgid "Add rel=\"nofollow\""
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:180
+msgid "Card details"
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:183
+msgid "Site name"
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:205
+msgid "Large image"
+msgstr ""
+
+#: assets/js/blocks/editor/link-card.js:220
+msgid "Paste a link to show it as a card with its title, description and image."
+msgstr ""
+
 #: assets/js/blocks/editor/npm-card.js:35
 #: assets/js/blocks/editor/npm-card.js:41
 msgid "Please enter a package name"
@@ -5088,6 +5490,93 @@ msgstr ""
 msgid "package-name"
 msgstr ""
 
+#: assets/js/blocks/editor/person-card.js:83
+msgid "Mathematician"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:84
+msgid "Wrote the first published program for a computer that had not been built yet."
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:137
+#: assets/js/blocks/editor/person-card.js:163
+msgid "Replace photo"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:137
+#: assets/js/blocks/editor/person-card.js:163
+msgid "Choose a photo"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:144
+#: assets/js/blocks/editor/plugin-card.js:328
+#: assets/js/blocks/editor/theme-card.js:303
+msgid "Person"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:146
+msgid "Fill from a site author"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:147
+msgid "Copies the name, bio, website and profile picture. Nothing stays linked to the profile."
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:149
+msgid "Choose an author…"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:154
+#: assets/js/blocks/editor/plugin-card.js:328
+#: assets/js/blocks/editor/theme-card.js:303
+msgid "Organization"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:155
+msgid "Website or profile"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:155
+msgid "The name links here."
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:170
+#: assets/js/blocks/editor/plugin-card.js:446
+#: assets/js/blocks/editor/theme-card.js:391
+msgid "Links"
+msgstr ""
+
+#. translators: %d: the link's position, starting at 1.
+#: assets/js/blocks/editor/person-card.js:176
+#, js-format
+msgid "Link %d"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:187
+msgid "Remove link"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:192
+msgid "Add a link"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:193
+msgid "Each link gets its network's icon. Use mailto: for an email address."
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:208
+msgid "Tells search engines who this person is: name, role, photo and links."
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:239
+#: assets/js/blocks/editor/section.js:344
+msgid "Role"
+msgstr ""
+
+#: assets/js/blocks/editor/person-card.js:249
+msgid "A sentence or two about them"
+msgstr ""
+
 #: assets/js/blocks/editor/plugin-card.js:105
 msgid "Please enter a plugin slug"
 msgstr ""
@@ -5098,11 +5587,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:220
 msgid "Failed to fetch plugin data: "
-msgstr ""
-
-#: assets/js/blocks/editor/plugin-card.js:324
-#: assets/js/blocks/editor/theme-card.js:299
-msgid "Structured data"
 msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:325
@@ -5128,16 +5612,6 @@ msgstr ""
 #: assets/js/blocks/editor/plugin-card.js:328
 #: assets/js/blocks/editor/theme-card.js:303
 msgid "Unspecified"
-msgstr ""
-
-#: assets/js/blocks/editor/plugin-card.js:328
-#: assets/js/blocks/editor/theme-card.js:303
-msgid "Person"
-msgstr ""
-
-#: assets/js/blocks/editor/plugin-card.js:328
-#: assets/js/blocks/editor/theme-card.js:303
-msgid "Organization"
 msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:330
@@ -5197,11 +5671,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:422
 msgid "Banner URL"
-msgstr ""
-
-#: assets/js/blocks/editor/plugin-card.js:446
-#: assets/js/blocks/editor/theme-card.js:391
-msgid "Links"
 msgstr ""
 
 #: assets/js/blocks/editor/plugin-card.js:448
@@ -5825,12 +6294,6 @@ msgstr ""
 msgid "Star Rating"
 msgstr ""
 
-#: assets/js/blocks/editor/quote.js:428
-#: assets/js/blocks/editor/related-content.js:373
-#: assets/js/blocks/editor/side-promotion.js:139
-msgid "Replace"
-msgstr ""
-
 #: assets/js/blocks/editor/quote.js:431
 msgid "Upload Avatar"
 msgstr ""
@@ -5931,16 +6394,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/related-content.js:339
 msgid "CTA Text"
-msgstr ""
-
-#: assets/js/blocks/editor/related-content.js:344
-#: assets/js/blocks/editor/side-promotion.js:232
-msgid "Open in new tab"
-msgstr ""
-
-#: assets/js/blocks/editor/related-content.js:386
-#: assets/js/blocks/editor/side-promotion.js:151
-msgid "Select Image"
 msgstr ""
 
 #: assets/js/blocks/editor/related-content.js:392
@@ -6127,10 +6580,6 @@ msgstr ""
 
 #: assets/js/blocks/editor/section.js:342
 msgid "Accessibility"
-msgstr ""
-
-#: assets/js/blocks/editor/section.js:344
-msgid "Role"
 msgstr ""
 
 #: assets/js/blocks/editor/section.js:350
@@ -6451,6 +6900,7 @@ msgid "Darkens the photo so light text stays readable."
 msgstr ""
 
 #: assets/js/blocks/editor/slider.js:311
+#: assets/js/blocks/editor/tabs.js:187
 msgid "Center"
 msgstr ""
 
@@ -6586,6 +7036,55 @@ msgstr ""
 msgid "Add some headings and they will appear here."
 msgstr ""
 
+#: assets/js/blocks/editor/tabs.js:57
+msgid "Pills"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:183
+msgid "Tab alignment"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:186
+msgid "Start"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:188
+msgid "Fill the row"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:193
+msgid "On phones"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:194
+msgid "An accordion stacks the tabs, so no title is cut off or scrolled out of view."
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:197
+msgid "Accordion"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:198
+msgid "A row of tabs that scrolls"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:204
+msgid "Says what the tabs are for to people using a screen reader. Not shown on the page."
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:234
+#: assets/js/blocks/editor/tabs.js:235
+msgid "Add a tab"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:263
+msgid "What this tab shows…"
+msgstr ""
+
+#: assets/js/blocks/editor/tabs.js:270
+msgid "Tab title"
+msgstr ""
+
 #: assets/js/blocks/editor/theme-card.js:105
 msgid "Please enter a theme slug"
 msgstr ""
@@ -6629,6 +7128,14 @@ msgstr ""
 
 #: assets/js/blocks/editor/theme-card.js:398
 msgid "Live Preview URL"
+msgstr ""
+
+#: assets/js/blocks/editor/timeline.js:22
+msgid "What happened…"
+msgstr ""
+
+#: assets/js/blocks/editor/timeline.js:37
+msgid "Alternating"
 msgstr ""
 
 #: assets/js/blocks/editor/youtube-card.js:31

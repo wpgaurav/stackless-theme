@@ -1,9 +1,9 @@
 <?php
 /**
- * Card blocks: Plugin, Theme, GitHub, npm, Book, YouTube and Podcast.
+ * Card blocks: Plugin, Theme, GitHub, npm, Book, YouTube, Podcast, Link, App and Person.
  *
  * Each card saves what the editor fetched into its attributes and renders from them, so a page
- * view never depends on an outside service. Three things here do talk to one:
+ * view never depends on an outside service. Four things here do talk to one:
  *
  * - The Plugin, Theme, GitHub and npm cards overlay their saved stats (rating, installs, stars,
  *   version) with values no older than a day. A page view never waits for them: on a cache miss
@@ -11,6 +11,8 @@
  * - The Plugin and Theme cards copy their icon, banner and screenshot from WordPress.org into the
  *   media library when the editor fetches them.
  * - The Podcast card reads its feed through the server, since a browser cannot read most feeds.
+ * - The Link and App cards read a web page, or Apple's lookup service, through the server when
+ *   the editor asks for it. Their images stay where they are: the card links to them.
  *
  * @package Stackless_Theme
  */
@@ -78,6 +80,9 @@ function stackless_theme_blocks_card_icons(): array
         'user' => stackless_theme_icon('user', 14),
         'calendar' => stackless_theme_icon('calendar', 14),
         'package' => stackless_theme_icon('package', 20),
+        'world' => stackless_theme_icon('world', 14),
+        'apple' => stackless_theme_icon('brand-apple', 18),
+        'google-play' => stackless_theme_icon('brand-google-play', 18),
     ];
 }
 
@@ -160,16 +165,20 @@ function stackless_theme_blocks_card_stars($rating): float
     return max(0.0, min(5.0, $rating));
 }
 
-/** The star icons for a rating, as empty stb-icon elements the render wrapper fills. */
-function stackless_theme_blocks_card_star_icons(float $rating): string
+/**
+ * The star icons for a rating, as empty stb-icon elements the render wrapper fills. $color is the
+ * class that colors them; a card that colors its stars in its own stylesheet passes ''.
+ */
+function stackless_theme_blocks_card_star_icons(float $rating, string $color = 'text-warning'): string
 {
     if ($rating <= 0) {
         return '';
     }
+    $class = $color !== '' ? ' ' . $color : '';
     $full = (int) floor($rating);
-    $stars = str_repeat('<span class="stb-icon-star-full text-warning"></span>', $full);
+    $stars = str_repeat('<span class="stb-icon-star-full' . $class . '"></span>', $full);
     if ($rating - $full >= 0.5) {
-        $stars .= '<span class="stb-icon-star-half text-warning"></span>';
+        $stars .= '<span class="stb-icon-star-half' . $class . '"></span>';
     }
     return $stars;
 }
@@ -1148,6 +1157,582 @@ function stackless_theme_blocks_card_podcast_episode(): void
         'audioUrl' => isset($item->enclosure) ? esc_url_raw((string) $item->enclosure->attributes()['url'], ['http', 'https']) : '',
         'episodeUrl' => esc_url_raw((string) $item->link, ['http', 'https']),
     ];
+    set_transient($cache_key, $data, HOUR_IN_SECONDS);
+    wp_send_json_success($data);
+}
+
+/* ------------------------------------------------------------------ Link, App and Person cards */
+
+/**
+ * The class attribute value of a card that takes its bottom margin from bridge.css and the block's
+ * own spacing settings: the card's name and variant, and no mb-* class.
+ */
+function stackless_theme_blocks_card_plain_classes(string $card, array $attributes): string
+{
+    return esc_attr('stb-' . $card . '-card stb-' . $card . '-card-' . stackless_theme_blocks_card_style($attributes));
+}
+
+/** A URL's host without "www.", or this site's host for a relative link. */
+function stackless_theme_blocks_card_host(string $url): string
+{
+    $host = (string) wp_parse_url($url, PHP_URL_HOST);
+    if ($host === '') {
+        $host = (string) wp_parse_url(home_url(), PHP_URL_HOST);
+    }
+    return strtolower((string) preg_replace('/^www\./i', '', $host));
+}
+
+/** Plain text on one line, cut to a length with an ellipsis. */
+function stackless_theme_blocks_card_clip($text, int $length): string
+{
+    $text = is_scalar($text) ? sanitize_text_field(html_entity_decode(wp_strip_all_tags((string) $text), ENT_QUOTES, 'UTF-8')) : '';
+    if (function_exists('mb_strlen') && mb_strlen($text) > $length) {
+        return rtrim(mb_substr($text, 0, $length - 1)) . '…';
+    }
+    return $text;
+}
+
+function stackless_theme_blocks_render_link_card(array $attributes, string $content = ''): string
+{
+    $url = stackless_theme_blocks_card_url($attributes, 'url');
+    if ($url === '') {
+        return '';
+    }
+    $host = stackless_theme_blocks_card_host($url);
+    $title = stackless_theme_blocks_card_text($attributes, 'title');
+    if ($title === '') {
+        $title = $host;
+    }
+    $description = stackless_theme_blocks_card_text($attributes, 'description');
+    $site = stackless_theme_blocks_card_text($attributes, 'siteName');
+    $style = stackless_theme_blocks_card_style($attributes);
+    $image = $style === 'compact' ? '' : stackless_theme_blocks_card_url($attributes, 'image');
+    $new_tab = !isset($attributes['newTab']) || $attributes['newTab'];
+    $rel = stackless_theme_blocks_cta_rel($url, $new_tab, (!empty($attributes['sponsored']) ? 'sponsored nofollow ' : '') . (!empty($attributes['nofollow']) ? 'nofollow' : ''));
+
+    // One link around the whole card, built from <span>s so it stays valid inside a paragraph too.
+    ob_start();
+    ?>
+    <div class="<?php echo stackless_theme_blocks_card_plain_classes('link', $attributes); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?><?php echo $image !== '' ? ' has-image' : ''; ?>">
+        <a href="<?php echo esc_url($url); ?>" class="stb-link-card-link"<?php echo $new_tab ? ' target="_blank"' : ''; ?><?php echo $rel; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
+            <span class="stb-link-card-body">
+                <span class="stb-link-card-title"><?php echo esc_html($title); ?></span>
+                <?php if ($description !== '') : ?>
+                    <span class="stb-link-card-desc"><?php echo esc_html($description); ?></span>
+                <?php endif; ?>
+                <span class="stb-link-card-site"><?php echo stackless_theme_blocks_card_icon('world'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php echo esc_html($site !== '' ? $site : $host); ?></span>
+            </span>
+            <?php if ($image !== '') : ?>
+                <span class="stb-link-card-image"><?php echo stackless_theme_blocks_image($image, 'large', ['alt' => '', 'loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+            <?php endif; ?>
+        </a>
+    </div>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * MobileApplication data for an App card. As with the Plugin and Theme cards, it needs a real
+ * price and real aggregated ratings, and returns an empty array without both.
+ */
+function stackless_theme_blocks_card_app_schema(array $a, string $name, float $rating, int $count, array $stores): array
+{
+    if (isset($a['schemaEnabled']) && !$a['schemaEnabled']) {
+        return [];
+    }
+    $price = trim((string) ($a['price'] ?? ''));
+    $currency = strtoupper((string) ($a['priceCurrency'] ?? 'USD'));
+    if ($name === '' || $rating < 1 || $count < 1 || !is_numeric($price) || (float) $price < 0 || !preg_match('/^[A-Z]{3}$/', $currency) || !$stores) {
+        return [];
+    }
+    $data = [
+        '@context' => 'https://schema.org',
+        '@type' => 'MobileApplication',
+        'name' => $name,
+        'operatingSystem' => implode(', ', array_keys($stores)),
+        'url' => reset($stores),
+        'offers' => ['@type' => 'Offer', 'price' => $price, 'priceCurrency' => $currency],
+        'aggregateRating' => ['@type' => 'AggregateRating', 'ratingValue' => $rating, 'ratingCount' => $count, 'bestRating' => 5, 'worstRating' => 1],
+    ];
+    foreach (['description' => 'description', 'applicationCategory' => 'category'] as $property => $field) {
+        $value = wp_strip_all_tags(stackless_theme_blocks_card_text($a, $field));
+        if ($value !== '') {
+            $data[$property] = $value;
+        }
+    }
+    $developer = wp_strip_all_tags(stackless_theme_blocks_card_text($a, 'developer'));
+    if ($developer !== '') {
+        $data['author'] = ['@type' => 'Organization', 'name' => $developer];
+    }
+    return $data;
+}
+
+function stackless_theme_blocks_render_app_card(array $attributes, string $content = ''): string
+{
+    $name = trim(stackless_theme_blocks_card_text($attributes, 'name'));
+    if ($name === '') {
+        return '';
+    }
+    $developer = stackless_theme_blocks_card_text($attributes, 'developer');
+    $description = stackless_theme_blocks_card_text($attributes, 'description');
+    $category = stackless_theme_blocks_card_text($attributes, 'category');
+    $icon = stackless_theme_blocks_card_url($attributes, 'icon');
+    $rating = stackless_theme_blocks_card_stars($attributes['rating'] ?? 0);
+    $rating_count = (int) ($attributes['ratingCount'] ?? 0);
+    $stars = stackless_theme_blocks_card_star_icons($rating, '');
+
+    // Keyed by operating system, as the structured data names them.
+    $stores = array_filter([
+        'iOS' => stackless_theme_blocks_card_url($attributes, 'appStoreUrl'),
+        'Android' => stackless_theme_blocks_card_url($attributes, 'playStoreUrl'),
+    ]);
+
+    $price = trim((string) ($attributes['price'] ?? ''));
+    $price_label = $price;
+    if (is_numeric($price)) {
+        $price_label = (float) $price === 0.0
+            ? __('Free', 'stackless-theme')
+            : number_format_i18n((float) $price, 2) . ' ' . strtoupper((string) ($attributes['priceCurrency'] ?? 'USD'));
+    }
+
+    $schema = stackless_theme_blocks_card_app_schema($attributes, wp_strip_all_tags($name), $rating, $rating_count, $stores);
+
+    ob_start();
+    ?>
+    <div class="<?php echo stackless_theme_blocks_card_plain_classes('app', $attributes); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>">
+        <?php echo stackless_theme_blocks_card_schema($schema, 'app-card'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded in the helper. ?>
+        <div class="stb-app-card-header">
+            <?php if ($icon !== '') : ?>
+                <?php echo stackless_theme_blocks_image($icon, 'medium', ['alt' => '', 'class' => 'stb-app-card-artwork', 'width' => 72, 'height' => 72, 'loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <?php endif; ?>
+            <div class="stb-app-card-identity">
+                <h3 class="stb-app-card-name"><?php echo esc_html($name); ?></h3>
+                <?php if ($developer !== '') : ?>
+                    <span class="stb-app-card-developer"><?php echo esc_html($developer); ?></span>
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php if ($description !== '') : ?>
+            <p class="stb-app-card-desc"><?php echo esc_html($description); ?></p>
+        <?php endif; ?>
+        <?php if ($stars !== '' || $category !== '' || $price_label !== '') : ?>
+            <div class="stb-app-card-meta">
+                <?php if ($stars !== '') : ?>
+                    <span class="stb-app-card-rating">
+                        <span class="stb-app-card-stars" aria-hidden="true"><?php echo $stars; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?></span>
+                        <span class="screen-reader-text"><?php
+                            /* translators: %s: star rating out of 5, e.g. 4.5 */
+                            echo esc_html(sprintf(__('Rated %s out of 5', 'stackless-theme'), fmod($rating, 1.0) === 0.0 ? number_format_i18n($rating, 0) : number_format_i18n($rating, 1)));
+                        ?></span>
+                        <span aria-hidden="true"><?php echo esc_html(number_format_i18n($rating, 1)); ?></span>
+                        <?php if ($rating_count > 0) : ?>
+                            <span class="stb-app-card-rating-count">(<?php echo esc_html(number_format_i18n($rating_count)); ?><span class="screen-reader-text"> <?php echo esc_html(_n('rating', 'ratings', $rating_count, 'stackless-theme')); ?></span>)</span>
+                        <?php endif; ?>
+                    </span>
+                <?php endif; ?>
+                <?php if ($category !== '') : ?>
+                    <span class="stb-app-card-category"><?php echo stackless_theme_blocks_card_icon('tag'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php echo esc_html($category); ?></span>
+                <?php endif; ?>
+                <?php if ($price_label !== '') : ?>
+                    <span class="stb-app-card-price"><?php echo esc_html($price_label); ?></span>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+        <?php if ($stores) : ?>
+            <div class="stb-app-card-actions">
+                <?php if (!empty($stores['iOS'])) : ?>
+                    <a href="<?php echo esc_url($stores['iOS']); ?>" class="button stb-app-card-button" target="_blank" rel="noopener"><?php echo stackless_theme_blocks_card_icon('brand-apple', 18); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php esc_html_e('App Store', 'stackless-theme'); ?></a>
+                <?php endif; ?>
+                <?php if (!empty($stores['Android'])) : ?>
+                    <a href="<?php echo esc_url($stores['Android']); ?>" class="button stb-app-card-button" target="_blank" rel="noopener"><?php echo stackless_theme_blocks_card_icon('brand-google-play', 18); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php esc_html_e('Google Play', 'stackless-theme'); ?></a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/**
+ * The icon and the name for one of a Person card's links, from where it points: a network by its
+ * domain, a mailto: address, or any other site.
+ *
+ * @return array{0: string, 1: string} Icon name and label.
+ */
+function stackless_theme_blocks_card_person_link(string $url): array
+{
+    $networks = stackless_theme_blocks_card_person_networks();
+    if (stripos($url, 'mailto:') === 0) {
+        return $networks['mailto:'];
+    }
+    $host = stackless_theme_blocks_card_host($url);
+    foreach ($networks as $domain => $network) {
+        if ($host === $domain || substr($host, -strlen('.' . $domain)) === '.' . $domain) {
+            return $network;
+        }
+    }
+    // A Mastodon server can have any address; most name the network in theirs.
+    if (strpos($host, 'mastodon') !== false || strpos($host, 'mstdn') !== false) {
+        return $networks['mastodon'];
+    }
+    return $networks['*'];
+}
+
+/**
+ * The networks a Person card knows, by domain, each with its icon and name. Three keys are not
+ * domains: "mailto:" for an email address, "mastodon" for a Mastodon server and "*" for any
+ * other site. The editor script reads the same list.
+ *
+ * @return array<string, array{0: string, 1: string}>
+ */
+function stackless_theme_blocks_card_person_networks(): array
+{
+    return [
+        'x.com' => ['brand-x', 'X'],
+        'twitter.com' => ['brand-x', 'X'],
+        'linkedin.com' => ['brand-linkedin', 'LinkedIn'],
+        'github.com' => ['brand-github', 'GitHub'],
+        'facebook.com' => ['brand-facebook', 'Facebook'],
+        'instagram.com' => ['brand-instagram', 'Instagram'],
+        'youtube.com' => ['brand-youtube', 'YouTube'],
+        'tiktok.com' => ['brand-tiktok', 'TikTok'],
+        'threads.net' => ['brand-threads', 'Threads'],
+        'threads.com' => ['brand-threads', 'Threads'],
+        'bsky.app' => ['brand-bluesky', 'Bluesky'],
+        'pinterest.com' => ['brand-pinterest', 'Pinterest'],
+        'reddit.com' => ['brand-reddit', 'Reddit'],
+        't.me' => ['brand-telegram', 'Telegram'],
+        'wa.me' => ['brand-whatsapp', 'WhatsApp'],
+        'wordpress.org' => ['brand-wordpress', 'WordPress.org'],
+        'mailto:' => ['mail', __('Email', 'stackless-theme')],
+        'mastodon' => ['brand-mastodon', 'Mastodon'],
+        '*' => ['world', __('Website', 'stackless-theme')],
+    ];
+}
+
+/** The Person card's networks and their icons, for the editor preview. */
+function stackless_theme_blocks_card_person_editor_data(): array
+{
+    $networks = stackless_theme_blocks_card_person_networks();
+    $icons = [];
+    foreach ($networks as $network) {
+        $icons[$network[0]] = $icons[$network[0]] ?? stackless_theme_icon($network[0], 18);
+    }
+    return ['networks' => $networks, 'icons' => $icons];
+}
+
+function stackless_theme_blocks_render_person_card(array $attributes, string $content = ''): string
+{
+    $name = trim(stackless_theme_blocks_card_text($attributes, 'name'));
+    if ($name === '') {
+        return '';
+    }
+    $role = implode(', ', array_filter([
+        trim(stackless_theme_blocks_card_text($attributes, 'role')),
+        trim(stackless_theme_blocks_card_text($attributes, 'organization')),
+    ]));
+    $bio = trim(stackless_theme_blocks_text($attributes['bio'] ?? ''));
+    $image = stackless_theme_blocks_card_url($attributes, 'image');
+    $url = stackless_theme_blocks_card_url($attributes, 'url');
+    $external = $url !== '' && stackless_theme_blocks_card_host($url) !== stackless_theme_blocks_card_host(home_url());
+
+    $links = [];
+    foreach ((array) ($attributes['links'] ?? []) as $link) {
+        $link = is_string($link) ? esc_url_raw(trim($link), ['http', 'https', 'mailto']) : '';
+        if ($link !== '') {
+            $links[] = $link;
+        }
+    }
+
+    $schema = [];
+    if (!isset($attributes['schemaEnabled']) || $attributes['schemaEnabled']) {
+        $schema = ['@context' => 'https://schema.org', '@type' => 'Person', 'name' => wp_strip_all_tags($name)];
+        foreach (['jobTitle' => 'role', 'description' => 'bio'] as $property => $field) {
+            $value = trim(wp_strip_all_tags(stackless_theme_blocks_card_text($attributes, $field)));
+            if ($value !== '') {
+                $schema[$property] = $value;
+            }
+        }
+        $organization = trim(wp_strip_all_tags(stackless_theme_blocks_card_text($attributes, 'organization')));
+        if ($organization !== '') {
+            $schema['worksFor'] = ['@type' => 'Organization', 'name' => $organization];
+        }
+        if ($image !== '') {
+            $schema['image'] = $image;
+        }
+        if ($url !== '') {
+            $schema['url'] = $url;
+        }
+        $same_as = array_values(array_filter($links, static fn(string $link): bool => stripos($link, 'mailto:') !== 0));
+        if ($same_as) {
+            $schema['sameAs'] = $same_as;
+        }
+    }
+
+    ob_start();
+    ?>
+    <div class="<?php echo stackless_theme_blocks_card_plain_classes('person', $attributes); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>">
+        <?php echo stackless_theme_blocks_card_schema($schema, 'person-card'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded in the helper. ?>
+        <?php if ($image !== '') : ?>
+            <div class="stb-person-card-photo"><?php echo stackless_theme_blocks_image($image, 'medium', ['alt' => $name, 'loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+        <?php endif; ?>
+        <div class="stb-person-card-body">
+            <h3 class="stb-person-card-name"><?php if ($url !== '') : ?><a href="<?php echo esc_url($url); ?>"<?php echo $external ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html($name); ?></a><?php else : ?><?php echo esc_html($name); ?><?php endif; ?></h3>
+            <?php if ($role !== '') : ?>
+                <p class="stb-person-card-role"><?php echo esc_html($role); ?></p>
+            <?php endif; ?>
+            <?php if ($bio !== '') : ?>
+                <p class="stb-person-card-bio"><?php echo $bio; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses in stackless_theme_blocks_text(). ?></p>
+            <?php endif; ?>
+            <?php if ($links) : ?>
+                <div class="stb-person-card-links">
+                    <?php foreach ($links as $link) : ?>
+                        <?php
+                        [$icon, $label] = stackless_theme_blocks_card_person_link($link);
+                        $svg = stackless_theme_blocks_card_icon($icon, 18, '');
+                        if ($svg === '') {
+                            $svg = stackless_theme_blocks_card_icon('world', 18, '');
+                        }
+                        ?>
+                        <a href="<?php echo esc_url($link, ['http', 'https', 'mailto']); ?>" class="stb-person-card-link" aria-label="<?php echo esc_attr($label . ' (' . wp_strip_all_tags($name) . ')'); ?>"<?php echo stripos($link, 'mailto:') === 0 ? '' : ' target="_blank" rel="noopener"'; ?>><?php echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?></a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+    <?php
+    return (string) ob_get_clean();
+}
+
+/* ------------------------------------------------------------------ Reading a page for a card */
+
+/**
+ * Reads a public web page for the Link and App cards: its <title>, its <meta> tags by property or
+ * name, and the JSON-LD it carries. An empty array when the page cannot be read.
+ *
+ * wp_safe_remote_get() refuses private and local addresses. Eight seconds and a 2 MB cap keep a
+ * slow or oversized page from hanging the editor. The cap is that high because some stores print
+ * over a megabyte of script ahead of the tags a card needs (Google Play does).
+ *
+ * @return array{title?: string, meta?: array<string, string>, jsonld?: array<int, array>}
+ */
+function stackless_theme_blocks_card_page(string $url): array
+{
+    $args = (array) apply_filters('stackless_theme_blocks_card_request_args', [
+        'timeout' => 8,
+        'redirection' => 3,
+        'limit_response_size' => 2 * MB_IN_BYTES,
+        'headers' => [
+            'Accept' => 'text/html,application/xhtml+xml',
+            'Accept-Language' => 'en',
+            'User-Agent' => 'Mozilla/5.0 (compatible; Stackless-Theme-Blocks; link preview)',
+        ],
+    ], $url);
+    $response = wp_safe_remote_get($url, $args);
+    if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
+        return [];
+    }
+    $type = (string) wp_remote_retrieve_header($response, 'content-type');
+    $html = (string) wp_remote_retrieve_body($response);
+    if ($html === '' || ($type !== '' && stripos($type, 'html') === false) || !class_exists('WP_HTML_Tag_Processor')) {
+        return [];
+    }
+
+    // The tag processor reads UTF-8. A page in another encoding says so in its header or its head.
+    $charset = '';
+    if (preg_match('/charset=["\']?([\w-]+)/i', $type, $m) || preg_match('/<meta[^>]+charset=["\']?([\w-]+)/i', substr($html, 0, 4096), $m)) {
+        $charset = strtoupper($m[1]);
+    }
+    if ($charset !== '' && $charset !== 'UTF-8' && function_exists('mb_convert_encoding') && in_array($charset, array_map('strtoupper', mb_list_encodings()), true)) {
+        $html = (string) mb_convert_encoding($html, 'UTF-8', $charset);
+    }
+
+    $page = ['title' => '', 'meta' => [], 'jsonld' => []];
+    $tags = new WP_HTML_Tag_Processor($html);
+    while ($tags->next_tag()) {
+        $tag = $tags->get_tag();
+        if ($tag === 'META') {
+            $key = $tags->get_attribute('property');
+            if (!is_string($key) || $key === '') {
+                $key = $tags->get_attribute('name');
+            }
+            $value = $tags->get_attribute('content');
+            if (is_string($key) && is_string($value) && trim($value) !== '') {
+                $key = strtolower(trim($key));
+                // The first of a repeated tag wins, as it does for the sites that read these.
+                if ($key !== '' && !isset($page['meta'][$key])) {
+                    $page['meta'][$key] = trim($value);
+                }
+            }
+        } elseif ($tag === 'TITLE' && $page['title'] === '') {
+            $page['title'] = trim((string) $tags->get_modifiable_text());
+        } elseif ($tag === 'SCRIPT' && strtolower((string) $tags->get_attribute('type')) === 'application/ld+json') {
+            $data = json_decode((string) $tags->get_modifiable_text(), true);
+            if (is_array($data)) {
+                $page['jsonld'][] = $data;
+            }
+        }
+    }
+    return $page;
+}
+
+/** The first of a page's meta tags that has a value. */
+function stackless_theme_blocks_card_page_meta(array $page, array $keys): string
+{
+    foreach ($keys as $key) {
+        if (!empty($page['meta'][$key])) {
+            return (string) $page['meta'][$key];
+        }
+    }
+    return '';
+}
+
+/** Checks the nonce and the user for a card lookup, and returns the URL the editor sent. */
+function stackless_theme_blocks_card_lookup_url(): string
+{
+    check_ajax_referer('stackless_card_image', 'nonce');
+    if (!current_user_can('edit_posts')) {
+        wp_send_json_error(__('You do not have permission to fetch pages.', 'stackless-theme'), 403);
+    }
+    $url = isset($_POST['url']) ? esc_url_raw(trim((string) wp_unslash($_POST['url'])), ['http', 'https']) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified above, sanitized by esc_url_raw().
+    if ($url === '' || !wp_http_validate_url($url)) {
+        wp_send_json_error(__('Enter a full web address, starting with https://.', 'stackless-theme'));
+    }
+    return $url;
+}
+
+/** Reads a page's title, description, image and site name for the Link card. Cached for an hour. */
+add_action('wp_ajax_stackless_fetch_link_preview', 'stackless_theme_blocks_card_link_preview');
+function stackless_theme_blocks_card_link_preview(): void
+{
+    $url = stackless_theme_blocks_card_lookup_url();
+    $cache_key = 'stackless_link_' . md5($url);
+    $cached = get_transient($cache_key);
+    if (is_array($cached)) {
+        wp_send_json_success($cached);
+    }
+
+    $page = stackless_theme_blocks_card_page($url);
+    $title = $page ? stackless_theme_blocks_card_page_meta($page, ['og:title', 'twitter:title']) : '';
+    if ($title === '' && $page) {
+        $title = (string) $page['title'];
+    }
+    if ($title === '') {
+        wp_send_json_error(__('The page could not be read. Type the title and description by hand.', 'stackless-theme'));
+    }
+    $image = stackless_theme_blocks_card_page_meta($page, ['og:image:secure_url', 'og:image', 'og:image:url', 'twitter:image', 'twitter:image:src']);
+    if ($image !== '') {
+        $image = WP_Http::make_absolute_url($image, $url);
+    }
+    $data = [
+        'title' => stackless_theme_blocks_card_clip($title, 140),
+        'description' => stackless_theme_blocks_card_clip(stackless_theme_blocks_card_page_meta($page, ['og:description', 'twitter:description', 'description']), 220),
+        'image' => esc_url_raw($image, ['http', 'https']),
+        'siteName' => stackless_theme_blocks_card_clip(stackless_theme_blocks_card_page_meta($page, ['og:site_name', 'application-name']), 60),
+    ];
+    set_transient($cache_key, $data, HOUR_IN_SECONDS);
+    wp_send_json_success($data);
+}
+
+/** An App Store app, from Apple's lookup service. */
+function stackless_theme_blocks_card_app_store(string $url): array
+{
+    $path = (string) wp_parse_url($url, PHP_URL_PATH);
+    if (!preg_match('~/id(\d+)~', $path, $id)) {
+        return [];
+    }
+    // Ratings and prices differ by storefront; the link names it: apps.apple.com/gb/app/...
+    $country = preg_match('~^/([a-z]{2})/~i', $path, $m) ? strtolower($m[1]) : 'us';
+    $data = stackless_theme_blocks_card_json('https://itunes.apple.com/lookup?id=' . $id[1] . '&country=' . $country);
+    $app = isset($data['results'][0]) && is_array($data['results'][0]) ? $data['results'][0] : [];
+    if (empty($app['trackName'])) {
+        return [];
+    }
+    $currency = strtoupper((string) ($app['currency'] ?? ''));
+    $store_url = (string) strtok((string) ($app['trackViewUrl'] ?? $url), '?');
+    return [
+        'name' => stackless_theme_blocks_card_clip($app['trackName'], 120),
+        'developer' => stackless_theme_blocks_card_clip($app['artistName'] ?? ($app['sellerName'] ?? ''), 80),
+        'description' => stackless_theme_blocks_card_clip($app['description'] ?? '', 220),
+        'icon' => esc_url_raw((string) ($app['artworkUrl512'] ?? ($app['artworkUrl100'] ?? '')), ['https']),
+        'category' => stackless_theme_blocks_card_clip($app['primaryGenreName'] ?? '', 40),
+        'rating' => isset($app['averageUserRating']) ? round((float) $app['averageUserRating'], 1) : 0,
+        'ratingCount' => (int) ($app['userRatingCount'] ?? 0),
+        'price' => isset($app['price']) && is_numeric($app['price']) ? (string) (float) $app['price'] : '',
+        'priceCurrency' => preg_match('/^[A-Z]{3}$/', $currency) ? $currency : 'USD',
+        'appStoreUrl' => esc_url_raw($store_url, ['https']),
+    ];
+}
+
+/**
+ * A Google Play app, from its public page: the structured data the page carries, then its Open
+ * Graph tags. Google has no lookup service for the store.
+ */
+function stackless_theme_blocks_card_play_store(string $url): array
+{
+    parse_str((string) wp_parse_url($url, PHP_URL_QUERY), $query);
+    $id = isset($query['id']) && is_string($query['id']) ? $query['id'] : '';
+    if (!preg_match('/^[A-Za-z0-9._]+$/', $id)) {
+        return [];
+    }
+    $language = isset($query['hl']) && is_string($query['hl']) && preg_match('/^[A-Za-z_-]{2,10}$/', $query['hl']) ? $query['hl'] : 'en';
+    $store_url = 'https://play.google.com/store/apps/details?id=' . rawurlencode($id);
+    $page = stackless_theme_blocks_card_page($store_url . '&hl=' . rawurlencode($language));
+    if (!$page) {
+        return [];
+    }
+    $app = [];
+    foreach ($page['jsonld'] as $entry) {
+        if (isset($entry['@type'], $entry['name']) && is_string($entry['@type']) && substr($entry['@type'], -11) === 'Application') {
+            $app = $entry;
+            break;
+        }
+    }
+    $name = isset($app['name']) && is_scalar($app['name']) ? (string) $app['name'] : '';
+    if ($name === '') {
+        // "Name - Apps on Google Play": the store's suffix follows the last dash.
+        $name = (string) preg_replace('/\s+[-–]\s+[^-–]*Google Play\s*$/u', '', stackless_theme_blocks_card_page_meta($page, ['og:title']) ?: (string) $page['title']);
+    }
+    if (trim($name) === '') {
+        return [];
+    }
+    $offer = isset($app['offers']) && is_array($app['offers']) ? (isset($app['offers'][0]) && is_array($app['offers'][0]) ? $app['offers'][0] : $app['offers']) : [];
+    $rating = isset($app['aggregateRating']) && is_array($app['aggregateRating']) ? $app['aggregateRating'] : [];
+    $currency = strtoupper((string) ($offer['priceCurrency'] ?? ''));
+    $category = isset($app['applicationCategory']) && is_scalar($app['applicationCategory']) ? ucwords(strtolower(str_replace('_', ' ', (string) $app['applicationCategory']))) : '';
+    $image = isset($app['image']) && is_string($app['image']) ? $app['image'] : stackless_theme_blocks_card_page_meta($page, ['og:image']);
+    return [
+        'name' => stackless_theme_blocks_card_clip($name, 120),
+        'developer' => stackless_theme_blocks_card_clip($app['author']['name'] ?? '', 80),
+        'description' => stackless_theme_blocks_card_clip(isset($app['description']) && is_scalar($app['description']) ? $app['description'] : stackless_theme_blocks_card_page_meta($page, ['og:description', 'description']), 220),
+        'icon' => esc_url_raw((string) $image, ['https']),
+        'category' => stackless_theme_blocks_card_clip($category, 40),
+        'rating' => isset($rating['ratingValue']) && is_numeric($rating['ratingValue']) ? round((float) $rating['ratingValue'], 1) : 0,
+        'ratingCount' => isset($rating['ratingCount']) && is_numeric($rating['ratingCount']) ? (int) $rating['ratingCount'] : 0,
+        'price' => isset($offer['price']) && is_numeric($offer['price']) ? (string) (float) $offer['price'] : '',
+        'priceCurrency' => preg_match('/^[A-Z]{3}$/', $currency) ? $currency : 'USD',
+        'playStoreUrl' => $store_url,
+    ];
+}
+
+/** Looks an app up for the App card from its App Store or Google Play link. Cached for an hour. */
+add_action('wp_ajax_stackless_fetch_app', 'stackless_theme_blocks_card_app_lookup');
+function stackless_theme_blocks_card_app_lookup(): void
+{
+    $url = stackless_theme_blocks_card_lookup_url();
+    $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+    if (!in_array($host, ['apps.apple.com', 'itunes.apple.com', 'play.google.com'], true)) {
+        wp_send_json_error(__('Enter an App Store or Google Play link.', 'stackless-theme'));
+    }
+    $cache_key = 'stackless_app_' . md5($url);
+    $cached = get_transient($cache_key);
+    if (is_array($cached)) {
+        wp_send_json_success($cached);
+    }
+    $data = $host === 'play.google.com' ? stackless_theme_blocks_card_play_store($url) : stackless_theme_blocks_card_app_store($url);
+    if (!$data) {
+        wp_send_json_error(__('The app could not be found. Check the link, or type the details by hand.', 'stackless-theme'));
+    }
     set_transient($cache_key, $data, HOUR_IN_SECONDS);
     wp_send_json_success($data);
 }

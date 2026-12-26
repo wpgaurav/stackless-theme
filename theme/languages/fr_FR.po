@@ -6366,3 +6366,444 @@ msgstr "Moyenne"
 msgctxt "Shadow name"
 msgid "Large"
 msgstr "Grande"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/coupon.js
+msgid "Coupon"
+msgstr "Coupon"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/coupon.js
+msgid "A deal with its discount, a code to copy, an expiry date and a button."
+msgstr "Une offre avec sa remise, un code à copier, une date d'expiration et un bouton."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/tabs.js
+msgid "Tabs"
+msgstr "Onglets"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/tabs.js
+msgid "Panels of content behind a row of tabs."
+msgstr "Des panneaux de contenu derrière une rangée d'onglets."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/tabs.js
+msgid "Tab"
+msgstr "Onglet"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/tabs.js
+msgid "One tab: its title and the blocks it shows."
+msgstr "Un onglet : son titre et les blocs qu'il affiche."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/timeline.js
+msgid "Timeline"
+msgstr "Chronologie"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/timeline.js
+msgid "Dated entries along a line, for histories, changelogs and roadmaps."
+msgstr "Des entrées datées le long d'une ligne, pour les historiques, les journaux des modifications et les feuilles de route."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/timeline.js
+msgid "Timeline Item"
+msgstr "Élément de chronologie"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/timeline.js
+msgid "One entry: a date, a title and what happened."
+msgstr "Une entrée : une date, un titre et ce qui s'est passé."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/link-card.js
+msgid "Link Card"
+msgstr "Carte de lien"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/link-card.js
+msgid "Preview any web page as a card. Fetch its title, description and image automatically."
+msgstr "Affiche n'importe quelle page web sous forme de carte. Récupère automatiquement son titre, sa description et son image."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/app-card.js
+msgid "App Card"
+msgstr "Carte d'application"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/app-card.js
+msgid "Display a mobile app with its icon, rating, price and store buttons. Fetch data automatically from the App Store or Google Play."
+msgstr "Affiche une application mobile avec son icône, sa note, son prix et les boutons des boutiques. Récupère automatiquement les données depuis l'App Store ou Google Play."
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/person-card.js
+msgid "Person Card"
+msgstr "Carte de personne"
+
+#: inc/blocks/blocks.php
+#: assets/js/blocks/editor/person-card.js
+msgid "Introduce a person with a photo, role, short bio and links."
+msgstr "Présente une personne avec une photo, un rôle, une courte biographie et des liens."
+
+#: inc/blocks/cards.php
+#: assets/js/blocks/editor/app-card.js
+msgid "App Store"
+msgstr "App Store"
+
+#: inc/blocks/cards.php
+#: assets/js/blocks/editor/app-card.js
+msgid "Google Play"
+msgstr "Google Play"
+
+#: inc/blocks/cards.php
+msgid "Email"
+msgstr "E-mail"
+
+#: inc/blocks/cards.php
+msgid "You do not have permission to fetch pages."
+msgstr "Vous n'avez pas l'autorisation de récupérer des pages."
+
+#: inc/blocks/cards.php
+msgid "Enter a full web address, starting with https://."
+msgstr "Saisissez une adresse web complète, commençant par https://."
+
+#: inc/blocks/cards.php
+#: assets/js/blocks/editor/link-card.js
+msgid "The page could not be read. Type the title and description by hand."
+msgstr "La page n'a pas pu être lue. Saisissez le titre et la description à la main."
+
+#: inc/blocks/cards.php
+#: assets/js/blocks/editor/app-card.js
+msgid "Enter an App Store or Google Play link."
+msgstr "Saisissez un lien App Store ou Google Play."
+
+#: inc/blocks/cards.php
+#: assets/js/blocks/editor/app-card.js
+msgid "The app could not be found. Check the link, or type the details by hand."
+msgstr "L'application est introuvable. Vérifiez le lien ou saisissez les informations à la main."
+
+#: inc/blocks/coupon.php
+#: assets/js/blocks/editor/coupon.js
+msgid "Get Deal"
+msgstr "Voir l'offre"
+
+#. translators: %s: a date, e.g. December 31, 2026.
+#: inc/blocks/coupon.php
+#: assets/js/blocks/editor/coupon.js
+msgid "Expires %s"
+msgstr "Expire le %s"
+
+#. translators: %s: a date, e.g. December 31, 2026.
+#: inc/blocks/coupon.php
+#: assets/js/blocks/editor/coupon.js
+msgid "Expired %s"
+msgstr "Expiré le %s"
+
+#. translators: %s: a coupon code.
+#: inc/blocks/coupon.php
+msgid "Copy the code %s"
+msgstr "Copier le code %s"
+
+#: inc/blocks/coupon.php
+#: assets/js/blocks/editor/coupon.js
+msgid "Copy"
+msgstr "Copier"
+
+#: inc/blocks/coupon.php
+msgid "Copied"
+msgstr "Copié"
+
+#. translators: %d: the tab's position, starting at 1.
+#: inc/blocks/tabs.php
+#: assets/js/blocks/editor/tabs.js
+msgid "Tab %d"
+msgstr "Onglet %d"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Fetch from a store"
+msgstr "Récupérer depuis une boutique"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "App Store link"
+msgstr "Lien App Store"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Google Play link"
+msgstr "Lien Google Play"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Fetch App Data"
+msgstr "Récupérer les données de l'application"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "App details"
+msgstr "Détails de l'application"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "App name"
+msgstr "Nom de l'application"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Developer"
+msgstr "Développeur"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Rating (0 to 5)"
+msgstr "Note (de 0 à 5)"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Number of ratings"
+msgstr "Nombre de notes"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Price"
+msgstr "Prix"
+
+#: assets/js/blocks/editor/app-card.js
+msgid "A number, with 0 for a free app. Other text shows as typed."
+msgstr "Un nombre, 0 pour une application gratuite. Tout autre texte s'affiche tel quel."
+
+#: assets/js/blocks/editor/app-card.js
+msgid "A three-letter code such as USD."
+msgstr "Un code à trois lettres, comme USD."
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Tells search engines about the app. Needs a rating, a number of ratings and a numeric price."
+msgstr "Renseigne les moteurs de recherche sur l'application. Nécessite une note, un nombre de notes et un prix numérique."
+
+#: assets/js/blocks/editor/app-card.js
+msgid "Paste the app's App Store or Google Play link. Add the other store's link in the sidebar afterwards."
+msgstr "Collez le lien App Store ou Google Play de l'application. Ajoutez ensuite le lien de l'autre boutique dans la colonne latérale."
+
+#: assets/js/blocks/editor/app-card.js
+msgid "App Store or Google Play link"
+msgstr "Lien App Store ou Google Play"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Ticket"
+msgstr "Ticket"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Save on every annual plan"
+msgstr "Économisez sur toutes les offres annuelles"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Deal"
+msgstr "Offre"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Coupon code"
+msgstr "Code du coupon"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Leave empty for a deal that needs no code."
+msgstr "Laissez vide pour une offre sans code."
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Deal link"
+msgstr "Lien de l'offre"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Leave empty for \"Get Deal\"."
+msgstr "Laissez vide pour « Voir l'offre »."
+
+#: assets/js/blocks/editor/coupon.js
+#: assets/js/blocks/editor/link-card.js
+msgid "Sponsored link"
+msgstr "Lien sponsorisé"
+
+#: assets/js/blocks/editor/coupon.js
+#: assets/js/blocks/editor/link-card.js
+msgid "Adds rel=\"sponsored nofollow\". Links under /go/ get it without this."
+msgstr "Ajoute rel=\"sponsored nofollow\". Les liens sous /go/ le reçoivent sans cette option."
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Expiry"
+msgstr "Expiration"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Last day"
+msgstr "Dernier jour"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "The coupon ends at midnight on this day, in the site's time zone. Leave empty for no end."
+msgstr "Le coupon prend fin à minuit ce jour-là, dans le fuseau horaire du site. Laissez vide pour ne pas fixer de fin."
+
+#: assets/js/blocks/editor/coupon.js
+msgid "After the last day"
+msgstr "Après le dernier jour"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Mark the coupon as expired"
+msgstr "Marquer le coupon comme expiré"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Hide the coupon"
+msgstr "Masquer le coupon"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "This coupon has ended and is hidden on the site."
+msgstr "Ce coupon a pris fin et il est masqué sur le site."
+
+#: assets/js/blocks/editor/coupon.js
+msgid "40% OFF"
+msgstr "-40 %"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "What the deal is"
+msgstr "En quoi consiste l'offre"
+
+#: assets/js/blocks/editor/coupon.js
+msgid "Terms, or who it is for"
+msgstr "Conditions, ou à qui elle s'adresse"
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Enter a link first."
+msgstr "Saisissez d'abord un lien."
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Fetch preview"
+msgstr "Récupérer l'aperçu"
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Web address"
+msgstr "Adresse web"
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Add rel=\"nofollow\""
+msgstr "Ajouter rel=\"nofollow\""
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Card details"
+msgstr "Détails de la carte"
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Site name"
+msgstr "Nom du site"
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Large image"
+msgstr "Grande image"
+
+#: assets/js/blocks/editor/link-card.js
+msgid "Paste a link to show it as a card with its title, description and image."
+msgstr "Collez un lien pour l'afficher sous forme de carte avec son titre, sa description et son image."
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Mathematician"
+msgstr "Mathématicienne"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Wrote the first published program for a computer that had not been built yet."
+msgstr "A écrit le premier programme publié pour un ordinateur qui n'avait pas encore été construit."
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Replace photo"
+msgstr "Remplacer la photo"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Choose a photo"
+msgstr "Choisir une photo"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Fill from a site author"
+msgstr "Remplir à partir d'un auteur du site"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Copies the name, bio, website and profile picture. Nothing stays linked to the profile."
+msgstr "Copie le nom, la biographie, le site web et la photo de profil. Rien ne reste lié au profil."
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Choose an author…"
+msgstr "Choisissez un auteur…"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Website or profile"
+msgstr "Site web ou profil"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "The name links here."
+msgstr "Le nom renvoie ici."
+
+#. translators: %d: the link's position, starting at 1.
+#: assets/js/blocks/editor/person-card.js
+msgid "Link %d"
+msgstr "Lien %d"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Remove link"
+msgstr "Retirer le lien"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Add a link"
+msgstr "Ajouter un lien"
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Each link gets its network's icon. Use mailto: for an email address."
+msgstr "Chaque lien reçoit l'icône de son réseau. Utilisez mailto: pour une adresse e-mail."
+
+#: assets/js/blocks/editor/person-card.js
+msgid "Tells search engines who this person is: name, role, photo and links."
+msgstr "Indique aux moteurs de recherche qui est cette personne : nom, rôle, photo et liens."
+
+#: assets/js/blocks/editor/person-card.js
+msgid "A sentence or two about them"
+msgstr "Une phrase ou deux à son sujet"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Pills"
+msgstr "Pastilles"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Tab alignment"
+msgstr "Alignement des onglets"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Start"
+msgstr "Début"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Fill the row"
+msgstr "Remplir la rangée"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "On phones"
+msgstr "Sur téléphone"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "An accordion stacks the tabs, so no title is cut off or scrolled out of view."
+msgstr "Un accordéon empile les onglets : aucun titre n'est coupé ni hors de vue."
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Accordion"
+msgstr "Accordéon"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "A row of tabs that scrolls"
+msgstr "Une rangée d'onglets défilante"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Says what the tabs are for to people using a screen reader. Not shown on the page."
+msgstr "Indique à quoi servent les onglets aux personnes qui utilisent un lecteur d'écran. N'apparaît pas sur la page."
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Add a tab"
+msgstr "Ajouter un onglet"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "What this tab shows…"
+msgstr "Ce que cet onglet affiche…"
+
+#: assets/js/blocks/editor/tabs.js
+msgid "Tab title"
+msgstr "Titre de l'onglet"
+
+#: assets/js/blocks/editor/timeline.js
+msgid "What happened…"
+msgstr "Ce qui s'est passé…"
+
+#: assets/js/blocks/editor/timeline.js
+msgid "Alternating"
+msgstr "Alterné"

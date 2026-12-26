@@ -385,6 +385,7 @@ Block filters:
 | `stackless_theme_blocks_related_image_size` | The image size for Related Content thumbnails. |
 | `stackless_theme_blocks_refresh_cards` | Whether the Plugin, Theme, GitHub and npm cards refresh their stats (`true, $type`). Return false and they print the saved values and make no outside requests. |
 | `stackless_theme_blocks_card_schema` | A card's structured data (`$data, $slug`). Return an empty array to print none. |
+| `stackless_theme_blocks_card_request_args` | The arguments of a card's outside request (`$args, $url`): its timeout, size cap and headers. Covers the stats refresh, and the page and App Store lookups the Link and App cards make when the editor asks. |
 | `stackless_theme_blocks_core_styles`, `stackless_theme_blocks_core_legacy_styles_enabled` | The core block style variations, and whether the older ones show in the style picker. |
 | `stackless_theme_blocks_slider_heights` | The Slider's height presets (`small`, `medium`, `large` => CSS length). |
 | `stackless_theme_blocks_carousel_gaps` | The Carousel's gap presets (`none`, `small`, `medium`, `large` => CSS length). |
@@ -392,6 +393,7 @@ Block filters:
 | `stackless_theme_blocks_faq_schema` | The page's FAQPage data before it prints (`$data`). Return an empty value to print none. |
 | `stackless_theme_blocks_schema_owner` | Who prints a schema type on this page, `'theme'` or `'plugin'` (`$owner, $type`). |
 | `stackless_theme_blocks_step_title_tag` | The Step title's tag (`'h4', $attributes`): `h2` to `h6`, `p` or `div`. |
+| `stackless_theme_blocks_timeline_title_tag` | The Timeline Item title's tag (`'h4', $attributes`): `h2` to `h6`, `p` or `div`. |
 | `stackless_theme_blocks_affiliate_prefixes` | Same-site path prefixes that mark an affiliate redirect (`['/go/']`). |
 | `stackless_theme_blocks_is_affiliate_url` | Whether a link is an affiliate redirect (`$is, $url`). |
 | `stackless_theme_blocks_section_trusted` | Whether a Section value may print unfiltered (`$trusted, $kind, $value, $post`); `$kind` is `css`, `tag` or `attributes`. |
@@ -450,6 +452,10 @@ A FAQ Item's answer and a Step's body are inner blocks: paragraphs, lists, image
 - **Answers.** A closed answer carries `hidden="until-found"`, so find-in-page and links to a text fragment reach it. `assets/js/blocks/faq.js` opens the item on `beforematch`, closing the others unless the FAQ has `data-accordion-multi`. The question is a `<button>` inside `role="heading" aria-level="3"`, so it stays out of the table of contents.
 - **Step numbers.** A Step without a typed number prints an empty `.stb-step-number`, and `steps.css` numbers it by its position with a CSS counter. A typed number wins.
 - **Step titles** are `<h4 class="stb-step-title">`, so they stay out of a table of contents that lists h2 and h3. Change the tag with `stackless_theme_blocks_step_title_tag`.
+- **Timeline titles** are `<h4 class="stb-timeline-title">` for the same reason. Change the tag with `stackless_theme_blocks_timeline_title_tag`.
+- **Tabs.** Each Tab prints its panel and a button with its title, and the Tabs block builds the row of tabs from what its tabs reported while they rendered. `tabs.css` shows the buttons instead of the row on phones (an accordion) and when scripts are off, where every panel is open. `assets/js/blocks/tabs.js` switches panels, handles the arrow, Home and End keys, and opens the tab that holds a link's target.
+- **Coupons.** A coupon past its last day is marked as expired, or left out, when the page is built. `assets/js/blocks/coupon.js` does the same in the browser from `data-expires`, so a cached page does not show a dead coupon as live.
+- **Link and App cards** save what the editor fetched and render from it, like the other cards. The lookups run through `admin-ajax.php` for users who can edit posts, refuse private and local addresses, and are cached for an hour.
 
 #### FAQ schema
 

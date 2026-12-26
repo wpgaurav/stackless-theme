@@ -284,3 +284,128 @@
 	margin: 0;
 	scroll-snap-align: start;
 }
+
+/*------------------------------*\
+	$TABS
+\*------------------------------*/
+
+/* A tab in the editor is its panel alone: the row of tabs above it stands in for the button the
+   front end prints, so the panel takes the spacing tabs.css gives .stb-tab > .stb-tab-panel. */
+.stb-tabs-editor > .stb-tabs-panels > .stb-tab-panel {
+	padding-block-start: var(--space-single);
+}
+
+.stb-tabs-editor.is-style-boxed > .stb-tabs-panels > .stb-tab-panel {
+	padding: var(--space-single);
+}
+
+.stb-tabs-editor > .stb-tabs-panels > .stb-tab-panel > :first-child {
+	margin-block-start: 0;
+}
+
+.stb-tabs-editor > .stb-tabs-panels > .stb-tab-panel > :last-child {
+	margin-block-end: 0;
+}
+
+/* Titles are typed in place, so the tabs take a text cursor and a little width when empty. */
+.stb-tabs-editor > .stb-tabs-list {
+	align-items: center;
+}
+
+.stb-tabs-editor > .stb-tabs-list > .stb-tabs-tab {
+	cursor: text;
+}
+
+.stb-tabs-editor > .stb-tabs-list > .stb-tabs-tab > [contenteditable] {
+	display: inline-block;
+	min-inline-size: 2.5rem;
+}
+
+.stb-tabs-editor > .stb-tabs-list > .stb-tabs-add {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: var(--radius-m);
+	color: var(--color-text-sec);
+	cursor: pointer;
+}
+
+.stb-tabs-editor > .stb-tabs-list > .stb-tabs-add:hover {
+	background: var(--editor-surface);
+	color: var(--color-text);
+}
+
+/*------------------------------*\
+	$TIMELINE
+\*------------------------------*/
+
+/* The "add" button follows the last entry, so :last-child no longer finds it: end its line at
+   the dot all the same. */
+.wp-block-stackless-timeline > .stb-timeline-item:has(+ .block-list-appender)::before {
+	inset-block-end: auto;
+	block-size: calc(var(--timeline-offset) + var(--timeline-dot) / 2);
+}
+
+.wp-block-stackless-timeline > .block-list-appender {
+	position: relative;
+	margin-inline-start: calc(var(--timeline-dot) + var(--space-single));
+}
+
+/* Tall enough to click into with nothing in it yet. */
+.wp-block-stackless-timeline-item .stb-timeline-body {
+	min-block-size: 1.5em;
+}
+
+/*------------------------------*\
+	$COUPON, $CARDS
+\*------------------------------*/
+
+/* Buttons in a preview are not links. */
+.wp-block-stackless-coupon :is(.stb-coupon-button, .stb-coupon-copy),
+.wp-block-stackless-app-card .stb-app-card-button {
+	cursor: default;
+}
+
+/* Wide enough to click into while empty. */
+.wp-block-stackless-coupon .stb-coupon-discount [data-rich-text-placeholder],
+.wp-block-stackless-coupon .stb-coupon-discount:empty {
+	min-inline-size: 4rem;
+}
+
+.wp-block-stackless-link-card .stb-link-card-link {
+	cursor: default;
+}
+
+/* The photo, or an empty circle, is a button that opens the media library. */
+.wp-block-stackless-person-card .stb-person-card-photo .stb-person-card-photo-add {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	padding: 0;
+	background: var(--editor-surface);
+	border: 0;
+	color: var(--color-text-sec);
+	cursor: pointer;
+}
+
+.wp-block-stackless-person-card .stb-person-card-photo-add svg {
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+}
+
+.wp-block-stackless-person-card .stb-person-card-photo-add > img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}

@@ -1,0 +1,133 @@
+/*
+ * Stackless blocks: Timeline.
+ * The custom properties it reads (--color-*, --space-*, --radius-*, --fs-*) are mapped to the
+ * theme's tokens in bridge.css.
+ */
+
+.stb-timeline {
+	/* The dot's size and how far it sits below the top of its entry, so it lines up with the
+	   first line of text. The line is drawn from both. */
+	--timeline-dot: .75rem;
+	--timeline-offset: .3125rem;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-single);
+}
+
+.stb-timeline-item {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--timeline-dot) minmax(0, 1fr);
+	column-gap: var(--space-single);
+}
+
+.stb-timeline-marker {
+	position: relative;
+	z-index: 1;
+	grid-column: 1;
+	box-sizing: border-box;
+	inline-size: var(--timeline-dot);
+	block-size: var(--timeline-dot);
+	margin-block-start: var(--timeline-offset);
+	background: var(--color-content-bg);
+	border: 2px solid var(--color-primary);
+	border-radius: 50%;
+}
+
+/* The line runs behind the dots, from the first dot to the last, across the gap between entries. */
+.stb-timeline-item::before {
+	content: '';
+	position: absolute;
+	inset-block: 0 calc(-1 * var(--space-single));
+	inset-inline-start: calc(var(--timeline-dot) / 2 - 1px);
+	inline-size: 2px;
+	background: var(--color-border);
+}
+
+.stb-timeline-item:first-child::before {
+	inset-block-start: calc(var(--timeline-offset) + var(--timeline-dot) / 2);
+}
+
+.stb-timeline-item:last-child::before {
+	inset-block-end: auto;
+	block-size: calc(var(--timeline-offset) + var(--timeline-dot) / 2);
+}
+
+.stb-timeline-item:only-child::before {
+	display: none;
+}
+
+.stb-timeline-content {
+	grid-column: 2;
+	min-inline-size: 0;
+}
+
+/* Two classes: the theme's content-flow rule for headings and paragraphs has the weight of one. */
+.stb-timeline-item .stb-timeline-date {
+	margin: 0;
+	color: var(--color-primary);
+	font-size: var(--fs-s);
+	font-weight: 600;
+	letter-spacing: .02em;
+	line-height: 1.4;
+}
+
+.stb-timeline-item .stb-timeline-title {
+	margin: .125rem 0 0;
+	font-size: var(--fs-m);
+	line-height: 1.4;
+}
+
+.stb-timeline-item .stb-timeline-content > :first-child {
+	margin-block-start: 0;
+}
+
+.stb-timeline-item .stb-timeline-body {
+	margin-block-start: var(--space-third);
+	color: var(--color-text-sec);
+	font-size: .9375em;
+}
+
+/* Between the body's blocks: half a line, none under the last. .wp-block-buttons is in the list
+   because a row of buttons is a plain <div>. */
+.stb-timeline-item .stb-timeline-body :where(p, ul, ol, dl, blockquote, pre, table, figure, .wp-block-buttons) {
+	margin-block: 0 var(--space-half);
+}
+
+.stb-timeline-item .stb-timeline-body :where(p, ul, ol, dl, blockquote, pre, table, figure, .wp-block-buttons):last-child {
+	margin-block-end: 0;
+}
+
+.stb-timeline-item .stb-timeline-body :where(img, video, iframe, .wp-block-button, .wp-block-button__link) {
+	max-inline-size: 100%;
+}
+
+/*------------------------------*\
+	Alternating style
+\*------------------------------*/
+/* The line moves to the middle and entries take turns on each side. Below 783px it is the
+   default layout. */
+@media (min-width: 783px) {
+	.stb-timeline.is-style-alternating > .stb-timeline-item {
+		grid-template-columns: minmax(0, 1fr) var(--timeline-dot) minmax(0, 1fr);
+	}
+
+	.stb-timeline.is-style-alternating > .stb-timeline-item::before {
+		inset-inline-start: calc(50% - 1px);
+	}
+
+	.stb-timeline.is-style-alternating > .stb-timeline-item > .stb-timeline-marker {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
+	.stb-timeline.is-style-alternating > .stb-timeline-item > .stb-timeline-content {
+		grid-row: 1;
+		grid-column: 3;
+	}
+
+	.stb-timeline.is-style-alternating > .stb-timeline-item:nth-child(even) > .stb-timeline-content {
+		grid-column: 1;
+		text-align: end;
+	}
+}

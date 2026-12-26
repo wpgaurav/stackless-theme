@@ -78,6 +78,38 @@
 		} );
 	};
 
+	/**
+	 * Ask the server to look something up for a card (a page's preview, an app). Resolves with
+	 * the data; rejects with the server's message, or '' when the request itself failed, so each
+	 * block words its own error.
+	 *
+	 * @param {string} action The admin-ajax action.
+	 * @param {string} url    The address to look up.
+	 * @return {Promise} Resolves with the fields for the block's attributes.
+	 */
+	SB.cardLookup = function ( action, url ) {
+		var settings = window.StacklessCardImages,
+			body = new window.FormData();
+
+		if ( ! settings ) {
+			return Promise.reject( '' );
+		}
+		body.append( 'action', action );
+		body.append( 'nonce', settings.nonce );
+		body.append( 'url', SB.text( url ).trim() );
+
+		return window.fetch( settings.ajaxUrl, { method: 'POST', body: body, credentials: 'same-origin' } )
+			.then( function ( response ) { return response.json(); } )
+			.then( function ( result ) {
+				if ( result && result.success ) {
+					return result.data || {};
+				}
+				throw ( result && 'string' === typeof result.data ? result.data : '' );
+			}, function () {
+				throw '';
+			} );
+	};
+
 	/*
 	 * Helpers for the blocks' transforms to and from core blocks.
 	 */
