@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.8
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.5.0 =
+* New: the Section block converts to and from the core Group block, and can be ungrouped like a Group. Inner blocks, the HTML tag and shared settings carry over. Section CSS, custom attributes and ARIA settings have no place on a Group and are dropped on the way there.
+* New: card styles for the Section block under Styles (Card, Raised Card, Outline Card, Muted Card and Accent Card), and two new variations in the inserter, Section Card and Section Card Grid. Translated into German, French, Spanish and Italian.
+* New: more blocks convert to and from core blocks. Quote, Pull Quote, Spoiler and Steps convert back to Quote, Pullquote, Details and List. FAQ converts with Details and Accordion, Share Notice with Quote, YouTube Card with a YouTube Embed, and Carousel with Gallery. Paragraphs become a Callout or Key Takeaway, and Callout and Content Upgrade become a Group. Spoiler and Carousel can be ungrouped.
+* Change: blocks at their default settings print fewer classes. Their default spacing and text styles now come from each block's stylesheet instead of utility classes such as mb-double, and pages look the same. Custom CSS that targets a block through one of those classes (for example .callout.mt-double) needs the block's own class instead. Developers can change which classes are dropped with the stackless_theme_blocks_default_classes filter.
 
 = 2.4.8 =
 * New: a post updated after the day it was published can show its original publish date: at the end of the post, after the author box, or beside the updated date in the byline. Choose the place and edit the sentence in Customize > Stackless Theme > Single posts. It is off by default and translated into German, French, Spanish and Italian.
