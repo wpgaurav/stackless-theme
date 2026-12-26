@@ -3,9 +3,28 @@
  * An offer box: icon, title and text, then a button. The block prints its colors inline.
  */
 
+/*
+ * Defaults the markup once carried as utility classes (block-single, large-title, small-title, mr-single, mb-single, mb-small). They keep the weight those
+ * classes had, and sit first so the rules below still override them.
+ */
+.content-upgrade[class*="wp-block-stackless-"]:not([class*=" block-"]) { padding: var(--space-single); }
+[class*="wp-block-stackless-"] [class].content-upgrade-icon { margin-right: var(--space-single); }
+[class*="wp-block-stackless-"] [class].content-upgrade-text { margin-bottom: var(--space-single); }
+[class*="wp-block-stackless-"] [class].content-upgrade-title { margin-bottom: var(--space-xs); }
+
+[class*="wp-block-stackless-"] :is(.content-upgrade-icon, .content-upgrade-title) {
+	font-family: var(--st-font-heading, inherit);
+	font-weight: var(--st-heading-weight, 700);
+	letter-spacing: var(--st-heading-tracking, normal);
+	line-height: 1.3;
+}
+
+[class*="wp-block-stackless-"] .content-upgrade-icon { font-size: 1.75rem; }
+[class*="wp-block-stackless-"] .content-upgrade-title { font-size: 1.125rem; }
+
 .content-upgrade { border-radius: var(--radius-card); }
 
-.content-upgrade .small-title { margin-top: 0; }
+.content-upgrade :is(.content-upgrade-title, .small-title) { margin-top: 0; }
 
 /* The box's padding sets the bottom edge. */
 .content-upgrade > :last-child,

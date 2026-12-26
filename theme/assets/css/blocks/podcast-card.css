@@ -4,6 +4,13 @@
  * tokens in bridge.css.
  */
 
+/*
+ * Defaults the markup once carried as utility classes (mb-none, small). They keep the weight those
+ * classes had, and sit first so the rules below still override them.
+ */
+[class*="wp-block-stackless-"] [class].stb-podcast-card-title { margin-bottom: 0; }
+[class*="wp-block-stackless-"] .stb-podcast-card-show { font-size: var(--st-text-sm); }
+
 .stb-podcast-card {
 	background: var(--color-content-bg);
 	border: 1px solid var(--color-border);

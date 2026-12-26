@@ -4,6 +4,16 @@
  * theme's tokens in bridge.css.
  */
 
+/*
+ * Defaults the markup once carried as utility classes (caps, small, bold, text-sec, block-half). They keep the weight those
+ * classes had, and sit first so the rules below still override them.
+ */
+[class*="wp-block-stackless-"] [class].stb-related-content-text { padding: var(--space-half); }
+[class*="wp-block-stackless-"] :is(.stb-related-content-label, .stb-related-content-desc, .stb-related-content-cta) { font-size: var(--st-text-sm); }
+[class*="wp-block-stackless-"] :is(.stb-related-content-label, .stb-related-content-title, .stb-related-content-cta) { font-weight: 700; }
+[class*="wp-block-stackless-"] .stb-related-content-label { letter-spacing: .06em; text-transform: uppercase; }
+[class*="wp-block-stackless-"] .stb-related-content-desc { color: var(--st-muted); }
+
 /*------------------------------*\
 	$RELATED_CONTENT
 \*------------------------------*/

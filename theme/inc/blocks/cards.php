@@ -250,10 +250,10 @@ function stackless_theme_blocks_render_plugin_card(array $attributes, string $co
                     <span class="stb-plugin-card-icon-placeholder stb-icon-plugin"></span>
                 <?php endif; ?>
                 <div class="stb-plugin-card-info">
-                    <h3 class="stb-plugin-card-name mb-none"><?php echo esc_html($name); ?></h3>
+                    <h3 class="stb-plugin-card-name"><?php echo esc_html($name); ?></h3>
                     <?php if ($author !== '') : ?>
                         <?php /* translators: %s: the plugin's author. */ ?>
-                        <span class="stb-plugin-card-author text-sec small"><?php echo esc_html(sprintf(__('by %s', 'stackless-theme'), $author)); ?></span>
+                        <span class="stb-plugin-card-author"><?php echo esc_html(sprintf(__('by %s', 'stackless-theme'), $author)); ?></span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -345,10 +345,10 @@ function stackless_theme_blocks_render_theme_card(array $attributes, string $con
             </div>
         <?php endif; ?>
         <div class="stb-theme-card-content">
-            <h3 class="stb-theme-card-name mb-none"><?php echo esc_html($name); ?></h3>
+            <h3 class="stb-theme-card-name"><?php echo esc_html($name); ?></h3>
             <?php if ($author !== '') : ?>
                 <?php /* translators: %s: the theme's author. */ ?>
-                <span class="stb-theme-card-author text-sec small"><?php echo esc_html(sprintf(__('by %s', 'stackless-theme'), $author)); ?></span>
+                <span class="stb-theme-card-author"><?php echo esc_html(sprintf(__('by %s', 'stackless-theme'), $author)); ?></span>
             <?php endif; ?>
             <?php if ($description !== '') : ?>
                 <p class="stb-theme-card-desc"><?php echo esc_html($description); ?></p>
@@ -444,9 +444,9 @@ function stackless_theme_blocks_render_github_card(array $attributes, string $co
                 <?php echo stackless_theme_blocks_image($avatar, 'large', ['alt' => $owner, 'class' => 'stb-github-card-avatar', 'loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             <?php endif; ?>
             <div class="stb-github-card-identity">
-                <h3 class="stb-github-card-name mb-none"><?php echo esc_html($name); ?></h3>
+                <h3 class="stb-github-card-name"><?php echo esc_html($name); ?></h3>
                 <?php if ($owner !== '') : ?>
-                    <span class="stb-github-card-owner text-sec small"><?php echo esc_html($owner); ?></span>
+                    <span class="stb-github-card-owner"><?php echo esc_html($owner); ?></span>
                 <?php endif; ?>
             </div>
         </div>
@@ -532,9 +532,9 @@ function stackless_theme_blocks_render_npm_card(array $attributes, string $conte
         <div class="stb-npm-card-header">
             <span class="stb-npm-card-icon"><?php echo stackless_theme_blocks_card_icon('package', 20, ''); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?></span>
             <div class="stb-npm-card-identity">
-                <h3 class="stb-npm-card-name mb-none"><code><?php echo esc_html($package); ?></code></h3>
+                <h3 class="stb-npm-card-name"><code><?php echo esc_html($package); ?></code></h3>
                 <?php if ($author !== '') : ?>
-                    <span class="stb-npm-card-author text-sec small"><?php echo esc_html($author); ?></span>
+                    <span class="stb-npm-card-author"><?php echo esc_html($author); ?></span>
                 <?php endif; ?>
             </div>
         </div>
@@ -626,9 +626,9 @@ function stackless_theme_blocks_render_book_card(array $attributes, string $cont
                 </div>
             <?php endif; ?>
             <div class="stb-book-card-body">
-                <h3 class="stb-book-card-title mb-none"><?php echo esc_html($title); ?></h3>
+                <h3 class="stb-book-card-title"><?php echo esc_html($title); ?></h3>
                 <?php if ($authors) : ?>
-                    <span class="stb-book-card-authors text-sec"><?php echo stackless_theme_blocks_card_icon('user'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php echo esc_html(implode(', ', $authors)); ?></span>
+                    <span class="stb-book-card-authors"><?php echo stackless_theme_blocks_card_icon('user'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted local SVG. ?> <?php echo esc_html(implode(', ', $authors)); ?></span>
                 <?php endif; ?>
                 <div class="stb-book-card-meta">
                     <?php if ($publisher !== '') : ?>
@@ -687,9 +687,9 @@ function stackless_theme_blocks_render_youtube_card(array $attributes, string $c
             <div class="stb-youtube-card-thumbnail"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></div>
         <?php endif; ?>
         <div class="stb-youtube-card-body">
-            <h3 class="stb-youtube-card-title mb-none"><?php echo esc_html($title); ?></h3>
+            <h3 class="stb-youtube-card-title"><?php echo esc_html($title); ?></h3>
             <?php if ($channel !== '') : ?>
-                <span class="stb-youtube-card-channel text-sec small"><span class="stb-icon-youtube"></span> <?php echo esc_html($channel); ?></span>
+                <span class="stb-youtube-card-channel"><span class="stb-icon-youtube"></span> <?php echo esc_html($channel); ?></span>
             <?php endif; ?>
             <?php if ($watch_url !== '') : ?>
                 <div class="stb-youtube-card-actions">
@@ -745,9 +745,9 @@ function stackless_theme_blocks_render_podcast_card(array $attributes, string $c
             <?php endif; ?>
             <div class="stb-podcast-card-body">
                 <?php if ($podcast !== '') : ?>
-                    <span class="stb-podcast-card-show small"><?php echo esc_html($podcast); ?></span>
+                    <span class="stb-podcast-card-show"><?php echo esc_html($podcast); ?></span>
                 <?php endif; ?>
-                <h3 class="stb-podcast-card-title mb-none"><?php echo esc_html($episode); ?></h3>
+                <h3 class="stb-podcast-card-title"><?php echo esc_html($episode); ?></h3>
                 <div class="stb-podcast-card-meta">
                     <?php if ($duration !== '') : ?>
                         <span class="stb-podcast-card-duration"><span class="stb-icon-clock"></span> <?php echo esc_html($duration); ?></span>

@@ -4,6 +4,13 @@
  * tokens in bridge.css.
  */
 
+/*
+ * Defaults the markup once carried as utility classes (mb-none, text-sec, small). They keep the weight those
+ * classes had, and sit first so the rules below still override them.
+ */
+[class*="wp-block-stackless-"] [class].stb-github-card-name { margin-bottom: 0; }
+[class*="wp-block-stackless-"] .stb-github-card-owner { color: var(--st-muted); font-size: var(--st-text-sm); }
+
 /* Base GitHub Card */
 .stb-github-card {
 	background: var(--color-content-bg);

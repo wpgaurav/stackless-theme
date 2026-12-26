@@ -80,6 +80,10 @@ function stackless_theme_blocks_merge_wrapper(string $html, array $attributes = 
         return $html;
     }
 
+    // The spacing a block has anyway is not printed as a class (see the function below).
+    foreach (stackless_theme_blocks_default_classes($slug) as $name) {
+        $processor->remove_class($name);
+    }
     foreach (preg_split('/\s+/', trim($class)) as $name) {
         // A bare "align" is what the align support prints for an empty align attribute.
         if ($name !== '' && $name !== 'align') {
@@ -94,6 +98,29 @@ function stackless_theme_blocks_merge_wrapper(string $html, array $attributes = 
         $processor->set_attribute('id', $anchor);
     }
     return $processor->get_updated_html();
+}
+
+/**
+ * The utility classes a block's root element would carry at its default settings: its default
+ * bottom margin and padding. They are left off the markup, and the block gets the same spacing
+ * from bridge.css and its own stylesheet, so a block prints an mb-* or block-* class only when
+ * its author picked another size. Return an empty array from the filter to print them again.
+ *
+ * @return string[]
+ */
+function stackless_theme_blocks_default_classes(string $slug): array
+{
+    static $own = [
+        'callout' => ['mb-double', 'block-mid', 'mt-double'],
+        'content-upgrade' => ['mb-mid', 'block-single'],
+        'share-notice' => ['mb-mid', 'block-mid'],
+    ];
+    static $margin_only = [
+        'book-card', 'github-card', 'npm-card', 'plugin-card', 'podcast-card', 'theme-card', 'youtube-card',
+        'faq', 'key-takeaway', 'pull-quote', 'quote', 'related-content', 'spoiler', 'steps',
+    ];
+    $classes = $own[$slug] ?? (in_array($slug, $margin_only, true) ? ['mb-double'] : []);
+    return (array) apply_filters('stackless_theme_blocks_default_classes', $classes, $slug);
 }
 
 /** An attribute's value, or '' when it is unset or empty. */

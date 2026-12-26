@@ -4,6 +4,26 @@
  * color. No thick rail on a rounded box.
  */
 
+/*
+ * Defaults the markup once carried as utility classes (block-mid, mt-double, med-title, mb-single). They keep the weight those
+ * classes had, and sit first so the rules below still override them.
+ */
+.callout[class*="wp-block-stackless-"][class] { margin-top: var(--space-double); }
+.callout[class*="wp-block-stackless-"]:not([class*=" block-"]) { padding: var(--space-mid); }
+[class*="wp-block-stackless-"] [class]:is(.callout-icon, .callout-title, .callout-text, .callout-list) { margin-bottom: var(--space-single); }
+
+[class*="wp-block-stackless-"] .callout-title {
+	font-family: var(--st-font-heading, inherit);
+	font-weight: var(--st-heading-weight, 700);
+	letter-spacing: var(--st-heading-tracking, normal);
+	line-height: 1.3;
+	font-size: 1.375rem;
+}
+
+@media (max-width: 640px) {
+	.callout[class*="wp-block-stackless-"]:not([class*=" block-"]) { padding: var(--space-single); }
+}
+
 .callout {
 	--callout-accent: var(--color-primary);
 	--callout-bg: color-mix(in srgb, var(--callout-accent) 8%, var(--surface-card));
@@ -41,7 +61,7 @@ aside.callout.has-icon[class] {
 .callout-text > :last-child { margin-block-end: 0; }
 
 /* Under a heading, a callout sits like any other block. */
-:is(h1, h2, h3, h4, h5, h6) + .callout.mt-double:not(.has-icon) { margin-block-start: 0; }
+:is(h1, h2, h3, h4, h5, h6) + .callout:is(.mt-double, [class*="wp-block-stackless-"]):not(.has-icon) { margin-block-start: 0; }
 
 /* Icon slot: a disc that sits on the top hairline, drawn in the accent. */
 .callout-icon {

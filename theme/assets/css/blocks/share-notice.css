@@ -4,6 +4,17 @@
  * theme's tokens in bridge.css.
  */
 
+/*
+ * Defaults the markup once carried as utility classes (block-mid, small-text). They keep the weight those
+ * classes had, and sit first so the rules below still override them.
+ */
+.share-notice[class*="wp-block-stackless-"]:not([class*=" block-"]) { padding: var(--space-mid); }
+[class*="wp-block-stackless-"] .share-notice-text { font-size: var(--st-text-sm); }
+
+@media (max-width: 640px) {
+	.share-notice[class*="wp-block-stackless-"]:not([class*=" block-"]) { padding: var(--space-single); }
+}
+
 /* Base styles */
 .share-notice {
 	border-radius: var(--radius-m);

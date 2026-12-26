@@ -27,7 +27,7 @@ function stackless_theme_blocks_css_url(string $url): string
 function stackless_theme_blocks_render_arrow(array $attributes, string $content = ''): string
 {
     $icon = isset( $attributes['icon'] ) ? $attributes['icon'] : 'stb-icon-angle-down';
-    return '<p class="arrow-down text-center"><span class="' . esc_attr( $icon ) . ' large-title"></span></p>';
+    return '<p class="arrow-down"><span class="' . esc_attr( $icon ) . '"></span></p>';
 }
 
 function stackless_theme_blocks_render_callout(array $attributes, string $content = ''): string
@@ -123,24 +123,24 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
 ?>
 <aside class="<?php echo esc_attr( $classes ); ?>" role="complementary"<?php echo $style; ?><?php echo $has_title ? ' aria-labelledby="' . esc_attr( $title_id ) . '"' : ''; ?>>
     <?php if ( ! empty( $icon ) ) : ?>
-        <div class="callout-icon icon mb-single" aria-hidden="true"<?php echo ! empty( $iconColor ) ? ' style="background-color: ' . esc_attr( $iconColor ) . ';"' : ''; ?>>
+        <div class="callout-icon icon" aria-hidden="true"<?php echo ! empty( $iconColor ) ? ' style="background-color: ' . esc_attr( $iconColor ) . ';"' : ''; ?>>
             <i class="<?php echo esc_attr( $icon ); ?>"></i>
         </div>
     <?php elseif ( ! empty( $iconImage ) ) : ?>
-        <div class="callout-icon image mb-single">
+        <div class="callout-icon image">
             <img src="<?php echo esc_url( $iconImage ); ?>" height="100" width="100" alt="" role="presentation" />
         </div>
     <?php endif; ?>
     <?php if ( $has_title ) : ?>
-        <p id="<?php echo esc_attr( $title_id ); ?>" class="callout-title med-title mb-single"><?php echo stackless_theme_blocks_text( $title ); ?></p>
+        <p id="<?php echo esc_attr( $title_id ); ?>" class="callout-title"><?php echo stackless_theme_blocks_text( $title ); ?></p>
     <?php endif; ?>
     <?php if ( $text ) : ?>
-        <div class="callout-text mb-single">
+        <div class="callout-text">
             <?php echo wp_kses_post( wpautop( $text ) ); ?>
         </div>
     <?php endif; ?>
     <?php if ( $list ) : ?>
-        <ul class="callout-list mb-single">
+        <ul class="callout-list">
             <?php
             if ( stripos( $list, '<li' ) !== false ) {
                 echo wp_kses_post( $list );
@@ -158,7 +158,7 @@ function stackless_theme_blocks_render_callout(array $attributes, string $conten
         $button_style = $has_buttonColor || $has_buttonTextColor ? ' style="' . $button_bg . $button_color . '"' : '';
     ?>
         <p class="callout-action">
-            <a href="<?php echo esc_url( $href ); ?>" class="callout-button button button-arrow <?php echo esc_attr( $button_classes ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo stackless_theme_blocks_cta_rel( $href ); ?>><?php echo esc_html( $buttonText ); ?></a>
+            <a href="<?php echo esc_url( $href ); ?>" class="<?php echo esc_attr( trim( 'callout-button button button-arrow ' . $button_classes ) ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo stackless_theme_blocks_cta_rel( $href ); ?>><?php echo esc_html( $buttonText ); ?></a>
         </p>
     <?php endif; ?>
 </aside>
@@ -232,8 +232,8 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
     $button_classes[] = ! empty( $buttonTextColorClass ) ? $buttonTextColorClass : '';
     if ( $has_popup )
         $button_classes[] = 'stb-popup-trigger';
-    $classes = join( ' ', $classes );
-    $button_classes = join( ' ', $button_classes );
+    $classes = join( ' ', array_filter( $classes ) );
+    $button_classes = join( ' ', array_filter( $button_classes ) );
 
     // Generate unique ID for accessibility
     $block_id = 'content-upgrade-' . wp_unique_id();
@@ -246,14 +246,14 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
 ?>
 <aside class="<?php echo esc_attr( $classes ); ?>" role="complementary"<?php echo $style; ?><?php echo $has_title ? ' aria-labelledby="' . esc_attr( $title_id ) . '"' : ''; ?>>
     <?php if ( ! empty( $icon ) ) : ?>
-        <div class="content-upgrade-icon large-title mr-single" aria-hidden="true">
+        <div class="content-upgrade-icon" aria-hidden="true">
             <i class="<?php echo esc_attr( $icon ); ?>"></i>
         </div>
     <?php endif; ?>
     <?php if ( $has_title || $has_text ) : ?>
-        <div class="content-upgrade-text mb-single">
+        <div class="content-upgrade-text">
             <?php if ( $has_title ) : ?>
-                <p id="<?php echo esc_attr( $title_id ); ?>" class="small-title mb-small"><?php echo stackless_theme_blocks_text( $title ); ?></p>
+                <p id="<?php echo esc_attr( $title_id ); ?>" class="content-upgrade-title"><?php echo stackless_theme_blocks_text( $title ); ?></p>
             <?php endif; ?>
             <?php if ( $has_text ) : ?>
                 <div id="<?php echo esc_attr( $desc_id ); ?>"><?php echo wp_kses_post( wpautop( $text ) ); ?></div>
@@ -265,7 +265,7 @@ function stackless_theme_blocks_render_content_upgrade(array $attributes, string
     // one there is nothing to trigger, so no button prints.
     if ( ! empty( $url ) || $has_popup ) : ?>
         <div class="content-upgrade-action">
-            <a href="<?php echo esc_url( $href ); ?>" class="button button-arrow <?php echo esc_attr( $button_classes ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo $has_popup ? ' role="button"' : ''; ?><?php echo $describedby ? ' aria-describedby="' . esc_attr( $desc_id ) . '"' : ''; ?><?php echo stackless_theme_blocks_cta_rel( $href ); ?>><?php echo esc_html( $button_text ); ?></a>
+            <a href="<?php echo esc_url( $href ); ?>" class="<?php echo esc_attr( trim( 'button button-arrow ' . $button_classes ) ); ?>"<?php echo $button_style; ?><?php echo $popup_data; ?><?php echo $has_popup ? ' role="button"' : ''; ?><?php echo $describedby ? ' aria-describedby="' . esc_attr( $desc_id ) . '"' : ''; ?><?php echo stackless_theme_blocks_cta_rel( $href ); ?>><?php echo esc_html( $button_text ); ?></a>
         </div>
     <?php endif; ?>
 </aside>
@@ -1030,7 +1030,7 @@ function stackless_theme_blocks_render_related_content(array $attributes, string
     ?>
     <div class="<?php echo implode( ' ', $root_classes ); ?>"<?php echo $wrapper_styles ? ' style="' . esc_attr( implode( ';', $wrapper_styles ) ) . '"' : ''; ?>>
         <?php if ( ! empty( $label ) ) : ?>
-            <div class="stb-related-content-label caps small bold"<?php echo $label_styles ? ' style="' . esc_attr( implode( ';', $label_styles ) ) . '"' : ''; ?>><?php echo esc_html( $label ); ?></div>
+            <div class="stb-related-content-label"<?php echo $label_styles ? ' style="' . esc_attr( implode( ';', $label_styles ) ) . '"' : ''; ?>><?php echo esc_html( $label ); ?></div>
         <?php endif; ?>
 
         <div class="stb-related-content-items <?php
@@ -1068,13 +1068,13 @@ function stackless_theme_blocks_render_related_content(array $attributes, string
                             <?php echo $thumb_html; ?>
                         </div>
                     <?php endif; ?>
-                    <div class="stb-related-content-text block-half">
-                        <span class="stb-related-content-title bold"<?php echo $titleColor ? ' style="color:' . esc_attr( $titleColor ) . '"' : ''; ?>><?php echo esc_html( $p_title ); ?></span>
+                    <div class="stb-related-content-text">
+                        <span class="stb-related-content-title"<?php echo $titleColor ? ' style="color:' . esc_attr( $titleColor ) . '"' : ''; ?>><?php echo esc_html( $p_title ); ?></span>
                         <?php if ( $show_desc ) : ?>
-                            <span class="stb-related-content-desc small text-sec"<?php echo $descColor ? ' style="color:' . esc_attr( $descColor ) . '"' : ''; ?>><?php echo esc_html( $p_desc ); ?></span>
+                            <span class="stb-related-content-desc"<?php echo $descColor ? ' style="color:' . esc_attr( $descColor ) . '"' : ''; ?>><?php echo esc_html( $p_desc ); ?></span>
                         <?php endif; ?>
                         <?php if ( $show_cta_item ) : ?>
-                            <span class="stb-related-content-cta small bold"<?php echo $ctaColor ? ' style="color:' . esc_attr( $ctaColor ) . '"' : ''; ?>><?php echo esc_html( $ctaText ); ?> &rarr;</span>
+                            <span class="stb-related-content-cta"<?php echo $ctaColor ? ' style="color:' . esc_attr( $ctaColor ) . '"' : ''; ?>><?php echo esc_html( $ctaText ); ?> &rarr;</span>
                         <?php endif; ?>
                     </div>
                 </a>
@@ -1120,7 +1120,7 @@ function stackless_theme_blocks_render_share_notice(array $attributes, string $c
         $classes[] = "text-{$alignment}";
     if ( ! empty( $className ) )
         $classes[] = $className;
-    $classes = join( ' ', $classes );
+    $classes = join( ' ', array_filter( $classes ) );
     $button_classes[] = 'button';
     if ( $buttonStyle == 'full' )
         $button_classes[] = 'button-full';
@@ -1170,7 +1170,7 @@ function stackless_theme_blocks_render_share_notice(array $attributes, string $c
         $button_text = $buttonText;
 ?>
 <div class="<?php echo esc_attr( $classes ); ?>">
-    <p class="share-notice-text small-text"><?php echo stackless_theme_blocks_text( $text ); ?></p>
+    <p class="share-notice-text"><?php echo stackless_theme_blocks_text( $text ); ?></p>
     <i class="share-notice-icon stb-icon-<?php echo esc_attr( $social ); ?>"></i>
     <p class="share-notice-button">
         <a href="<?php echo esc_url( $share_url ); ?>" class="<?php echo esc_attr( $button_classes ); ?>" target="_blank" rel="noopener noreferrer" data-share="true"><?php echo esc_html( $button_text ); ?></a>

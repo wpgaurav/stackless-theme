@@ -1,1 +1,1 @@
-.arrow-down{color:var(--color-text-sec);margin-block:var(--space-single)}
+[class*=wp-block-stackless-].arrow-down{text-align:center}[class*=wp-block-stackless-].arrow-down>:where(span){font-size:1.75rem}.arrow-down{color:var(--color-text-sec);margin-block:var(--space-single)}

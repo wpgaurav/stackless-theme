@@ -98,3 +98,15 @@
 
 /* A full star is drawn filled; Tabler's star is an outline. */
 [class*="wp-block-stackless-"] .stb-icon-star-full > svg { fill: currentColor; }
+
+/* ------------------------------------------------------------------ Default spacing */
+/* A block prints an mb-* class only when its author picked a size other than the default
+   (stackless_theme_blocks_default_classes()). These are the defaults, at the weight of the
+   utility classes they stand in for. */
+:is(.stb-book-card, .stb-github-card, .stb-npm-card, .stb-plugin-card, .stb-podcast-card, .stb-theme-card, .stb-youtube-card, .faq-accordion, .stb-key-takeaway, .stb-pull-quote, .stb-quote, .stb-related-content, .stb-spoiler, .stb-steps, .callout)[class*="wp-block-stackless-"]:not([class*=" mb-"]) {
+	margin-bottom: var(--space-double);
+}
+
+:is(.content-upgrade, .share-notice)[class*="wp-block-stackless-"]:not([class*=" mb-"]) {
+	margin-bottom: var(--space-mid);
+}

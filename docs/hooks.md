@@ -375,6 +375,7 @@ Block filters:
 |---|---|
 | `stackless_theme_blocks` | Add, remove or change block definitions before they register. |
 | `stackless_theme_blocks_supports` | Change a block's supports (`$supports, $slug`). |
+| `stackless_theme_blocks_default_classes` | The spacing classes left off a block's root element because they are its defaults, such as `mb-double` (`$classes, $slug`). Return an empty array to print them again. |
 | `stackless_theme_blocks_icon_map` | Map a stored icon name to a Tabler icon in `assets/icons/`. |
 | `stackless_theme_blocks_palette` | The colors offered by the blocks' color-class pickers. |
 | `stackless_theme_blocks_editor_data` | The data handed to the editor scripts (colors, icons, card icons, popups). |
