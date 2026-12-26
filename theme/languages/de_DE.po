@@ -5630,6 +5630,42 @@ msgstr "Abschnitts-Stapel"
 msgid "Arrange blocks vertically in a flex column."
 msgstr "Ordne Blöcke vertikal in einer Flex-Spalte an."
 
+#: assets/js/blocks/editor/section.js
+msgid "Card text"
+msgstr "Kartentext"
+
+#: assets/js/blocks/editor/section.js
+msgid "Section Card"
+msgstr "Abschnitts-Karte"
+
+#: assets/js/blocks/editor/section.js
+msgid "A bordered card with a title and text. Change its look under Styles."
+msgstr "Eine umrandete Karte mit Titel und Text. Ändere ihr Aussehen unter „Stile“."
+
+#: assets/js/blocks/editor/section.js
+msgid "Section Card Grid"
+msgstr "Abschnitts-Kartenraster"
+
+#: assets/js/blocks/editor/section.js
+msgid "Three cards in a responsive grid."
+msgstr "Drei Karten in einem responsiven Raster."
+
+#: assets/js/blocks/editor/section.js
+msgid "Raised Card"
+msgstr "Erhabene Karte"
+
+#: assets/js/blocks/editor/section.js
+msgid "Outline Card"
+msgstr "Umrandete Karte"
+
+#: assets/js/blocks/editor/section.js
+msgid "Muted Card"
+msgstr "Gedämpfte Karte"
+
+#: assets/js/blocks/editor/section.js
+msgid "Accent Card"
+msgstr "Akzentkarte"
+
 #: assets/js/blocks/editor/section.js:235
 msgid "HTML Tag"
 msgstr "HTML-Tag"

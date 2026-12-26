@@ -5630,6 +5630,42 @@ msgstr "Pila de sección"
 msgid "Arrange blocks vertically in a flex column."
 msgstr "Organiza bloques verticalmente en una columna flexible."
 
+#: assets/js/blocks/editor/section.js
+msgid "Card text"
+msgstr "Texto de la tarjeta"
+
+#: assets/js/blocks/editor/section.js
+msgid "Section Card"
+msgstr "Tarjeta de sección"
+
+#: assets/js/blocks/editor/section.js
+msgid "A bordered card with a title and text. Change its look under Styles."
+msgstr "Una tarjeta con borde, título y texto. Cambia su aspecto en Estilos."
+
+#: assets/js/blocks/editor/section.js
+msgid "Section Card Grid"
+msgstr "Cuadrícula de tarjetas de sección"
+
+#: assets/js/blocks/editor/section.js
+msgid "Three cards in a responsive grid."
+msgstr "Tres tarjetas en una cuadrícula adaptable."
+
+#: assets/js/blocks/editor/section.js
+msgid "Raised Card"
+msgstr "Tarjeta elevada"
+
+#: assets/js/blocks/editor/section.js
+msgid "Outline Card"
+msgstr "Tarjeta con contorno"
+
+#: assets/js/blocks/editor/section.js
+msgid "Muted Card"
+msgstr "Tarjeta atenuada"
+
+#: assets/js/blocks/editor/section.js
+msgid "Accent Card"
+msgstr "Tarjeta de acento"
+
 #: assets/js/blocks/editor/section.js:235
 msgid "HTML Tag"
 msgstr "Etiqueta HTML"

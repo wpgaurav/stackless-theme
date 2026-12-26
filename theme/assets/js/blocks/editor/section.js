@@ -3,10 +3,12 @@
  *
  * Block names, attributes and save output are a storage contract: content
  * saved with them has to keep parsing. Do not rename, add or drop attributes
- * here.
+ * here. The style presets are part of it too: a preset's name is the
+ * "is-style-<name>" class saved on the block (see section.css).
  */
 (function (wp) {
 	var registerBlockType = wp.blocks.registerBlockType,
+		createBlock = wp.blocks.createBlock,
 		el = wp.element.createElement,
 		Fragment = wp.element.Fragment,
 		InnerBlocks = wp.blockEditor.InnerBlocks,
@@ -98,6 +100,32 @@
 			.join( ' ' );
 	}
 
+	// The tags a core Group can be. A Section with any other tag becomes a div Group.
+	var groupTags = [ 'div', 'header', 'main', 'section', 'article', 'aside', 'footer' ];
+
+	/**
+	 * className without the "is-style-*" classes the target block has no style for: a Group's
+	 * "Dashed" means nothing on a Section, and a Section's "Card" means nothing on a Group.
+	 */
+	function keepKnownStyles( className, blockName ) {
+		if ( ! className || className.indexOf( 'is-style-' ) === -1 ) return className;
+		var known = ( wp.data.select( 'core/blocks' ).getBlockStyles( blockName ) || [] ).map( function ( style ) {
+			return 'is-style-' + style.name;
+		} );
+		var kept = className.split( /\s+/ ).filter( function ( token ) {
+			return token && ( token.indexOf( 'is-style-' ) !== 0 || known.indexOf( token ) !== -1 );
+		} ).join( ' ' );
+		return kept || undefined;
+	}
+
+	// A card's starting content: a title and a line of text, both empty.
+	function cardContent() {
+		return [
+			[ 'core/heading', { level: 3, placeholder: __( 'Card title', 'stackless-theme' ) } ],
+			[ 'core/paragraph', { placeholder: __( 'Card text', 'stackless-theme' ) } ]
+		];
+	}
+
 	registerBlockType( 'stackless/section', {
 		apiVersion: 3,
 		title: __( 'Section', 'stackless-theme' ),
@@ -153,8 +181,72 @@
 				icon: 'menu-alt',
 				attributes: { htmlTag: 'div', layout: { type: 'flex', orientation: 'vertical' } },
 				scope: [ 'inserter', 'transform' ]
+			},
+			{
+				name: 'section-card',
+				title: __( 'Section Card', 'stackless-theme' ),
+				description: __( 'A bordered card with a title and text. Change its look under Styles.', 'stackless-theme' ),
+				icon: 'id',
+				attributes: { htmlTag: 'div', className: 'is-style-card' },
+				innerBlocks: cardContent(),
+				scope: [ 'inserter' ]
+			},
+			{
+				name: 'section-card-grid',
+				title: __( 'Section Card Grid', 'stackless-theme' ),
+				description: __( 'Three cards in a responsive grid.', 'stackless-theme' ),
+				icon: 'screenoptions',
+				attributes: { htmlTag: 'div', layout: { type: 'grid', columnCount: 3, minimumColumnWidth: '14rem' } },
+				innerBlocks: [ 1, 2, 3 ].map( function () {
+					return [ 'stackless/section', { htmlTag: 'div', className: 'is-style-card' }, cardContent() ];
+				} ),
+				scope: [ 'inserter' ]
 			}
 		],
+		// Presets, picked under Styles. Each is an "is-style-<name>" class styled in section.css.
+		styles: [
+			{ name: 'default', label: __( 'Default', 'stackless-theme' ), isDefault: true },
+			{ name: 'card', label: __( 'Card', 'stackless-theme' ) },
+			{ name: 'card-raised', label: __( 'Raised Card', 'stackless-theme' ) },
+			{ name: 'card-outline', label: __( 'Outline Card', 'stackless-theme' ) },
+			{ name: 'card-muted', label: __( 'Muted Card', 'stackless-theme' ) },
+			{ name: 'card-accent', label: __( 'Accent Card', 'stackless-theme' ) }
+		],
+		transforms: {
+			// Group to Section. What both blocks support (layout, colors, spacing, border, anchor,
+			// classes) carries over as it is; createBlock drops the attributes a Section lacks.
+			from: [
+				{
+					type: 'block',
+					blocks: [ 'core/group' ],
+					transform: function ( attributes, innerBlocks ) {
+						return createBlock( 'stackless/section', Object.assign( {}, attributes, {
+							htmlTag: attributes.tagName || 'div',
+							className: keepKnownStyles( attributes.className, 'stackless/section' )
+						} ), innerBlocks );
+					}
+				}
+			],
+			// Section to Group. A Group has no place for the Section's CSS, custom attributes, role,
+			// aria-hidden, aria-labelledby or hidden, so those are left behind.
+			to: [
+				{
+					type: 'block',
+					blocks: [ 'core/group' ],
+					transform: function ( attributes, innerBlocks ) {
+						var tag = attributes.htmlTag === 'custom' ? attributes.customTag : attributes.htmlTag;
+						return createBlock( 'core/group', Object.assign( {}, attributes, {
+							tagName: groupTags.indexOf( tag ) !== -1 ? tag : 'div',
+							className: keepKnownStyles( attributes.className, 'core/group' )
+						} ), innerBlocks );
+					}
+				}
+			],
+			// Ungroup, in the block's options menu: the Section goes, its blocks stay.
+			ungroup: function ( attributes, innerBlocks ) {
+				return innerBlocks;
+			}
+		},
 		attributes: {
 			htmlTag:        { type: 'string',  default: 'div' },
 			customTag:      { type: 'string',  default: '' },

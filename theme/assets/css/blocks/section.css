@@ -16,6 +16,38 @@
 	padding: var(--space-single, 1.5rem);
 }
 
+/*
+ * Presets, picked under Styles: "is-style-<name>" on the section. :where() keeps them at no
+ * specificity, so a color, border, radius, padding or shadow set on the block replaces the preset's.
+ */
+:where(.wp-block-stackless-section:is(.is-style-card, .is-style-card-raised, .is-style-card-outline, .is-style-card-muted, .is-style-card-accent)) {
+	padding: var(--space-single, 1.5rem);
+	border: 1px solid var(--st-border);
+	border-radius: var(--st-radius-lg);
+}
+
+/* Card, Raised Card, Muted Card and Accent Card paint a surface, so they set the text color that reads on it. */
+:where(.wp-block-stackless-section:is(.is-style-card, .is-style-card-raised)) {
+	background: var(--st-surface);
+	color: var(--st-text);
+}
+
+:where(.wp-block-stackless-section.is-style-card-raised) {
+	box-shadow: var(--st-shadow);
+}
+
+:where(.wp-block-stackless-section.is-style-card-muted) {
+	border-color: transparent;
+	background: var(--st-surface-muted);
+	color: var(--st-text);
+}
+
+:where(.wp-block-stackless-section.is-style-card-accent) {
+	border-color: color-mix(in srgb, var(--st-primary) 30%, var(--st-border));
+	background: color-mix(in srgb, var(--st-primary) 6%, var(--st-surface));
+	color: var(--st-text);
+}
+
 /* Sticky sections clear the site header and WordPress admin bar instead of sliding under them. */
 .wp-block-stackless-section.is-position-sticky {
 	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--st-header-height, 4rem) + 1rem);
