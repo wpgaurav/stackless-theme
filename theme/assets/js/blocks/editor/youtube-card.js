@@ -111,6 +111,36 @@
 				}
 			}
 		],
+		transforms: {
+			// A YouTube embed. The card's title and channel come with "Fetch" in its settings.
+			from: [ {
+				type: 'block',
+				blocks: [ 'core/embed' ],
+				isMatch: function ( attributes ) { return !! extractVideoId( String( attributes.url || '' ) ); },
+				transform: function ( attributes ) {
+					var id = extractVideoId( String( attributes.url ) );
+					return wp.blocks.createBlock( 'stackless/youtube-card', {
+						videoUrl: String( attributes.url ),
+						videoId: id,
+						thumbnailUrl: 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg'
+					} );
+				}
+			} ],
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/embed' ],
+				isMatch: function ( attributes ) { return !! ( attributes.videoUrl || attributes.videoId ); },
+				transform: function ( attributes ) {
+					return wp.blocks.createBlock( 'core/embed', {
+						url: attributes.videoUrl || 'https://www.youtube.com/watch?v=' + attributes.videoId,
+						type: 'video',
+						providerNameSlug: 'youtube',
+						responsive: true,
+						className: 'wp-embed-aspect-16-9 wp-has-aspect-ratio'
+					} );
+				}
+			} ]
+		},
 		attributes: {
 			videoUrl: { type: 'string' },
 			videoId: { type: 'string' },

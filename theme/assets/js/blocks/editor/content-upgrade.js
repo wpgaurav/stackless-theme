@@ -32,6 +32,16 @@
 		description: __( 'Display an offer box in your content with a link or popup offer.', 'stackless-theme' ),
 		icon: 'awards',
 		category: 'stackless',
+		transforms: {
+			// A Group holding the title as a heading, the text, the list and the button.
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/group' ],
+				transform: function ( attributes ) {
+					return wp.blocks.createBlock( 'core/group', {}, window.StacklessBlocks.boxToBlocks( attributes ) );
+				}
+			} ]
+		},
 		attributes: {
 			title: { type: 'string' },
 			text: { type: 'string' },

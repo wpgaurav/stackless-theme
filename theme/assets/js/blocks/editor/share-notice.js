@@ -48,6 +48,34 @@
 				}
 			}
 		],
+		transforms: {
+			from: [
+				{
+					type: 'block',
+					blocks: [ 'core/quote' ],
+					transform: function ( attributes, innerBlocks ) {
+						var SB = window.StacklessBlocks;
+						return wp.blocks.createBlock( 'stackless/share-notice', { text: SB.innerText( innerBlocks ) || SB.text( attributes.value ) } );
+					}
+				},
+				{
+					type: 'block',
+					blocks: [ 'core/pullquote' ],
+					transform: function ( attributes ) {
+						return wp.blocks.createBlock( 'stackless/share-notice', { text: window.StacklessBlocks.text( attributes.value ) } );
+					}
+				}
+			],
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/quote' ],
+				transform: function ( attributes ) {
+					return wp.blocks.createBlock( 'core/quote', {}, [
+						wp.blocks.createBlock( 'core/paragraph', { content: window.StacklessBlocks.text( attributes.text ) } )
+					] );
+				}
+			} ]
+		},
 		attributes: {
 			text: { type: 'string' },
 			socialMedia: { type: 'string' },

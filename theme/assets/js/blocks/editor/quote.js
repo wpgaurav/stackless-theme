@@ -200,6 +200,18 @@
 					var text = ( innerBlocks || [] ).map( function ( b ) { return b.attributes && b.attributes.content ? String( b.attributes.content ) : ''; } ).filter( Boolean ).join( '<br>' );
 					return wp.blocks.createBlock( 'stackless/quote', { quote: text || String( attributes.value || '' ), citation: attributes.citation ? String( attributes.citation ) : '' } );
 				}
+			} ],
+			// The role, which a core Quote has no place for, joins the citation.
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/quote' ],
+				transform: function ( attributes ) {
+					var SB = window.StacklessBlocks;
+					var citation = [ SB.text( attributes.citation ), SB.text( attributes.role ) ].filter( Boolean ).join( ', ' );
+					return wp.blocks.createBlock( 'core/quote', { citation: citation }, [
+						wp.blocks.createBlock( 'core/paragraph', { content: SB.text( attributes.quote ) } )
+					] );
+				}
 			} ]
 		},
 		edit: function (props) {

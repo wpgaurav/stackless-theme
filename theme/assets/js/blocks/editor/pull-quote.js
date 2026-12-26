@@ -76,6 +76,14 @@
 				transform: function ( attributes ) {
 					return wp.blocks.createBlock( 'stackless/pull-quote', { quote: String( attributes.value || '' ), citation: attributes.citation ? String( attributes.citation ) : '' } );
 				}
+			} ],
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/pullquote' ],
+				transform: function ( attributes ) {
+					var SB = window.StacklessBlocks;
+					return wp.blocks.createBlock( 'core/pullquote', { value: SB.text( attributes.quote ), citation: SB.text( attributes.citation ) } );
+				}
 			} ]
 		},
 		edit: function (props) {

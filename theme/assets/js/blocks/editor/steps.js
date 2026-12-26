@@ -92,6 +92,23 @@
 					} );
 					return wp.blocks.createBlock( 'stackless/steps', {}, steps );
 				}
+			} ],
+			// The reverse: a step's title, in bold, and its text become the list item; a list nested
+			// in the step stays nested. Other blocks in a step have no place in a list item.
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/list' ],
+				transform: function ( attributes, innerBlocks ) {
+					var SB = window.StacklessBlocks;
+					var items = ( innerBlocks || [] ).map( function ( step ) {
+						var title = SB.text( step.attributes.title );
+						var body = step.innerBlocks || [];
+						var text = SB.innerText( body.filter( function ( b ) { return b.name !== 'core/list'; } ) ) || SB.text( step.attributes.text );
+						var content = ( title ? '<strong>' + title + '</strong>' : '' ) + ( title && text ? ' ' : '' ) + text;
+						return wp.blocks.createBlock( 'core/list-item', { content: content }, body.filter( function ( b ) { return b.name === 'core/list'; } ) );
+					} );
+					return wp.blocks.createBlock( 'core/list', { ordered: true }, items );
+				}
 			} ]
 		},
 		edit: function () {

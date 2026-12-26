@@ -34,6 +34,32 @@
 		icon: 'images-alt2',
 		category: 'stackless',
 		keywords: [ 'carousel', 'scroller', 'products', 'cards', 'gallery' ],
+		transforms: {
+			// A Gallery's images become the items.
+			from: [ {
+				type: 'block',
+				blocks: [ 'core/gallery' ],
+				transform: function ( attributes, innerBlocks ) {
+					return wp.blocks.createBlock( 'stackless/carousel', {}, innerBlocks );
+				}
+			} ],
+			// Back to a Gallery, when every item is an image.
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/gallery' ],
+				isMatch: function ( attributes, block ) {
+					var items = block && block.innerBlocks ? block.innerBlocks : [];
+					return items.length > 0 && items.every( function ( item ) { return item.name === 'core/image'; } );
+				},
+				transform: function ( attributes, innerBlocks ) {
+					return wp.blocks.createBlock( 'core/gallery', {}, innerBlocks );
+				}
+			} ],
+			// Ungroup, in the block's options menu: the Carousel goes, its items stay.
+			ungroup: function ( attributes, innerBlocks ) {
+				return innerBlocks;
+			}
+		},
 		attributes: {
 			label: { type: 'string', default: '' },
 			perView: { type: 'number', default: 3 },

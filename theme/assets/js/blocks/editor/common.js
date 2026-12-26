@@ -77,4 +77,61 @@
 			dangerouslySetInnerHTML: { __html: SB.cardIcons[ name ] || '' }
 		} );
 	};
+
+	/*
+	 * Helpers for the blocks' transforms to and from core blocks.
+	 */
+
+	/** An attribute as a string: '' when unset. */
+	SB.text = function ( value ) {
+		return value === undefined || value === null ? '' : String( value );
+	};
+
+	/** The content of a block's text blocks (paragraphs, headings), joined. */
+	SB.innerText = function ( blocks, glue ) {
+		return ( blocks || [] ).map( function ( block ) {
+			return block.attributes && block.attributes.content ? String( block.attributes.content ) : '';
+		} ).filter( Boolean ).join( glue === undefined ? '<br>' : glue );
+	};
+
+	/** Blocks for a piece of stored HTML. A bare line of text becomes a paragraph. */
+	SB.htmlToBlocks = function ( html ) {
+		html = SB.text( html ).trim();
+		if ( ! html ) {
+			return [];
+		}
+		if ( ! /<(?:p|ul|ol|h[1-6]|blockquote|figure|table|pre|div)\b/i.test( html ) ) {
+			html = '<p>' + html.replace( /\n{2,}/g, '</p><p>' ).replace( /\n/g, '<br>' ) + '</p>';
+		}
+		return wp.blocks.rawHandler( { HTML: html } );
+	};
+
+	/**
+	 * A Callout's or Content Upgrade's parts as core blocks: its title as a heading, its text as
+	 * paragraphs, its list, and its button.
+	 */
+	SB.boxToBlocks = function ( attributes ) {
+		var createBlock = wp.blocks.createBlock,
+			list = SB.text( attributes.list ).trim(),
+			blocks = [];
+
+		if ( attributes.title ) {
+			blocks.push( createBlock( 'core/heading', { level: 3, content: SB.text( attributes.title ) } ) );
+		}
+		blocks = blocks.concat( SB.htmlToBlocks( attributes.text ) );
+		if ( list ) {
+			if ( ! /<li\b/i.test( list ) ) {
+				list = list.split( /\r\n|\r|\n/ ).filter( Boolean ).map( function ( line ) {
+					return '<li>' + line + '</li>';
+				} ).join( '' );
+			}
+			blocks = blocks.concat( SB.htmlToBlocks( '<ul>' + list + '</ul>' ) );
+		}
+		if ( attributes.buttonText && attributes.url ) {
+			blocks.push( createBlock( 'core/buttons', {}, [
+				createBlock( 'core/button', { text: SB.text( attributes.buttonText ), url: attributes.url } )
+			] ) );
+		}
+		return blocks;
+	};
 } )( window.wp );

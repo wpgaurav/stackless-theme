@@ -33,6 +33,26 @@
 		description: __( 'Create a helpful callout with icon, bullet list, and text.', 'stackless-theme' ),
 		icon: 'megaphone',
 		category: 'stackless',
+		transforms: {
+			// One or several paragraphs become the Callout's text.
+			from: [ {
+				type: 'block',
+				isMultiBlock: true,
+				blocks: [ 'core/paragraph' ],
+				transform: function ( attributesList ) {
+					var text = attributesList.map( function ( attributes ) { return window.StacklessBlocks.text( attributes.content ); } ).filter( Boolean ).join( '<br><br>' );
+					return wp.blocks.createBlock( 'stackless/callout', { text: text } );
+				}
+			} ],
+			// A Group holding the title as a heading, the text, the list and the button.
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/group' ],
+				transform: function ( attributes ) {
+					return wp.blocks.createBlock( 'core/group', {}, window.StacklessBlocks.boxToBlocks( attributes ) );
+				}
+			} ]
+		},
 		attributes: {
 			title: { type: 'string' },
 			text: { type: 'string' },

@@ -29,6 +29,66 @@
 		description: __( 'Create a schema-ready FAQ section with accordions.', 'stackless-theme' ),
 		icon: 'editor-help',
 		category: 'stackless',
+		transforms: {
+			from: [
+				// One or several Details blocks: each becomes a question.
+				{
+					type: 'block',
+					isMultiBlock: true,
+					blocks: [ 'core/details' ],
+					transform: function ( attributesList, innerBlocksList ) {
+						var SB = window.StacklessBlocks;
+						return wp.blocks.createBlock( 'stackless/faq', {}, attributesList.map( function ( attributes, i ) {
+							return wp.blocks.createBlock( 'stackless/faq-item', { question: SB.text( attributes.summary ) }, innerBlocksList[ i ] || [] );
+						} ) );
+					}
+				},
+				{
+					type: 'block',
+					blocks: [ 'core/accordion' ],
+					transform: function ( attributes, innerBlocks ) {
+						var SB = window.StacklessBlocks;
+						var items = ( innerBlocks || [] ).map( function ( item ) {
+							var question = '', answer = [];
+							( item.innerBlocks || [] ).forEach( function ( part ) {
+								if ( part.name === 'core/accordion-heading' ) question = SB.text( part.attributes.title );
+								if ( part.name === 'core/accordion-panel' ) answer = part.innerBlocks || [];
+							} );
+							return wp.blocks.createBlock( 'stackless/faq-item', { question: question }, answer );
+						} );
+						return wp.blocks.createBlock( 'stackless/faq', { multiOpen: ! attributes.autoclose }, items );
+					}
+				}
+			],
+			// An answer still held in the old attribute is turned into blocks on the way out.
+			to: [
+				{
+					type: 'block',
+					blocks: [ 'core/details' ],
+					transform: function ( attributes, innerBlocks ) {
+						var SB = window.StacklessBlocks;
+						return ( innerBlocks || [] ).map( function ( item ) {
+							var answer = item.innerBlocks.length ? item.innerBlocks : SB.htmlToBlocks( item.attributes.answer );
+							return wp.blocks.createBlock( 'core/details', { summary: SB.text( item.attributes.question ) }, answer );
+						} );
+					}
+				},
+				{
+					type: 'block',
+					blocks: [ 'core/accordion' ],
+					transform: function ( attributes, innerBlocks ) {
+						var SB = window.StacklessBlocks;
+						return wp.blocks.createBlock( 'core/accordion', { autoclose: ! attributes.multiOpen }, ( innerBlocks || [] ).map( function ( item ) {
+							var answer = item.innerBlocks.length ? item.innerBlocks : SB.htmlToBlocks( item.attributes.answer );
+							return wp.blocks.createBlock( 'core/accordion-item', {}, [
+								wp.blocks.createBlock( 'core/accordion-heading', { title: SB.text( item.attributes.question ) } ),
+								wp.blocks.createBlock( 'core/accordion-panel', {}, answer )
+							] );
+						} ) );
+					}
+				}
+			]
+		},
 		attributes: {
 			schemaEnabled: { type: 'boolean', default: true },
 			multiOpen: {

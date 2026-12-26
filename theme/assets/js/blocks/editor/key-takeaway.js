@@ -64,6 +64,25 @@
 				}
 			}
 		],
+		transforms: {
+			// One or several paragraphs become the Key Takeaway's text.
+			from: [ {
+				type: 'block',
+				isMultiBlock: true,
+				blocks: [ 'core/paragraph' ],
+				transform: function ( attributesList ) {
+					var text = attributesList.map( function ( attributes ) { return window.StacklessBlocks.text( attributes.content ); } ).filter( Boolean ).join( '<br><br>' );
+					return wp.blocks.createBlock( 'stackless/key-takeaway', { content: text } );
+				}
+			} ],
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/paragraph' ],
+				transform: function ( attributes ) {
+					return wp.blocks.createBlock( 'core/paragraph', { content: window.StacklessBlocks.text( attributes.content ) } );
+				}
+			} ]
+		},
 		attributes: {
 			label: { type: 'string', default: 'Key Takeaway' },
 			content: { type: 'string' },

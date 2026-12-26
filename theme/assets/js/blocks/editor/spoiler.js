@@ -65,7 +65,18 @@
 					var label = attributes.summary ? String( attributes.summary ).replace( /<[^>]+>/g, '' ) : '';
 					return wp.blocks.createBlock( 'stackless/spoiler', label ? { label: label } : {}, ( innerBlocks || [] ).map( function ( b ) { return wp.blocks.cloneBlock( b ); } ) );
 				}
-			} ]
+			} ],
+			to: [ {
+				type: 'block',
+				blocks: [ 'core/details' ],
+				transform: function ( attributes, innerBlocks ) {
+					return wp.blocks.createBlock( 'core/details', { summary: window.StacklessBlocks.text( attributes.label ) }, innerBlocks );
+				}
+			} ],
+			// Ungroup, in the block's options menu: the Spoiler goes, its blocks stay.
+			ungroup: function ( attributes, innerBlocks ) {
+				return innerBlocks;
+			}
 		},
 		edit: function (props) {
 			var attributes = props.attributes;
