@@ -12,7 +12,11 @@
  * - currencies: code => sign, at least two.
  * - current:    the code to select before the script runs (page caches serve one copy to everyone).
  * - endpoint:   a REST URL. GET answers {"current":"EUR"} for this visitor; POST {"currency":"EUR"}
- *               switches it. The script selects the live value on load and reloads after a switch.
+ *               switches it. The script selects the live value and reloads after a switch.
+ * - prices:     optional. A CSS selector for what a page prints when it shows prices in the visitor's
+ *               currency. With it, only those pages (and the store's own pages) ask the endpoint on
+ *               load; every other page shows the last answer the browser got and asks when the visitor
+ *               reaches for the switcher. Without it, every page load asks, as before.
  *
  * @package Stackless_Theme
  */
@@ -43,6 +47,8 @@ function stackless_theme_fluentcart_currency_provider(): array
         'currencies' => $signs,
         'current' => in_array($cookie, $codes, true) ? $cookie : (in_array($store, $codes, true) ? $store : $codes[0]),
         'endpoint' => rest_url('gt-extensions-fluentcart/v1/currency'),
+        // The plugin prints this beside every product, pricing table and product grid it localizes.
+        'prices' => '#gtfc-local-prices-config',
     ];
 }
 
@@ -100,9 +106,24 @@ function stackless_theme_enqueue_currency_script(string $endpoint): void
     }
     $path = stackless_theme_asset('assets/js/currency.js');
     wp_enqueue_script('stackless-theme-currency', STACKLESS_THEME_URI . '/' . $path, [], stackless_theme_asset_version($path), ['in_footer' => true, 'strategy' => 'defer']);
-    wp_add_inline_script('stackless-theme-currency', 'window.stacklessThemeCurrency=' . wp_json_encode([
+    $config = [
         'endpoint' => esc_url_raw($endpoint),
         'switching' => __('Updating prices…', 'stackless-theme'),
         'error' => __('The currency could not be changed. Please try again.', 'stackless-theme'),
-    ]) . ';', 'before');
+    ];
+    $provider = stackless_theme_currency_provider();
+    $prices = isset($provider['prices']) && is_string($provider['prices']) ? trim($provider['prices']) : '';
+    if ($prices !== '') {
+        $config['prices'] = $prices;
+        /**
+         * Filters whether this page asks the currency endpoint on load, whatever it prints.
+         *
+         * @param bool $eager True on the store's own pages: products, shop, cart, checkout, receipt, account.
+         */
+        $config['eager'] = (bool) apply_filters(
+            'stackless_theme_currency_sync_on_load',
+            function_exists('stackless_theme_is_fluentcart_surface') && stackless_theme_is_fluentcart_surface()
+        );
+    }
+    wp_add_inline_script('stackless-theme-currency', 'window.stacklessThemeCurrency=' . wp_json_encode($config) . ';', 'before');
 }

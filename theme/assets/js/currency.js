@@ -1,6 +1,11 @@
 /**
- * The theme's currency switcher (inc/currency.php): selects the visitor's live currency on load, since
- * cached pages print one copy for everyone, and switches it through the provider's REST endpoint.
+ * The theme's currency switcher (inc/currency.php): selects the visitor's live currency, since cached
+ * pages print one copy for everyone, and switches it through the provider's REST endpoint.
+ *
+ * That endpoint cannot be cached, so asking it on every page view costs the server one uncached request
+ * per visitor per page. When the provider names what a price page prints (config.prices), only those
+ * pages ask on load. Every other page shows the last answer this browser got, and asks when the visitor
+ * reaches for the switcher.
  */
 (function () {
 	'use strict';
@@ -11,7 +16,27 @@
 		return;
 	}
 	var busy = false;
+	var asked = false;
 	var current = selects[0].value;
+	var STORE = 'st-currency';
+	var KEEP = 86400000; // A day: long enough to cover a visit, short enough to pick up a change made elsewhere.
+
+	function remembered() {
+		try {
+			var saved = JSON.parse(window.localStorage.getItem(STORE) || 'null');
+			return saved && typeof saved.c === 'string' && Date.now() - Number(saved.t) < KEEP ? saved.c : '';
+		} catch (error) {
+			return '';
+		}
+	}
+
+	function remember(code) {
+		try {
+			window.localStorage.setItem(STORE, JSON.stringify({ c: code, t: Date.now() }));
+		} catch (error) {
+			// Private mode or a full store: the next page asks again.
+		}
+	}
 
 	function cartHash() {
 		return new URLSearchParams(window.location.search).get('fct_cart_hash') || '';
@@ -41,7 +66,22 @@
 		return false;
 	}
 
+	function show(next) {
+		var matched = false;
+		each(function (select) {
+			if (hasOption(select, next)) {
+				select.value = next;
+				matched = true;
+			}
+		});
+		if (matched) {
+			current = next;
+		}
+		return matched;
+	}
+
 	function syncCurrent() {
+		asked = true;
 		var query = new URLSearchParams({ st_currency: Date.now().toString() });
 		if (cartHash()) {
 			query.set('cart_hash', cartHash());
@@ -52,21 +92,47 @@
 				if (!data || !data.current || busy) {
 					return;
 				}
-				var next = String(data.current);
-				var matched = false;
-				each(function (select) {
-					if (hasOption(select, next)) {
-						select.value = next;
-						matched = true;
-					}
-				});
-				if (matched) {
-					current = next;
+				if (show(String(data.current))) {
+					remember(current);
 				}
 			})
 			.catch(function () {});
 	}
-	syncCurrent();
+
+	// A page that shows prices in the visitor's currency must show the same currency in the switcher.
+	function showsPrices() {
+		if (!config.prices || config.eager || cartHash()) {
+			return true;
+		}
+		try {
+			return !!document.querySelector(config.prices);
+		} catch (error) {
+			return true;
+		}
+	}
+
+	function refresh() {
+		if (showsPrices()) {
+			syncCurrent();
+			return;
+		}
+		var saved = remembered();
+		if (saved) {
+			show(saved);
+		}
+	}
+	refresh();
+
+	// Elsewhere the switcher is only a control: ask once, when the visitor reaches for it.
+	function reach(event) {
+		if (asked || busy || !event.target || !event.target.closest || !event.target.closest('[data-st-currency]')) {
+			return;
+		}
+		syncCurrent();
+	}
+	document.addEventListener('pointerover', reach, { passive: true });
+	document.addEventListener('focusin', reach);
+	document.addEventListener('touchstart', reach, { passive: true });
 
 	function resetBusy(revert) {
 		busy = false;
@@ -84,7 +150,8 @@
 			resetBusy(false);
 		}
 		if (event && event.persisted) {
-			syncCurrent();
+			asked = false;
+			refresh();
 		}
 	});
 
@@ -119,6 +186,7 @@
 				if (!response.ok) {
 					throw new Error('switch failed');
 				}
+				remember(body.currency);
 				window.location.reload();
 			})
 			.catch(function () {
