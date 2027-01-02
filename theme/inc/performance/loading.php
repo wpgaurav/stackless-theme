@@ -273,7 +273,8 @@ function stackless_theme_font_fallback_metrics(): array
 add_filter('stackless_theme_font_stacks', 'stackless_theme_font_fallback_stacks', 20);
 function stackless_theme_font_fallback_stacks(array $stacks): array
 {
-    if (is_admin() || !stackless_theme_performance('font_fallbacks')) {
+    // Saving settings runs in wp-admin but compiles the CSS visitors get (inc/stylesheets.php).
+    if ((is_admin() && empty($GLOBALS['stackless_theme_compiling'])) || !stackless_theme_performance('font_fallbacks')) {
         return $stacks;
     }
     $fonts = stackless_theme_bundled_fonts();
@@ -291,7 +292,8 @@ function stackless_theme_font_fallback_stacks(array $stacks): array
 add_filter('stackless_theme_font_face_css', 'stackless_theme_font_fallback_faces');
 function stackless_theme_font_fallback_faces(string $css): string
 {
-    if (is_admin() || !stackless_theme_performance('font_fallbacks')) {
+    // Saving settings runs in wp-admin but compiles the CSS visitors get (inc/stylesheets.php).
+    if ((is_admin() && empty($GLOBALS['stackless_theme_compiling'])) || !stackless_theme_performance('font_fallbacks')) {
         return $css;
     }
     $fonts = stackless_theme_bundled_fonts();

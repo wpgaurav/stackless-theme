@@ -2,6 +2,7 @@
 """Split every bundled font into a Latin file and a Latin Extended file.
 
     python3 scripts/split-fonts.py [--gatilab-sans PATH/TO/gatilab-sans/dist/web]
+    python3 scripts/split-fonts.py --trim     only re-cut the split files already in place
 
 Each face in theme/assets/fonts/<slug>/<Name>.woff2 becomes <Name>-Latin.woff2 and, when the font
 has anything outside Latin, <Name>-LatinExt.woff2. The theme prints the Latin @font-face by default
@@ -10,6 +11,10 @@ unicode-range, so a browser downloads the extended file only for a page that use
 
 Gatilab Sans ships its own split files (dist/web/*-Latin.woff2 and *-LatinExt.woff2); with
 --gatilab-sans those are copied in instead of being cut from the full font.
+
+Every file keeps only the OpenType features in FEATURES: normal shaping plus tabular figures, which
+the theme uses for prices, counts and tables. Alternate letters (cv01, ss01...), fractions and the
+like go, and the glyphs only they reach. That is a quarter to a third of most files.
 
 Writes theme/inc/font-subsets.php with each file's unicode-range. Needs fontTools and brotli.
 """
@@ -29,6 +34,11 @@ FONTS = ROOT / "theme" / "assets" / "fonts"
 LATIN = ("U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+0160-0161, U+0178, "
          "U+017D-017E, U+0300-0303, U+0308, U+030A, U+0327, U+2013-2014, U+2018-201A, U+201C-201E, "
          "U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+20B9, U+2122, U+2190, U+2192, U+2212")
+
+
+# Kerning, ligatures, accents and localized forms, as browsers apply them by default, and tnum.
+FEATURES = ["kern", "liga", "clig", "rlig", "calt", "rclt", "rvrn", "ccmp", "locl", "mark", "mkmk",
+            "curs", "dist", "tnum"]
 
 
 def codepoints(ranges: str) -> set:
@@ -55,7 +65,7 @@ def ranges(points) -> str:
 def cut(source: Path, unicodes: set, target: Path) -> None:
     options = subset.Options()
     options.flavor = "woff2"
-    options.layout_features = ["*"]
+    options.layout_features = FEATURES
     options.name_IDs = ["*"]
     options.name_languages = ["*"]
     options.notdef_outline = True
@@ -69,6 +79,20 @@ def cut(source: Path, unicodes: set, target: Path) -> None:
     font.save(target)
 
 
+def trim(path: Path) -> None:
+    """Re-cuts a split file in place to FEATURES, keeping every character it has."""
+    before = path.stat().st_size
+    points = set(TTFont(path).getBestCmap())
+    small = path.with_suffix(".tmp")
+    cut(path, points, small)
+    assert set(TTFont(small).getBestCmap()) == points, f"{path.name} lost characters"
+    if small.stat().st_size < before:
+        small.replace(path)
+    else:
+        small.unlink()
+    print(f"{path.parent.name}/{path.name}: {before / 1024:.0f} -> {path.stat().st_size / 1024:.0f} KB")
+
+
 def css_range(stylesheet: Path, file_name: str) -> str:
     """The unicode-range a release stylesheet gives one file."""
     css = stylesheet.read_text()
@@ -79,7 +103,12 @@ def css_range(stylesheet: Path, file_name: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--gatilab-sans", type=Path, help="gatilab-sans/dist/web with the release split files")
+    parser.add_argument("--trim", action="store_true", help="re-cut the split files in place and stop")
     args = parser.parse_args()
+    if args.trim:
+        for path in sorted(FONTS.glob("*/*-Latin*.woff2")):
+            trim(path)
+        return
     latin = codepoints(LATIN)
     table = {}
     for folder in sorted(p for p in FONTS.iterdir() if p.is_dir()):
@@ -93,6 +122,8 @@ def main() -> None:
                 release = "GatilabSans-Italic-Variable" if "Italic" in stem else "GatilabSans-Variable"
                 shutil.copyfile(args.gatilab_sans / f"{release}-Latin.woff2", low)
                 shutil.copyfile(args.gatilab_sans / f"{release}-LatinExt.woff2", ext)
+                trim(low)
+                trim(ext)
                 extra = css_range(args.gatilab_sans / "fonts.css", f"{release}-LatinExt.woff2")
             else:
                 cmap = set(TTFont(source).getBestCmap())

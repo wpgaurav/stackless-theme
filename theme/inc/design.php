@@ -1235,6 +1235,39 @@ function stackless_theme_design_css(): string
     return str_replace(['<', '>'], '', $css);
 }
 
+/**
+ * The design CSS in two parts: [every @font-face rule in it, the rest]. The rules print in the page
+ * head beside the font preloads (stackless_theme_font_faces) and never go into a compiled file: a
+ * CDN or plugin that changes file URLs in the HTML then changes both alike. With the rule in a
+ * stylesheet it cannot see, the browser would download the font twice, once from each address.
+ * Covers the rules Stackless Theme Pro and child themes add through stackless_theme_design_css.
+ *
+ * @return array{0: string, 1: string}
+ */
+function stackless_theme_design_css_parts(): array
+{
+    $css = stackless_theme_design_css();
+    $faces = '';
+    $rest = preg_replace_callback('/@font-face\s*\{[^{}]*\}/i', static function (array $m) use (&$faces): string {
+        $faces .= $m[0];
+        return '';
+    }, $css);
+    return $rest === null ? ['', $css] : [$faces, trim($rest)];
+}
+
+/** Prints the font rules straight after the preloads. The Customizer preview draws its own. */
+add_action('wp_head', 'stackless_theme_font_faces', 3);
+function stackless_theme_font_faces(): void
+{
+    if (is_customize_preview() || !wp_style_is('stackless-theme-base', 'enqueued')) {
+        return;
+    }
+    [$faces] = stackless_theme_design_css_parts();
+    if ($faces !== '') {
+        echo '<style id="stackless-theme-font-faces">' . $faces . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- stackless_theme_design_css() strips < and >.
+    }
+}
+
 /** Links in post and page text underlined only on hover and keyboard focus, or '' for always. */
 function stackless_theme_link_underline_css(string $mode): string
 {
@@ -1248,7 +1281,7 @@ function stackless_theme_link_underline_css(string $mode): string
 add_action('wp_enqueue_scripts', 'stackless_theme_design_inline_css', 21);
 function stackless_theme_design_inline_css(): void
 {
-    $css = stackless_theme_design_css();
+    $css = is_customize_preview() ? stackless_theme_design_css() : stackless_theme_design_css_parts()[1];
     if ($css !== '') {
         wp_add_inline_style('stackless-theme-base', $css);
     }

@@ -361,7 +361,7 @@ function stackless_theme_stylesheets_remember(array $parts, string $mode): void
     if ($base === false) {
         return;
     }
-    $design = stackless_theme_design_css();
+    $design = stackless_theme_design_css_parts()[1];
     if ($design === '') {
         // Nothing customized yet: the design CSS will be the first thing after base.css.
         $parts[$base][3] = STACKLESS_THEME_STYLESHEETS_DESIGN . ($parts[$base][3] !== '' ? "\n" . $parts[$base][3] : '');
@@ -390,9 +390,11 @@ function stackless_theme_stylesheets_compile(): int
     // itself. The settings are saved by now, so the Customizer steps aside while the CSS is built.
     $customizer = $GLOBALS['wp_customize'] ?? null;
     $GLOBALS['wp_customize'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back below.
+    $GLOBALS['stackless_theme_compiling'] = true;
     try {
-        $design = stackless_theme_design_css();
+        $design = stackless_theme_design_css_parts()[1];
     } finally {
+        unset($GLOBALS['stackless_theme_compiling']);
         $GLOBALS['wp_customize'] = $customizer; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
     }
     $ready = 0;

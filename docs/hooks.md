@@ -575,6 +575,12 @@ By default pages link one stylesheet for the theme layer: the theme's, a child t
 - A file the save could not foresee (a kind of page nobody has opened yet, an updated theme or plugin, CSS that a filter changes by page) is built on its first view. File names are hashes of what went in, so a page never gets another page's CSS.
 - The design CSS runs through `stackless_theme_design_css` at save time too, in wp-admin. A filter that depends on the page being viewed still works; its pages build their files on first view.
 - The Customizer preview, right-to-left sites and sites whose uploads live on another host keep separate stylesheets.
+- `@font-face` rules stay out of compiled files. Whatever `stackless_theme_design_css` returns, its font rules print in the head as `<style id="stackless-theme-font-faces">`, beside the font preloads. A plugin or CDN that changes file URLs in the HTML then changes both, and the font downloads once.
+- "Send preload headers" writes the theme's own font address into the `Link` header, which such a plugin cannot change. With both in use, drop the fonts from the header:
+
+```php
+add_filter('stackless_theme_preload_headers', fn (array $links) => array_filter($links, fn ($link) => strpos($link, 'as=font') === false));
+```
 
 | Filter | What it controls |
 |---|---|
