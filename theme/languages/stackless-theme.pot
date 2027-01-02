@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Gaurav Tiwari
+# Copyright (C) 2027 Gaurav Tiwari
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T06:41:12+00:00\n"
+"POT-Creation-Date: 2027-01-02T04:57:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-theme\n"
@@ -161,7 +161,7 @@ msgstr ""
 
 #: inc/admin/tools.php:295
 #: inc/admin/tools.php:497
-#: inc/performance.php:76
+#: inc/performance.php:79
 msgid "Performance"
 msgstr ""
 
@@ -244,7 +244,7 @@ msgid "Cached theme stylesheets"
 msgstr ""
 
 #: inc/admin/tools.php:383
-#: inc/performance.php:140
+#: inc/performance.php:143
 msgid "Unused CSS"
 msgstr ""
 
@@ -752,8 +752,8 @@ msgid "Introduce a person with a photo, role, short bio and links."
 msgstr ""
 
 #: inc/blocks/blocks.php:1215
-#: inc/design.php:802
-#: inc/design.php:1616
+#: inc/design.php:871
+#: inc/design.php:1710
 #: inc/menus.php:57
 #: inc/menus.php:89
 #: assets/js/blocks/editor/book-card.js:225
@@ -1138,7 +1138,7 @@ msgid "Comparison"
 msgstr ""
 
 #: inc/blocks/core-styles.php:83
-#: inc/design.php:793
+#: inc/design.php:862
 msgid "Rounded"
 msgstr ""
 
@@ -1207,8 +1207,8 @@ msgstr ""
 #: inc/content-options.php:707
 #: inc/content-options.php:729
 #: inc/content-options.php:889
-#: inc/design.php:1593
-#: inc/design.php:1932
+#: inc/design.php:1687
+#: inc/design.php:2026
 #: assets/js/blocks/editor/person-card.js:201
 msgid "Centered"
 msgstr ""
@@ -1240,7 +1240,7 @@ msgid "Small"
 msgstr ""
 
 #: inc/blocks/core-styles.php:136
-#: inc/design.php:615
+#: inc/design.php:699
 #: assets/js/blocks/editor/carousel.js:143
 #: assets/js/blocks/editor/query-loop.js:142
 #: assets/js/blocks/editor/slider.js:166
@@ -1562,8 +1562,8 @@ msgid "Home"
 msgstr ""
 
 #: inc/content-options.php:471
-#: inc/design.php:1671
-#: inc/design.php:1867
+#: inc/design.php:1765
+#: inc/design.php:1961
 #: inc/store.php:244
 msgid "All"
 msgstr ""
@@ -1659,12 +1659,12 @@ msgstr ""
 #: inc/content-options.php:651
 #: inc/customizer.php:656
 #: inc/customizer.php:669
-#: inc/design.php:571
-#: inc/design.php:1575
-#: inc/design.php:1584
-#: inc/design.php:1606
-#: inc/design.php:1616
-#: inc/design.php:1794
+#: inc/design.php:655
+#: inc/design.php:1669
+#: inc/design.php:1678
+#: inc/design.php:1700
+#: inc/design.php:1710
+#: inc/design.php:1888
 #: inc/layout.php:79
 #: assets/js/blocks/editor/coupon.js:47
 #: assets/js/blocks/editor/query-loop.js:92
@@ -1800,13 +1800,13 @@ msgstr ""
 
 #: inc/content-options.php:708
 #: inc/content-options.php:890
-#: inc/design.php:1594
+#: inc/design.php:1688
 msgid "Sidebar right"
 msgstr ""
 
 #: inc/content-options.php:709
 #: inc/content-options.php:891
-#: inc/design.php:1595
+#: inc/design.php:1689
 msgid "Sidebar left"
 msgstr ""
 
@@ -2098,7 +2098,7 @@ msgstr ""
 msgid "Shown below each single, sharing a category or term first. 0 hides them."
 msgstr ""
 
-#: inc/currency.php:89
+#: inc/currency.php:95
 #: inc/template-tags.php:408
 #: assets/js/blocks/editor/app-card.js:165
 #: assets/js/blocks/editor/plugin-card.js:327
@@ -2106,11 +2106,11 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
-#: inc/currency.php:105
+#: inc/currency.php:111
 msgid "Updating prices…"
 msgstr ""
 
-#: inc/currency.php:106
+#: inc/currency.php:112
 msgid "The currency could not be changed. Please try again."
 msgstr ""
 
@@ -2356,14 +2356,14 @@ msgid "Menu link case"
 msgstr ""
 
 #: inc/customizer.php:468
-#: inc/design.php:1786
-#: inc/design.php:1833
+#: inc/design.php:1880
+#: inc/design.php:1927
 msgid "As written"
 msgstr ""
 
 #: inc/customizer.php:469
-#: inc/design.php:1787
-#: inc/design.php:1834
+#: inc/design.php:1881
+#: inc/design.php:1928
 msgid "Capitals"
 msgstr ""
 
@@ -2408,7 +2408,7 @@ msgid "Width, collapse behavior and sidebar search."
 msgstr ""
 
 #: inc/customizer.php:488
-#: inc/design.php:771
+#: inc/design.php:840
 msgid "Sidebar width"
 msgstr ""
 
@@ -2598,12 +2598,12 @@ msgid "Logo text, menu and buttons while the header is clear. They take the usua
 msgstr ""
 
 #: inc/customizer.php:618
-#: inc/design.php:1794
+#: inc/design.php:1888
 msgid "Light"
 msgstr ""
 
 #: inc/customizer.php:619
-#: inc/design.php:1943
+#: inc/design.php:2037
 msgid "Dark"
 msgstr ""
 
@@ -2788,7 +2788,7 @@ msgid "Text"
 msgstr ""
 
 #: inc/design.php:19
-#: inc/design.php:1749
+#: inc/design.php:1843
 #: assets/js/blocks/editor/table-of-contents.js:214
 msgid "Headings"
 msgstr ""
@@ -2969,91 +2969,81 @@ msgstr ""
 msgid "Custom stack"
 msgstr ""
 
-#: inc/design.php:483
-msgid "Empty follows Heading sizes."
+#: inc/design.php:484
+msgid "Empty follows the text size. Phones get a smaller size by themselves."
 msgstr ""
 
-#: inc/design.php:485
+#: inc/design.php:486
 msgid "Text size"
 msgstr ""
 
-#: inc/design.php:485
-#: inc/design.php:493
-msgid "Default 16 px."
-msgstr ""
-
 #: inc/design.php:486
-#: inc/design.php:506
-msgid "Line height"
-msgstr ""
-
-#: inc/design.php:486
-msgid "Space between lines, as a multiple of the text size. Default 1.6."
+msgid "The one size to set: posts and pages use it, headings keep their proportion to it, and phones get smaller sizes by themselves. Empty keeps 18 px in posts, 17 px on pages and 16 px elsewhere."
 msgstr ""
 
 #: inc/design.php:487
 #: inc/design.php:507
-msgid "Letter spacing"
+msgid "Line height"
 msgstr ""
 
 #: inc/design.php:487
+msgid "Space between lines, as a multiple of the text size. Empty keeps 1.75 in posts, 1.7 on pages and 1.6 elsewhere."
+msgstr ""
+
+#: inc/design.php:488
+#: inc/design.php:508
+msgid "Letter spacing"
+msgstr ""
+
+#: inc/design.php:488
 msgid "Default 0. Small steps: 0.01 is already visible."
 msgstr ""
 
-#: inc/design.php:488
+#: inc/design.php:489
 msgid "Paragraph spacing"
 msgstr ""
 
-#: inc/design.php:488
+#: inc/design.php:489
 msgid "Space after paragraphs, lists, quotes and tables, as a multiple of the text size. Default 1.25."
 msgstr ""
 
-#: inc/design.php:489
 #: inc/design.php:490
 #: inc/design.php:491
 #: inc/design.php:492
 #: inc/design.php:493
 #: inc/design.php:494
+#: inc/design.php:495
 msgid "Size"
 msgstr ""
 
-#: inc/design.php:489
-#: inc/design.php:490
-msgid "Shrinks a little on phones."
-msgstr ""
-
-#: inc/design.php:494
-msgid "Default 14 px."
-msgstr ""
-
-#: inc/design.php:495
+#: inc/design.php:496
 msgid "Post title size"
 msgstr ""
 
-#: inc/design.php:495
-msgid "The title at the top of a single post. Shrinks a little on phones."
+#: inc/design.php:496
+msgid "The title at the top of a single post."
 msgstr ""
 
-#: inc/design.php:496
+#: inc/design.php:497
 msgid "Heading line height"
 msgstr ""
 
-#: inc/design.php:496
+#: inc/design.php:497
 msgid "Default 1.25. Tighter suits large and condensed headings."
 msgstr ""
 
-#: inc/design.php:497
+#: inc/design.php:498
 msgid "Heading letter spacing"
 msgstr ""
 
-#: inc/design.php:497
+#: inc/design.php:498
 msgid "Empty keeps the heading font's own spacing."
 msgstr ""
 
-#: inc/design.php:570
-#: inc/design.php:585
-#: inc/design.php:613
-#: inc/design.php:1584
+#: inc/design.php:654
+#: inc/design.php:669
+#: inc/design.php:697
+#: inc/design.php:1678
 #: assets/js/blocks/editor/app-card.js:187
 #: assets/js/blocks/editor/book-card.js:216
 #: assets/js/blocks/editor/coupon.js:49
@@ -3067,556 +3057,562 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: inc/design.php:572
+#: inc/design.php:656
 msgid "Tall"
 msgstr ""
 
-#: inc/design.php:586
-#: inc/design.php:1584
+#: inc/design.php:670
+#: inc/design.php:1678
 msgid "Roomy"
 msgstr ""
 
-#: inc/design.php:599
-#: inc/design.php:1624
+#: inc/design.php:683
+#: inc/design.php:1718
 msgid "Borderless"
 msgstr ""
 
-#: inc/design.php:600
-#: inc/design.php:1624
+#: inc/design.php:684
+#: inc/design.php:1718
 msgid "Defined"
 msgstr ""
 
-#: inc/design.php:614
+#: inc/design.php:698
 msgid "Balanced"
 msgstr ""
 
-#: inc/design.php:616
+#: inc/design.php:700
 msgid "Dramatic"
 msgstr ""
 
-#: inc/design.php:769
+#: inc/design.php:838
 msgid "Side spacing"
 msgstr ""
 
-#: inc/design.php:769
+#: inc/design.php:838
 msgid "Space between the content and the screen edges. Narrow screens use less. Default 32 px."
 msgstr ""
 
-#: inc/design.php:770
+#: inc/design.php:839
 msgid "Space above and below content"
 msgstr ""
 
-#: inc/design.php:770
+#: inc/design.php:839
 msgid "Between the header, the page content and the footer. Phones use about three quarters. Default 56 px."
 msgstr ""
 
-#: inc/design.php:771
+#: inc/design.php:840
 msgid "The blog sidebar and the sidebar beside posts. Default 288 px."
 msgstr ""
 
-#: inc/design.php:772
+#: inc/design.php:841
 msgid "Space beside the sidebar"
 msgstr ""
 
-#: inc/design.php:772
+#: inc/design.php:841
 msgid "Empty keeps 48 px on the blog and 64 px beside posts."
 msgstr ""
 
-#: inc/design.php:792
-#: inc/design.php:1606
+#: inc/design.php:861
+#: inc/design.php:1700
 #: assets/js/blocks/editor/query-loop.js:143
 msgid "Square"
 msgstr ""
 
-#: inc/design.php:794
+#: inc/design.php:863
 msgid "Soft"
 msgstr ""
 
-#: inc/design.php:803
-#: inc/design.php:1616
+#: inc/design.php:872
+#: inc/design.php:1710
 msgid "Deeper"
 msgstr ""
 
+#. translators: %s: a text size in px
+#: inc/design.php:1329
+#, php-format
+msgid "%s px on phones"
+msgstr ""
+
 #. translators: %s: theme name linked to its home page
-#: inc/design.php:1427
+#: inc/design.php:1521
 #, php-format
 msgid "Built with %s"
 msgstr ""
 
-#: inc/design.php:1475
+#: inc/design.php:1569
 msgid "Color palettes"
 msgstr ""
 
-#: inc/design.php:1475
+#: inc/design.php:1569
 msgid "One-click starting points. Every swatch below stays editable."
 msgstr ""
 
-#: inc/design.php:1477
+#: inc/design.php:1571
 msgid "Quick palettes"
 msgstr ""
 
-#: inc/design.php:1484
+#: inc/design.php:1578
 msgid "Brand and text"
 msgstr ""
 
-#: inc/design.php:1484
+#: inc/design.php:1578
 msgid "Primary accents, prose links and body ink."
 msgstr ""
 
-#: inc/design.php:1485
+#: inc/design.php:1579
 msgid "Surfaces and borders"
 msgstr ""
 
-#: inc/design.php:1485
+#: inc/design.php:1579
 msgid "Page canvas, cards and hairline dividers."
 msgstr ""
 
-#: inc/design.php:1486
+#: inc/design.php:1580
 msgid "Header and footer"
 msgstr ""
 
-#: inc/design.php:1486
+#: inc/design.php:1580
 msgid "Optional surface overrides independent of cards."
 msgstr ""
 
 #. translators: %s: default hex color
-#: inc/design.php:1508
+#: inc/design.php:1602
 #, php-format
 msgid "Default %s"
 msgstr ""
 
-#: inc/design.php:1514
+#: inc/design.php:1608
 msgid "Reset colors"
 msgstr ""
 
-#: inc/design.php:1535
+#: inc/design.php:1629
 msgid "Widths"
 msgstr ""
 
-#: inc/design.php:1535
+#: inc/design.php:1629
 msgid "How wide text and wide content can run."
 msgstr ""
 
-#: inc/design.php:1537
+#: inc/design.php:1631
 msgid "Reading width"
 msgstr ""
 
-#: inc/design.php:1537
+#: inc/design.php:1631
 msgid "The text column of posts and pages. Default 720 px."
 msgstr ""
 
-#: inc/design.php:1538
+#: inc/design.php:1632
 msgid "Wide width"
 msgstr ""
 
-#: inc/design.php:1538
+#: inc/design.php:1632
 msgid "Header, footer, grids and wide blocks. Default 1200 px."
 msgstr ""
 
-#: inc/design.php:1559
+#: inc/design.php:1653
 msgid "Spacing"
 msgstr ""
 
-#: inc/design.php:1559
+#: inc/design.php:1653
 msgid "Room around the page content and inside grids."
 msgstr ""
 
-#: inc/design.php:1560
+#: inc/design.php:1654
 msgid "Sidebars and pages"
 msgstr ""
 
-#: inc/design.php:1560
+#: inc/design.php:1654
 msgid "The blog sidebar, post sidebar and default static page layout."
 msgstr ""
 
-#: inc/design.php:1580
+#: inc/design.php:1674
 msgid "Grid and utility spacing"
 msgstr ""
 
-#: inc/design.php:1581
+#: inc/design.php:1675
 msgid "Scales spacing and grid gaps across utility classes and Stackless Blocks."
 msgstr ""
 
-#: inc/design.php:1588
+#: inc/design.php:1682
 msgid "Default static page layout"
 msgstr ""
 
-#: inc/design.php:1589
+#: inc/design.php:1683
 msgid "Pages using the default template. Individual pages can still override this in their Layout panel."
 msgstr ""
 
-#: inc/design.php:1599
+#: inc/design.php:1693
 msgid "Shape"
 msgstr ""
 
-#: inc/design.php:1599
+#: inc/design.php:1693
 msgid "Corners, shadows and borders of cards, buttons, fields and images."
 msgstr ""
 
-#: inc/design.php:1602
+#: inc/design.php:1696
 msgid "Corners"
 msgstr ""
 
-#: inc/design.php:1603
+#: inc/design.php:1697
 msgid "Rounded and Soft also turn tags and badges into pills."
 msgstr ""
 
-#: inc/design.php:1612
+#: inc/design.php:1706
 msgid "Shadows"
 msgstr ""
 
-#: inc/design.php:1613
+#: inc/design.php:1707
 msgid "Under cards, menus and popovers."
 msgstr ""
 
-#: inc/design.php:1620
+#: inc/design.php:1714
 msgid "Borders"
 msgstr ""
 
-#: inc/design.php:1621
+#: inc/design.php:1715
 msgid "Hairline borders on cards, dividers and panels."
 msgstr ""
 
-#: inc/design.php:1624
+#: inc/design.php:1718
 msgid "Hairline"
 msgstr ""
 
-#: inc/design.php:1627
+#: inc/design.php:1721
 msgid "Motion"
 msgstr ""
 
-#: inc/design.php:1627
+#: inc/design.php:1721
 msgid "Movement between pages."
 msgstr ""
 
-#: inc/design.php:1629
+#: inc/design.php:1723
 msgid "Reset layout"
 msgstr ""
 
-#: inc/design.php:1671
+#: inc/design.php:1765
 msgid "Font default"
 msgstr ""
 
-#: inc/design.php:1676
+#: inc/design.php:1770
 msgid "Font pairings"
 msgstr ""
 
-#: inc/design.php:1676
+#: inc/design.php:1770
 msgid "Quick combinations from the bundled fonts."
 msgstr ""
 
-#: inc/design.php:1678
+#: inc/design.php:1772
 msgid "Quick pairings"
 msgstr ""
 
-#: inc/design.php:1687
+#: inc/design.php:1781
 msgid "Fonts"
 msgstr ""
 
-#: inc/design.php:1687
+#: inc/design.php:1781
 msgid "System fonts load nothing extra."
 msgstr ""
 
-#: inc/design.php:1693
+#: inc/design.php:1787
 msgid "Body font"
 msgstr ""
 
-#: inc/design.php:1693
+#: inc/design.php:1787
 msgid "Heading font"
 msgstr ""
 
-#: inc/design.php:1699
+#: inc/design.php:1793
 msgid "\"Included\" fonts ship with the theme and load only when picked. The \"headings\" ones are bold display faces."
 msgstr ""
 
-#: inc/design.php:1700
+#: inc/design.php:1794
 msgid "\"Included\" fonts ship with the theme and load only when picked."
 msgstr ""
 
 #. translators: %s: Body font or Heading font
-#: inc/design.php:1712
+#: inc/design.php:1806
 #, php-format
 msgid "%s: custom stack"
 msgstr ""
 
 #. translators: %s: link to the Functionalities plugin on WordPress.org
-#: inc/design.php:1715
+#: inc/design.php:1809
 #, php-format
 msgid "Used when \"Custom stack\" is picked, e.g. Inter, system-ui, sans-serif. Stackless loads no web fonts itself: add them first with the free %s plugin, whose Fonts module adds web fonts to your site."
 msgstr ""
 
-#: inc/design.php:1716
+#: inc/design.php:1810
 msgid "Functionalities"
 msgstr ""
 
-#: inc/design.php:1728
+#: inc/design.php:1822
 msgid "Code font"
 msgstr ""
 
-#: inc/design.php:1729
+#: inc/design.php:1823
 msgid "A font stack for code and preformatted text, e.g. \"JetBrains Mono\", ui-monospace, monospace. Empty uses the system monospace font."
 msgstr ""
 
-#: inc/design.php:1738
+#: inc/design.php:1832
 msgid "Font character sets"
 msgstr ""
 
-#: inc/design.php:1739
+#: inc/design.php:1833
 msgid "For included fonts. Latin Extended downloads only on pages that use those characters."
 msgstr ""
 
-#: inc/design.php:1743
+#: inc/design.php:1837
 msgid "Latin only"
 msgstr ""
 
-#: inc/design.php:1744
+#: inc/design.php:1838
 msgid "Latin Extended"
 msgstr ""
 
-#: inc/design.php:1749
+#: inc/design.php:1843
 msgid "Settings for all headings first, then any single level."
 msgstr ""
 
-#: inc/design.php:1752
+#: inc/design.php:1846
 msgid "Heading sizes"
 msgstr ""
 
-#: inc/design.php:1753
-msgid "How much larger each heading level is than the next. The largest headings shrink a little on phones."
+#: inc/design.php:1847
+msgid "How much larger each heading level is than the next. Sizes follow the text size, and phones get smaller ones by themselves."
 msgstr ""
 
-#: inc/design.php:1757
+#: inc/design.php:1851
 msgid "Theme default"
 msgstr ""
 
-#: inc/design.php:1763
+#: inc/design.php:1857
 msgid "Heading weight"
 msgstr ""
 
-#: inc/design.php:1764
+#: inc/design.php:1858
 msgid "Fonts without that weight show the nearest one they have. Without a choice here, h1 is 800 and the other levels 600."
 msgstr ""
 
-#: inc/design.php:1769
+#: inc/design.php:1863
 msgid "The font's default"
 msgstr ""
 
-#: inc/design.php:1770
+#: inc/design.php:1864
 msgid "300 Light"
 msgstr ""
 
-#: inc/design.php:1771
+#: inc/design.php:1865
 msgid "400 Regular"
 msgstr ""
 
-#: inc/design.php:1772
+#: inc/design.php:1866
 msgid "500 Medium"
 msgstr ""
 
-#: inc/design.php:1773
+#: inc/design.php:1867
 msgid "600 Semibold"
 msgstr ""
 
-#: inc/design.php:1774
+#: inc/design.php:1868
 msgid "700 Bold"
 msgstr ""
 
-#: inc/design.php:1775
+#: inc/design.php:1869
 msgid "800 Extra bold"
 msgstr ""
 
-#: inc/design.php:1776
+#: inc/design.php:1870
 msgid "900 Black"
 msgstr ""
 
-#: inc/design.php:1781
+#: inc/design.php:1875
 msgid "Heading letter case"
 msgstr ""
 
-#: inc/design.php:1782
+#: inc/design.php:1876
 msgid "Capitals suit the condensed display faces."
 msgstr ""
 
-#: inc/design.php:1792
+#: inc/design.php:1886
 msgid "Body text"
 msgstr ""
 
-#: inc/design.php:1792
+#: inc/design.php:1886
 msgid "Paragraphs, lists and everything that is not a heading."
 msgstr ""
 
-#: inc/design.php:1794
+#: inc/design.php:1888
 msgid "Text weight"
 msgstr ""
 
-#: inc/design.php:1794
+#: inc/design.php:1888
 msgid "Fonts without that weight show the nearest one they have."
 msgstr ""
 
-#: inc/design.php:1794
+#: inc/design.php:1888
 #: assets/js/blocks/editor/carousel.js:142
 #: assets/js/blocks/editor/query-loop.js:141
 #: assets/js/blocks/editor/slider.js:165
 msgid "Medium"
 msgstr ""
 
-#: inc/design.php:1795
+#: inc/design.php:1889
 msgid "Bold weight"
 msgstr ""
 
-#: inc/design.php:1795
+#: inc/design.php:1889
 msgid "How heavy bold and strong text is. Default 600."
 msgstr ""
 
-#: inc/design.php:1799
+#: inc/design.php:1893
 msgid "Use heading font for blockquotes and standfirsts"
 msgstr ""
 
-#: inc/design.php:1800
+#: inc/design.php:1894
 msgid "Pairs well when your heading font is a serif such as Newsreader or Geist Serif."
 msgstr ""
 
-#: inc/design.php:1807
+#: inc/design.php:1901
 msgid "Links and buttons"
 msgstr ""
 
-#: inc/design.php:1807
+#: inc/design.php:1901
 msgid "Links in prose and button/form control sizing."
 msgstr ""
 
-#: inc/design.php:1810
+#: inc/design.php:1904
 msgid "Link underline"
 msgstr ""
 
-#: inc/design.php:1811
+#: inc/design.php:1905
 msgid "On hover keeps text cleaner. Pick it only when your link color stands out from the text color, so links stay easy to spot."
 msgstr ""
 
-#: inc/design.php:1815
+#: inc/design.php:1909
 msgid "Always"
 msgstr ""
 
-#: inc/design.php:1816
+#: inc/design.php:1910
 msgid "On hover"
 msgstr ""
 
-#: inc/design.php:1821
+#: inc/design.php:1915
 msgid "Button and input height"
 msgstr ""
 
-#: inc/design.php:1822
+#: inc/design.php:1916
 msgid "Default 44 px meets touch-target guidelines."
 msgstr ""
 
-#: inc/design.php:1825
+#: inc/design.php:1919
 msgid "Compact (40 px)"
 msgstr ""
 
-#: inc/design.php:1825
+#: inc/design.php:1919
 msgid "Default (44 px)"
 msgstr ""
 
-#: inc/design.php:1825
+#: inc/design.php:1919
 msgid "Tall (48 px)"
 msgstr ""
 
-#: inc/design.php:1829
+#: inc/design.php:1923
 msgid "Button letter case"
 msgstr ""
 
-#: inc/design.php:1847
+#: inc/design.php:1941
 msgid "Fine-tune one level"
 msgstr ""
 
-#: inc/design.php:1848
-msgid "Empty fields follow the settings for all headings above. A dot marks levels you have changed."
+#: inc/design.php:1942
+msgid "Empty fields follow the text size and the settings for all headings above. A dot marks levels you have changed."
 msgstr ""
 
-#: inc/design.php:1860
+#: inc/design.php:1954
 msgid "Custom text weight"
 msgstr ""
 
-#: inc/design.php:1861
+#: inc/design.php:1955
 msgid "Any weight from 100 to 900, such as 380 or 420, for variable fonts like Gatilab Sans and Inter. Overrides Text weight."
 msgstr ""
 
-#: inc/design.php:1869
+#: inc/design.php:1963
 msgid "Weight"
 msgstr ""
 
-#: inc/design.php:1884
+#: inc/design.php:1978
 msgid "Reset typography"
 msgstr ""
 
-#: inc/design.php:1895
+#: inc/design.php:1989
 msgid "Logo width"
 msgstr ""
 
-#: inc/design.php:1896
+#: inc/design.php:1990
 msgid "Empty fits the logo to the header height."
 msgstr ""
 
-#: inc/design.php:1902
+#: inc/design.php:1996
 msgid "Auto"
 msgstr ""
 
-#: inc/design.php:1907
+#: inc/design.php:2001
 msgid "Show the site title next to the logo"
 msgstr ""
 
-#: inc/design.php:1908
+#: inc/design.php:2002
 msgid "For a logo that is a mark or icon rather than the full name."
 msgstr ""
 
-#: inc/design.php:1916
+#: inc/design.php:2010
 msgid "Fade between pages"
 msgstr ""
 
-#: inc/design.php:1917
+#: inc/design.php:2011
 msgid "A short cross-fade when moving between pages, in browsers that support it. Skipped for visitors who prefer reduced motion."
 msgstr ""
 
-#: inc/design.php:1927
+#: inc/design.php:2021
 msgid "Footer bar alignment"
 msgstr ""
 
-#: inc/design.php:1931
+#: inc/design.php:2025
 msgid "Split"
 msgstr ""
 
-#: inc/design.php:1937
+#: inc/design.php:2031
 msgid "Footer style"
 msgstr ""
 
-#: inc/design.php:1938
+#: inc/design.php:2032
 msgid "Dark uses an inverted dark footer surface on light sites."
 msgstr ""
 
-#: inc/design.php:1942
+#: inc/design.php:2036
 msgid "Surface"
 msgstr ""
 
-#: inc/design.php:1948
+#: inc/design.php:2042
 msgid "Footer text"
 msgstr ""
 
-#: inc/design.php:1949
+#: inc/design.php:2043
 msgid "Replaces the default \"© year Site name · Built with Stackless\" line. {year} and {site} are filled in; links, bold and italics are allowed."
 msgstr ""
 
-#: inc/design.php:1956
+#: inc/design.php:2050
 msgid "Theme credit"
 msgstr ""
 
-#: inc/design.php:1957
+#: inc/design.php:2051
 msgid "\"Built with Stackless\" after the copyright. Only shown with the default footer line."
 msgstr ""
 
-#: inc/design.php:1973
+#: inc/design.php:2067
 msgid "Code in the page head"
 msgstr ""
 
-#: inc/design.php:1973
+#: inc/design.php:2067
 msgid "Code at the end of the page"
 msgstr ""
 
@@ -3831,307 +3827,307 @@ msgstr ""
 msgid "Stackless: Above the download grid"
 msgstr ""
 
-#: inc/performance.php:77
-msgid "Leave out what WordPress adds to every page that this site does not need, and load the rest sooner. All start off and none touch wp-admin. If something stops working, untick the last one you ticked."
+#: inc/performance.php:80
+msgid "Leave out what WordPress adds to every page that this site does not need, and load the rest sooner. All but compiled CSS start off, and none touch wp-admin. If something stops working, untick the last one you ticked."
 msgstr ""
 
-#: inc/performance.php:117
+#: inc/performance.php:120
 msgid "Leave out"
 msgstr ""
 
-#: inc/performance.php:117
+#: inc/performance.php:120
 msgid "Markup and files WordPress adds to every page."
 msgstr ""
 
-#: inc/performance.php:118
+#: inc/performance.php:121
 msgid "Leave out the emoji script"
 msgstr ""
 
-#: inc/performance.php:118
+#: inc/performance.php:121
 msgid "Browsers draw emoji themselves. Saves a 23 KB script on every page."
 msgstr ""
 
-#: inc/performance.php:119
+#: inc/performance.php:122
 msgid "Leave out extra head links"
 msgstr ""
 
-#: inc/performance.php:119
+#: inc/performance.php:122
 msgid "Old blog-editor links (RSD, Windows Live Writer), the shortlink, the REST API link and the WordPress version tag. The REST API itself keeps working."
 msgstr ""
 
-#: inc/performance.php:120
+#: inc/performance.php:123
 msgid "Leave out comment feed and next/previous post links"
 msgstr ""
 
-#: inc/performance.php:120
+#: inc/performance.php:123
 msgid "The head links to the comments feeds and the rel next/prev links between single posts, which search engines no longer use. The main RSS feed link and the feeds themselves stay."
 msgstr ""
 
-#: inc/performance.php:121
+#: inc/performance.php:124
 msgid "Stop other sites embedding your posts as cards"
 msgstr ""
 
-#: inc/performance.php:121
+#: inc/performance.php:124
 msgid "Other WordPress sites show a plain link to your posts instead of a card. Your own YouTube, X and other embeds keep working."
 msgstr ""
 
-#: inc/performance.php:122
+#: inc/performance.php:125
 msgid "Shorter body class list"
 msgstr ""
 
-#: inc/performance.php:122
+#: inc/performance.php:125
 msgid "Drops classes that name one item, like postid-42 or category-news, the theme-name classes and the folder and file-name copies of a page template class. Classes the theme and store plugins use stay, and so does any class your Additional CSS or header and footer code mentions."
 msgstr ""
 
-#: inc/performance.php:123
+#: inc/performance.php:126
 msgid "Shorter post class list"
 msgstr ""
 
-#: inc/performance.php:123
+#: inc/performance.php:126
 msgid "Drops post-42, status-publish, format-standard, hentry and a class for every category and tag from each post and card. The post type, sticky and featured-image classes stay; store products keep all of theirs, and so does any class your Additional CSS or header and footer code mentions."
 msgstr ""
 
-#: inc/performance.php:124
+#: inc/performance.php:127
 msgid "Dashicons only for signed-in users"
 msgstr ""
 
-#: inc/performance.php:124
+#: inc/performance.php:127
 msgid "The 36 KB admin icon font is left off for visitors; signed-in users keep it for the admin bar. A plugin's front-end Dashicons disappear for visitors."
 msgstr ""
 
-#: inc/performance.php:125
+#: inc/performance.php:128
 msgid "Leave out jQuery Migrate"
 msgstr ""
 
-#: inc/performance.php:125
+#: inc/performance.php:128
 msgid "A 13 KB helper for jQuery code from before 2016. The theme uses no jQuery. If a slider, form or popup breaks, untick this."
 msgstr ""
 
-#: inc/performance.php:128
+#: inc/performance.php:131
 msgid "Stylesheets"
 msgstr ""
 
-#: inc/performance.php:128
+#: inc/performance.php:131
 msgid "How CSS reaches the page."
 msgstr ""
 
-#: inc/performance.php:129
+#: inc/performance.php:132
 msgid "Global styles"
 msgstr ""
 
-#: inc/performance.php:129
+#: inc/performance.php:132
 msgid "The CSS WordPress builds from theme.json (the global-styles-inline-css block). As a file, browsers cache it between pages; preloading asks for it early. The file is rebuilt by itself whenever the styles change."
 msgstr ""
 
-#: inc/performance.php:130
+#: inc/performance.php:133
 msgid "Inline in every page (WordPress default)"
 msgstr ""
 
-#: inc/performance.php:131
+#: inc/performance.php:134
 msgid "A cached file"
 msgstr ""
 
-#: inc/performance.php:132
+#: inc/performance.php:135
 msgid "A cached file, preloaded"
 msgstr ""
 
-#: inc/performance.php:134
+#: inc/performance.php:137
 msgid "One stylesheet for each page's blocks"
 msgstr ""
 
-#: inc/performance.php:134
+#: inc/performance.php:137
 msgid "Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles."
 msgstr ""
 
-#: inc/performance.php:135
+#: inc/performance.php:138
 msgid "Theme stylesheets"
 msgstr ""
 
-#: inc/performance.php:135
-msgid "How the theme's and Stackless Theme Pro's CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins' styles print where they always did, so nothing changes order."
-msgstr ""
-
-#: inc/performance.php:136
-msgid "Separate files, small ones inline (WordPress default)"
-msgstr ""
-
-#: inc/performance.php:137
-msgid "Inline styles moved into cached files"
-msgstr ""
-
 #: inc/performance.php:138
-msgid "One cached stylesheet for the theme"
+msgid "How the theme's and Stackless Theme Pro's CSS reaches the page. Compiled files hold your Customizer settings too and are written again each time you save them. Other plugins' styles print where they always did, so nothing changes order."
+msgstr ""
+
+#: inc/performance.php:139
+msgid "One compiled stylesheet for the theme (default)"
 msgstr ""
 
 #: inc/performance.php:140
-msgid "Each page first gets only the theme rules that can match something on it: its classes, ids and elements, and every class its scripts can add. Works on the theme's and Stackless Theme Pro's stylesheets and WordPress' global and block styles; other plugins' CSS is untouched. Inline puts the trimmed CSS in the page, so the theme costs no render-blocking request. Cart, checkout and account pages are left whole."
+msgid "Separate files, with inline styles compiled into them"
 msgstr ""
 
 #: inc/performance.php:141
-msgid "Keep every rule (default)"
-msgstr ""
-
-#: inc/performance.php:142
-msgid "Trimmed cached files per page"
+msgid "Separate files, small ones and settings inline (WordPress way)"
 msgstr ""
 
 #: inc/performance.php:143
+msgid "Each page first gets only the theme rules that can match something on it: its classes, ids and elements, and every class its scripts can add. Works on the theme's and Stackless Theme Pro's stylesheets and WordPress' global and block styles; other plugins' CSS is untouched. Inline puts the trimmed CSS in the page, so the theme costs no render-blocking request. Cart, checkout and account pages are left whole."
+msgstr ""
+
+#: inc/performance.php:144
+msgid "Keep every rule (default)"
+msgstr ""
+
+#: inc/performance.php:145
+msgid "Trimmed cached files per page"
+msgstr ""
+
+#: inc/performance.php:146
 msgid "Trimmed and inline in the page (critical CSS)"
 msgstr ""
 
-#: inc/performance.php:150
+#: inc/performance.php:153
 msgid "Then load the full stylesheets in the background"
 msgstr ""
 
-#: inc/performance.php:151
+#: inc/performance.php:154
 msgid "After the page shows, the complete stylesheets arrive without holding anything up and switch on together, so anything a script adds later (a popup, a lazy widget, another site's embed) is styled as before. Leave this on unless you have tested every page."
 msgstr ""
 
-#: inc/performance.php:158
+#: inc/performance.php:161
 msgid "Always keep these classes"
 msgstr ""
 
-#: inc/performance.php:158
+#: inc/performance.php:161
 msgid "One per line, without the dot: is-open, or a prefix with a star like slider-*. Start with # for an id. Rules that need them stay in every page."
 msgstr ""
 
-#: inc/performance.php:159
+#: inc/performance.php:162
 msgid "Leave these pages whole"
 msgstr ""
 
-#: inc/performance.php:159
+#: inc/performance.php:162
 msgid "One path per line, like /pricing/ or /docs/* for a whole section. These pages load every rule, as with Off."
 msgstr ""
 
-#: inc/performance.php:174
+#: inc/performance.php:177
 msgid "Loading"
 msgstr ""
 
-#: inc/performance.php:174
+#: inc/performance.php:177
 msgid "What waits until it is needed, and what starts early."
 msgstr ""
 
-#: inc/performance.php:175
+#: inc/performance.php:178
 msgid "Load search when a visitor reaches for it"
 msgstr ""
 
-#: inc/performance.php:175
+#: inc/performance.php:178
 msgid "The search overlay's styles and script load when the search button is hovered, focused or tapped (or Cmd/Ctrl+K pressed), instead of on every page. The first open waits a moment for them. Not used with the sidebar header, whose search field shows all the time."
 msgstr ""
 
-#: inc/performance.php:176
+#: inc/performance.php:179
 msgid "Load comments when a visitor reaches them"
 msgstr ""
 
-#: inc/performance.php:176
+#: inc/performance.php:179
 msgid "The reply script loads on the first touch of the comment section, and the comments stylesheet stops holding up the first paint. A reply link pressed first still opens the form under its comment."
 msgstr ""
 
-#: inc/performance.php:177
+#: inc/performance.php:180
 msgid "Skip drawing the footer and comments until they are near"
 msgstr ""
 
-#: inc/performance.php:177
+#: inc/performance.php:180
 msgid "The browser leaves the footer and comment section undrawn while they are far below the screen (content-visibility), so long pages show sooner. They are drawn normally a screen before they come into view, and at once when a link points into them."
 msgstr ""
 
-#: inc/performance.php:178
+#: inc/performance.php:181
 msgid "Send preload headers"
 msgstr ""
 
-#: inc/performance.php:178
+#: inc/performance.php:181
 msgid "The page's stylesheets, fonts and lead image also go out as a Link header, so browsers fetch them before reading the page. CDNs with Early Hints (Cloudflare) send them ahead of the page itself."
 msgstr ""
 
-#: inc/performance.php:179
+#: inc/performance.php:182
 msgid "Third-party scripts"
 msgstr ""
 
-#: inc/performance.php:179
+#: inc/performance.php:182
 msgid "Scripts that wait run in page order on the first scroll, tap, click or key press, or a few seconds after the page has loaded, whichever comes first. Consent banners, payment and captcha scripts never wait."
 msgstr ""
 
-#: inc/performance.php:180
+#: inc/performance.php:183
 msgid "Load with the page (default)"
 msgstr ""
 
-#: inc/performance.php:181
+#: inc/performance.php:184
 msgid "Delay known trackers, pixels and chat widgets"
 msgstr ""
 
-#: inc/performance.php:182
+#: inc/performance.php:185
 msgid "Delay every script from another site"
 msgstr ""
 
-#: inc/performance.php:186
+#: inc/performance.php:189
 msgid "Run them anyway after"
 msgstr ""
 
-#: inc/performance.php:187
+#: inc/performance.php:190
 msgid "Seconds after the page has loaded. Analytics then count visitors who read without touching the page."
 msgstr ""
 
-#: inc/performance.php:192
+#: inc/performance.php:195
 msgid "Never: wait for an interaction"
 msgstr ""
 
-#: inc/performance.php:193
+#: inc/performance.php:196
 msgid "2 seconds"
 msgstr ""
 
-#: inc/performance.php:194
+#: inc/performance.php:197
 msgid "5 seconds (default)"
 msgstr ""
 
-#: inc/performance.php:195
+#: inc/performance.php:198
 msgid "10 seconds"
 msgstr ""
 
-#: inc/performance.php:202
+#: inc/performance.php:205
 msgid "Also delay"
 msgstr ""
 
-#: inc/performance.php:202
+#: inc/performance.php:205
 msgid "One per line: a word from a script's address or code, like widget.example.com or initChat(."
 msgstr ""
 
-#: inc/performance.php:203
+#: inc/performance.php:206
 msgid "Never delay"
 msgstr ""
 
-#: inc/performance.php:203
+#: inc/performance.php:206
 msgid "One per line. Wins over everything above."
 msgstr ""
 
-#: inc/performance.php:220
+#: inc/performance.php:223
 msgid "Images, fonts and icons"
 msgstr ""
 
-#: inc/performance.php:220
+#: inc/performance.php:223
 msgid "Fewer bytes for what every page shows."
 msgstr ""
 
-#: inc/performance.php:221
+#: inc/performance.php:224
 msgid "Image sizes from the layout"
 msgstr ""
 
-#: inc/performance.php:221
+#: inc/performance.php:224
 msgid "Tells browsers how wide each image really shows: the content column, the wide width, a card in a grid. They download a smaller file instead of one sized for the whole screen."
 msgstr ""
 
-#: inc/performance.php:222
+#: inc/performance.php:225
 msgid "Fallback font sized like the web font"
 msgstr ""
 
-#: inc/performance.php:222
+#: inc/performance.php:225
 msgid "While an included font loads, text shows in a system font stretched to take the same room, so lines do not jump when the font arrives."
 msgstr ""
 
-#: inc/performance.php:223
+#: inc/performance.php:226
 msgid "One SVG sprite for icons"
 msgstr ""
 
-#: inc/performance.php:223
+#: inc/performance.php:226
 msgid "Each theme icon's drawing prints once at the end of the page and every use points to it, so a page with many icons is lighter."
 msgstr ""
 

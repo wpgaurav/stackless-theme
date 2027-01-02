@@ -81,15 +81,15 @@
 
 .entry--post .entry-title {
 	font-size: var(--st-post-title, clamp(2rem, 1.5rem + 2.2vw, 3rem));
-	letter-spacing: var(--st-heading-tracking, -.025em);
-	line-height: 1.15;
+	letter-spacing: var(--st-h1-tracking, var(--st-heading-tracking, -.025em));
+	line-height: var(--st-h1-leading, var(--st-heading-leading, 1.15));
 }
 
 .post-standfirst {
 	max-width: 36rem;
 	margin: 1rem auto 0;
 	color: var(--st-gray-600);
-	font-size: 1.1875rem;
+	font-size: var(--st-standfirst, 1.1875rem);
 	line-height: 1.55;
 }
 
@@ -153,8 +153,8 @@
 }
 
 .entry--post .entry-content {
-	font-size: 1.125rem;
-	line-height: 1.75;
+	font-size: var(--st-content-size, 1.125rem);
+	line-height: var(--st-content-leading, 1.75);
 }
 
 .entry--post .entry-content > p:first-child::first-line {

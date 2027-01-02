@@ -475,24 +475,25 @@ function stackless_theme_sanitize_heading_case($value): string
  * Numeric type settings in Typography: key (theme mod stackless_type_{key}) => [
  *   CSS custom property, min, max, step, theme default (null: the heading font's own), unit,
  *   label, description, fluid (optional: a px size that shrinks on phones), icon (optional),
- *   group (optional: 'body' or 'headings'),
- * ]. An empty value keeps the default and prints nothing.
+ *   group (optional: 'body' or 'headings'), slider start (optional),
+ * ]. An empty value keeps the default and prints nothing. The text, heading and post title sizes
+ * work together: see stackless_theme_type_size_vars().
  */
 function stackless_theme_type_settings(): array
 {
-    $size = __('Empty follows Heading sizes.', 'stackless-theme');
+    $size = __('Empty follows the text size. Phones get a smaller size by themselves.', 'stackless-theme');
     return (array) apply_filters('stackless_theme_type_settings', [
-        'body_size' => ['--st-text-base', 14, 22, 1, 16, 'px', __('Text size', 'stackless-theme'), __('Default 16 px.', 'stackless-theme'), false, 'text-size', 'body'],
-        'body_leading' => ['--st-leading', 1.3, 2, .05, 1.6, '', __('Line height', 'stackless-theme'), __('Space between lines, as a multiple of the text size. Default 1.6.', 'stackless-theme'), false, 'line-height', 'body'],
+        'body_size' => ['--st-text-base', 14, 22, 1, 16, 'px', __('Text size', 'stackless-theme'), __('The one size to set: posts and pages use it, headings keep their proportion to it, and phones get smaller sizes by themselves. Empty keeps 18 px in posts, 17 px on pages and 16 px elsewhere.', 'stackless-theme'), true, 'text-size', 'body', '18'],
+        'body_leading' => ['--st-leading', 1.3, 2, .05, 1.6, '', __('Line height', 'stackless-theme'), __('Space between lines, as a multiple of the text size. Empty keeps 1.75 in posts, 1.7 on pages and 1.6 elsewhere.', 'stackless-theme'), false, 'line-height', 'body'],
         'body_tracking' => ['--st-tracking', -.02, .08, .005, 0, 'em', __('Letter spacing', 'stackless-theme'), __('Default 0. Small steps: 0.01 is already visible.', 'stackless-theme'), false, 'letter-spacing', 'body'],
         'paragraph_spacing' => ['--st-paragraph-space', .5, 2.5, .05, 1.25, 'em', __('Paragraph spacing', 'stackless-theme'), __('Space after paragraphs, lists, quotes and tables, as a multiple of the text size. Default 1.25.', 'stackless-theme'), false, 'spacing-vertical', 'body'],
-        'h1_size' => ['--st-h1', 24, 80, 1, 40, 'px', __('Size', 'stackless-theme'), __('Shrinks a little on phones.', 'stackless-theme') . ' ' . $size, true, 'text-size', 'levels'],
-        'h2_size' => ['--st-h2', 20, 60, 1, 28, 'px', __('Size', 'stackless-theme'), __('Shrinks a little on phones.', 'stackless-theme') . ' ' . $size, true, 'text-size', 'levels'],
-        'h3_size' => ['--st-h3', 16, 44, 1, 20, 'px', __('Size', 'stackless-theme'), $size, false, 'text-size', 'levels'],
-        'h4_size' => ['--st-h4', 14, 36, 1, 19, 'px', __('Size', 'stackless-theme'), $size, false, 'text-size', 'levels'],
-        'h5_size' => ['--st-h5', 12, 30, 1, 16, 'px', __('Size', 'stackless-theme'), __('Default 16 px.', 'stackless-theme'), false, 'text-size', 'levels'],
-        'h6_size' => ['--st-h6', 11, 24, 1, 14, 'px', __('Size', 'stackless-theme'), __('Default 14 px.', 'stackless-theme'), false, 'text-size', 'levels'],
-        'post_title_size' => ['--st-post-title', 24, 96, 1, 48, 'px', __('Post title size', 'stackless-theme'), __('The title at the top of a single post. Shrinks a little on phones.', 'stackless-theme'), true, 'article', 'headings'],
+        'h1_size' => ['--st-h1', 24, 80, 1, 40, 'px', __('Size', 'stackless-theme'), $size, true, 'text-size', 'levels'],
+        'h2_size' => ['--st-h2', 20, 60, 1, 28, 'px', __('Size', 'stackless-theme'), $size, true, 'text-size', 'levels'],
+        'h3_size' => ['--st-h3', 16, 44, 1, 20, 'px', __('Size', 'stackless-theme'), $size, true, 'text-size', 'levels'],
+        'h4_size' => ['--st-h4', 14, 36, 1, 19, 'px', __('Size', 'stackless-theme'), $size, true, 'text-size', 'levels'],
+        'h5_size' => ['--st-h5', 12, 30, 1, 16, 'px', __('Size', 'stackless-theme'), $size, true, 'text-size', 'levels'],
+        'h6_size' => ['--st-h6', 11, 24, 1, 14, 'px', __('Size', 'stackless-theme'), $size, true, 'text-size', 'levels'],
+        'post_title_size' => ['--st-post-title', 24, 96, 1, 48, 'px', __('Post title size', 'stackless-theme'), __('The title at the top of a single post.', 'stackless-theme') . ' ' . $size, true, 'article', 'headings'],
         'heading_leading' => ['--st-heading-leading', 1, 1.6, .05, 1.25, '', __('Heading line height', 'stackless-theme'), __('Default 1.25. Tighter suits large and condensed headings.', 'stackless-theme'), false, 'line-height', 'headings'],
         'heading_tracking' => ['--st-heading-tracking', -.05, .1, .005, null, 'em', __('Heading letter spacing', 'stackless-theme'), __('Empty keeps the heading font\'s own spacing.', 'stackless-theme'), false, 'letter-spacing', 'headings'],
     ] + stackless_theme_type_level_settings());
@@ -515,15 +516,98 @@ function stackless_theme_type_level_settings(): array
  */
 function stackless_theme_fluid_size(float $px): string
 {
+    return stackless_theme_fluid_between($px <= 16 ? $px : max(16, $px * .75), $px);
+}
+
+/** A clamp() that grows in a straight line from $min px on a 390px phone to $max px on a 1280px screen. In rem, so it follows the browser's own text size. */
+function stackless_theme_fluid_between(float $min, float $max): string
+{
+    // Four decimals: a whole px is then exact in rem (19px is 1.1875rem).
     $rem = static function (float $value): string {
-        return stackless_theme_css_number($value / 16) . 'rem';
+        return stackless_theme_css_number($value / 16, 4) . 'rem';
     };
-    if ($px <= 16) {
-        return $rem($px);
+    if ($max - $min < .05) {
+        return $rem($max);
     }
-    $min = max(16, $px * .75);
-    $slope = ($px - $min) / (1280 - 390);
-    return 'clamp(' . $rem($min) . ', ' . $rem($min - $slope * 390) . ' + ' . stackless_theme_css_number($slope * 100) . 'vw, ' . $rem($px) . ')';
+    $slope = ($max - $min) / (1280 - 390);
+    return 'clamp(' . $rem($min) . ', ' . $rem($min - $slope * 390) . ' + ' . stackless_theme_css_number($slope * 100) . 'vw, ' . $rem($max) . ')';
+}
+
+/** The post text size the theme's own heading sizes are drawn for, in px. */
+const STACKLESS_THEME_TYPE_TEXT = 18;
+
+/**
+ * The sizes that follow the text size: type setting => [custom property, px beside 18px text].
+ * post_standfirst has no setting of its own.
+ */
+function stackless_theme_type_levels(): array
+{
+    return [
+        'post_title_size' => ['--st-post-title', 48],
+        'h1_size' => ['--st-h1', 40],
+        'h2_size' => ['--st-h2', 28],
+        'h3_size' => ['--st-h3', 20],
+        'h4_size' => ['--st-h4', 19],
+        'h5_size' => ['--st-h5', 16],
+        'h6_size' => ['--st-h6', 14],
+        'post_standfirst' => ['--st-standfirst', 19],
+    ];
+}
+
+/** The levels a heading scale sets, and the power of its ratio each one is: h4 is one step above 16px. */
+const STACKLESS_THEME_TYPE_STEPS = ['h4_size' => 1, 'h3_size' => 2, 'h2_size' => 3, 'h1_size' => 4, 'post_title_size' => 5];
+
+/**
+ * What a size becomes on a phone beside text of $text px. Text above 16px moves halfway back to
+ * 16px. A heading shrinks more the larger it is than the text, so levels draw closer together on a
+ * narrow screen but never trade places.
+ */
+function stackless_theme_type_phone_size(float $px, float $text): float
+{
+    $phone_text = $text > 16 ? 16 + ($text - 16) / 2 : $text;
+    return min($px, $phone_text * ($px / $text) ** .7);
+}
+
+/** A saved px size, clamped to its setting's range, or null when it is empty. */
+function stackless_theme_type_saved_size(string $key): ?float
+{
+    $range = stackless_theme_type_settings()[$key] ?? null;
+    $value = (string) get_theme_mod('stackless_type_' . $key, '');
+    if ($range === null || $value === '' || !is_numeric($value)) {
+        return null;
+    }
+    return max((float) $range[1], min((float) $range[2], (float) $value));
+}
+
+/**
+ * Every text and heading size from one input. The text size sets posts and pages, and each heading
+ * keeps its proportion to it (the theme's own, or the chosen heading scale's). A size typed for one
+ * level wins for that level. Each is the desktop size; stackless_theme_type_phone_size() works out
+ * the phone size. Nothing is returned for a size no setting touches.
+ */
+function stackless_theme_type_size_vars(): array
+{
+    $vars = [];
+    $typed = stackless_theme_type_saved_size('body_size');
+    $text = $typed ?? (float) STACKLESS_THEME_TYPE_TEXT;
+    if ($typed !== null) {
+        $size = stackless_theme_fluid_between(stackless_theme_type_phone_size($text, $text), $text);
+        $vars['--st-text-base'] = $size;
+        $vars['--st-content-size'] = $size;
+    }
+    $ratio = (float) (stackless_theme_type_scales()[stackless_theme_sanitize_type_scale(get_theme_mod('stackless_type_heading_scale', ''))][1] ?? 0);
+    foreach (stackless_theme_type_levels() as $key => [$property, $px]) {
+        $step = $ratio > 0 ? (STACKLESS_THEME_TYPE_STEPS[$key] ?? 0) : 0;
+        $size = stackless_theme_type_saved_size($key);
+        if ($size === null) {
+            if ($typed === null && $step === 0) {
+                continue;
+            }
+            $size = max(12, ($step > 0 ? 16 * $ratio ** $step : $px) * $text / STACKLESS_THEME_TYPE_TEXT);
+        }
+        $vars[$property] = stackless_theme_fluid_between(stackless_theme_type_phone_size($size, $text), $size);
+    }
+    return $vars;
 }
 
 /** Weights for body text, bold text and each heading level: setting => [property, allowed values]. */
@@ -617,33 +701,10 @@ function stackless_theme_type_scales(): array
     ]);
 }
 
-/** A number for CSS: at most three decimals, no trailing zeros. */
-function stackless_theme_css_number(float $value): string
+/** A number for CSS: at most $decimals decimals, no trailing zeros. */
+function stackless_theme_css_number(float $value, int $decimals = 3): string
 {
-    return rtrim(rtrim(number_format($value, 3, '.', ''), '0'), '.');
-}
-
-/** --st-h1 to --st-h4 and --st-post-title for a scale slug, or [] for the theme's own sizes. h1 and h2 shrink on narrow screens. */
-function stackless_theme_type_scale_vars(string $scale): array
-{
-    $scales = stackless_theme_type_scales();
-    if (!isset($scales[$scale])) {
-        return [];
-    }
-    $r = (float) $scales[$scale][1];
-    $rem = static function (float $value): string {
-        return stackless_theme_css_number($value) . 'rem';
-    };
-    $h1 = $r ** 4;
-    $h2 = $r ** 3;
-    return [
-        '--st-h1' => 'clamp(' . $rem(max($h2, $h1 * .78)) . ', ' . $rem($h1 * .6) . ' + 1.6vw, ' . $rem($h1) . ')',
-        '--st-h2' => 'clamp(' . $rem(max($r * $r, $h2 * .82)) . ', ' . $rem($h2 * .7) . ' + .9vw, ' . $rem($h2) . ')',
-        '--st-h3' => $rem($r * $r),
-        '--st-h4' => $rem($r),
-        // A single post's title runs a step above h1.
-        '--st-post-title' => 'clamp(' . $rem($h1 * .85) . ', ' . $rem($h1 * .6) . ' + 2.2vw, ' . $rem($h1 * $r) . ')',
-    ];
+    return rtrim(rtrim(number_format($value, $decimals, '.', ''), '0'), '.');
 }
 
 /** A numeric type setting: '' (default) or the value clamped to its range. */
@@ -672,14 +733,22 @@ function stackless_theme_sanitize_heading_weight($value): string
 /** The type custom properties the saved settings ask for, after the heading font's tuning. */
 function stackless_theme_type_vars(): array
 {
-    $vars = [];
+    $vars = stackless_theme_type_size_vars();
+    $sized = ['body_size' => true] + stackless_theme_type_levels();
     foreach (stackless_theme_type_settings() as $key => $setting) {
+        if (isset($sized[$key])) {
+            continue;
+        }
         [$property, $min, $max, , $default, $unit] = $setting;
         $value = (string) get_theme_mod('stackless_type_' . $key, '');
         if ($value === '' || !is_numeric($value)) {
             continue;
         }
         $value = max((float) $min, min((float) $max, (float) $value));
+        if ($key === 'body_leading') {
+            // Posts and pages have a roomier default of their own, so any choice has to reach them.
+            $vars['--st-content-leading'] = stackless_theme_css_number($value);
+        }
         if ($default !== null && abs($value - (float) $default) < .0001) {
             continue;
         }
@@ -715,7 +784,7 @@ function stackless_theme_type_vars(): array
     if (stackless_theme_sanitize_heading_case(get_theme_mod('stackless_type_button_case', 'none')) === 'uppercase') {
         $vars['--st-button-transform'] = 'uppercase';
     }
-    return $vars + stackless_theme_type_scale_vars(stackless_theme_sanitize_type_scale(get_theme_mod('stackless_type_heading_scale', '')));
+    return $vars;
 }
 
 /** Width limits in px: setting => [min, max, default]. */
@@ -1083,7 +1152,7 @@ function stackless_theme_design_vars(): array
  */
 function stackless_theme_design_live_properties(): array
 {
-    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-link-hover', '--st-border-strong', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-control-h', '--st-button-transform', '--st-header-bar-h', '--st-header-height', '--st-nav-size', '--st-nav-transform', '--st-rail', '--st-card-ratio', '--st-single-media-ratio', '--st-related-cols', '--st-product-card-ratio', '--st-product-card-fit', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-h5', '--st-h6', '--st-post-title', '--st-font-mono'];
+    $properties = ['--st-primary-hover', '--st-primary-light', '--st-primary-text', '--st-on-primary', '--st-on-primary-hover', '--st-ring', '--st-link-hover', '--st-border-strong', '--st-surface-muted', '--st-font', '--st-font-heading', '--st-heading-weight', '--st-heading-tracking', '--st-heading-transform', '--st-control-h', '--st-button-transform', '--st-header-bar-h', '--st-header-height', '--st-nav-size', '--st-nav-transform', '--st-rail', '--st-card-ratio', '--st-single-media-ratio', '--st-related-cols', '--st-product-card-ratio', '--st-product-card-fit', '--st-h1', '--st-h2', '--st-h3', '--st-h4', '--st-h5', '--st-h6', '--st-post-title', '--st-standfirst', '--st-content-size', '--st-content-leading', '--st-font-mono'];
     foreach (stackless_theme_type_weights() as [$property]) {
         $properties[] = $property;
     }
@@ -1235,12 +1304,38 @@ function stackless_theme_design_palette_map(): array
     return ['--st-primary' => 'primary', '--st-primary-light' => 'primary-light', '--st-heading' => 'dark', '--st-text' => 'body', '--st-surface-muted' => 'surface'];
 }
 
+/** The one-input type scale for the Customizer's scripts (assets/js/type-scale.js), with what it needs to know. */
+add_action('customize_controls_enqueue_scripts', 'stackless_theme_type_scale_script', 9);
+add_action('customize_preview_init', 'stackless_theme_type_scale_script', 9);
+function stackless_theme_type_scale_script(): void
+{
+    $ranges = [];
+    foreach (stackless_theme_type_settings() as $key => $setting) {
+        if ($key === 'body_size' || isset(stackless_theme_type_levels()[$key])) {
+            $ranges[$key] = [(float) $setting[1], (float) $setting[2]];
+        }
+    }
+    $js = stackless_theme_asset('assets/js/type-scale.js');
+    wp_register_script('stackless-theme-type-scale', STACKLESS_THEME_URI . '/' . $js, [], stackless_theme_asset_version($js), ['in_footer' => true]);
+    wp_add_inline_script('stackless-theme-type-scale', 'window.stacklessThemeTypeScale = ' . wp_json_encode([
+        'text' => STACKLESS_THEME_TYPE_TEXT,
+        'levels' => stackless_theme_type_levels(),
+        'steps' => STACKLESS_THEME_TYPE_STEPS,
+        'ranges' => (object) $ranges,
+        'ratios' => (object) array_map(static function (array $scale): float {
+            return (float) $scale[1];
+        }, stackless_theme_type_scales()),
+        /* translators: %s: a text size in px */
+        'phoneText' => __('%s px on phones', 'stackless-theme'),
+    ]) . ';', 'before');
+}
+
 /** Redraws the colors and fonts in the preview as they change, so those settings skip the reload. */
 add_action('customize_preview_init', 'stackless_theme_design_preview_script');
 function stackless_theme_design_preview_script(): void
 {
     $js = stackless_theme_asset('assets/js/customize-preview.js');
-    wp_enqueue_script('stackless-theme-customize-preview', STACKLESS_THEME_URI . '/' . $js, ['customize-preview'], stackless_theme_asset_version($js), ['in_footer' => true]);
+    wp_enqueue_script('stackless-theme-customize-preview', STACKLESS_THEME_URI . '/' . $js, ['customize-preview', 'stackless-theme-type-scale'], stackless_theme_asset_version($js), ['in_footer' => true]);
 
     $fonts = [];
     foreach (stackless_theme_bundled_fonts() as $slug => $font) {
@@ -1295,7 +1390,6 @@ function stackless_theme_design_preview_script(): void
         'controlHeights' => (object) array_map(static function (array $h): string {
             return $h[1];
         }, stackless_theme_control_heights()),
-        'scales' => (object) array_map('stackless_theme_type_scale_vars', array_combine(array_keys(stackless_theme_type_scales()), array_keys(stackless_theme_type_scales()))),
     ];
     wp_add_inline_script('stackless-theme-customize-preview', 'window.stacklessThemePreview = ' . wp_json_encode($data) . ';', 'before');
 }
@@ -1305,7 +1399,7 @@ add_action('customize_controls_enqueue_scripts', 'stackless_theme_design_control
 function stackless_theme_design_controls_script(): void
 {
     $js = stackless_theme_asset('assets/js/customize-controls.js');
-    wp_enqueue_script('stackless-theme-customize-controls', STACKLESS_THEME_URI . '/' . $js, ['customize-controls'], stackless_theme_asset_version($js), ['in_footer' => true]);
+    wp_enqueue_script('stackless-theme-customize-controls', STACKLESS_THEME_URI . '/' . $js, ['customize-controls', 'stackless-theme-type-scale'], stackless_theme_asset_version($js), ['in_footer' => true]);
     $css = stackless_theme_asset('assets/css/customize-controls.css');
     wp_enqueue_style('stackless-theme-customize-controls', STACKLESS_THEME_URI . '/' . $css, ['customize-controls'], stackless_theme_asset_version($css));
     wp_add_inline_style('stackless-theme-customize-controls', stackless_theme_customizer_section_icons_css());
@@ -1750,7 +1844,7 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
     $wp_customize->add_setting('stackless_type_heading_scale', ['default' => '', 'sanitize_callback' => 'stackless_theme_sanitize_type_scale', 'transport' => 'postMessage']);
     $wp_customize->add_control('stackless_type_heading_scale', [
         'label' => __('Heading sizes', 'stackless-theme'),
-        'description' => __('How much larger each heading level is than the next. The largest headings shrink a little on phones.', 'stackless-theme'),
+        'description' => __('How much larger each heading level is than the next. Sizes follow the text size, and phones get smaller ones by themselves.', 'stackless-theme'),
         'section' => $typography,
         'priority' => 31,
         'type' => 'select',
@@ -1845,7 +1939,7 @@ function stackless_theme_design_customize_register(WP_Customize_Manager $wp_cust
     }
     $wp_customize->add_control(new Stackless_Theme_Level_Control($wp_customize, 'stackless_type_level', [
         'label' => __('Fine-tune one level', 'stackless-theme'),
-        'description' => __('Empty fields follow the settings for all headings above. A dot marks levels you have changed.', 'stackless-theme'),
+        'description' => __('Empty fields follow the text size and the settings for all headings above. A dot marks levels you have changed.', 'stackless-theme'),
         'section' => $typography,
         'settings' => [],
         'priority' => 40,

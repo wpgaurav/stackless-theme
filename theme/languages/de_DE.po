@@ -2623,27 +2623,26 @@ msgstr "Monospace"
 msgid "Custom stack"
 msgstr "Eigener Font-Stack"
 
-#: inc/design.php:483
-msgid "Empty follows Heading sizes."
-msgstr "Leer folgt den Überschriftengrößen."
+#: inc/design.php
+msgid "Empty follows the text size. Phones get a smaller size by themselves."
+msgstr "Leer folgt der Textgröße. Smartphones bekommen automatisch eine kleinere Größe."
 
 #: inc/design.php:485
 msgid "Text size"
 msgstr "Textgröße"
 
-#: inc/design.php:485
-#: inc/design.php:493
-msgid "Default 16 px."
-msgstr "Standard: 16 px."
+#: inc/design.php
+msgid "The one size to set: posts and pages use it, headings keep their proportion to it, and phones get smaller sizes by themselves. Empty keeps 18 px in posts, 17 px on pages and 16 px elsewhere."
+msgstr "Die eine Größe, die du festlegst: Beiträge und Seiten verwenden sie, Überschriften bleiben im Verhältnis dazu, und Smartphones bekommen automatisch kleinere Größen. Leer bleibt es bei 18 px in Beiträgen, 17 px auf Seiten und 16 px sonst."
 
 #: inc/design.php:486
 #: inc/design.php:506
 msgid "Line height"
 msgstr "Zeilenhöhe"
 
-#: inc/design.php:486
-msgid "Space between lines, as a multiple of the text size. Default 1.6."
-msgstr "Abstand zwischen Zeilen als Vielfaches der Textgröße. Standard: 1.6."
+#: inc/design.php
+msgid "Space between lines, as a multiple of the text size. Empty keeps 1.75 in posts, 1.7 on pages and 1.6 elsewhere."
+msgstr "Abstand zwischen Zeilen als Vielfaches der Textgröße. Leer bleibt es bei 1.75 in Beiträgen, 1.7 auf Seiten und 1.6 sonst."
 
 #: inc/design.php:487
 #: inc/design.php:507
@@ -2671,22 +2670,19 @@ msgstr "Abstand nach Absätzen, Listen, Zitaten und Tabellen als Vielfaches der 
 msgid "Size"
 msgstr "Größe"
 
-#: inc/design.php:489
-#: inc/design.php:490
-msgid "Shrinks a little on phones."
-msgstr "Verkleinert sich auf Smartphones leicht."
-
-#: inc/design.php:494
-msgid "Default 14 px."
-msgstr "Standard: 14 px."
+#. translators: %s: a text size in px
+#: inc/design.php
+#, php-format
+msgid "%s px on phones"
+msgstr "%s px auf Smartphones"
 
 #: inc/design.php:495
 msgid "Post title size"
 msgstr "Größe des Beitragstitels"
 
-#: inc/design.php:495
-msgid "The title at the top of a single post. Shrinks a little on phones."
-msgstr "Der Titel oben in einem einzelnen Beitrag. Verkleinert sich auf Smartphones leicht."
+#: inc/design.php
+msgid "The title at the top of a single post."
+msgstr "Der Titel oben in einem einzelnen Beitrag."
 
 #: inc/design.php:496
 msgid "Heading line height"
@@ -3032,9 +3028,9 @@ msgstr "Zuerst Einstellungen für alle Überschriften, danach für einzelne Eben
 msgid "Heading sizes"
 msgstr "Überschriftengrößen"
 
-#: inc/design.php:1749
-msgid "How much larger each heading level is than the next. The largest headings shrink a little on phones."
-msgstr "Wie viel größer jede Überschriftenebene gegenüber der nächsten ist. Die größten Überschriften verkleinern sich auf Smartphones leicht."
+#: inc/design.php
+msgid "How much larger each heading level is than the next. Sizes follow the text size, and phones get smaller ones by themselves."
+msgstr "Wie viel größer jede Überschriftenebene gegenüber der nächsten ist. Die Größen folgen der Textgröße, und Smartphones bekommen automatisch kleinere."
 
 #: inc/design.php:1753
 msgid "Theme default"
@@ -3179,9 +3175,9 @@ msgstr "Schreibweise der Buttons"
 msgid "Fine-tune one level"
 msgstr "Einzelne Ebene feinabstimmen"
 
-#: inc/design.php:1844
-msgid "Empty fields follow the settings for all headings above. A dot marks levels you have changed."
-msgstr "Leere Felder folgen den Einstellungen für alle Überschriften oben. Ein Punkt markiert geänderte Ebenen."
+#: inc/design.php
+msgid "Empty fields follow the text size and the settings for all headings above. A dot marks levels you have changed."
+msgstr "Leere Felder folgen der Textgröße und den Einstellungen für alle Überschriften oben. Ein Punkt markiert geänderte Ebenen."
 
 #: inc/design.php:1856
 msgid "Custom text weight"

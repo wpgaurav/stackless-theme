@@ -2,7 +2,7 @@
 /**
  * Compiled block CSS: Customize > Stackless Theme > Performance > "One stylesheet for each page's blocks".
  *
- * When a post, page or other public item is saved, the stylesheets of the Stackless blocks it uses
+ * On by default. When a post, page or other public item is saved, the stylesheets of the Stackless blocks it uses
  * are joined into one cached file in uploads/stackless/blocks, in the order they would print: the
  * token bridge's utility part, its palette part where the content calls for it, the bridge, then each
  * block's shared and own stylesheet. Synced patterns the content places are followed. The core-block

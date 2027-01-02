@@ -16,7 +16,10 @@ defined('ABSPATH') || exit;
 
 const STACKLESS_THEME_PERFORMANCE_SECTION = 'stackless_theme_performance';
 
-/** Option => default. All off: each one removes something, so it waits for the site owner. */
+/**
+ * Option => default. What removes something is off and waits for the site owner. Compiled CSS is on:
+ * it prints the same rules in the same order, from files written when settings or posts are saved.
+ */
 function stackless_theme_performance_defaults(): array
 {
     return [
@@ -29,8 +32,8 @@ function stackless_theme_performance_defaults(): array
         'stackless_perf_dashicons' => false,
         'stackless_perf_jquery_migrate' => false,
         'stackless_perf_global_styles' => 'inline',
-        'stackless_perf_block_css' => false,
-        'stackless_perf_stylesheets' => 'default',
+        'stackless_perf_block_css' => true,
+        'stackless_perf_stylesheets' => 'bundle',
         'stackless_perf_search_on_demand' => false,
         'stackless_perf_unused_css' => 'off',
         'stackless_perf_unused_css_full' => true,
@@ -74,7 +77,7 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
     $section = STACKLESS_THEME_PERFORMANCE_SECTION;
     $wp_customize->add_section($section, [
         'title' => __('Performance', 'stackless-theme'),
-        'description' => __('Leave out what WordPress adds to every page that this site does not need, and load the rest sooner. All start off and none touch wp-admin. If something stops working, untick the last one you ticked.', 'stackless-theme'),
+        'description' => __('Leave out what WordPress adds to every page that this site does not need, and load the rest sooner. All but compiled CSS start off, and none touch wp-admin. If something stops working, untick the last one you ticked.', 'stackless-theme'),
         'panel' => STACKLESS_THEME_PANEL,
         // After Custom code (100); without a store plugin the theme's last section sits lower still.
         'priority' => 110,
@@ -92,7 +95,7 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
         ]));
     };
     $checkbox = static function (string $id, int $priority, string $label, string $description) use ($wp_customize, $section): void {
-        $wp_customize->add_setting($id, ['default' => false, 'sanitize_callback' => 'rest_sanitize_boolean']);
+        $wp_customize->add_setting($id, ['default' => stackless_theme_performance_defaults()[$id], 'sanitize_callback' => 'rest_sanitize_boolean']);
         $wp_customize->add_control($id, [
             'label' => $label,
             'description' => $description,
@@ -132,10 +135,10 @@ function stackless_theme_performance_customize(WP_Customize_Manager $wp_customiz
         'preload' => __('A cached file, preloaded', 'stackless-theme'),
     ]);
     $checkbox('stackless_perf_block_css', 60, __('One stylesheet for each page\'s blocks', 'stackless-theme'), __('Each time a post or page is saved, the CSS of the Stackless blocks it uses is joined into one cached file, linked in the head in place of a separate style for every block. Posts saved before you tick this get their file on their next visit, and a theme update rebuilds them the same way. Blocks outside the content keep their own styles.', 'stackless-theme'));
-    $radio('stackless_perf_stylesheets', 65, 'default', 'stackless_theme_sanitize_stylesheets', __('Theme stylesheets', 'stackless-theme'), __('How the theme\'s and Stackless Theme Pro\'s CSS reaches the page. Cached files are rebuilt by themselves when a stylesheet or a setting changes. Other plugins\' styles print where they always did, so nothing changes order.', 'stackless-theme'), [
-        'default' => __('Separate files, small ones inline (WordPress default)', 'stackless-theme'),
-        'files' => __('Inline styles moved into cached files', 'stackless-theme'),
-        'bundle' => __('One cached stylesheet for the theme', 'stackless-theme'),
+    $radio('stackless_perf_stylesheets', 65, 'bundle', 'stackless_theme_sanitize_stylesheets', __('Theme stylesheets', 'stackless-theme'), __('How the theme\'s and Stackless Theme Pro\'s CSS reaches the page. Compiled files hold your Customizer settings too and are written again each time you save them. Other plugins\' styles print where they always did, so nothing changes order.', 'stackless-theme'), [
+        'bundle' => __('One compiled stylesheet for the theme (default)', 'stackless-theme'),
+        'files' => __('Separate files, with inline styles compiled into them', 'stackless-theme'),
+        'default' => __('Separate files, small ones and settings inline (WordPress way)', 'stackless-theme'),
     ]);
     $radio('stackless_perf_unused_css', 70, 'off', 'stackless_theme_sanitize_unused_css', __('Unused CSS', 'stackless-theme'), __('Each page first gets only the theme rules that can match something on it: its classes, ids and elements, and every class its scripts can add. Works on the theme\'s and Stackless Theme Pro\'s stylesheets and WordPress\' global and block styles; other plugins\' CSS is untouched. Inline puts the trimmed CSS in the page, so the theme costs no render-blocking request. Cart, checkout and account pages are left whole.', 'stackless-theme'), [
         'off' => __('Keep every rule (default)', 'stackless-theme'),

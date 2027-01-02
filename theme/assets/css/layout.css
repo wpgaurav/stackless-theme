@@ -847,6 +847,10 @@ html.is-header-hidden:not(.nav-open):not(.search-open) .has-header-autohide .sit
 	margin-block: 0 1.5rem;
 }
 
+.entry .entry-content > :where(table, .wp-block-table) {
+	margin-block-end: var(--st-paragraph-space, 1.5rem);
+}
+
 .entry .entry-content > :where(.wp-block-group.has-background, .wp-block-cover, .wp-block-pullquote, .wp-block-columns.has-background) {
 	margin-block: 2rem;
 }
@@ -929,9 +933,10 @@ html.is-header-hidden:not(.nav-open):not(.search-open) .has-header-autohide .sit
 	border-radius: var(--st-radius-lg);
 }
 
+/* Customize > Typography sets --st-content-size and --st-content-leading; empty keeps these. */
 .entry-content {
-	font-size: 1.0625rem;
-	line-height: 1.7;
+	font-size: var(--st-content-size, 1.0625rem);
+	line-height: var(--st-content-leading, 1.7);
 }
 
 .entry-footer {

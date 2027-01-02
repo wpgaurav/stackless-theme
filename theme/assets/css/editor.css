@@ -2,18 +2,18 @@
 
 body {
 	background: var(--st-surface);
-	font-size: 1.0625rem;
-	line-height: 1.7;
+	font-size: var(--st-content-size, 1.0625rem);
+	line-height: var(--st-content-leading, 1.7);
 }
 
 .editor-post-title__input,
 .wp-block-post-title {
 	margin-bottom: 1.5rem;
 	color: var(--st-heading);
-	font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+	font-size: var(--st-h1, clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem));
 	font-weight: var(--st-h1-weight, var(--st-heading-weight, 800));
-	letter-spacing: -.02em;
-	line-height: 1.25;
+	letter-spacing: var(--st-h1-tracking, var(--st-heading-tracking, -.02em));
+	line-height: var(--st-h1-leading, var(--st-heading-leading, 1.25));
 }
 
 .wp-block-button__link {

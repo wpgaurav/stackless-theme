@@ -540,20 +540,47 @@ Customize > Stackless Theme > Typography holds the fonts, heading case, and thes
 
 | Theme mod | Values | Custom property |
 |---|---|---|
+| `stackless_type_body_size` | 14 to 22 (px) | `--st-text-base`, `--st-content-size` (posts and pages), and every heading size below |
 | `stackless_type_heading_scale` | `''`, `compact` (1.2), `balanced` (1.25), `large` (1.333), `dramatic` (1.414) | `--st-h1` to `--st-h4`, `--st-post-title` |
+| `stackless_type_h1_size` to `stackless_type_h6_size`, `stackless_type_post_title_size` | px | `--st-h1` to `--st-h6`, `--st-post-title` |
 | `stackless_type_heading_weight` | `''` (the heading font's own), `300` to `900` | `--st-heading-weight` |
-| `stackless_type_body_size` | 14 to 22 (px) | `--st-text-base` |
-| `stackless_type_body_leading` | 1.3 to 2 | `--st-leading` |
+| `stackless_type_body_leading` | 1.3 to 2 | `--st-leading`, `--st-content-leading` (posts and pages) |
 | `stackless_type_body_tracking` | -0.02 to 0.08 (em) | `--st-tracking` |
 | `stackless_type_heading_leading` | 1 to 1.6 | `--st-heading-leading` |
 | `stackless_type_heading_tracking` | -0.05 to 0.1 (em) | `--st-heading-tracking` |
 
-The heading weight and spacing settings win over a bundled heading font's own tuning. h1, h2 and the single post title shrink on narrow screens with `clamp()`. All of them preview live in the Customizer.
+The heading weight and spacing settings win over a bundled heading font's own tuning. All of them preview live in the Customizer.
+
+### One text size sets the rest
+
+`stackless_type_body_size` is the only size a site needs to set (`stackless_theme_type_size_vars()` in `inc/design.php`; `assets/js/type-scale.js` does the same sums in the Customizer, so change both):
+
+- Posts and pages use it. Left empty, posts keep 18px, pages 17px and everything else 16px.
+- Each heading, the post title and the post's standfirst (`--st-standfirst`) keep their proportion to it: the theme's own sizes are drawn for 18px text, so 20px text makes each of them 20/18 as large. With a heading scale chosen, the scale's sizes grow the same way. Nothing goes below 12px.
+- A size typed for one level wins for that level.
+- Every size is the one for screens 1280px and wider. On a 390px phone, text above 16px moves halfway back to 16px, and a heading shrinks more the larger it is beside the text, so levels draw closer together and never trade places. Between the two, `clamp()` draws a straight line, in rem.
+
+In CSS, read `var(--st-content-size, <your size>)` for anything set in the reading text size. The fallback applies until the site owner picks a text size.
 
 | Filter | What it controls |
 |---|---|
 | `stackless_theme_type_settings` | The numeric settings: key => [property, min, max, step, default, unit, label, description]. |
 | `stackless_theme_type_scales` | The heading scales: slug => [label, ratio]. |
+
+## Compiled CSS
+
+By default pages link one stylesheet for the theme layer: the theme's, a child theme's and Stackless Theme Pro's files, their inline CSS and the Customizer's design CSS, joined in print order into `uploads/stackless/css/{hash}.css` (`inc/stylesheets.php`). Customize > Stackless Theme > Performance > Theme stylesheets (`stackless_perf_stylesheets`: `bundle`, `files` or `default`) changes that, and `stackless_perf_block_css` does the same for the Stackless blocks each post uses.
+
+- Saving the Customizer, or anything else that changes a theme mod, writes the new files in the same request (`stackless_theme_stylesheets_compile()` on `shutdown`). Saving a post writes its block stylesheet.
+- A file the save could not foresee (a kind of page nobody has opened yet, an updated theme or plugin, CSS that a filter changes by page) is built on its first view. File names are hashes of what went in, so a page never gets another page's CSS.
+- The design CSS runs through `stackless_theme_design_css` at save time too, in wp-admin. A filter that depends on the page being viewed still works; its pages build their files on first view.
+- The Customizer preview, right-to-left sites and sites whose uploads live on another host keep separate stylesheets.
+
+| Filter | What it controls |
+|---|---|
+| `stackless_theme_stylesheets_mode` | The mode: `bundle`, `files` or `default`. |
+| `stackless_theme_stylesheets_in_scope` | Whether a stylesheet handle may join a compiled file (bool, handle). |
+| `stackless_theme_css_cache_usable` | Whether files in uploads can be linked (bool). |
 
 ## Customizer
 

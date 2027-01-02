@@ -56,6 +56,48 @@
 		});
 		control.setting.bind(show);
 		show(control.setting.get());
+
+		/* The size an empty field gets by itself: the field's placeholder and the slider's place. */
+		control.stlAuto = function (px) {
+			var step = Number(number.step) || 1;
+			start = String(Math.round(px / step) * step);
+			number.placeholder = start;
+			show(control.setting.get());
+		};
+	}
+
+	/* Sizes that follow the text size (type-scale.js): each empty field shows its own, and every size shows what phones get. */
+	var scale = window.stacklessThemeTypeScale;
+	function showSizes() {
+		var sizes = scale.sizes(function (key) {
+			var setting = api('stackless_type_' + key);
+			return setting && setting.get() !== null && setting.get() !== undefined ? setting.get() : '';
+		});
+		Object.keys(sizes).forEach(function (key) {
+			var control = api.control('stackless_type_' + key);
+			if (!control || !control.stlAuto) {
+				return;
+			}
+			control.stlAuto(sizes[key].px);
+			var box = control.container[0].querySelector('.stl-range');
+			var note = box.querySelector('.stl-range__phone');
+			if (!note) {
+				note = document.createElement('span');
+				note.className = 'stl-range__phone';
+				box.querySelector('.stl-range__row').insertAdjacentElement('afterend', note);
+			}
+			note.hidden = !sizes[key].set;
+			note.textContent = scale.phoneText.replace('%s', String(Math.round(sizes[key].phone * 10) / 10));
+		});
+	}
+	if (scale) {
+		api.bind('ready', function () {
+			api.each(function (setting) {
+				if (/^stackless_type_(body_size|post_title_size|h[1-6]_size|heading_scale)$/.test(setting.id)) {
+					setting.bind(showSizes);
+				}
+			});
+		});
 	}
 
 	/* The heading level picker: shows one level's controls at a time and dots the levels with changes. */
@@ -123,6 +165,9 @@
 		control.stlRange = true;
 		control.deferred.embedded.done(function () {
 			range(control);
+			if (scale && scale.sizes && (control.id === 'stackless_type_body_size' || scale.levels[control.id.replace('stackless_type_', '')])) {
+				showSizes();
+			}
 		});
 	}
 	api.control.bind('add', maybe);

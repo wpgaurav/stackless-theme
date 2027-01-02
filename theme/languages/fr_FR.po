@@ -2623,27 +2623,26 @@ msgstr "Chasse fixe"
 msgid "Custom stack"
 msgstr "Pile personnalisée"
 
-#: inc/design.php:483
-msgid "Empty follows Heading sizes."
-msgstr "Vide suit Tailles des titres."
+#: inc/design.php
+msgid "Empty follows the text size. Phones get a smaller size by themselves."
+msgstr "Vide suit la taille du texte. Les téléphones reçoivent automatiquement une taille plus petite."
 
 #: inc/design.php:485
 msgid "Text size"
 msgstr "Taille du texte"
 
-#: inc/design.php:485
-#: inc/design.php:493
-msgid "Default 16 px."
-msgstr "Par défaut : 16 px."
+#: inc/design.php
+msgid "The one size to set: posts and pages use it, headings keep their proportion to it, and phones get smaller sizes by themselves. Empty keeps 18 px in posts, 17 px on pages and 16 px elsewhere."
+msgstr "La seule taille à régler : les articles et les pages l'utilisent, les titres gardent leur proportion et les téléphones reçoivent automatiquement des tailles plus petites. Vide conserve 18 px dans les articles, 17 px sur les pages et 16 px ailleurs."
 
 #: inc/design.php:486
 #: inc/design.php:506
 msgid "Line height"
 msgstr "Hauteur de ligne"
 
-#: inc/design.php:486
-msgid "Space between lines, as a multiple of the text size. Default 1.6."
-msgstr "Espace entre les lignes, en multiple de la taille du texte. Par défaut : 1.6."
+#: inc/design.php
+msgid "Space between lines, as a multiple of the text size. Empty keeps 1.75 in posts, 1.7 on pages and 1.6 elsewhere."
+msgstr "Espace entre les lignes, en multiple de la taille du texte. Vide conserve 1.75 dans les articles, 1.7 sur les pages et 1.6 ailleurs."
 
 #: inc/design.php:487
 #: inc/design.php:507
@@ -2671,22 +2670,19 @@ msgstr "Espace après les paragraphes, listes, citations et tableaux, en multipl
 msgid "Size"
 msgstr "Taille"
 
-#: inc/design.php:489
-#: inc/design.php:490
-msgid "Shrinks a little on phones."
-msgstr "Se réduit légèrement sur téléphones."
-
-#: inc/design.php:494
-msgid "Default 14 px."
-msgstr "Par défaut : 14 px."
+#. translators: %s: a text size in px
+#: inc/design.php
+#, php-format
+msgid "%s px on phones"
+msgstr "%s px sur téléphones"
 
 #: inc/design.php:495
 msgid "Post title size"
 msgstr "Taille du titre d'article"
 
-#: inc/design.php:495
-msgid "The title at the top of a single post. Shrinks a little on phones."
-msgstr "Le titre en haut d'un article seul. Se réduit légèrement sur téléphones."
+#: inc/design.php
+msgid "The title at the top of a single post."
+msgstr "Le titre en haut d'un article seul."
 
 #: inc/design.php:496
 msgid "Heading line height"
@@ -3032,9 +3028,9 @@ msgstr "Réglages pour tous les titres d'abord, puis par niveau individuel."
 msgid "Heading sizes"
 msgstr "Tailles des titres"
 
-#: inc/design.php:1749
-msgid "How much larger each heading level is than the next. The largest headings shrink a little on phones."
-msgstr "Écart de taille entre chaque niveau de titre. Les plus grands titres se réduisent légèrement sur téléphones."
+#: inc/design.php
+msgid "How much larger each heading level is than the next. Sizes follow the text size, and phones get smaller ones by themselves."
+msgstr "Écart de taille entre chaque niveau de titre. Les tailles suivent celle du texte et les téléphones en reçoivent automatiquement de plus petites."
 
 #: inc/design.php:1753
 msgid "Theme default"
@@ -3179,9 +3175,9 @@ msgstr "Casse des boutons"
 msgid "Fine-tune one level"
 msgstr "Affiner un niveau"
 
-#: inc/design.php:1844
-msgid "Empty fields follow the settings for all headings above. A dot marks levels you have changed."
-msgstr "Les champs vides suivent les réglages communs à tous les titres ci-dessus. Un point marque les niveaux modifiés."
+#: inc/design.php
+msgid "Empty fields follow the text size and the settings for all headings above. A dot marks levels you have changed."
+msgstr "Les champs vides suivent la taille du texte et les réglages communs à tous les titres ci-dessus. Un point marque les niveaux modifiés."
 
 #: inc/design.php:1856
 msgid "Custom text weight"

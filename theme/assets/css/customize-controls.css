@@ -123,6 +123,18 @@
 	margin-top: 6px;
 }
 
+/* The phone size that goes with a text or heading size. */
+.stl-range__phone {
+	display: block;
+	margin-top: 4px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.stl-range__phone[hidden] {
+	display: none;
+}
+
 .stl-range__slider {
 	flex: 1;
 	min-width: 0;

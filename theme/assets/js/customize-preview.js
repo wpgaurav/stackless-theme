@@ -4,10 +4,10 @@
  * for the properties in stackless_theme_design_live_properties(). Bundled fonts get their
  * @font-face rules only once picked, so nothing loads that is not in use.
  */
-(function (api, data) {
+(function (api, data, scale) {
 	'use strict';
 
-	if (!api || !data) {
+	if (!api || !data || !scale) {
 		return;
 	}
 
@@ -30,22 +30,11 @@
 		ids.push('stackless_type_' + key);
 	});
 
-	/* A number for CSS, as stackless_theme_css_number() writes it. */
-	function cssNumber(n) {
-		return String(parseFloat(n.toFixed(3)));
-	}
+	var cssNumber = scale.number;
 
 	/* A px size as a fluid clamp(), as stackless_theme_fluid_size() writes it: full size at 1280px, three quarters at 390px. */
 	function fluid(px) {
-		var rem = function (v) {
-			return cssNumber(v / 16) + 'rem';
-		};
-		if (px <= 16) {
-			return rem(px);
-		}
-		var min = Math.max(16, px * 0.75);
-		var slope = (px - min) / (1280 - 390);
-		return 'clamp(' + rem(min) + ', ' + rem(min - slope * 390) + ' + ' + cssNumber(slope * 100) + 'vw, ' + rem(px) + ')';
+		return scale.between(px <= 16 ? px : Math.max(16, px * 0.75), px);
 	}
 
 	/* A font stack as stackless_theme_sanitize_font_stack() keeps it. */
@@ -213,15 +202,33 @@
 		if (value('stackless_heading_case') === 'uppercase') {
 			out['--st-heading-transform'] = 'uppercase';
 		}
+		/* The text size and everything that follows it, as stackless_theme_type_size_vars(). */
+		var sizes = scale.sizes(function (key) {
+			return value('stackless_type_' + key);
+		});
+		Object.keys(sizes).forEach(function (key) {
+			if (sizes[key].set) {
+				out[sizes[key].property] = scale.between(sizes[key].phone, sizes[key].px);
+			}
+		});
+		if (sizes.body_size.set) {
+			out['--st-text-base'] = out['--st-content-size'];
+		}
 		/* The type settings, as stackless_theme_type_vars(): they win over the heading font's own. */
 		var type = data.type || {};
 		Object.keys(type).forEach(function (key) {
+			if (sizes[key]) {
+				return;
+			}
 			var setting = type[key];
 			var raw = value('stackless_type_' + key).trim();
 			if (raw === '' || isNaN(Number(raw))) {
 				return;
 			}
 			var n = Math.min(setting[2], Math.max(setting[1], Number(raw)));
+			if (key === 'body_leading') {
+				out['--st-content-leading'] = cssNumber(n);
+			}
 			if (setting[3] !== null && Math.abs(n - setting[3]) < 0.0001) {
 				return;
 			}
@@ -293,12 +300,6 @@
 		var weight = value('stackless_type_heading_weight');
 		if (/^[3-9]00$/.test(weight)) {
 			out['--st-heading-weight'] = weight;
-		}
-		var scale = (data.scales || {})[value('stackless_type_heading_scale')];
-		if (scale) {
-			Object.keys(scale).forEach(function (property) {
-				out[property] = scale[property];
-			});
 		}
 		return out;
 	}
@@ -404,4 +405,4 @@
 			document.body.classList.toggle('has-footer-dark', val === 'dark');
 		});
 	});
-})(window.wp && window.wp.customize, window.stacklessThemePreview);
+})(window.wp && window.wp.customize, window.stacklessThemePreview, window.stacklessThemeTypeScale);

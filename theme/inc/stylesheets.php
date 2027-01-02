@@ -1,13 +1,20 @@
 <?php
 /**
- * Theme stylesheets as cached files: Customize > Stackless Theme > Performance > Theme stylesheets.
+ * Theme stylesheets compiled into files: Customize > Stackless Theme > Performance > Theme stylesheets.
  *
+ *   bundle   (default) Each run of theme stylesheets that print one after another, inline CSS and
+ *            the Customizer's design CSS included, becomes one file: usually a single
+ *            render-blocking request for the whole theme layer.
+ *   files    The inline CSS moves into files: a stylesheet's inline additions join its own file, and
+ *            each run of inline-only styles becomes one file. Pages carry no theme CSS in their HTML,
+ *            so browsers cache all of it between pages.
  *   default  WordPress prints each stylesheet as it was queued, small ones and generated CSS inline.
- *   files    The inline CSS moves into cached files: a stylesheet's inline additions join its own
- *            file, and each run of inline-only styles becomes one file. Pages carry no theme CSS
- *            in their HTML, so browsers cache all of it between pages.
- *   bundle   Each run of theme stylesheets that print one after another, inline CSS included, becomes
- *            one cached file: usually a single render-blocking request for the whole theme layer.
+ *
+ * Compiled on save: the first view of each kind of page builds its file and notes what went into it
+ * (stackless_theme_stylesheets_remember). Saving the Customizer, or anything else that changes a
+ * theme setting, then writes the new version of each of those files in the same request, so no
+ * visitor waits for one. A file the save could not foresee (a new kind of page, an updated theme, a
+ * plugin's changed inline CSS) is still built on its first view.
  *
  * "Theme stylesheets" are the ones the theme, a child theme and Stackless Theme Pro queue in the
  * head. Anything else (WordPress' global styles, other plugins) ends a run and prints where it did,
@@ -29,20 +36,26 @@ defined('ABSPATH') || exit;
 /** 'default', 'files' or 'bundle'. */
 function stackless_theme_sanitize_stylesheets($value): string
 {
-    return in_array($value, ['default', 'files', 'bundle'], true) ? $value : 'default';
+    return in_array($value, ['default', 'files', 'bundle'], true) ? $value : 'bundle';
+}
+
+/** The mode the site is set to, whatever this request is. */
+function stackless_theme_stylesheets_setting(): string
+{
+    if (is_rtl() || !function_exists('stackless_theme_css_cache_usable') || !stackless_theme_css_cache_usable()) {
+        return 'default';
+    }
+    $mode = function_exists('stackless_theme_option') ? stackless_theme_option('stackless_perf_stylesheets') : 'default';
+    return stackless_theme_sanitize_stylesheets(apply_filters('stackless_theme_stylesheets_mode', $mode));
 }
 
 /** The mode in effect on this request. */
 function stackless_theme_stylesheets_mode(): string
 {
-    if (is_admin() || is_customize_preview() || is_rtl() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+    if (is_admin() || is_customize_preview() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
         return 'default';
     }
-    if (!function_exists('stackless_theme_css_cache_usable') || !stackless_theme_css_cache_usable()) {
-        return 'default';
-    }
-    $mode = function_exists('stackless_theme_option') ? stackless_theme_option('stackless_perf_stylesheets') : 'default';
-    return stackless_theme_sanitize_stylesheets(apply_filters('stackless_theme_stylesheets_mode', $mode));
+    return stackless_theme_stylesheets_setting();
 }
 
 /** Where the cached files live: [directory, URL]. */
@@ -173,34 +186,41 @@ function stackless_theme_stylesheets_write(string $key, callable $build): string
     return $url . '/' . $name;
 }
 
-/**
- * The cache key of a group of handles: their files' paths, sizes and modified times, and a hash of
- * their inline CSS. No file is read unless the key is new.
- */
-function stackless_theme_stylesheets_key(array $handles, WP_Styles $styles, string $mode): string
+/** A group of handles as plain data, in print order: [handle, file URL or '', CSS before, CSS after]. */
+function stackless_theme_stylesheets_parts(array $handles, WP_Styles $styles): array
 {
-    $parts = [$mode, STACKLESS_THEME_VERSION, 1];
-    foreach ($handles as $handle) {
+    return array_map(static function (string $handle) use ($styles): array {
         $style = $styles->registered[$handle];
-        $path = $style->src ? stackless_theme_stylesheets_file((string) $style->src) : '';
-        $parts[] = $handle . ':' . $path . ':' . ($path !== '' ? (int) filesize($path) . '.' . (int) filemtime($path) : '')
-            . ':' . md5(stackless_theme_stylesheets_inline($style, 'before') . "\0" . stackless_theme_stylesheets_inline($style, 'after'));
-    }
-    return substr(md5(implode('|', $parts)), 0, 16);
+        return [$handle, $style->src ? (string) $style->src : '', stackless_theme_stylesheets_inline($style, 'before'), stackless_theme_stylesheets_inline($style, 'after')];
+    }, $handles);
 }
 
-/** The CSS of a group of handles in print order: each one's before, file and after. */
-function stackless_theme_stylesheets_css(array $handles, WP_Styles $styles): string
+/**
+ * The cache key of a group: its files' paths, sizes and modified times, and a hash of its inline
+ * CSS. No file is read unless the key is new.
+ */
+function stackless_theme_stylesheets_key(array $parts, string $mode): string
+{
+    $key = [$mode, STACKLESS_THEME_VERSION, 2];
+    foreach ($parts as [$handle, $src, $before, $after]) {
+        $path = $src !== '' ? stackless_theme_stylesheets_file($src) : '';
+        $key[] = $handle . ':' . $path . ':' . ($path !== '' ? (int) filesize($path) . '.' . (int) filemtime($path) : '')
+            . ':' . md5($before . "\0" . $after);
+    }
+    return substr(md5(implode('|', $key)), 0, 16);
+}
+
+/** The CSS of a group in print order: each part's before, file and after. */
+function stackless_theme_stylesheets_css(array $parts): string
 {
     $css = '';
-    foreach ($handles as $handle) {
-        $style = $styles->registered[$handle];
-        $chunks = [stackless_theme_stylesheets_inline($style, 'before')];
-        if ($style->src) {
-            $path = stackless_theme_stylesheets_file((string) $style->src);
-            $chunks[] = $path !== '' ? stackless_theme_stylesheets_read($path, (string) $style->src) : '';
+    foreach ($parts as [, $src, $before, $after]) {
+        $chunks = [$before];
+        if ($src !== '') {
+            $path = stackless_theme_stylesheets_file($src);
+            $chunks[] = $path !== '' ? stackless_theme_stylesheets_read($path, $src) : '';
         }
-        $chunks[] = stackless_theme_stylesheets_inline($style, 'after');
+        $chunks[] = $after;
         // A @charset rule is only valid at the very start of a file, so joined files drop theirs.
         $chunks = array_filter(array_map(static function (string $chunk): string {
             return trim((string) preg_replace('/@charset\s+["\'][^"\']*["\']\s*;/i', '', $chunk));
@@ -298,9 +318,10 @@ function stackless_theme_stylesheets_rewrite(): void
             if (count($group) === 1 && $first->src && stackless_theme_stylesheets_inline($first, 'before') === '' && stackless_theme_stylesheets_inline($first, 'after') === '') {
                 continue;
             }
-            $key = stackless_theme_stylesheets_key($group, $styles, $mode);
-            $url = stackless_theme_stylesheets_write($key, static function () use ($group, $styles): string {
-                return stackless_theme_stylesheets_css($group, $styles);
+            $parts = stackless_theme_stylesheets_parts($group, $styles);
+            $url = stackless_theme_stylesheets_write(stackless_theme_stylesheets_key($parts, $mode), static function () use ($parts, $mode): string {
+                stackless_theme_stylesheets_remember($parts, $mode);
+                return stackless_theme_stylesheets_css($parts);
             });
             if ($url !== '') {
                 stackless_theme_stylesheets_apply($group, $url, $styles);
@@ -309,3 +330,96 @@ function stackless_theme_stylesheets_rewrite(): void
     }
 }
 
+/* ------------------------------------------------------------------ Compiled on save */
+
+/** What went into the compiled files, newest first: id => [mode, parts]. Read only when a file is built or settings are saved. */
+const STACKLESS_THEME_STYLESHEETS_OPTION = 'stackless_theme_compiled_css';
+
+/** Stands in for the Customizer's design CSS in a remembered group. */
+const STACKLESS_THEME_STYLESHEETS_DESIGN = '/*stackless-design*/';
+
+/**
+ * Notes the parts of a group that carries the design CSS, with a marker where that CSS sits, so a
+ * save can write its next version. Keeps the 20 newest groups.
+ */
+function stackless_theme_stylesheets_remember(array $parts, string $mode): void
+{
+    $base = array_search('stackless-theme-base', array_column($parts, 0), true);
+    if ($base === false) {
+        return;
+    }
+    $design = stackless_theme_design_css();
+    if ($design === '') {
+        // Nothing customized yet: the design CSS will be the first thing after base.css.
+        $parts[$base][3] = STACKLESS_THEME_STYLESHEETS_DESIGN . ($parts[$base][3] !== '' ? "\n" . $parts[$base][3] : '');
+    } elseif (strpos($parts[$base][3], $design) !== false) {
+        $parts[$base][3] = str_replace($design, STACKLESS_THEME_STYLESHEETS_DESIGN, $parts[$base][3]);
+    } else {
+        return;
+    }
+    $groups = (array) get_option(STACKLESS_THEME_STYLESHEETS_OPTION, []);
+    $id = md5($mode . wp_json_encode($parts));
+    if (array_key_first($groups) === $id) {
+        return;
+    }
+    unset($groups[$id]);
+    update_option(STACKLESS_THEME_STYLESHEETS_OPTION, array_slice([$id => [$mode, $parts]] + $groups, 0, 20, true), false);
+}
+
+/** Writes each remembered group's file for the settings as they are now. Returns how many files are ready. */
+function stackless_theme_stylesheets_compile(): int
+{
+    $mode = stackless_theme_stylesheets_setting();
+    if ($mode === 'default') {
+        return 0;
+    }
+    // A Customizer save counts as a preview, where the design CSS leaves out what the preview draws
+    // itself. The settings are saved by now, so the Customizer steps aside while the CSS is built.
+    $customizer = $GLOBALS['wp_customize'] ?? null;
+    $GLOBALS['wp_customize'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back below.
+    try {
+        $design = stackless_theme_design_css();
+    } finally {
+        $GLOBALS['wp_customize'] = $customizer; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+    }
+    $ready = 0;
+    foreach ((array) get_option(STACKLESS_THEME_STYLESHEETS_OPTION, []) as $group) {
+        if (!is_array($group) || ($group[0] ?? '') !== $mode || !is_array($group[1] ?? null)) {
+            continue;
+        }
+        $parts = array_map(static function (array $part) use ($design): array {
+            // An empty design CSS leaves no blank line behind, as WordPress would not print one.
+            $part[3] = $design !== ''
+                ? str_replace(STACKLESS_THEME_STYLESHEETS_DESIGN, $design, $part[3])
+                : trim(str_replace([STACKLESS_THEME_STYLESHEETS_DESIGN . "\n", STACKLESS_THEME_STYLESHEETS_DESIGN], '', $part[3]), "\n");
+            return $part;
+        }, $group[1]);
+        foreach ($parts as [, $src]) {
+            if ($src !== '' && stackless_theme_stylesheets_file($src) === '') {
+                continue 2; // A stylesheet that is gone since.
+            }
+        }
+        $url = stackless_theme_stylesheets_write(stackless_theme_stylesheets_key($parts, $mode), static function () use ($parts): string {
+            return stackless_theme_stylesheets_css($parts);
+        });
+        $ready += $url !== '' ? 1 : 0;
+    }
+    return $ready;
+}
+
+/**
+ * Any change to the theme's settings compiles once, as the request ends: a Customizer save, the
+ * settings import, a restored backup, WP-CLI or a plugin's set_theme_mod().
+ */
+add_action('after_setup_theme', static function (): void {
+    $option = 'theme_mods_' . get_option('stylesheet');
+    foreach (['update_option_', 'add_option_'] as $hook) {
+        add_action($hook . $option, 'stackless_theme_stylesheets_compile_later', 10, 0);
+    }
+});
+function stackless_theme_stylesheets_compile_later(): void
+{
+    if (!has_action('shutdown', 'stackless_theme_stylesheets_compile')) {
+        add_action('shutdown', 'stackless_theme_stylesheets_compile', 5);
+    }
+}

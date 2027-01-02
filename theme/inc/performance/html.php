@@ -98,8 +98,9 @@ add_filter('stackless_theme_option', static function ($value, string $key) {
     if (!stackless_theme_performance_bypassed()) {
         return $value;
     }
-    $defaults = stackless_theme_performance_defaults() + ['stackless_header_lean_menus' => false];
-    return array_key_exists($key, $defaults) ? $defaults[$key] : $value;
+    // Compiled CSS is on by default, so its two options are named here to count as off.
+    $off = ['stackless_header_lean_menus' => false, 'stackless_perf_block_css' => false, 'stackless_perf_stylesheets' => 'default'] + stackless_theme_performance_defaults();
+    return array_key_exists($key, $off) ? $off[$key] : $value;
 }, PHP_INT_MAX, 2);
 
 /* ------------------------------------------------------------------ Shared helpers */
