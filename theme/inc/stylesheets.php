@@ -247,6 +247,18 @@ function stackless_theme_stylesheets_apply(array $group, string $url, WP_Styles 
 }
 
 /**
+ * Queues the head's stylesheets in the order they were going to print, compiled files included.
+ * WordPress works the order out from who needs whom, and skips a printed handle without looking at
+ * what it needs, so a group that some plugin's stylesheet pulled in early would otherwise print
+ * where its first handle was queued. $order is the plain order; groups are collapsed onto their
+ * first handle by being marked as printed.
+ */
+function stackless_theme_stylesheets_keep_order(array $order, WP_Styles $styles): void
+{
+    $styles->queue = array_values(array_unique(array_merge(array_diff($order, $styles->done), $styles->queue)));
+}
+
+/**
  * Rewrites the head's stylesheet queue just before it prints (wp_print_styles runs at wp_head 8,
  * after WordPress has inlined the small files at wp_head 1).
  */
@@ -328,6 +340,7 @@ function stackless_theme_stylesheets_rewrite(): void
             }
         }
     }
+    stackless_theme_stylesheets_keep_order($order, $styles);
 }
 
 /* ------------------------------------------------------------------ Compiled on save */
