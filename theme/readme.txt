@@ -3,7 +3,7 @@ Contributors: gauravtiwari
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,16 @@ Oswald, Copyright 2016 The Oswald Project Authors (https://github.com/googlefont
 Archivo Black, Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack).
 
 == Changelog ==
+
+= 2.6.0 =
+* New: one text size sets your typography. Choose it in Customize > Stackless Theme > Typography > Text size, and headings, the post title and the post intro keep their proportion to it. Phones get smaller sizes by themselves. Empty size fields show the size they will get, and a size you type for one heading level still wins.
+* New: theme CSS compiles into one stylesheet, with your Customizer settings in it, each time you save. Pages load far fewer files, and every rule keeps its order. It is on by default; to go back, pick another option under Performance > Theme stylesheets.
+* New: the styles of the Stackless blocks in a post are joined into one file when the post is saved. This is now on by default too, under Performance.
+* Fix: Text size and Line height now reach posts and pages. Before, posts stayed at 18 px and pages at 17 px whatever you chose. If you have set a text size, your posts, pages and headings change to match it. Sites without typography settings look the same.
+* Fix: the post title follows the heading line height and the H1 letter spacing, tables follow the paragraph spacing, and the block editor shows the same sizes as the site.
+* Fix: an included font downloads once on sites with a CDN plugin that changes file addresses. Before, browsers could fetch it twice.
+* Change: the included fonts are up to 40% smaller and look the same. Gatilab Sans goes from 95 to 68 KB and Inter from 62 to 37 KB. Alternate letter shapes and automatic fractions are no longer in the files, so custom CSS that turns them on has no effect.
+* Change: the currency switcher asks your site for the visitor's currency only on pages that show prices, or when someone reaches for the switcher. Before, it asked on every page.
 
 = 2.5.0 =
 * New: the Section block converts to and from the core Group block, and can be ungrouped like a Group. Inner blocks, the HTML tag and shared settings carry over. Section CSS, custom attributes and ARIA settings have no place on a Group and are dropped on the way there.
